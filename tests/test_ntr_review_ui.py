@@ -152,7 +152,7 @@ def test_changed_manual_input_or_source_review_clears_old_result():
 
 
 def test_structural_package_change_preserves_evidence_and_clears_legacy_result():
-    from core.qsar import assess_mutagenicity
+    from core.regulatory import build_harnessed_evidence_package
 
     app = _seed(_start(), [_evidence("positive", number=1)])
     _evaluate(app)
@@ -162,11 +162,9 @@ def test_structural_package_change_preserves_evidence_and_clears_legacy_result()
     # unrelated structural snapshots must remain excluded from NTR context.
     app.session_state["smiles"] = "CCO"
     app.session_state["workbench_smiles"] = "CCO"
-    app.session_state["evidence_package"] = {
-        "assessment": assess_mutagenicity("CCO"),
-        "worker_report": {"harness": {"project_id": "TXS-2026-001"}},
-        "generated_at": "synthetic changed SAR timestamp",
-    }
+    package = build_harnessed_evidence_package("", "CCO", project_id="TXS-2026-001")
+    package["generated_at"] = "synthetic changed SAR timestamp"
+    app.session_state["evidence_package"] = package
     app.run(timeout=30)
     assert not app.exception
     assert app.session_state["ntr_docs"][0].document_id == document_id

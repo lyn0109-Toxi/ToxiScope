@@ -133,5 +133,6 @@ def test_exported_local_class_values_are_marked_as_unverified_assertions():
 def test_pathway_priority_is_not_reported_as_determined_mutagenic_risk():
     products = predict_degradation_products("COC(=O)C")
     risk, action = classify_degradation_risk(products)
-    assert risk == "High"  # Preserve existing hydrolysis pathway review priority.
-    assert "heuristic priority does not establish mutagenicity" in action
+    assert risk == "Review needed"
+    assert {item["legacy_review_priority"] for item in products} == {"High"}
+    assert "requires review" in action

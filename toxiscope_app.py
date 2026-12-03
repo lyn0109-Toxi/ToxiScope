@@ -24,6 +24,8 @@ from presentation.structure_visuals import render_structure_audit
 from core.functional_groups import describe_functional_groups
 from presentation.functional_groups import render_functional_group_selector
 from presentation.structure_search import render_structure_search, render_structure_origin
+from core.pharmacopoeia import SCHEMA as PHARMACOPOEIAL_REVIEW_SCHEMA, build_pharmacopoeial_review, pharmacopoeial_review_text
+from presentation.pharmacopoeia import render_pharmacopoeial_review
 
 # Add the current directory to sys.path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -109,16 +111,20 @@ legacy_screening_reset = bool(
     (st.session_state.results and not _current_screening_output(st.session_state.results))
     or (
         st.session_state.evidence_package
-        and not _current_screening_output(st.session_state.evidence_package.get("assessment"))
+        and (not _current_screening_output(st.session_state.evidence_package.get("assessment"))
+             or st.session_state.evidence_package.get("source_review_version") != PHARMACOPOEIAL_REVIEW_SCHEMA)
     )
 )
 if legacy_screening_reset:
+    if st.session_state.evidence_package:
+        st.session_state.legacy_source_package = copy.deepcopy(st.session_state.evidence_package)
     st.session_state.results = None
     st.session_state.evidence_package = None
     st.session_state.degradants = []
     st.session_state.known_impurities = []
     st.session_state.structure_review_export = None
     st.session_state.evidence_export = None
+    st.session_state.pharmacopoeial_review_export = None
 
 if "pending_structure" in st.session_state:
     st.session_state.smiles = st.session_state.pop("pending_structure")
@@ -147,12 +153,14 @@ with st.sidebar:
 def run_assessment(compound_name, smiles_value, *, source_candidate=None):
     st.session_state.structure_review_export = None
     st.session_state.evidence_export = None
+    st.session_state.pharmacopoeial_review_export = None
     package = build_harnessed_evidence_package(
         compound_name,
         smiles_value,
         daily_dose_mg=daily_dose_mg,
         project_id=project_id,
         analyst=analyst,
+        dosage_form=dosage_form,
     )
     structure = package["assessment"].get("structure_audit") or {}
     origin = st.session_state.get("structure_input_origin")
@@ -176,6 +184,7 @@ def run_assessment(compound_name, smiles_value, *, source_candidate=None):
     st.session_state.identity = copy.deepcopy(origin.get("candidate") or {})
     st.session_state.assessment_compound_name = compound_name
     st.session_state.assessment_project_id = project_id
+    st.session_state.assessment_dosage_form = dosage_form
     st.session_state.evidence_package = package
     st.session_state.results = package["assessment"]
     st.session_state.degradants = package["degradation_products"]
@@ -564,6 +573,14 @@ def render_sar_results(res):
     ):
         st.warning("입력·프로젝트·용량 변경 · 아래는 마지막 분석 스냅샷입니다. 현재 입력으로 재분석해 주세요.")
     profile, review, highlights = _structure_review(res)
+    source_package = st.session_state.evidence_package or {}
+    stored_source_review = source_package.get("pharmacopoeial_review")
+    stored_source_input = stored_source_review.get("input", {}) if isinstance(stored_source_review, dict) else {}
+    snapshot_dosage_form = st.session_state.get("assessment_dosage_form") or stored_source_input.get("dosage_form")
+    pharmacopoeial_review = build_pharmacopoeial_review(st.session_state.get("assessment_compound_name", ""),
+        (res.get("structure_audit") or {}).get("input_smiles"), dosage_form=snapshot_dosage_form)
+    review["pharmacopoeial_review"] = copy.deepcopy(pharmacopoeial_review)
+    st.session_state.pharmacopoeial_review_export = copy.deepcopy(pharmacopoeial_review)
     groups: dict[str, Any] = describe_functional_groups(profile["structure_audit"]["input_smiles"] if profile else None)
     if profile and (groups.get("canonical_smiles") != profile["canonical_smiles"]
                     or groups.get("graph_fingerprint") != profile["structure_audit"]["graph_fingerprint"]):
@@ -668,11 +685,27 @@ def render_sar_results(res):
             st.code(profile["canonical_smiles"], language="text")
         st.dataframe(pd.DataFrame(genotoxic_alert_rows(res)), hide_index=True, width="stretch", alt="규칙 일치 및 미검증 로컬 기록의 구분")
     with tabs[2]:
-        icon_heading("분해 경로 · 참조와 가설", "route")
+        icon_heading("약전 불순물 · 분해 가설", "route")
+        st.caption("공식 공개 자료 · 미검증 로컬 참조 · 반응 규칙 예측의 출처와 범위를 구분합니다.")
+        render_pharmacopoeial_review(pharmacopoeial_review)
+        if snapshot_dosage_form != dosage_form:
+            st.info("제형 입력이 마지막 분석과 다릅니다. 자료의 각조 범위를 확인하고 현재 조건으로 다시 분석하세요.")
+        st.download_button("약전 공개자료 JSON", json.dumps(pharmacopoeial_review, ensure_ascii=True, indent=2),
+            "toxiguard-pharmacopoeial-review.json", "application/json", key="pharmacopoeial_review_download", icon=":material/download:")
+        icon_heading("반응 예측·로컬 참조 기록", "route")
         products = st.session_state.degradants
+        origin_filter = st.selectbox("분해 기록 구분", ["전체 기록", "반응 규칙 예측", "미검증 로컬 참조"], key="degradation_origin_filter")
+        if origin_filter == "반응 규칙 예측":
+            products = [item for item in products if item.get("origin_kind") == "reaction_prediction"]
+        elif origin_filter == "미검증 로컬 참조":
+            products = [item for item in products if item.get("origin_kind") != "reaction_prediction"]
         if products:
-            st.caption("예측 경로와 로컬 참고 자료 · 독립적으로 확인된 생성물/ICH 분류가 아닙니다.")
-            selection = st.selectbox("살펴볼 분해·불순물", range(len(products)), format_func=lambda n: products[n].get("name", products[n].get("pathway", str(n))), key="degradant_detail")
+            st.caption("약전 수록·고객 시료의 검출·실제 분해를 확정한 기록이 아닙니다.")
+            if "degradant_detail" in st.session_state and st.session_state.degradant_detail not in range(len(products)):
+                del st.session_state["degradant_detail"]
+            selection = st.selectbox("살펴볼 분해·불순물", range(len(products)), format_func=lambda n:
+                ("[반응 가설] " if products[n].get("origin_kind") == "reaction_prediction" else "[미검증 참조] ") +
+                products[n].get("name", products[n].get("pathway", str(n))), key="degradant_detail")
             item = products[selection]
             x, y = st.columns([1, 1.2])
             with x:
@@ -694,8 +727,10 @@ def render_sar_results(res):
                 else:
                     st.info("구조 자료 미등록 · 평가 미실행")
             with y:
+                st.badge("반응 규칙의 생성 가설" if item.get("origin_kind") == "reaction_prediction" else "미검증 로컬 참조", color="gray")
                 st.write(item.get("pathway"))
                 st.caption(item.get("condition"))
+                st.caption("실제 생성·검출·약전 적합성 미확정")
                 st.write(item.get("structural_explanation"))
                 st.caption(item.get("class"))
                 if item.get("source_url"):
@@ -705,19 +740,22 @@ def render_sar_results(res):
             render_structure_audit(item_profile["structure_audit"] if item_profile else product_assessment.get("structure_audit"),
                                    rule_atom_audit=product_rule_audit, key_prefix=f"product:{selection}")
         else:
-            st.caption("등록·예측된 생성물 없음 · 생성물 부재를 입증하지 않습니다.")
+            st.caption("이 구분에서 표시할 기록 없음 · 불순물 부재나 약전 미수재를 뜻하지 않습니다.")
         package = st.session_state.evidence_package or {}
         matches = package.get("known_impurity_matches", [])
         if matches:
             with st.expander("로컬 불순물 참조 · 분류 주장 미검증"):
                 st.dataframe(pd.DataFrame(matches), hide_index=True, width="stretch", alt="출처 확인이 필요한 로컬 불순물·분류 주장")
-        with st.expander("참조 자료 지도"):
+        with st.expander("기존 로컬 참조 지도 · 원문 확인 필요"):
             st.json(package.get("regulatory_profile", {}), expanded=False)
     with tabs[3]:
         icon_heading("검토 자료와 내보내기", "document")
         package = st.session_state.evidence_package or {}
-        narrative = generate_regulatory_narrative(res, st.session_state.get("assessment_compound_name") or "the submitted compound")
-        export_package = {**package, "narrative": narrative, "structure_review": copy.deepcopy(review)}
+        narrative = generate_regulatory_narrative(res, st.session_state.get("assessment_compound_name") or "the submitted compound") + "\n\n" + pharmacopoeial_review_text(pharmacopoeial_review)
+        export_package = {**package, "narrative": narrative, "structure_review": copy.deepcopy(review),
+                          "pharmacopoeial_review": copy.deepcopy(pharmacopoeial_review)}
+        if package.get("pharmacopoeial_review") != pharmacopoeial_review:
+            export_package["stored_pharmacopoeial_review"] = copy.deepcopy(package.get("pharmacopoeial_review"))
         if package.get("narrative") != narrative:
             export_package["stored_narrative"] = package.get("narrative")
         st.session_state.evidence_export = copy.deepcopy(export_package)
@@ -822,7 +860,7 @@ def render_structure_inputs(name):
 has_screening = bool(st.session_state.results and st.session_state.results.get("status") != "error")
 brand_header(compact=has_screening)
 if legacy_screening_reset:
-    st.info("계산·표시 기준이 갱신되어 이전 구조 결과를 지웠습니다. 다시 분석해 주세요.")
+    st.info("계산·출처·표시 기준이 갱신되어 이전 구조 결과를 현재 화면에서 제외했습니다. 다시 분석해 주세요.")
 analysis_view = st.segmented_control("분석 보기", ["구조 신호", "용출 비교", "프로젝트 요약"],
                                      default="구조 신호", key="analysis_view") or "구조 신호"
 analysis_flow({"구조 신호": 2, "용출 비교": 3, "프로젝트 요약": 4}[analysis_view], compact=has_screening)

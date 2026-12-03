@@ -21,7 +21,7 @@ POLICY_RULES = [
     {"id": "R08", "name": "Screening Transparency", "check": "Output labels rule-based screening and discloses the absent statistical model."},
     {"id": "R09", "name": "Source Tiering", "check": "Sources are tiered by guideline, compendial, identity, experimental, screening, or inference."},
     {"id": "R10", "name": "Structural Explanation", "check": "Alerting substructure and mechanism are explained."},
-    {"id": "R11", "name": "Degradation Link", "check": "Known or predicted degradants are assessed when available."},
+    {"id": "R11", "name": "Degradation Link", "check": "Local reference candidates and reaction hypotheses retain provenance and review limitations when available."},
     {"id": "R12", "name": "CTD Readiness", "check": "Narrative links decision to submission language."},
     {"id": "R13", "name": "Human Review", "check": "Final result remains decision support pending expert review."},
 ]
@@ -109,15 +109,15 @@ def validate_package(package: dict[str, Any]) -> list[dict[str, Any]]:
             asdict(
                 HarnessGate(
                     "Known Impurity Search",
-                    "pass" if known else "review",
-                    f"{len(known)} known USP/EP/DMF-style impurity match(es).",
+                    "review",
+                    f"{len(known)} local reference candidate(s) recorded. Count and metadata trace software output only; source verification, identity, pharmacopoeial coverage and sample occurrence require qualified review. An empty result does not establish absence or complete coverage.",
                 )
             ),
             asdict(
                 HarnessGate(
                     "Degradation Assessment",
-                    "pass" if degradants else "review",
-                    f"{len(degradants)} known or predicted degradation product(s) assessed.",
+                    "review",
+                    f"{len(degradants)} local reference candidate(s) or reaction-rule hypothesis row(s) recorded. Count traces software output only; formation, mechanism and impurity relevance are not validated and require qualified review. An empty result does not establish stability or absence of degradants.",
                 )
             ),
             asdict(

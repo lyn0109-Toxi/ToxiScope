@@ -209,7 +209,9 @@ def test_legacy_ttc_conversion_is_reset_without_losing_valid_be_or_ntr_work():
     app.run(timeout=30)
     assert not app.exception
     assert app.session_state["results"] is None and app.session_state["evidence_package"] is None
-    assert any("이전 구조 결과를 지웠습니다" in item.value for item in app.info)
+    assert app.session_state["legacy_source_package"] == package
+    assert app.session_state["pharmacopoeial_review_export"] is None
+    assert any("이전 구조 결과를 현재 화면에서 제외했습니다" in item.value for item in app.info)
     assert not any(metric.label == "단위 환산값" for metric in app.metric)
     assert not any(item.proto.label == "근거 패키지 JSON" for item in app.get("download_button"))
     assert [item.to_dict() for item in app.session_state["ntr_docs"]] == documents

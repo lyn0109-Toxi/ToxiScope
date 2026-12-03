@@ -182,11 +182,67 @@ software regression checks, not scientific validation or regulatory acceptance.
 - `core/regulatory.py`: compatibility API for app and tests
 - `core/qsar.py`: limited SMARTS structural screening; legacy statistical APIs remain for compatibility without model predictions
 - `core/evidence.py`: evidence objects and source traceability
-- `core/compendial.py`: USP/EP/DMF-style known impurity context
+- `core/compendial.py`: unverified legacy impurity-reference leads with exact name and technical graph binding
+- `core/pharmacopoeia.py`: scoped USP/Ph. Eur./BP/KP public-source review, with unknown coverage and no compliance determination
 - `core/degradation.py`: predicted degradation product assessment
 - `core/harness.py`: software workflow checks and worker-report style manifest
 - `core/reporting.py`: draft narrative generation with screening limitations
 - `core/bioequivalence.py`: descriptive dissolution f2 comparison and parametric simulation; clinical BE and regulatory acceptance are not established
+
+## Pharmacopoeial impurity references
+
+The **분해·불순물** tab adds separate USP–NF, Ph. Eur. (EP), BP and KP source
+cards, book filters, source details and JSON exports. A small offline inventory
+currently contains **16 checked public records** for acetaminophen/paracetamol,
+aspirin and telmisartan: seven USP previews, five EDQM CRS records and four BP
+analytical-example/reference-standard records. These are source records, not
+counts of independent impurities, detected compounds or mandatory tests. Other
+compounds retain official discovery links and an explicit not-loaded state.
+Customer names/structures are not automatically sent to external services.
+
+The inventory is versioned `public-compendial-sources.v1`, with sources checked
+on 2026-12-03. It is not a live, complete or licensed pharmacopoeia database.
+Full monographs, current effective editions, appendices, numerical acceptance
+limits and product-specific applicability have not been verified. Citation
+years, BP example versions and standard-leaflet versions remain distinct from
+effective monograph editions. API, tablet and other dosage-form contexts stay
+separate. Standard availability, example peaks and impurity letters do not
+establish customer-sample detection, actual degradation or cross-pharmacopoeia
+equivalence.
+
+For example, the public [USP chapter 227 preview](https://doi.usp.org/USPNF/USPNF_M8006_02_01.html)
+supports a hydrolysis-related 4-aminophenol context for acetaminophen-containing
+products. Other USP preview purchase lists establish only their displayed
+standard associations. The telmisartan API preview lists Related Compound B;
+the tablet preview lists A. BP's lettered example peaks and EDQM's J/K records
+are not automatically mapped to chemical identities or to USP letters. Optional
+4-aminophenol/salicylic-acid reference drawings are separate name-linked PubChem
+graphs, not verification of a pharmacopoeial standard or customer material.
+
+For KP, the [official MFDS notice](https://mfds.go.kr/brd/m_211/view.do?seq=14975)
+and annex distribution route were checked. The compound-specific annex text
+could not be read, so monograph presence, impurity names and limits remain
+unknown. The notice is authority metadata and never counts as compound-specific
+coverage. Missing loaded records do not mean a compound is absent from a
+pharmacopoeia or that an impurity is absent.
+
+Source discovery requires a supported exact parent graph/name binding. A
+conflicting name and structure withholds compound-bound records; name-only
+leads remain separately labelled. Exact graph recognition supports source
+discovery only, not material identity or regulatory applicability. The original
+source package remains unchanged when users filter books or descriptive layers;
+fresh review metadata is added to JSON/TXT exports with scope and URLs.
+
+Legacy local/vendor reference claims and reaction-rule hypotheses remain
+separate from official public records. Legacy source/class assertions are
+preserved as unverified data; reaction priorities are retained as uncalibrated
+historical labels, not toxicity determinations. Reaction formation/chemical
+validity is not externally validated. Impurity/degradation harness gates require
+review, and their counts are software outputs rather than confirmed coverage.
+Old source packages without the current schema are archived within the session
+and excluded from active SAR views pending reassessment; NTR documents and
+independent dissolution work are retained. Session archives are not persistent
+storage.
 
 ## Dissolution profile comparison
 

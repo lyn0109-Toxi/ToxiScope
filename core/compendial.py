@@ -4,6 +4,8 @@ from copy import deepcopy
 from urllib.parse import quote_plus
 from typing import Any
 
+from .structure import canonical_molecule_from_smiles
+
 
 GUIDELINE_SOURCES = [
     {
@@ -201,16 +203,70 @@ PHARMACOPEIA_DB: dict[str, dict[str, Any]] = {
 }
 
 
-def get_pharmacopeia_info(name: str | None) -> dict[str, Any] | None:
-    if not name:
+def _normalized_name(name: Any) -> str:
+    """Normalize typography only; do not infer salts, dosage forms or synonyms."""
+    return " ".join(name.split()).casefold() if isinstance(name, str) else ""
+
+
+def _parent_reference(name: str | None) -> tuple[str, dict[str, Any], str] | None:
+    query = _normalized_name(name)
+    if not query:
         return None
-    query = name.strip().lower()
+    matches = []
     for drug, data in PHARMACOPEIA_DB.items():
-        if query in drug.lower() or drug.lower() in query:
-            profile = deepcopy(data)
-            profile["impurities"] = [_label_local_class(item) for item in profile.get("impurities", [])]
-            return profile
-    return None
+        aliases = data.get("aliases", [])
+        aliases = aliases if isinstance(aliases, (list, tuple)) else []
+        if query == _normalized_name(drug):
+            matches.append((drug, data, "exact_name"))
+        elif any(query == _normalized_name(alias) for alias in aliases if isinstance(alias, str)):
+            matches.append((drug, data, "exact_alias"))
+    # An ambiguous explicit alias must not silently select the first profile.
+    return matches[0] if len(matches) == 1 else None
+
+
+def _parent_binding(name: str | None, smiles: str | None, reference=None) -> dict[str, Any]:
+    reference = reference if reference is not None else _parent_reference(name)
+    parent, data, name_match = reference if reference else (None, {}, "none")
+    _, submitted = canonical_molecule_from_smiles(smiles)
+    _, stored = canonical_molecule_from_smiles(data.get("smiles"))
+    if smiles is None:
+        graph_status = "not_checked"
+    elif submitted["status"] != "passed" or stored["status"] != "passed":
+        graph_status = "unavailable"
+    else:
+        graph_status = "match" if submitted["canonical_smiles"] == stored["canonical_smiles"] else "mismatch"
+    return {
+        "input_name": name if isinstance(name, str) else None,
+        "normalized_input_name": _normalized_name(name),
+        "reference_parent_name": parent,
+        "name_match": name_match,
+        "submitted_canonical_smiles": submitted["canonical_smiles"],
+        "reference_canonical_smiles": stored["canonical_smiles"],
+        "submitted_graph_fingerprint": submitted["graph_fingerprint"],
+        "reference_graph_fingerprint": stored["graph_fingerprint"],
+        "graph_status": graph_status,
+        "submitted_processing_status": submitted["status"],
+        "reference_processing_status": stored["status"],
+        "identity_verified": False,
+        "source_verified": False,
+        "scope": "Technical graph comparison to an unverified local reference only; a name or graph match does not verify chemical identity, pharmacopoeial coverage or source content. Salts, isotopes and stereochemistry are not normalized away.",
+    }
+
+
+def get_pharmacopeia_info(name: str | None) -> dict[str, Any] | None:
+    reference = _parent_reference(name)
+    if reference is None:
+        return None
+    parent, data, name_match = reference
+    profile = deepcopy(data)
+    profile.update(
+        profile_type="legacy_local_reference", source_kind="legacy_local_reference",
+        reference_parent_name=parent, name_match=name_match,
+        verification_status="unverified", source_verified=False, identity_verified=False,
+        reference_status="Name-linked local reference candidate; pharmacopoeial inclusion and chemical identity are not confirmed.",
+    )
+    profile["impurities"] = [_label_local_class(item) for item in profile.get("impurities", [])]
+    return profile
 
 
 def build_regulatory_source_map(name: str | None, smiles: str | None = None) -> list[dict[str, Any]]:
@@ -254,8 +310,8 @@ def get_regulatory_profile(name: str | None, smiles: str | None = None) -> dict[
     curated = get_pharmacopeia_info(name)
     if curated:
         profile = dict(curated)
-        profile["profile_type"] = "curated"
         profile["regulatory_sources"] = curated.get("regulatory_sources") or build_regulatory_source_map(name, smiles)
+        profile["parent_binding"] = _parent_binding(name, smiles)
         return profile
 
     return {
@@ -265,40 +321,54 @@ def get_regulatory_profile(name: str | None, smiles: str | None = None) -> dict[
         "dmf_summary": "Until compound-specific impurity data are curated, use limited structural alert screening and targeted source review to identify evidence needs for qualified FDA/ICH impurity assessment; no ICH M7 class is assigned by this app.",
         "regulatory_sources": build_regulatory_source_map(name, smiles),
         "impurities": [],
+        "source_kind": "source_discovery",
+        "verification_status": "unverified",
+        "source_verified": False,
+        "identity_verified": False,
+        "parent_binding": _parent_binding(name, smiles),
     }
 
 
-def get_local_smiles(name: str | None) -> dict[str, str] | None:
+def get_local_smiles(name: str | None) -> dict[str, Any] | None:
     info = get_pharmacopeia_info(name)
     if info and info.get("smiles"):
-        return {"smiles": info["smiles"], "source": "Local compendial/DMF library"}
+        return {"smiles": info["smiles"], "source": "Local legacy compound reference (unverified)",
+                "source_kind": "legacy_local_reference", "source_verified": False, "identity_verified": False}
     return None
 
 
 def _label_local_class(impurity: dict[str, Any]) -> dict[str, Any]:
     """Preserve a legacy library class as an unverified assertion, not a result."""
-    item = dict(impurity)
+    item = deepcopy(impurity)
     item["class_verification_status"] = "unverified"
     item["class_assignment"] = "Local reference assertion; not assigned by the screen"
+    item.update(source_kind="legacy_local_reference", record_kind="reference_candidate",
+                verification_status="unverified", source_verified=False, identity_verified=False)
     return item
 
 
 def match_known_impurities(parent_name: str | None = None, smiles: str | None = None) -> list[dict[str, Any]]:
-    matches: list[dict[str, Any]] = []
-    info = get_pharmacopeia_info(parent_name)
-    if info:
-        for impurity in info.get("impurities", []):
+    matches: dict[tuple[str, int], dict[str, Any]] = {}
+    reference = _parent_reference(parent_name)
+    binding = _parent_binding(parent_name, smiles, reference)
+    if reference:
+        parent, data, name_match = reference
+        for index, impurity in enumerate(data.get("impurities", [])):
             item = _label_local_class(impurity)
-            item["parent"] = parent_name
-            matches.append(item)
+            item.update(parent=parent, match_type=name_match, match_bases=[name_match], parent_binding=deepcopy(binding))
+            matches[(parent, index)] = item
 
-    if smiles:
-        normalized = smiles.strip()
+    _, submitted = canonical_molecule_from_smiles(smiles)
+    if submitted["status"] == "passed":
         for parent, data in PHARMACOPEIA_DB.items():
-            for impurity in data.get("impurities", []):
-                if impurity.get("smiles") and impurity["smiles"] == normalized:
-                    item = _label_local_class(impurity)
-                    item["parent"] = parent
-                    item["match_type"] = "Exact SMILES"
-                    matches.append(item)
-    return matches
+            for index, impurity in enumerate(data.get("impurities", [])):
+                _, recorded = canonical_molecule_from_smiles(impurity.get("smiles"))
+                if recorded["status"] == "passed" and recorded["canonical_smiles"] == submitted["canonical_smiles"]:
+                    item = matches.get((parent, index)) or _label_local_class(impurity)
+                    item.update(parent=parent)
+                    item.setdefault("match_bases", []).append("canonical_impurity_graph")
+                    item.setdefault("match_type", "canonical_impurity_graph")
+                    item["impurity_graph_status"] = "match"
+                    item.setdefault("parent_binding", deepcopy(binding))
+                    matches[(parent, index)] = item
+    return list(matches.values())

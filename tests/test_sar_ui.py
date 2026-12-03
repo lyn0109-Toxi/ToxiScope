@@ -80,11 +80,13 @@ def test_legacy_cached_screen_is_cleared_without_clearing_other_workspaces():
     assert not app.exception
     assert app.session_state["results"] is None
     assert app.session_state["evidence_package"] is None
+    assert app.session_state["legacy_source_package"] == {"assessment": {"old_probability": 0.82}}
+    assert app.session_state["pharmacopoeial_review_export"] is None
     assert app.session_state["degradants"] == []
     assert app.session_state["known_impurities"] == []
     assert app.session_state["ntr_docs"] == ["Existing NTR document state"]
     assert app.session_state["be_result"].f2 == be_result.f2
-    assert any("이전 구조 결과를 지웠습니다" in item.value for item in app.info)
+    assert any("이전 구조 결과를 현재 화면에서 제외했습니다" in item.value for item in app.info)
     app.segmented_control(key="analysis_view").set_value("용출 비교").run(timeout=30)
     assert not app.exception
     assert any(m.label == "f2 · 기술 통계" and float(m.value) == be_result.f2 for m in app.metric)

@@ -19,6 +19,7 @@ from .qsar import (
     get_statistical_assessment,
 )
 from .reporting import generate_regulatory_narrative
+from .pharmacopoeia import SCHEMA as PHARMACOPOEIAL_REVIEW_SCHEMA, build_pharmacopoeial_review, pharmacopoeial_review_text
 
 
 def assess_genotoxicity(smiles, drug_substance_smiles=None, daily_dose_mg=10, compound_name="Submitted compound"):
@@ -47,11 +48,12 @@ def assess_genotoxicity(smiles, drug_substance_smiles=None, daily_dose_mg=10, co
     return result
 
 
-def build_evidence_package(compound_name, smiles, daily_dose_mg=10):
+def build_evidence_package(compound_name, smiles, daily_dose_mg=10, *, dosage_form=None):
     assessment = assess_genotoxicity(smiles, daily_dose_mg=daily_dose_mg, compound_name=compound_name or "Submitted compound")
     known_matches = match_known_impurities(compound_name, smiles)
     degradants = predict_degradation_products(smiles, parent_name=compound_name)
     regulatory_profile = get_regulatory_profile(compound_name, smiles)
+    compendial_review = build_pharmacopoeial_review(compound_name, smiles, dosage_form=dosage_form)
     return {
         "assessment": assessment,
         "known_impurity_matches": known_matches,
@@ -59,13 +61,15 @@ def build_evidence_package(compound_name, smiles, daily_dose_mg=10):
         "regulatory_profile": regulatory_profile,
         "regulatory_source_map": regulatory_profile.get("regulatory_sources", []),
         "guideline_sources": GUIDELINE_SOURCES,
-        "narrative": generate_regulatory_narrative(assessment, compound_name or "the submitted compound"),
+        "source_review_version": PHARMACOPOEIAL_REVIEW_SCHEMA,
+        "pharmacopoeial_review": compendial_review,
+        "narrative": generate_regulatory_narrative(assessment, compound_name or "the submitted compound") + "\n\n" + pharmacopoeial_review_text(compendial_review),
         "harness_manifest": get_harness_manifest(),
     }
 
 
-def build_harnessed_evidence_package(compound_name, smiles, daily_dose_mg=10, project_id="TXS-2026-001", analyst="Lee Young-nam"):
-    package = build_evidence_package(compound_name, smiles, daily_dose_mg=daily_dose_mg)
+def build_harnessed_evidence_package(compound_name, smiles, daily_dose_mg=10, project_id="TXS-2026-001", analyst="Lee Young-nam", *, dosage_form=None):
+    package = build_evidence_package(compound_name, smiles, daily_dose_mg=daily_dose_mg, dosage_form=dosage_form)
     package["validation_gates"] = validate_package(package)
     package["worker_report"] = build_worker_report(package, project_id=project_id, analyst=analyst)
     package["harness_manifest"] = package["worker_report"]["harness"]
