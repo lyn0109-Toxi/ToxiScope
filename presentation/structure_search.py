@@ -17,6 +17,11 @@ from .molecule import render_molecule_svg
 _SEARCH_TYPES = {"name": "이름·별칭·CAS", "cid": "PubChem CID", "smiles": "SMILES"}
 
 
+def _source_label(candidate):
+    return {"local_illustrative": "로컬 구조 예시 · 출처 미검증", "local_library": "기존 로컬 참조 · 출처 미검증",
+            "pubchem": "PubChem에서 조회한 후보", "submitted": "사용자가 입력한 구조"}.get(candidate.get("source_kind"), str(candidate.get("source") or "출처 미기록"))
+
+
 def _candidate_label(candidate):
     source = {"local_illustrative": "로컬 예시", "local_library": "미검증 로컬 참조",
               "pubchem": "PubChem", "submitted": "입력 구조"}.get(candidate.get("source_kind"), "출처 후보")
@@ -90,7 +95,7 @@ def render_structure_search(default_query="", *, project_id=""):
                 st.markdown("**" + str(candidate.get("name", "구조 후보")) + "**")
                 summary = audit["summary"]
                 st.caption(f'{summary["formula"]} · 연결 성분 {summary["fragment_count"]} · 전하 {summary["formal_charge"]:+d}')
-                st.caption(str(candidate.get("source", "출처 미기록")))
+                st.caption(_source_label(candidate))
                 if candidate.get("cid"):
                     st.caption("PubChem CID " + str(candidate["cid"]))
                 if candidate.get("source_url"):
@@ -126,7 +131,7 @@ def render_structure_origin(origin):
             return
         kind = origin.get("kind")
         candidate = origin.get("candidate") or {}
-        source = candidate.get("source") if kind == "search_candidate" else "사용자 입력 SMILES"
+        source = _source_label(candidate) if kind == "search_candidate" else "사용자 입력 SMILES"
         st.html('<div class="tg-origin"><span>STRUCTURE SOURCE</span><strong>' + escape(str(source)) + '</strong></div>')
         st.caption("선택·입력 경로의 기록 · 물질 동일성·순도·공인 표준품의 확인 아님")
         rows = [
@@ -135,18 +140,26 @@ def render_structure_origin(origin):
             {"항목": "분석 입력 SHA-256", "기록": str(origin.get("input_sha256", "미기록"))},
         ]
         if candidate:
-            rows += [{"항목": label, "기록": str(candidate.get(field) or "미기록")}
+            rows += [{"항목": label, "기록": str(candidate[field])}
                      for field, label in (("query", "검색어"), ("name", "선택한 후보 이름"),
                          ("cid", "PubChem CID"), ("inchikey", "InChIKey 기록"),
-                         ("fetched_at_utc", "외부 조회 시각 UTC"), ("match_type", "검색 일치 방식"))]
+                         ("fetched_at_utc", "외부 조회 시각 UTC")) if candidate.get(field)]
+            match_type = {"exact_name": "이름 일치", "exact_alias": "별칭 일치", "partial_name": "부분 이름 일치",
+                          "partial_alias": "부분 별칭 일치", "cid_property_lookup": "CID 조회",
+                          "pubchem_complete_name_match": "PubChem 이름 조회", "strict_local_smiles_processing": "입력 SMILES 처리"}.get(candidate.get("match_type"))
+            if match_type:
+                rows.append({"항목": "검색 일치 방식", "기록": match_type})
             if candidate.get("source_url"):
                 st.link_button("선택한 구조의 출처", candidate["source_url"], icon=":material/open_in_new:")
-            for message in candidate.get("uncertainty", []):
-                st.caption(str(message))
+            if candidate.get("structure_scope") == "connectivity_only":
+                st.warning("연결 정보만 제공된 후보 · 입체·동위원소 정보의 보존은 확인되지 않았습니다.")
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
                      alt="분석에 사용한 구조의 입력 경로와 선택한 출처 후보 기록")
         st.caption("약전·불순물 참고자료는 입력 이름을 기준으로 찾은 미검증 참조입니다. 구조 출처나 동일성의 증명으로 대체하지 않습니다.")
-        st.json(origin, expanded=False)
+        with st.expander("원문 출처·불확실성 기록", icon=":material/code:"):
+            for message in candidate.get("uncertainty", []):
+                st.caption(str(message))
+            st.json(origin, expanded=False)
         st.download_button("구조 출처 JSON", json.dumps(origin, ensure_ascii=True, indent=2),
                            "toxiguard-structure-origin.json", "application/json", key="structure_origin_download",
                            icon=":material/download:")
