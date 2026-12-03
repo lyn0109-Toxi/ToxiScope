@@ -64,19 +64,20 @@ def _canonical_molecule(source: Any):
     except ImportError:
         return None, None, "RDKit unavailable; no structural counts were calculated."
     try:
-        if isinstance(source, str) and source.strip():
-            original = Chem.MolFromSmiles(source)
+        from core.structure import canonical_molecule_from_smiles
+
+        if isinstance(source, str):
+            text = source
         elif isinstance(source, Chem.Mol):
-            original = Chem.Mol(source)
+            if source.GetStereoGroups():
+                return None, None, "Enhanced stereo metadata is unsupported; no annotations were silently removed."
+            text = Chem.MolToSmiles(source, isomericSmiles=True)
         else:
             return None, None, "A valid molecule or nonempty SMILES is required."
-        if original is None or original.GetNumAtoms() == 0:
-            return None, None, "Molecule parsing was unavailable or produced no atoms."
-        canonical = Chem.MolToSmiles(original, isomericSmiles=True)
-        molecule = Chem.MolFromSmiles(canonical)
-        if molecule is None or molecule.GetNumAtoms() == 0:
-            return None, None, "Canonical molecule parsing was unavailable."
-        return molecule, canonical, None
+        molecule, audit = canonical_molecule_from_smiles(text)
+        if molecule is None:
+            return None, None, "; ".join(audit["errors"])
+        return molecule, audit["canonical_smiles"], None
     except Exception:
         return None, None, "Molecule parsing was unavailable; no structural counts were calculated."
 

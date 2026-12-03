@@ -146,6 +146,10 @@ def _view(app, label):
     return app
 
 
+def _snapshot_bar(app):
+    return next(item.proto.body for item in app.get("html") if 'class="tg-snapshot"' in item.proto.body)
+
+
 def test_default_workbench_separates_analysis_views_and_retains_the_review_flow():
     app = _start_workbench()
     assert app.segmented_control(key="analysis_view").value == "구조 신호"
@@ -238,7 +242,7 @@ def test_project_switch_excludes_old_structural_context_and_retains_labeled_snap
     original_project = app.session_state["assessment_project_id"]
     next(item for item in app.text_input if item.label == "Project ID").set_value("SYNTHETIC-OTHER-PROJECT").run(timeout=30)
     assert not app.exception
-    assert any(item.value.startswith("분석 스냅샷:") and original_project in item.value for item in app.caption)
+    assert original_project in _snapshot_bar(app)
     _view(app, "프로젝트 요약")
     assert any(metric.label == "구조 규칙 일치" and metric.value == "—" for metric in app.metric)
     app.radio(key="workspace").set_value("Toxicity Evidence Review").run(timeout=30)
@@ -327,8 +331,7 @@ def test_molecule_renderer_uses_canonical_atom_indices_and_preserves_edited_inpu
             assert app.session_state["evidence_package"] == package
             assert app.text_area(key="smiles").value == changed_structure
             assert any("마지막 분석 스냅샷" in item.value for item in app.warning)
-            assert any(item.value.startswith("분석 스냅샷:") and "Synthetic canonical-index fixture" in item.value
-                       for item in app.caption)
+            assert "Synthetic canonical-index fixture" in _snapshot_bar(app)
             _assert_draws_match_screening(draw, result)
 
 
@@ -345,15 +348,16 @@ def test_noncanonical_degradant_drawing_binds_highlights_without_rewriting_raw_p
         "class": assessed["class"], "status": assessed["status"],
         "structural_explanation": assessed["structural_explanation"],
         "evidence_objects": assessed["evidence_objects"],
+        "structure_assessment": {key: copy.deepcopy(value) for key, value in assessed.items() if key != "ttc_info"},
     }
     before = copy.deepcopy(product)
     app.session_state["degradants"] = [product]
     with patch.object(molecule, "render_molecule_svg", wraps=molecule.render_molecule_svg) as draw:
         app.run(timeout=30)
     assert not app.exception
-    calls = [call for call in draw.call_args_list if call.kwargs.get("width") == 480 and call.kwargs.get("height") == 260]
-    assert len(calls) == 1
     from rdkit import Chem
+    calls = [call for call in draw.call_args_list if Chem.MolToSmiles(call.args[0], isomericSmiles=True) == assessed["canonical_smiles"]]
+    assert len(calls) == 1
     assert _indexed_molecule(calls[0].args[0]) == _indexed_molecule(Chem.MolFromSmiles(assessed["canonical_smiles"]))
     assert calls[0].kwargs["highlight_atoms"] == sorted({index for alert in assessed["expert_alerts"]
                                                        for match in alert["matched_atoms"] for index in match})

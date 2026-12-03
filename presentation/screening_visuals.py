@@ -6,6 +6,7 @@ import streamlit as st
 
 from .icons import svg_icon, icon_heading, note
 from .screening_data import executed_rule_coverage, structural_feature_counts, evidence_record_composition
+from core.structure import audit_rule_atoms
 
 
 _RULE_LABELS = {
@@ -17,14 +18,18 @@ _RULE_LABELS = {
 }
 
 
-def render_screening_banner(result):
+def render_screening_banner(result, *, rule_atom_audit=None):
+    rule_atom_audit = audit_rule_atoms(result) if rule_atom_audit is None else rule_atom_audit
     coverage = executed_rule_coverage(result)
+    atom_status = rule_atom_audit.get("status")
+    if atom_status in {"failed", "unavailable"}:
+        coverage = executed_rule_coverage(None)
     status = coverage.attrs.get("execution_status")
     completed = coverage[coverage["실행 상태"] == "completed"] if not coverage.empty else coverage
     count = int((completed["일치 수"] > 0).sum()) if not completed.empty else 0
     if coverage.empty:
-        heading = "실행 범위 확인이 필요합니다"
-        description = "이 결과에 연결된 규칙 실행 기록이 없습니다. 다시 분석해 범위를 기록하세요."
+        heading = "구조·강조 기록 확인 필요" if atom_status == "failed" else "실행 범위 확인이 필요합니다"
+        description = "저장된 원자·규칙 기록을 확인하지 못해 강조를 보류했습니다. 다시 분석해 주세요."
     elif status == "completed":
         heading = f"실행 규칙 {len(completed)}개 · 일치 {count}개"
         description = "변이원성 미확정 · ICH M7 분류는 전문가 검토 필요"
@@ -33,12 +38,13 @@ def render_screening_banner(result):
         description = "일부 규칙의 실행이 확인되지 않아 전체 미일치 결과를 확정할 수 없습니다."
     records = result.get("evidence_objects")
     record_count = str(len(records)) if isinstance(records, list) else "미확인"
-    atoms = {atom for alert in result.get("expert_alerts", []) for match in alert.get("matched_atoms", []) or [] for atom in match}
+    atoms = rule_atom_audit.get("trusted_highlight_atoms")
+    atom_label = f"강조 원자 {len(atoms)}" if atom_status == "passed" and isinstance(atoms, list) else "강조 보류"
     st.html(f'''<section class="tg-result" aria-label="구조 선별 요약">
 <span class="tg-result-symbol">{svg_icon("scan", 27)}</span>
 <div class="tg-result-copy"><p class="tg-eyebrow">STRUCTURAL RULE SCREEN</p>
 <h2>{escape(heading)}</h2><p>{escape(description)}</p></div>
-<div class="tg-result-meta"><span>강조 원자 {len(atoms)}</span><span>패키지 기록 {escape(record_count)}</span></div>
+<div class="tg-result-meta"><span>{escape(atom_label)}</span><span>패키지 기록 {escape(record_count)}</span></div>
 </section>''')
     return coverage
 

@@ -39,12 +39,12 @@ def install_visual_styles():
 .tg-icon{flex:none;vertical-align:middle}
 .tg-section-title{display:flex;align-items:center;gap:9px;margin:3px 0 12px;font-size:21px;font-weight:650;letter-spacing:-.5px;color:#172B3A}
 .tg-section-title .tg-icon{color:#11777F}
-.tg-result{display:flex;align-items:center;gap:15px;padding:18px 20px;border:1px solid #DCE4EB;border-radius:14px;background:#FFFFFF;margin:4px 0 18px}
+.tg-result{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:18px 20px;border:1px solid #DCE4EB;border-radius:14px;background:#FFFFFF;margin:4px 0 18px}
 .tg-result-symbol{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:#E9F3F4;color:#11777F;flex:none}
 .tg-result-copy{flex:1;min-width:0}.tg-eyebrow{font-size:11px;letter-spacing:1px;color:#617383;margin:0 0 4px}
 .tg-result h2{font-size:clamp(21px,2.1vw,28px);line-height:1.35;font-weight:650;margin:0 0 5px;letter-spacing:-.7px}
 .tg-result p{font-size:13px;color:#617383;margin:0;line-height:1.6}
-.tg-result-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;color:#526A7C}
+.tg-result-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex-basis:100%;margin-left:63px;font-size:12px;color:#526A7C}
 .tg-result-meta span{padding:5px 9px;border-radius:6px;background:#F2F5F8}
 .tg-rule-list{display:grid;gap:7px}.tg-rule{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 11px;background:#F5F7FA;border-radius:8px;font-size:13px;color:#304859}
 .tg-rule-label{display:flex;align-items:center;gap:8px;min-width:0}.tg-rule-label .tg-icon{color:#8796A5}

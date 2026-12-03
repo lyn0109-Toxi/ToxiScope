@@ -11,12 +11,14 @@ SVG_NAMESPACE = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG_NAMESPACE)
 
 
-def render_molecule_svg(mol, highlight_atoms=None, width=620, height=420):
+def render_molecule_svg(mol, highlight_atoms=None, width=620, height=420, *, show_atom_indices=False):
     """Return a responsive, accessible RDKit SVG or None when drawing fails.
 
     The input molecule is copied without canonicalizing or reordering its atoms.
     Highlights therefore use the caller's atom indices. Coordinates and drawing
     preparation are applied only to the copy. There is no hand-drawn fallback.
+    Optional labels use RDKit's standard zero-based atom indices, not a change
+    to the graph or a chemical-validation result. Invalid flags return None.
     """
     try:
         from rdkit import Chem
@@ -24,6 +26,8 @@ def render_molecule_svg(mol, highlight_atoms=None, width=620, height=420):
         from rdkit.Chem.Draw import rdMolDraw2D
 
         if mol is None or not isinstance(mol, Chem.Mol) or mol.GetNumAtoms() == 0:
+            return None
+        if type(show_atom_indices) is not bool:
             return None
         if isinstance(width, bool) or isinstance(height, bool) or not isinstance(width, Integral) or not isinstance(height, Integral):
             return None
@@ -41,12 +45,13 @@ def render_molecule_svg(mol, highlight_atoms=None, width=620, height=420):
 
         drawing_mol = Chem.Mol(mol)
         smiles = Chem.MolToSmiles(drawing_mol, isomericSmiles=True)
-        formula = rdMolDescriptors.CalcMolFormula(drawing_mol)
+        formula = rdMolDescriptors.CalcMolFormula(drawing_mol, separateIsotopes=True, abbreviateHIsotopes=False)
         # Force a standard two-dimensional layout, even for a supplied 3D
         # conformer. The graph, atom indices and stereochemical tags are retained.
         drawing_mol.RemoveAllConformers()
         drawer = rdMolDraw2D.MolDraw2DSVG(width, height)
         drawer.drawOptions().addStereoAnnotation = True
+        drawer.drawOptions().addAtomIndices = show_atom_indices
         rdMolDraw2D.PrepareAndDrawMolecule(drawer, drawing_mol, highlightAtoms=sorted(indices))
         drawer.FinishDrawing()
         root = ET.fromstring(drawer.GetDrawingText())
@@ -69,7 +74,9 @@ def render_molecule_svg(mol, highlight_atoms=None, width=620, height=420):
         description.text = (
             f"RDKit two-dimensional depiction. Isomeric SMILES: {smiles}. "
             f"{mol.GetNumAtoms()} atoms; {mol.GetNumBonds()} bonds. "
-            + ("Highlighted submitted atom indices: " + ", ".join(map(str, sorted(indices))) + "." if indices else "No atom highlights.")
+            + ("Atom index labels are shown (0-based; passed molecule atom order). " if show_atom_indices else "Atom index labels are hidden. ")
+            + ("Highlighted submitted atom indices: " + ", ".join(map(str, sorted(indices))) + ". " if indices else "No atom highlights. ")
+            + "Depiction does not independently validate chemical identity or stereochemistry."
         )
         root.insert(0, description)
         root.insert(0, title)

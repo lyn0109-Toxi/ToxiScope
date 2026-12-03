@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 from typing import Any
+from copy import deepcopy
 
 from .compendial import match_known_impurities
 from .evidence import make_evidence, sort_evidence
 from .qsar import assess_mutagenicity
+from .structure import canonical_molecule_from_smiles
 
 
 DEGRADATION_RULES = {
@@ -54,6 +56,14 @@ def known_degradation_products(parent_name: str | None) -> list[dict[str, Any]]:
         ):
             products.append(match)
     return products
+
+
+def _structure_assessment(toxicity: dict[str, Any]) -> dict[str, Any] | None:
+    """Keep product-specific graph context; parent/default TTC is not copied."""
+    if not toxicity.get("canonical_smiles"):
+        return None
+    keys = ("status", "canonical_smiles", "screening_method", "structure_audit", "screening_inventory", "expert_alerts", "rule_atom_audit")
+    return deepcopy({key: toxicity.get(key) for key in keys})
 
 
 def _known_product_result(item: dict[str, Any]) -> dict[str, Any]:
@@ -117,6 +127,7 @@ def _known_product_result(item: dict[str, Any]) -> dict[str, Any]:
         "known_match": local_record,
         "evidence_objects": sort_evidence(evidence),
         "structural_explanation": toxicity.get("structural_explanation"),
+        "structure_assessment": _structure_assessment(toxicity),
     }
 
 
@@ -132,8 +143,8 @@ def predict_degradation_products(smiles: str, parent_name: str | None = None) ->
 
     RDLogger.DisableLog("rdApp.warning")
 
-    mol = Chem.MolFromSmiles(smiles)
-    if not mol:
+    mol, _ = canonical_molecule_from_smiles(smiles)
+    if mol is None:
         return products
 
     seen_smiles = {Chem.MolToSmiles(mol)}
@@ -184,6 +195,7 @@ def predict_degradation_products(smiles: str, parent_name: str | None = None) ->
                         "limitations": toxicity.get("limitations", []),
                         "evidence_objects": sort_evidence([pathway_evidence] + toxicity.get("evidence_objects", [])),
                         "structural_explanation": toxicity.get("structural_explanation"),
+                        "structure_assessment": _structure_assessment(toxicity),
                     }
                 )
                 seen_smiles.add(product_smiles)

@@ -24,11 +24,17 @@ def install_brand():
 .tg-brand-name{font-weight:750;font-size:20px;letter-spacing:-.8px}
 .tg-brand-kicker{font-size:11px;letter-spacing:2px;color:#617383;margin-left:8px}
 .tg-heading{font-size:clamp(26px,3vw,40px);font-weight:650;letter-spacing:-1.5px;line-height:1.22;margin:0 0 8px;color:#172B3A}
+.tg-heading-compact{font-size:clamp(24px,2.3vw,30px);margin-bottom:3px}
 .tg-subtitle{color:#617383;font-size:14px;margin:0 0 18px;line-height:1.6}
 .tg-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:8px 0 18px}
 .tg-step{padding:10px 12px;border-bottom:2px solid #DCE4EB;color:#718291;font-size:12px}
 .tg-step b{font-size:11px;margin-right:8px;color:#8796A5;font-weight:500}
 .tg-step.active{border-color:#168C94;color:#116C74;background:#EAF4F3;border-radius:6px 6px 0 0}
+.tg-flow-compact{margin:0 0 8px}.tg-flow-compact .tg-step{padding-top:5px;padding-bottom:6px}
+.tg-snapshot{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:#617383;font-size:12px;line-height:1.55;margin:3px 0 10px;overflow-wrap:anywhere}
+.tg-snapshot span{min-width:0}.tg-snapshot b{color:#375767;font-weight:550}
+.tg-molecule-stage{width:100%;display:flex;justify-content:center;align-items:center;background:#FFF;border:1px solid #DCE4EB;border-radius:12px;overflow:hidden}
+.tg-molecule-stage svg{display:block;width:100%;height:100%}
 .tg-heading-small{font-size:19px;letter-spacing:-.5px;font-weight:650;color:#172B3A;margin:5px 0}
 .tg-chip{display:inline-block;padding:5px 10px;font-size:12px;color:#6A4B1B;background:#FCF2E1;border-radius:5px}
 .tg-empty{min-height:165px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;background:#ECF2F5;border-radius:12px;color:#617383;margin-top:6px}
@@ -37,15 +43,24 @@ def install_brand():
 </style>""")
 
 
-def brand_header(title="근거를 한눈에.", subtitle="데이터의 상태, 신호의 차이, 다음 검토를 연결합니다."):
-    st.html(f"""<div class="tg-brand"><span class="tg-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tg-brand-name">ToxiGuard</span><span class="tg-brand-kicker">VISUAL EVIDENCE WORKBENCH</span></div><h1 class="tg-heading">{escape(title)}</h1><p class="tg-subtitle">{escape(subtitle)}</p>""")
+def brand_header(title="근거를 한눈에.", subtitle="데이터의 상태, 신호의 차이, 다음 검토를 연결합니다.", *, compact=False):
+    description = "" if compact else f'<p class="tg-subtitle">{escape(subtitle)}</p>'
+    compact_class = " tg-heading-compact" if compact else ""
+    st.html(f"""<div class="tg-brand"><span class="tg-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tg-brand-name">ToxiGuard</span><span class="tg-brand-kicker">VISUAL EVIDENCE WORKBENCH</span></div><h1 class="tg-heading{compact_class}">{escape(title)}</h1>{description}""")
 
 
-def analysis_flow(active=0):
+def analysis_flow(active=0, *, compact=False):
     labels = ["문제 정의", "데이터 품질", "비교·차이", "시나리오", "검토"]
     icons = ["document", "layers", "scan", "chart", "route"]
     steps = "".join(f'<div class="tg-step {"active" if n == active else ""}"><b>{svg_icon(icons[n], 13)} {n+1:02d}</b>{label}</div>' for n, label in enumerate(labels))
-    st.html(f'<div class="tg-flow" aria-label="분석 흐름: 문제 정의, 데이터 품질, 비교와 차이, 시나리오, 검토">{steps}</div>')
+    st.html(f'<div class="tg-flow{" tg-flow-compact" if compact else ""}" aria-label="분석 흐름: 문제 정의, 데이터 품질, 비교와 차이, 시나리오, 검토">{steps}</div>')
+
+
+def snapshot_bar(project_id, compound_name, dose=None):
+    dose_label = f"{dose:g} mg/day · 입력값" if isinstance(dose, (int, float)) and not isinstance(dose, bool) else "용량 미기록"
+    st.html(f'<div class="tg-snapshot">{svg_icon("clock", 15)}<b>분석 스냅샷</b>'
+            f'<span>{escape(str(project_id or "프로젝트 미연결"))} / {escape(str(compound_name or "제출 구조"))}</span>'
+            f'<span>· {escape(dose_label)}</span></div>')
 
 
 def empty_signal():

@@ -8,6 +8,7 @@ from numbers import Integral, Real
 from typing import Any
 
 from .evidence import make_evidence, sort_evidence, summarize_concordance
+from .structure import audit_rule_atoms, canonical_molecule_from_smiles
 
 
 SCREENING_METHOD = "Rule-based structural alert screening"
@@ -103,17 +104,7 @@ KNOWN_MUTAGENS = {
 
 
 def canonicalize_smiles(smiles: str | None) -> str | None:
-    if not smiles:
-        return None
-    try:
-        from rdkit import Chem
-
-        mol = Chem.MolFromSmiles(smiles)
-        if not mol:
-            return None
-        return Chem.MolToSmiles(mol, isomericSmiles=True)
-    except Exception:
-        return smiles
+    return canonical_molecule_from_smiles(smiles)[1]["canonical_smiles"]
 
 
 def calculate_ttc_limit(daily_dose_mg: float, duration_days: int = 3650) -> dict[str, Any]:
@@ -201,10 +192,10 @@ def _run_expert_rule_screen(smiles: str) -> tuple[list[dict[str, Any]], dict[str
         from rdkit import Chem
     except ImportError:
         return [], inventory
-    mol = Chem.MolFromSmiles(smiles)
-    if not mol:
+    mol, structure = canonical_molecule_from_smiles(smiles)
+    if mol is None:
         return [], inventory
-    inventory["canonical_smiles"] = Chem.MolToSmiles(mol, isomericSmiles=True)
+    inventory["canonical_smiles"] = structure["canonical_smiles"]
     results = []
     for row in inventory["rules"]:
         name, data = row["rule_name"], ASHBY_ALERTS[row["rule_name"]]
@@ -250,12 +241,41 @@ def get_statistical_assessment(smiles: str) -> list[dict[str, Any]]:
     return []
 
 
-def get_experimental_detail(smiles: str | None) -> dict[str, Any] | None:
-    can_smiles = canonicalize_smiles(smiles)
-    if not can_smiles:
+def _local_lead_lookup_key(smiles: str | None) -> str | None:
+    """Normalize removable ordinary H on a copy for unverified local leads only.
+
+    This does not change the assessed graph or establish chemical identity.
+    Isotopic/mapped/isolated hydrogens, charge, fragments and stereo are retained.
+    """
+    mol, _ = canonical_molecule_from_smiles(smiles)
+    if mol is None:
         return None
-    record = EXPERIMENTAL_DB.get(can_smiles) or EXPERIMENTAL_DB.get(smiles or "")
-    return deepcopy(record) if record else None
+    from rdkit import Chem
+    try:
+        parameters = Chem.RemoveHsParameters()
+        parameters.removeIsotopes = False
+        parameters.removeMapped = False
+        parameters.removeDegreeZero = False
+        normalized = Chem.RemoveHs(Chem.Mol(mol), parameters)
+        return Chem.MolToSmiles(normalized, isomericSmiles=True)
+    except Exception:
+        return None
+
+
+def _local_lookup_metadata(key: str) -> dict[str, Any]:
+    return {
+        "lookup_method": "Unverified local lead lookup; removable ordinary-H normalization on a copy",
+        "lookup_key": key,
+        "lookup_scope": "Local source lead only; not identity verification or confirmation of the reported toxicology.",
+    }
+
+
+def get_experimental_detail(smiles: str | None) -> dict[str, Any] | None:
+    key = _local_lead_lookup_key(smiles)
+    if not key:
+        return None
+    record = next((entry for source, entry in EXPERIMENTAL_DB.items() if _local_lead_lookup_key(source) == key), None)
+    return {**deepcopy(record), **_local_lookup_metadata(key)} if record else None
 
 
 def _experimental_evidence(smiles: str, compound: str) -> list[dict[str, Any]]:
@@ -276,7 +296,8 @@ def _experimental_evidence(smiles: str, compound: str) -> list[dict[str, Any]]:
                 reasoning=f"The local dossier reports {assay['test']}: {assay['result']} under {assay['condition']}. The source and assay assertion have not been independently verified.",
                 confidence="Low",
                 regulatory_mapping=["Source verification required before ICH M7 interpretation"],
-                details={**assay, "verification_status": "unverified", "source_verified": False},
+                details={**assay, "verification_status": "unverified", "source_verified": False,
+                         **{key: exp[key] for key in ("lookup_method", "lookup_key", "lookup_scope")}},
             )
         )
     return evidence
@@ -291,10 +312,10 @@ def _screening_summary(expert_alerts: list[dict[str, Any]]) -> dict[str, str]:
     }
 
 
-def _screening_error(message: str) -> dict[str, Any]:
+def _screening_error(message: str, structure_audit=None) -> dict[str, Any]:
     summary = _screening_summary([])
     summary["expert_call"] = "Not performed (screening error)"
-    return {
+    result = {
         "status": "error",
         "message": message,
         "class": UNASSIGNED_CLASS,
@@ -305,11 +326,14 @@ def _screening_error(message: str) -> dict[str, Any]:
         "historical_evidence": [],
         "shared_alerts": [],
         "screening_inventory": _rule_inventory(),
+        "structure_audit": structure_audit or canonical_molecule_from_smiles(None)[1],
         "qsar_summary": summary,
         "evidence_objects": [],
         "limitations": list(SCREENING_LIMITATIONS),
         "note": "Screening was not completed. Expert review is required.",
     }
+    result["rule_atom_audit"] = audit_rule_atoms(result)
+    return result
 
 
 def assess_mutagenicity(
@@ -323,18 +347,11 @@ def assess_mutagenicity(
     Legacy statistical/qsar keys remain for callers, with an explicit missing
     statistical method. Local dossier assertions are unverified source leads.
     """
-    try:
-        from rdkit import Chem
-    except ImportError:
-        return _screening_error("RDKit not installed")
-
-    if not isinstance(smiles, str) or not smiles.strip():
-        return _screening_error("Invalid SMILES")
-    mol = Chem.MolFromSmiles(smiles)
-    if not mol:
-        return _screening_error("Invalid SMILES")
-
-    can_smiles = Chem.MolToSmiles(mol, isomericSmiles=True)
+    mol, structure_audit = canonical_molecule_from_smiles(smiles)
+    if mol is None:
+        return _screening_error("Invalid or unsupported SMILES: " + "; ".join(structure_audit["errors"]), structure_audit)
+    from rdkit import Chem
+    can_smiles = structure_audit["canonical_smiles"]
     expert_alerts, screening_inventory = _run_expert_rule_screen(can_smiles)
     evidence = []
     for alert in expert_alerts:
@@ -360,8 +377,8 @@ def assess_mutagenicity(
     shared_alerts = []
     ds_note = ""
     if drug_substance_smiles:
-        ds_mol = Chem.MolFromSmiles(drug_substance_smiles)
-        if ds_mol:
+        ds_mol, _ = canonical_molecule_from_smiles(drug_substance_smiles)
+        if ds_mol is not None:
             for alert in expert_alerts:
                 pattern = Chem.MolFromSmarts(ASHBY_ALERTS[alert["alert"]]["smarts"])
                 if pattern and ds_mol.HasSubstructMatch(pattern):
@@ -372,16 +389,17 @@ def assess_mutagenicity(
                     + ". Motif overlap alone does not establish equivalent reactivity, a negative drug-substance result or impurity control; expert review remains required."
                 )
         else:
-            ds_note = " Drug-substance SMILES was invalid; shared-motif comparison was not performed."
+            ds_note = " Drug-substance SMILES was invalid or unsupported; shared-motif comparison was not performed."
 
     historical_evidence = []
     # Keep local assertions as source leads, including their original class hint.
     # Neither the cited assays nor the dossier's identity/class claims are verified.
+    lead_lookup_key = _local_lead_lookup_key(can_smiles)
     known = next(
-        (record for key, record in KNOWN_MUTAGENS.items() if canonicalize_smiles(key) == can_smiles),
+        (record for key, record in KNOWN_MUTAGENS.items() if lead_lookup_key is not None and _local_lead_lookup_key(key) == lead_lookup_key),
         None,
     )
-    if known:
+    if known and lead_lookup_key is not None:
         historical = {
             "method": "Unverified local dossier",
             "alert": "Local historical record (unverified)",
@@ -391,6 +409,7 @@ def assess_mutagenicity(
             "reported_ich_m7_class": known["class"],
             "verification_status": "unverified",
             "source_verified": False,
+            **_local_lookup_metadata(lead_lookup_key),
             "reasoning": "A local dossier entry matches the submitted structure. Its identity, toxicology and class assertions have not been independently verified; source review is required.",
         }
         historical_evidence.append(historical)
@@ -446,7 +465,7 @@ def assess_mutagenicity(
         if expert_alerts:
             note += " Some rule executions failed or were unavailable; this is not a completed screen."
 
-    return {
+    result = {
         "status": "review" if historical_evidence or not expert_alerts else "alert",
         "class": UNASSIGNED_CLASS,
         "screening_method": SCREENING_METHOD,
@@ -456,6 +475,7 @@ def assess_mutagenicity(
         "historical_evidence": historical_evidence,
         "shared_alerts": shared_alerts,
         "screening_inventory": screening_inventory,
+        "structure_audit": structure_audit,
         "qsar_summary": summary,
         "structural_explanation": structural_explanation,
         "evidence_objects": sort_evidence(evidence),
@@ -464,3 +484,5 @@ def assess_mutagenicity(
         "limitations": list(SCREENING_LIMITATIONS),
         "note": note + ds_note,
     }
+    result["rule_atom_audit"] = audit_rule_atoms(result)
+    return result

@@ -40,6 +40,48 @@ analysis flow, not completed or validated stages.
 Molecular views use RDKit's standard SVG depiction with the canonical atom order
 used by screening highlights. Rendering failures are reported explicitly.
 
+The result view places the molecular diagram first, with native enlargement,
+optional canonical atom indices (starting at zero), and an SVG download. The
+assessment name, project and dose remain visible in a compact snapshot bar;
+editing controls are available in **구조 입력·다시 분석**. Structure processing
+details and original records remain available below the diagram.
+
+### Molecular processing checks
+
+`core/structure.py` applies `strict-smiles.v1` to standard SMILES. It rejects
+trailing names, internal whitespace, CX metadata, undefined/query atoms and
+unsupported bond extensions rather than silently discarding them. Outer
+whitespace is permitted. All fragments, charges, explicit hydrogen atoms,
+isotope and atom-map labels are retained. No salt stripping, neutralization or
+unspecified stereochemical assignment is performed. Stereo annotations that
+cannot be retained are rejected for review. Valence/aromaticity sanitization
+and a canonical isomeric-SMILES roundtrip check the supported graph. These are
+technical processing checks, not confirmation of substance identity, name-to-
+structure agreement, chemical stability, toxicity or regulatory suitability.
+
+Each assessment records the exact input's SHA-256, parser policy, RDKit version,
+canonical graph fingerprint, fragments and processing findings. Graph
+fingerprints and canonical indices depend on the recorded RDKit processing
+environment; a hash is an integrity reference, not proof of authenticity.
+Unspecified stereo and disconnected fragments remain explicit review items.
+
+Before showing alert counts or atom overlays, the app freshly executes only the
+SMARTS stored with that assessment and checks the canonical graph, rule
+fingerprints and both recorded atom maps. This is a same-method consistency
+check, not an independent QSAR or performance validation. Missing, partial or
+inconsistent snapshots withhold overlays and require reassessment. Each
+degradation product uses its own assessment context; technical processing does
+not confirm that the product forms. Prior SAR packages without this parser-policy
+record are removed from the active view for reassessment while NTR sources and
+independent dissolution work are retained.
+
+The structure-review JSON includes fresh processing and atom-consistency
+reports alongside the assessed project/name/dose context. Evidence JSON retains
+the source assessment and adds this review; TXT and JSON narratives report a
+fresh consistency status. When a regenerated narrative differs, JSON also
+retains `stored_narrative` for traceability. These exports do not turn local
+historical records into independently verified experimental evidence.
+
 The SAR view records the rules actually executed with that result, including
 their SMARTS, fingerprint, status, matches and canonical atom mapping. Missing
 or failed execution remains unknown. Descriptive aromatic-ring, amide and OH

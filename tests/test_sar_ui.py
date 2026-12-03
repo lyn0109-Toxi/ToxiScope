@@ -61,7 +61,7 @@ def test_local_historical_dossier_is_visibly_unverified():
 def test_invalid_smiles_ui_reports_error_without_crashing():
     app = _assess("not-a-smiles")
     assert app.session_state["results"]["status"] == "error"
-    assert any("Invalid SMILES" in item.value for item in app.error)
+    assert any(app.session_state["results"]["message"] in item.value for item in app.error)
 
 
 def test_legacy_cached_screen_is_cleared_without_clearing_other_workspaces():
