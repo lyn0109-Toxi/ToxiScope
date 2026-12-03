@@ -254,16 +254,20 @@ def test_malformed_json_is_a_recorded_lookup_failure():
 
 
 def test_missing_rdkit_is_explicit_and_does_not_fabricate_a_graph():
+    import core.identity as identity
+
     with patch("core.identity.canonical_molecule_from_smiles", return_value=(None, {"status": "unavailable", "errors": ["RDKit unavailable"]})):
-        report = search_compounds("CCO", query_type="smiles")
+        report = identity.search_compounds("CCO", query_type="smiles")
     assert report["status"] == "dependency_unavailable"
     assert report["candidates"] == []
 
 
 def test_missing_requests_dependency_is_reported_without_losing_offline_leads():
+    import core.identity as identity
+
     with patch("core.identity.requests", None):
-        missing = search_compounds("2244", query_type="cid", allow_external=True)
-        local = search_compounds("aspirin", allow_external=True)
+        missing = identity.search_compounds("2244", query_type="cid", allow_external=True)
+        local = identity.search_compounds("aspirin", allow_external=True)
     assert missing["status"] == "dependency_unavailable"
     assert local["status"] == "partial_results" and local["candidates"]
 

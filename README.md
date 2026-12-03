@@ -22,8 +22,23 @@ Use these settings when creating the app on Streamlit Community Cloud:
 - Main file path: `streamlit_app.py`
 - Python dependencies: `requirements.txt`
 
-The cloud entry point imports `toxiscope_app.py`, so the local app and deployed
+The cloud entry point executes `toxiscope_app.py`, so the local app and deployed
 app use the same ToxiScope runtime.
+
+Run the canonical `streamlit_app.py` entry point. Before loading the UI, its
+freshly executed `runtime_bootstrap.py` repairs cached callable modules left by
+a warm deployment and checks the assessment API. This prevents a new caller
+passing `dosage_form` to an older cached builder. Normal reruns retain unchanged
+modules; source-byte hashes refresh changed workflow modules and their loaded
+importers. Refreshed modules compile from the captured source bytes rather than
+timestamp-based bytecode. Assessment exceptions are not retried and context
+arguments are not silently omitted.
+
+BE and NTR session-model modules retain their class identities and existing
+session data. Changes to those model modules require an application-server
+restart; the guard does not silently mix model versions or migrate user evidence.
+The guard serializes entry execution with a process-local lock so refresh cannot
+race another entry.
 
 ## Visual evidence workbench
 
