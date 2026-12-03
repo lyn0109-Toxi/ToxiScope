@@ -152,12 +152,18 @@ def test_changed_manual_input_or_source_review_clears_old_result():
 
 
 def test_structural_package_change_preserves_evidence_and_clears_legacy_result():
+    from core.qsar import assess_mutagenicity
+
     app = _seed(_start(), [_evidence("positive", number=1)])
     _evaluate(app)
     assert app.session_state["ntr_review_export"]["result"]
     document_id = app.session_state["ntr_docs"][0].document_id
+    # Bind the fixture to the current structure as well as project and dose;
+    # unrelated structural snapshots must remain excluded from NTR context.
+    app.session_state["smiles"] = "CCO"
+    app.session_state["workbench_smiles"] = "CCO"
     app.session_state["evidence_package"] = {
-        "assessment": {"screening_method": "Rule-based structural alert screening"},
+        "assessment": assess_mutagenicity("CCO"),
         "worker_report": {"harness": {"project_id": "TXS-2026-001"}},
         "generated_at": "synthetic changed SAR timestamp",
     }

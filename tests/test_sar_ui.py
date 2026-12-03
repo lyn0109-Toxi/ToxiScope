@@ -84,7 +84,7 @@ def test_legacy_cached_screen_is_cleared_without_clearing_other_workspaces():
     assert app.session_state["known_impurities"] == []
     assert app.session_state["ntr_docs"] == ["Existing NTR document state"]
     assert app.session_state["be_result"].f2 == be_result.f2
-    assert any("Previous structural assessment output was cleared" in item.value for item in app.info)
+    assert any("이전 구조 결과를 지웠습니다" in item.value for item in app.info)
     app.segmented_control(key="analysis_view").set_value("용출 비교").run(timeout=30)
     assert not app.exception
     assert any(m.label == "f2 · 기술 통계" and float(m.value) == be_result.f2 for m in app.metric)

@@ -9,11 +9,13 @@ import pandas as pd
 import streamlit as st
 
 from presentation.data import screening_rule_table, finding_pareto
+from presentation.icons import install_visual_styles, svg_icon, icon_heading
 
 INK, TEAL, AMBER, SLATE = "#172B3A", "#168C94", "#B77824", "#8796A5"
 
 
 def install_brand():
+    install_visual_styles()
     st.html("""<style>
 .tg-brand{display:flex;align-items:center;gap:12px;margin-bottom:10px;color:#172B3A}
 .tg-mark{display:grid;grid-template-columns:repeat(2,9px);gap:3px;transform:rotate(-12deg)}
@@ -41,12 +43,13 @@ def brand_header(title="근거를 한눈에.", subtitle="데이터의 상태, �
 
 def analysis_flow(active=0):
     labels = ["문제 정의", "데이터 품질", "비교·차이", "시나리오", "검토"]
-    steps = "".join(f'<div class="tg-step {"active" if n == active else ""}"><b>{n+1:02d}</b>{label}</div>' for n, label in enumerate(labels))
+    icons = ["document", "layers", "scan", "chart", "route"]
+    steps = "".join(f'<div class="tg-step {"active" if n == active else ""}"><b>{svg_icon(icons[n], 13)} {n+1:02d}</b>{label}</div>' for n, label in enumerate(labels))
     st.html(f'<div class="tg-flow" aria-label="분석 흐름: 문제 정의, 데이터 품질, 비교와 차이, 시나리오, 검토">{steps}</div>')
 
 
 def empty_signal():
-    st.html('<div class="tg-empty"><b>분자에서 근거까지</b><span>구조를 입력하면 일치 규칙과 근거 지도를 표시합니다.</span></div>')
+    st.html(f'<div class="tg-empty"><span style="display:flex;align-items:center;gap:17px;color:#11777F">{svg_icon("molecule",42)}{svg_icon("arrow",20)}{svg_icon("scan",38)}</span><b>분자에서 근거까지</b><span>구조를 입력하면 일치 규칙과 근거 지도를 표시합니다.</span></div>')
 
 
 def render_rule_chart(result):
@@ -79,7 +82,7 @@ def evidence_mix_chart(evidence):
 
 
 def render_summary(results, degradants, be_result, ntr_report, project_id):
-    st.subheader("프로젝트의 다음 질문")
+    icon_heading("프로젝트의 다음 질문", "route", level=2)
     c1, c2, c3 = st.columns(3)
     with c1:
         st.metric("구조 규칙 일치", len(results.get("expert_alerts", [])) if results and results.get("status") != "error" else "—", border=True)

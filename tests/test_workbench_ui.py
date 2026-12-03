@@ -260,7 +260,7 @@ def test_local_name_lookup_uses_pending_structure_without_external_requests():
     app.text_input(key="compound_name_input").set_value("Atorvastatin").run(timeout=30)
     assert not app.checkbox(key="external_consent:Atorvastatin").value
     with patch("requests.get", side_effect=AssertionError("Local lookup must not call external services")) as network:
-        next(button for button in app.button if button.label == "🔍 Search SMILES from Name").click().run(timeout=30)
+        app.button(key="sar_name_lookup").click().run(timeout=30)
     assert not app.exception
     assert network.call_count == 0
     expected = get_local_smiles("Atorvastatin")["smiles"]
@@ -326,7 +326,7 @@ def test_molecule_renderer_uses_canonical_atom_indices_and_preserves_edited_inpu
             assert app.session_state["results"] == result
             assert app.session_state["evidence_package"] == package
             assert app.text_area(key="smiles").value == changed_structure
-            assert any("마지막 분석의 구조 스냅샷" in item.value for item in app.warning)
+            assert any("마지막 분석 스냅샷" in item.value for item in app.warning)
             assert any(item.value.startswith("분석 스냅샷:") and "Synthetic canonical-index fixture" in item.value
                        for item in app.caption)
             _assert_draws_match_screening(draw, result)

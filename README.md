@@ -40,6 +40,28 @@ analysis flow, not completed or validated stages.
 Molecular views use RDKit's standard SVG depiction with the canonical atom order
 used by screening highlights. Rendering failures are reported explicitly.
 
+The SAR view records the rules actually executed with that result, including
+their SMARTS, fingerprint, status, matches and canonical atom mapping. Missing
+or failed execution remains unknown. Descriptive aromatic-ring, amide and OH
+counts are separate from alerts. Record cards distinguish generated screen logs
+from unverified local records; neither becomes independent experimental evidence.
+Project, compound, structure and dose edits retain a labelled snapshot and exclude
+stale structural context from NTR and project summaries until reassessment.
+
+Generic concentration references use `ttc-mass-fraction.v2`:
+`ppm = intake_ug_per_day * 1000 / drug_dose_mg_per_day`. For example, an assumed
+10 µg/day reference and entered 500 mg/day correspond to 20 µg/g (20 ppm), not
+0.02 ppm. The existing intake table and approximate day cutoffs remain unchanged;
+its [ICH M7(R2) section 7.3, Table 2](https://www.fda.gov/media/170461/download)
+context does not establish substance-specific applicability. Dose, duration,
+units, formula and version accompany the output. A reference is not a measured
+impurity level, product specification, dosing recommendation or established
+acceptable intake for the submitted compound. Old unversioned ppm outputs must
+be recalculated; the UI removes stale SAR packages while retaining NTR evidence
+and independent dissolution work. Text exports also suppress legacy or
+inconsistent concentration values. Nonpositive, nonfinite or malformed doses
+yield no ppm value; a duration must be a positive integer number of dosing days.
+
 ## Local Run
 
 ```bash

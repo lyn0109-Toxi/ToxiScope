@@ -8,7 +8,13 @@ import json
 import platform
 from presentation.be_visuals import render_dissolution_insights
 from presentation.molecule import render_molecule_svg as _standard_molecule_svg
-from presentation.workbench import install_brand, brand_header, analysis_flow, empty_signal, render_rule_chart, evidence_mix_chart, render_summary
+from presentation.workbench import install_brand, brand_header, analysis_flow, empty_signal, render_summary
+from presentation.icons import icon_heading
+from presentation.screening_visuals import (
+    render_screening_banner, render_structure_features, render_rule_coverage,
+    render_record_inventory, render_review_next_step, render_reference_calculation,
+)
+from core.qsar import TTC_CALCULATION_VERSION
 
 # Add the current directory to sys.path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -75,13 +81,23 @@ if st.session_state.get("be_result") is not None and (
     st.session_state.be_export = None
     st.session_state.be_invalidation_notice = True
 
-# An existing browser session may still hold output from the former fixed-score
-# implementation. Require a new screen before showing those derived packages.
+def _current_screening_output(result):
+    if not isinstance(result, dict) or "screening_method" not in result:
+        return False
+    if result.get("status") == "error":
+        return True
+    ttc = result.get("ttc_info")
+    return (isinstance(ttc, dict) and ttc.get("calculation_version") == TTC_CALCULATION_VERSION
+            and "daily_dose_mg" in ttc)
+
+
+# Pre-v2 TTC values used an incorrect unit conversion. Do not relabel or export
+# an old package as a current result, including its cached narrative/degradants.
 legacy_screening_reset = bool(
-    (st.session_state.results and "screening_method" not in st.session_state.results)
+    (st.session_state.results and not _current_screening_output(st.session_state.results))
     or (
         st.session_state.evidence_package
-        and "screening_method" not in st.session_state.evidence_package.get("assessment", {})
+        and not _current_screening_output(st.session_state.evidence_package.get("assessment"))
     )
 )
 if legacy_screening_reset:
@@ -99,15 +115,16 @@ with st.sidebar:
     st.markdown("### ToxiGuard")
     st.caption("VISUAL EVIDENCE WORKBENCH")
     workspace = st.radio("Workspace", ["Strategy Dashboard", "Toxicity Evidence Review"], key="workspace", format_func=lambda value: {"Strategy Dashboard": "분석 워크벤치", "Toxicity Evidence Review": "근거 검토"}[value])
-    with st.expander("프로젝트 설정", expanded=False):
+    with st.expander("프로젝트 설정", expanded=False, icon=":material/tune:"):
         project_id = st.text_input("Project ID", value="TXS-2026-001")
-        analyst = st.text_input("Expert Analyst", value="Lee Young-nam")
+        analyst = st.text_input("Expert Analyst", value="Lee Young-nam", help="작성자·검토자 표시용 입력입니다. 검토 완료나 서명을 뜻하지 않습니다.")
         development_stage = st.selectbox("Development Stage", ["Preformulation", "Preclinical", "IND-enabling", "Phase 1", "Phase 2/3", "ANDA / Generic", "NDA / 505(b)(2)", "Post-approval change"], index=5)
         submission_path = st.selectbox("Submission Pathway", ["ANDA", "NDA", "505(b)(2)", "IND", "DMF", "IMPD / CTA", "Post-approval variation"], index=0)
         user_role = st.selectbox("Platform View", list(ROLE_GUIDANCE.keys()), index=0)
         dosage_form = st.selectbox("Dosage Form", ["Immediate-release tablet/capsule", "Modified-release oral solid", "Oral solution", "Injectable", "Semisolid", "Other"], index=0)
-        reference_product = st.text_input("Reference Product / RLD", value="")
-        daily_dose_mg = st.number_input("Daily Dose (mg/day)", min_value=0.001, value=10.0, step=1.0)
+        reference_product = st.text_input("Reference Product / RLD", value="", help="사용자 입력입니다. 제품명·RLD 지정 여부를 자동 확인하지 않습니다.")
+        daily_dose_mg = st.number_input("Daily Dose (mg/day)", min_value=0.001, value=10.0, step=1.0,
+                                      help="계산에 사용할 약물 질량 기준의 입력값입니다. 임상 용량 권고가 아닙니다.")
     st.caption("규칙·출처·시뮬레이션을 구분하는 검토 도구")
 
 def run_assessment(compound_name, smiles_value):
@@ -127,6 +144,26 @@ def run_assessment(compound_name, smiles_value):
 
 def assessment_project_id():
     return st.session_state.get("assessment_project_id") or (st.session_state.evidence_package or {}).get("worker_report", {}).get("harness", {}).get("project_id")
+
+def _dose_matches_snapshot(result):
+    return isinstance(result, dict) and (result.get("ttc_info") or {}).get("daily_dose_mg") == daily_dose_mg
+
+
+def _structure_matches_snapshot(result):
+    if not isinstance(result, dict):
+        return False
+    current = build_structure_profile(st.session_state.get("smiles", st.session_state.get("workbench_smiles", "")))
+    return bool(current and current["canonical_smiles"] == result.get("canonical_smiles"))
+
+
+def _open_evidence_review():
+    # Native button callbacks run before the next script pass, so existing
+    # widgets and per-project NTR evidence are preserved.
+    name = st.session_state.get("compound_name_input", st.session_state.get("workbench_compound_name", ""))
+    st.session_state.workbench_compound_name = name
+    st.session_state.workbench_smiles = st.session_state.get("smiles", st.session_state.get("workbench_smiles", ""))
+    st.session_state.ntr_compound_name = name
+    st.session_state.workspace = "Toxicity Evidence Review"
 
 def build_structure_profile(smiles_value):
     if not RDKIT_AVAILABLE or not smiles_value:
@@ -397,32 +434,35 @@ def render_sar_results(res):
         or current["canonical_smiles"] != res.get("canonical_smiles")
         or assessment_project_id() != project_id
         or st.session_state.get("assessment_compound_name", "") != st.session_state.get("workbench_compound_name", "")
+        or not _dose_matches_snapshot(res)
     ):
-        st.warning("입력·프로젝트 변경 · 아래는 마지막 분석의 구조 스냅샷입니다. 현재 입력으로 재분석해 주세요.")
+        st.warning("입력·프로젝트·용량 변경 · 아래는 마지막 분석 스냅샷입니다. 현재 입력으로 재분석해 주세요.")
     profile = build_structure_profile(res.get("canonical_smiles"))
     alerts = toxic_alerts(res)
-    a, b, c = st.columns(3)
-    a.metric("규칙 일치", len(res.get("expert_alerts", [])), border=True)
-    b.metric("매핑 원자", len(collect_alert_atoms(res)), border=True)
-    c.metric("근거 기록", len(res.get("evidence_objects", [])), border=True)
-    st.caption("SMARTS 규칙 기반 선별 · 변이원성 미확정 · ICH M7 분류는 전문가 검토 필요")
+    coverage = render_screening_banner(res)
     map_col, signal_col = st.columns([1.1, 1])
     with map_col:
         with st.container(border=True):
-            st.markdown("#### 구조 지도")
+            icon_heading("구조 지도", "molecule")
             if profile:
+                st.caption(f'{profile["formula"]} · {profile["molecular_weight"]} Da · 입력 구조의 계산값')
                 show_molecule(profile["mol"], collect_alert_atoms(res), width=620, height=310)
-            st.caption("강조 영역 = 일치 규칙의 원자 · 독성 확률 아님")
+            if collect_alert_atoms(res):
+                st.caption("반투명 강조 = 일치 규칙의 원자 · 독성 확률 아님")
+            else:
+                st.caption("빨강·파랑은 원소 색상 · 규칙 강조 없음")
+            features = render_structure_features(res.get("canonical_smiles"))
     with signal_col:
         with st.container(border=True):
-            st.markdown("#### 일치 규칙의 분포")
-            render_rule_chart(res)
+            render_rule_coverage(coverage, features)
             if res.get("historical_evidence"):
                 st.warning("로컬 문헌 기록 · 출처 미검증")
+    render_review_next_step()
+    st.button("시험자료·출처 검토 열기", icon=":material/description:", key="sar_open_evidence_review", on_click=_open_evidence_review)
     tabs = st.tabs(["근거의 구성", "구조·물성", "분해·불순물", "검토·내보내기"])
     with tabs[0]:
-        evidence_mix_chart(res.get("evidence_objects", []))
-        with st.expander("원문 근거와 메커니즘"):
+        render_record_inventory(res)
+        with st.expander("원문 근거와 메커니즘", icon=":material/menu_book:"):
             for alert in alerts:
                 st.markdown(f"**{alert.get('alert')}**")
                 st.write(alert.get("mechanism") or alert.get("reasoning"))
@@ -437,13 +477,20 @@ def render_sar_results(res):
                 st.write(detail.get("overall_conclusion", ""))
                 st.dataframe(pd.DataFrame(detail.get("assay_data", [])), hide_index=True, width="stretch", alt="독립 검증되지 않은 로컬 시험 주장")
     with tabs[1]:
+        icon_heading("계산 물성 · 구조 기술", "molecule")
         if profile:
             fields = [("분자식", "formula"), ("분자량", "molecular_weight"), ("cLogP", "logp"), ("TPSA", "tpsa")]
             for column, (label, key) in zip(st.columns(4), fields):
-                column.metric(label, profile[key])
+                column.metric(label, profile[key], border=True)
+            d, e, f = st.columns(3)
+            d.metric("수소결합 주개 / 받개", f'{profile["hbd"]} / {profile["hba"]}', help="RDKit의 구조 기반 계산값입니다.")
+            e.metric("회전 가능 결합", profile["rotatable_bonds"])
+            f.metric("고리 / 중원자", f'{profile["ring_count"]} / {profile["heavy_atoms"]}')
+            st.caption("입력 구조를 계산한 기술값 · 측정 물성·임상 안전성·물질 동일성 검증 아님")
             st.code(profile["canonical_smiles"], language="text")
         st.dataframe(pd.DataFrame(genotoxic_alert_rows(res)), hide_index=True, width="stretch", alt="규칙 일치 및 미검증 로컬 기록의 구분")
     with tabs[2]:
+        icon_heading("분해 경로 · 참조와 가설", "route")
         products = st.session_state.degradants
         if products:
             st.caption("예측 경로와 로컬 참고 자료 · 독립적으로 확인된 생성물/ICH 분류가 아닙니다.")
@@ -475,28 +522,38 @@ def render_sar_results(res):
         with st.expander("참조 자료 지도"):
             st.json(package.get("regulatory_profile", {}), expanded=False)
     with tabs[3]:
+        icon_heading("검토 자료와 내보내기", "document")
         package = st.session_state.evidence_package or {}
         narrative = generate_regulatory_narrative(res, st.session_state.get("assessment_compound_name") or "the submitted compound")
         st.caption("전문가 검토용 초안 · 제출·규제 승인 미확정")
-        with st.expander("검토 보고서 초안"):
+        with st.expander("검토 보고서 초안", icon=":material/draft:"):
             st.text_area("Narrative Preview", value=narrative, height=280)
         x, y = st.columns(2)
-        x.download_button("근거 패키지 JSON", json.dumps(package, ensure_ascii=False, indent=2, default=str), "toxiguard-evidence.json", "application/json")
-        y.download_button("검토 초안 TXT", narrative, "toxiguard-review.txt", "text/plain")
-        with st.expander("추적성·패키지 점검"):
+        x.download_button("근거 패키지 JSON", json.dumps(package, ensure_ascii=False, indent=2, default=str), "toxiguard-evidence.json", "application/json", icon=":material/data_object:")
+        y.download_button("검토 초안 TXT", narrative, "toxiguard-review.txt", "text/plain", icon=":material/download:")
+        with st.expander("추적성·패키지 점검", icon=":material/account_tree:"):
             st.caption("Software workflow checks only; not scientific validation or regulatory acceptance.")
             st.json(package.get("worker_report", {}), expanded=False)
-    with st.expander("방법·한계 · 선별 결과의 해석"):
-        st.write(res.get("note", ""))
-        for limitation in res.get("limitations", []):
-            st.write("• " + limitation)
-        st.metric("Statistical model", "Not implemented")
-        st.write("No trained statistical model is implemented. No alert does not establish safety or a negative mutagenicity result.")
-        st.caption(res.get("qsar_summary", {}).get("applicability_domain", ""))
-        st.json(res.get("qsar_summary", {}), expanded=False)
-        ttc = res.get("ttc_info", {})
-        st.write({"generic_TTC_ug_day": ttc.get("limit_ug_day"), "reference_ppm": ttc.get("limit_ppm")})
-        st.caption("Generic reference calculation only; not a substance-specific acceptable intake or evidence of safety.")
+    with st.expander("방법·한계 · 선별 결과의 해석", icon=":material/info:"):
+        icon_heading("판단 범위와 남은 확인", "info")
+        a, b, c = st.columns(3)
+        a.metric("구조 선별", "SMARTS 규칙", icon=":material/saved_search:")
+        b.metric("학습 통계 모델", "미구현", icon=":material/model_training:")
+        c.metric("ICH M7 분류", "전문가 검토", icon=":material/person_search:")
+        st.caption("이 화면은 변이원성 관련 일부 구조 규칙을 선별합니다. 간독성·임상 용량 적정성은 평가하지 않습니다.")
+        st.write("• 규칙 미일치는 음성 시험 결과나 안전성 확인을 뜻하지 않습니다.")
+        st.write("• 동일 규칙 모티프의 공유만으로 불순물 관리·반응성·분류를 확정하지 않습니다.")
+        st.write("• 로컬 문헌 기록과 인용은 원문·물질 동일성·적용 범위의 검토가 필요합니다.")
+        with st.expander("원래 방법 문구·한계 기록", icon=":material/description:"):
+            st.write(res.get("note", ""))
+            for limitation in res.get("limitations", []):
+                st.write("• " + limitation)
+            st.metric("Statistical model", "Not implemented")
+            st.write("No trained statistical model is implemented. No alert does not establish safety or a negative mutagenicity result.")
+            st.caption(res.get("qsar_summary", {}).get("applicability_domain", ""))
+            st.json(res.get("qsar_summary", {}), expanded=False)
+    with st.expander("일반 참고값·단위 환산", icon=":material/calculate:"):
+        render_reference_calculation(res.get("ttc_info", {}), TTC_CALCULATION_VERSION)
 
 
 install_brand()
@@ -511,13 +568,20 @@ if workspace == "Toxicity Evidence Review":
     if context_package and assessment_project_id() != project_id:
         st.warning("Project differs from the structural assessment snapshot. Structural context is excluded.")
         context_package = {}
+    if context_package and not _dose_matches_snapshot(context_package.get("assessment")):
+        st.warning("입력 용량이 구조 분석 스냅샷과 다릅니다. 구조 맥락을 제외했습니다.")
+        context_package = {}
+    if context_package and not _structure_matches_snapshot(context_package.get("assessment")):
+        st.warning("입력 구조가 마지막 분석과 다릅니다. 구조 맥락을 제외했습니다.")
+        context_package = {}
     render_ntr_panel(project_id, name, context_package)
     st.stop()
 
 brand_header()
 if legacy_screening_reset:
-    st.info("Previous structural assessment output was cleared because the screening method changed. Run the rule-based screen again to create a current package.")
-input_name = st.text_input("Compound Name", value=st.session_state.get("workbench_compound_name", ""), placeholder="화합물 또는 프로젝트의 이름", key="compound_name_input")
+    st.info("계산·표시 기준이 갱신되어 이전 구조 결과를 지웠습니다. 다시 분석해 주세요.")
+input_name = st.text_input("Compound Name", value=st.session_state.get("workbench_compound_name", ""), placeholder="화합물 또는 프로젝트의 이름", key="compound_name_input",
+                           help="사용자 표시 이름입니다. 입력한 SMILES와의 물질 동일성을 자동 확인하지 않습니다.")
 st.session_state.workbench_compound_name = input_name
 st.session_state.be_current_compound_name = input_name
 analysis_view = st.segmented_control("분석 보기", ["구조 신호", "용출 비교", "프로젝트 요약"], default="구조 신호", key="analysis_view") or "구조 신호"
@@ -534,6 +598,10 @@ if analysis_view == "프로젝트 요약":
         results = None
     if st.session_state.get("assessment_compound_name", "") != input_name:
         results = None
+    if results and not _dose_matches_snapshot(results):
+        results = None
+    if results and not _structure_matches_snapshot(results):
+        results = None
     render_summary(results, st.session_state.degradants, current_be_result(), ntr, project_id)
     with st.expander("분석 흐름·참고 자료"):
         st.dataframe(pd.DataFrame(build_submission_workflow(results, st.session_state.degradants, current_be_result())), hide_index=True, width="stretch", alt="원래 분석 워크플로와 남은 검토 상태")
@@ -543,22 +611,22 @@ if analysis_view == "프로젝트 요약":
 left, right = st.columns([1.15, 1])
 has_screening = bool(st.session_state.results and st.session_state.results.get("status") != "error")
 with left:
-    input_panel = st.expander("구조 입력·다시 분석", expanded=False) if has_screening else st.container(border=True)
+    input_panel = st.expander("구조 입력·다시 분석", expanded=False, icon=":material/edit:") if has_screening else st.container(border=True)
     with input_panel:
         if not has_screening:
-            st.markdown("### 구조에서 시작")
+            icon_heading("구조에서 시작", "molecule")
         input_smiles = st.text_area("SMILES String", key="smiles", height=92, placeholder="분자 구조의 SMILES를 입력하세요.")
         st.session_state.workbench_smiles = input_smiles
-        if st.button("구조 신호 분석", type="primary", width="stretch"):
+        if st.button("구조 신호 분석", type="primary", width="stretch", icon=":material/saved_search:"):
             if input_smiles:
                 with st.spinner("규칙 일치와 근거를 연결하는 중..."):
                     run_assessment(input_name, input_smiles)
                 st.rerun()
             else:
                 st.warning("Please provide a SMILES string.")
-        with st.expander("이름으로 구조 찾기"):
+        with st.expander("이름으로 구조 찾기", icon=":material/search:"):
             allow_external = st.checkbox("Allow this compound name to be sent to PubChem / NCI", value=False, key="external_consent:" + input_name)
-            if st.button("🔍 Search SMILES from Name", width="stretch"):
+            if st.button("이름으로 구조 검색", key="sar_name_lookup", width="stretch", icon=":material/search:"):
                 if input_name:
                     found = get_smiles_from_name(input_name, allow_external=allow_external)
                     if found:
@@ -572,11 +640,12 @@ with left:
 with right:
     if st.session_state.results:
         res = st.session_state.results
-        status = "입력 오류" if res.get("status") == "error" else "일치 규칙 확인" if res.get("expert_alerts") else "일치 규칙 없음"
-        st.markdown(f"**규칙 결과 · {status}**")
-        st.caption("검토 지원 · 독성/규제 판정 아님")
+        st.caption(":material/history: 마지막 분석 스냅샷")
         snapshot_project = assessment_project_id() or "프로젝트 미연결"
         st.caption(f"분석 스냅샷: {snapshot_project} / {st.session_state.get('assessment_compound_name') or '제출 구조'}")
+        snapshot_dose = (res.get("ttc_info") or {}).get("daily_dose_mg")
+        if snapshot_dose is not None:
+            st.caption(f"계산 입력 용량: {snapshot_dose:g} mg/day · 사용자 입력")
         if res.get("status") == "error":
             st.error(res.get("message", "Invalid SMILES"))
         elif res.get("historical_evidence"):
