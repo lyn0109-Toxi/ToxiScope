@@ -39,7 +39,7 @@ def render_screening_banner(result, *, rule_atom_audit=None):
     records = result.get("evidence_objects")
     record_count = str(len(records)) if isinstance(records, list) else "미확인"
     atoms = rule_atom_audit.get("trusted_highlight_atoms")
-    atom_label = f"강조 원자 {len(atoms)}" if atom_status == "passed" and isinstance(atoms, list) else "강조 보류"
+    atom_label = f"규칙 강조 원자 {len(atoms)}" if atom_status == "passed" and isinstance(atoms, list) else "규칙 강조 보류"
     st.html(f'''<section class="tg-result" aria-label="구조 선별 요약">
 <span class="tg-result-symbol">{svg_icon("scan", 27)}</span>
 <div class="tg-result-copy"><p class="tg-eyebrow">STRUCTURAL RULE SCREEN</p>

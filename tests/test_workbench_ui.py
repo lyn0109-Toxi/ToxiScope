@@ -255,19 +255,28 @@ def test_project_switch_excludes_old_structural_context_and_retains_labeled_snap
     assert app.session_state["evidence_package"] == package
 
 
-def test_local_name_lookup_uses_pending_structure_without_external_requests():
+def test_local_name_lookup_requires_explicit_application_without_external_requests():
+    import hashlib
     from unittest.mock import patch
     from core.compendial import get_local_smiles
     from core.qsar import canonicalize_smiles
 
     app = _start_workbench()
-    app.text_input(key="compound_name_input").set_value("Atorvastatin").run(timeout=30)
-    assert not app.checkbox(key="external_consent:Atorvastatin").value
+    app.text_input(key="compound_name_input").set_value("Atorvastatin")
+    app.text_input(key="structure_search_query").set_value("Atorvastatin").run(timeout=30)
+    consent_key = "structure_external_consent:" + hashlib.sha256(b"name\0Atorvastatin").hexdigest()
+    assert not app.checkbox(key=consent_key).value
     with patch("requests.get", side_effect=AssertionError("Local lookup must not call external services")) as network:
         app.button(key="sar_name_lookup").click().run(timeout=30)
     assert not app.exception
     assert network.call_count == 0
-    expected = get_local_smiles("Atorvastatin")["smiles"]
+    assert app.session_state["results"] is None
+    assert app.text_area(key="smiles").value == ""
+    candidate = app.session_state["structure_search_report"]["candidates"][0]
+    assert candidate["raw_provider_smiles"] == get_local_smiles("Atorvastatin")["smiles"]
+    app.button(key="structure_candidate_apply").click().run(timeout=30)
+    assert not app.exception
+    expected = candidate["smiles"]
     assert app.text_area(key="smiles").value == expected
     assert app.session_state["workbench_smiles"] == expected
     assert app.session_state["assessment_compound_name"] == "Atorvastatin"

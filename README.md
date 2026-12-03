@@ -82,6 +82,61 @@ fresh consistency status. When a regenerated narrative differs, JSON also
 retains `stored_narrative` for traceability. These exports do not turn local
 historical records into independently verified experimental evidence.
 
+### Structure search and descriptive annotations
+
+The input area separates **구조 검색** and **SMILES 직접 입력** into native tabs.
+The structure search accepts names/aliases (including CAS-like name queries),
+PubChem CIDs, and SMILES. A local catalogue contains 36 illustrative structure
+leads, alongside existing unverified local library entries. Names and aliases
+are search aids, not verified reference-standard identities. Search results are
+candidates: the user must explicitly select a structure before analysis. No
+candidate is automatically applied based on name similarity. Direct SMILES
+processing and local search make no external request. Query-specific permission
+is required before sending that query to PubChem; changing its text or type
+requires a new permission selection. The app does not silently use another
+provider on a PubChem failure.
+
+The public `core.identity.search_compounds` API retains actual lookup attempts,
+candidate IDs, provider CIDs/URLs, timestamps, raw provider SMILES, strict
+processing records and ambiguity. Results are bounded and truncation is
+explicit. Modern PubChem `SMILES` is preferred; a connectivity-only response is
+labelled as lacking supplied stereo/isotope layers. Failed or rejected records
+remain visible in the lookup report. The legacy `get_smiles_from_name` wrapper
+refuses ambiguous, truncated or incomplete provider resolution. See the
+[PubChem PUG REST documentation](https://pubchem.ncbi.nlm.nih.gov/pcfe/docs/markdown/pug-rest.md)
+for the external service's fields; this does not validate the app or confirm a
+customer material's identity.
+
+An assessed structure retains its selected candidate or manual-input origin,
+bound to the exact assessment input hash, canonical graph, project and display
+name. Changing those inputs detaches active lookup attribution; the labelled
+assessment snapshot retains its original source record. Source records and
+raw-provider/canonical graph consistency accompany the review JSON. These are
+selection/processing provenance, not proof of purity, substance identity,
+authenticity or toxicology. Name-based pharmacopeia/impurity reference leads
+remain separate from the structural input's origin.
+
+**작용기** switches the diagram to a separate teal descriptive layer. The
+23 implemented SMARTS definitions (`functional-groups.smarts.v2`) describe
+limited motifs such as phenol, amide, ester, carboxylate and nitrile. Their exact
+queries, exclusions, version, definition fingerprint and canonical atom indices
+are inspectable. Counts enumerate unique returned atom sets per definition;
+different definitions can overlap, so counts must not be added as a number of
+independent groups or risks. Some queries deliberately highlight a carbonyl or
+sulfonyl centre, as explained in their definitions. Aromatic-N-adjacent carbonyl
+is a narrowly defined motif, not a universal amide nomenclature classifier.
+
+Functional-group records are freshly calculated on the displayed graph. No
+tautomer conversion, salt stripping or stereochemical inference is performed.
+Missing/failed definitions remain unknown. A completed zero means only that no
+implemented pattern matched, not that the molecule lacks functional groups.
+Descriptive selection changes the diagram and its SVG metadata without changing
+SAR alerts, toxicology conclusions, NTR observations or dissolution results.
+Review JSON records both the descriptive report and selected display layer;
+SVG downloads identify descriptive annotations explicitly. The SMARTS
+definitions are an internal descriptive inventory, not an externally validated
+chemical nomenclature or toxicology model.
+
 The SAR view records the rules actually executed with that result, including
 their SMARTS, fingerprint, status, matches and canonical atom mapping. Missing
 or failed execution remains unknown. Descriptive aromatic-ring, amide and OH
@@ -223,4 +278,4 @@ internal review aids, not a validated or mandatory regulatory checklist.
 This is a fixed-rule research prototype focused on early hepatotoxicity. Other
 endpoints are unevaluable (R0). R0–R5 are uncalibrated evidence-role labels, not
 safety predictions or regulatory acceptance. Name lookup is local by default;
-PubChem/NCI requests require query-specific opt-in.
+PubChem requests require query-specific opt-in.

@@ -1,0 +1,45 @@
+"""Local illustrative structure leads, not verified identity/reference records.
+
+Names and aliases support offline discovery only. No PubChem identifiers,
+compendial status, assay findings or independently checked provenance are claimed.
+The search API audits each returned graph and labels these entries unverified.
+"""
+
+LOCAL_STRUCTURE_EXAMPLES = (
+    ("ethanol", "Ethanol", "CCO", ("ethyl alcohol", "에탄올", "64-17-5")),
+    ("methanol", "Methanol", "CO", ("methyl alcohol", "메탄올", "67-56-1")),
+    ("water", "Water", "O", ("물", "7732-18-5")),
+    ("acetone", "Acetone", "CC(=O)C", ("propanone", "아세톤", "67-64-1")),
+    ("acetic-acid", "Acetic acid", "CC(=O)O", ("ethanoic acid", "아세트산", "64-19-7")),
+    ("aspirin", "Aspirin", "CC(=O)Oc1ccccc1C(=O)O", ("acetylsalicylic acid", "아스피린", "50-78-2")),
+    ("paracetamol", "Paracetamol", "CC(=O)Nc1ccc(O)cc1", ("acetaminophen", "아세트아미노펜", "103-90-2")),
+    ("caffeine", "Caffeine", "Cn1c(=O)c2c(ncn2C)n(C)c1=O", ("카페인", "58-08-2")),
+    ("ibuprofen", "Ibuprofen · stereo unspecified", "CC(C)Cc1ccc(C(C)C(=O)O)cc1", ("ibuprofen", "이부프로펜")),
+    ("glycine", "Glycine", "NCC(=O)O", ("aminoacetic acid", "글리신", "56-40-6")),
+    ("alanine", "Alanine · stereo unspecified", "NC(C)C(=O)O", ("alanine", "알라닌")),
+    ("lactic-acid", "Lactic acid · stereo unspecified", "CC(O)C(=O)O", ("lactic acid", "2-hydroxypropanoic acid", "젖산")),
+    ("benzene", "Benzene", "c1ccccc1", ("벤젠", "71-43-2")),
+    ("toluene", "Toluene", "Cc1ccccc1", ("methylbenzene", "톨루엔", "108-88-3")),
+    ("phenol", "Phenol", "Oc1ccccc1", ("hydroxybenzene", "페놀", "108-95-2")),
+    ("aniline", "Aniline", "Nc1ccccc1", ("aminobenzene", "아닐린", "62-53-3")),
+    ("nitrobenzene", "Nitrobenzene", "O=[N+]([O-])c1ccccc1", ("니트로벤젠", "98-95-3")),
+    ("pyridine", "Pyridine", "c1ccncc1", ("피리딘", "110-86-1")),
+    ("pyrrole", "Pyrrole", "c1cc[nH]c1", ("피롤", "109-97-7")),
+    ("imidazole", "Imidazole", "c1ncc[nH]1", ("이미다졸", "288-32-4")),
+    ("indole", "Indole", "c1ccc2[nH]ccc2c1", ("인돌", "120-72-9")),
+    ("naphthalene", "Naphthalene", "c1ccc2ccccc2c1", ("나프탈렌", "91-20-3")),
+    ("thiophene", "Thiophene", "c1ccsc1", ("티오펜", "110-02-1")),
+    ("furan", "Furan", "c1ccoc1", ("푸란", "110-00-9")),
+    ("cyclohexane", "Cyclohexane", "C1CCCCC1", ("사이클로헥산", "110-82-7")),
+    ("ethylene-oxide", "Ethylene oxide", "C1CO1", ("oxirane", "에틸렌옥사이드", "75-21-8")),
+    ("acetonitrile", "Acetonitrile", "CC#N", ("methyl cyanide", "아세토니트릴", "75-05-8")),
+    ("acetamide", "Acetamide", "CC(N)=O", ("ethanamide", "아세트아미드", "60-35-5")),
+    ("urea", "Urea", "NC(N)=O", ("carbamide", "요소", "57-13-6")),
+    ("dmso", "Dimethyl sulfoxide", "CS(C)=O", ("DMSO", "디메틸설폭사이드", "67-68-5")),
+    ("sodium-chloride", "Sodium chloride", "[Na+].[Cl-]", ("sodium chloride", "염화나트륨", "7647-14-5")),
+    ("sodium-acetate", "Sodium acetate", "CC(=O)[O-].[Na+]", ("sodium acetate", "아세트산나트륨", "127-09-3")),
+    ("carbon13-ethanol", "Carbon-13 ethanol example", "[13CH3]CO", ("13C ethanol", "탄소13 에탄올")),
+    ("heavy-water", "Deuterium oxide", "[2H]O[2H]", ("heavy water", "D2O", "중수", "7789-20-0")),
+    ("difluoroethene-e", "E-1,2-Difluoroethene example", "F/C=C/F", ("trans-1,2-difluoroethene", "difluoroethene")),
+    ("difluoroethene-z", "Z-1,2-Difluoroethene example", "F/C=C\\F", ("cis-1,2-difluoroethene", "difluoroethene")),
+)

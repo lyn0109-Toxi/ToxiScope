@@ -7,6 +7,9 @@ import hashlib
 import json
 import platform
 import copy
+from datetime import datetime, timezone
+from html import escape
+from typing import Any
 from presentation.be_visuals import render_dissolution_insights
 from presentation.molecule import render_molecule_svg as _standard_molecule_svg
 from presentation.workbench import install_brand, brand_header, analysis_flow, empty_signal, render_summary, snapshot_bar
@@ -18,6 +21,9 @@ from presentation.screening_visuals import (
 from core.qsar import TTC_CALCULATION_VERSION
 from core.structure import PARSER_POLICY_VERSION, canonical_molecule_from_smiles, audit_rule_atoms
 from presentation.structure_visuals import render_structure_audit
+from core.functional_groups import describe_functional_groups
+from presentation.functional_groups import render_functional_group_selector
+from presentation.structure_search import render_structure_search, render_structure_origin
 
 # Add the current directory to sys.path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -117,6 +123,9 @@ if legacy_screening_reset:
 if "pending_structure" in st.session_state:
     st.session_state.smiles = st.session_state.pop("pending_structure")
     st.session_state.workbench_smiles = st.session_state.smiles
+if "pending_compound_name" in st.session_state:
+    st.session_state.compound_name_input = st.session_state.pop("pending_compound_name")
+    st.session_state.workbench_compound_name = st.session_state.compound_name_input
 
 # --- UI Layout ---
 with st.sidebar:
@@ -135,7 +144,7 @@ with st.sidebar:
                                       help="계산에 사용할 약물 질량 기준의 입력값입니다. 임상 용량 권고가 아닙니다.")
     st.caption("규칙·출처·시뮬레이션을 구분하는 검토 도구")
 
-def run_assessment(compound_name, smiles_value):
+def run_assessment(compound_name, smiles_value, *, source_candidate=None):
     st.session_state.structure_review_export = None
     st.session_state.evidence_export = None
     package = build_harnessed_evidence_package(
@@ -145,12 +154,55 @@ def run_assessment(compound_name, smiles_value):
         project_id=project_id,
         analyst=analyst,
     )
+    structure = package["assessment"].get("structure_audit") or {}
+    origin = st.session_state.get("structure_input_origin")
+    if source_candidate is None and isinstance(origin, dict) and _origin_matches(origin, compound_name, structure):
+        origin = copy.deepcopy(origin)
+    else:
+        source_bound = _candidate_matches_structure(source_candidate, structure)
+        origin = {
+            "schema": "structure-input-origin.v1", "kind": "search_candidate" if source_bound else "manual_smiles",
+            "project_id": project_id, "compound_name": compound_name,
+            "input_sha256": structure.get("input_sha256"), "canonical_smiles": structure.get("canonical_smiles"),
+            "graph_fingerprint": structure.get("graph_fingerprint"),
+            "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
+            "candidate": copy.deepcopy(source_candidate) if source_bound else None,
+            "identity_verified": False,
+            "scope": "Input/selection provenance only; not verification of chemical identity, purity or toxicology.",
+        }
+    package["structure_origin"] = copy.deepcopy(origin)
+    st.session_state.structure_input_origin = copy.deepcopy(origin)
+    st.session_state.assessment_structure_origin = copy.deepcopy(origin)
+    st.session_state.identity = copy.deepcopy(origin.get("candidate") or {})
     st.session_state.assessment_compound_name = compound_name
     st.session_state.assessment_project_id = project_id
     st.session_state.evidence_package = package
     st.session_state.results = package["assessment"]
     st.session_state.degradants = package["degradation_products"]
     st.session_state.known_impurities = package["known_impurity_matches"]
+
+
+def _origin_matches(origin, compound_name, structure):
+    return bool(isinstance(origin, dict) and origin.get("schema") == "structure-input-origin.v1"
+                and origin.get("identity_verified") is False and structure.get("status") == "passed"
+                and origin.get("project_id") == project_id and origin.get("compound_name") == compound_name
+                and origin.get("input_sha256") == structure.get("input_sha256")
+                and origin.get("canonical_smiles") == structure.get("canonical_smiles")
+                and origin.get("graph_fingerprint") == structure.get("graph_fingerprint")
+                and (origin.get("kind") == "manual_smiles" or
+                     origin.get("kind") == "search_candidate" and _candidate_matches_structure(origin.get("candidate"), structure)))
+
+
+def _candidate_matches_structure(candidate, structure):
+    if not isinstance(candidate, dict) or structure.get("status") != "passed":
+        return False
+    recorded = candidate.get("structure_audit")
+    if not isinstance(recorded, dict):
+        return False
+    _, provider = canonical_molecule_from_smiles(candidate.get("raw_provider_smiles"))
+    return bool(provider["status"] == "passed" and provider["input_sha256"] == recorded.get("input_sha256")
+                and provider["canonical_smiles"] == candidate.get("canonical_smiles") == structure.get("canonical_smiles")
+                and provider["graph_fingerprint"] == recorded.get("graph_fingerprint") == structure.get("graph_fingerprint"))
 
 def assessment_project_id():
     return st.session_state.get("assessment_project_id") or (st.session_state.evidence_package or {}).get("worker_report", {}).get("harness", {}).get("project_id")
@@ -197,12 +249,15 @@ def build_structure_profile(smiles_value):
         "structure_audit": structure_audit,
     }
 
-def render_molecule_svg(mol, highlight_atoms=None, width=620, height=420, *, show_atom_indices=False):
+def render_molecule_svg(mol, highlight_atoms=None, width=620, height=420, *, show_atom_indices=False, highlight_role=None):
     options = {} if show_atom_indices is False else {"show_atom_indices": show_atom_indices}
+    if highlight_role is not None:
+        options["highlight_role"] = highlight_role
     return _standard_molecule_svg(mol, highlight_atoms=highlight_atoms, width=width, height=height, **options)
 
-def show_molecule(mol, highlight_atoms=None, width=620, height=420, *, show_atom_indices=False):
-    svg = render_molecule_svg(mol, highlight_atoms=highlight_atoms, width=width, height=height, show_atom_indices=show_atom_indices)
+def show_molecule(mol, highlight_atoms=None, width=620, height=420, *, show_atom_indices=False, highlight_role=None):
+    svg = render_molecule_svg(mol, highlight_atoms=highlight_atoms, width=width, height=height,
+                              show_atom_indices=show_atom_indices, highlight_role=highlight_role)
     if not svg:
         st.warning("분자 그림을 표시할 수 없습니다. 구조 정보를 확인해 주세요.")
         if RDKIT_AVAILABLE and mol is not None:
@@ -220,9 +275,11 @@ def show_molecule(mol, highlight_atoms=None, width=620, height=420, *, show_atom
 
 
 @st.dialog("구조 확대", width="large")
-def show_structure_detail(mol, highlights, show_indices):
+def show_structure_detail(mol, highlights, show_indices, highlight_role=None):
     st.caption("입력 구조의 2D 표현 · 물질 동일성·독성 검증 아님")
-    show_molecule(mol, highlights, width=1000, height=620, show_atom_indices=show_indices)
+    show_molecule(mol, highlights, width=1000, height=620, show_atom_indices=show_indices, highlight_role=highlight_role)
+    if highlight_role == "descriptive_functional_groups":
+        st.caption("청록색 = 선택한 작용기의 패턴 일치 원자 · 독성 규칙 신호 아님")
     if show_indices:
         st.caption("숫자는 정규화 구조의 0부터 시작하는 원자 인덱스입니다.")
 
@@ -466,6 +523,17 @@ def _structure_review(res):
                                      "detail": "The displayed graph and assessed source snapshot do not match; overlay withheld."})
     trusted = rule_atoms.get("trusted_highlight_atoms") if rule_atoms.get("status") == "passed" else None
     highlights = list(trusted) if isinstance(trusted, list) else []
+    origin = st.session_state.get("assessment_structure_origin") or (st.session_state.evidence_package or {}).get("structure_origin")
+    if not (isinstance(origin, dict) and isinstance(structure, dict)
+            and origin.get("schema") == "structure-input-origin.v1" and origin.get("identity_verified") is False
+            and origin.get("project_id") == assessment_project_id()
+            and origin.get("compound_name") == st.session_state.get("assessment_compound_name", "")
+            and origin.get("input_sha256") == structure.get("input_sha256")
+            and origin.get("graph_fingerprint") == structure.get("graph_fingerprint")
+            and origin.get("canonical_smiles") == structure.get("canonical_smiles")
+            and (origin.get("kind") == "manual_smiles" or origin.get("kind") == "search_candidate"
+                 and _candidate_matches_structure(origin.get("candidate"), structure))):
+        origin = None
     review = {
         "schema": "toxiguard-structure-review.v1",
         "scope": "Technical input, transformation and stored-rule mapping checks; not identity, toxicity or regulatory validation.",
@@ -477,6 +545,7 @@ def _structure_review(res):
         "highlighting_status": "displayed" if highlights else "no_matches" if trusted == [] else "withheld",
         "trusted_highlight_atoms": trusted,
         "raw_assessment_preserved": True,
+        "structure_origin": copy.deepcopy(origin),
     }
     return profile, review, highlights
 
@@ -495,7 +564,12 @@ def render_sar_results(res):
     ):
         st.warning("입력·프로젝트·용량 변경 · 아래는 마지막 분석 스냅샷입니다. 현재 입력으로 재분석해 주세요.")
     profile, review, highlights = _structure_review(res)
-    st.session_state.structure_review_export = copy.deepcopy(review)
+    groups: dict[str, Any] = describe_functional_groups(profile["structure_audit"]["input_smiles"] if profile else None)
+    if profile and (groups.get("canonical_smiles") != profile["canonical_smiles"]
+                    or groups.get("graph_fingerprint") != profile["structure_audit"]["graph_fingerprint"]):
+        groups = {"schema": "descriptive-functional-groups.v1", "status": "unavailable", "groups": [],
+                  "limits": ["The annotation graph does not match the displayed input graph."]}
+    review["functional_groups"] = copy.deepcopy(groups)
     alerts = toxic_alerts(res)
     map_col, signal_col = st.columns([1.25, 1])
     with map_col:
@@ -506,10 +580,32 @@ def render_sar_results(res):
                 summary = profile["structure_audit"]["summary"]
                 st.caption(f'{profile["formula"]} · {profile["molecular_weight"]} Da · 연결 성분 {summary["fragment_count"]} · 형식 전하 {summary["formal_charge"]:+d}')
                 show_indices = st.session_state.get("structure_atom_indices", False) is True
-                svg = show_molecule(profile["mol"], highlights, width=620, height=310, show_atom_indices=show_indices)
+                drawing = st.empty()
+                mode = st.segmented_control("강조 보기", ["규칙 신호", "작용기"],
+                                            default="규칙 신호", key="structure_overlay_mode") or "규칙 신호"
+                selected_groups = {"selected_ids": [], "highlight_atoms": [], "selection_label": "선택 안 함"}
+                if mode == "작용기":
+                    selected_groups = render_functional_group_selector(groups, key="functional_group_selection")
+                else:
+                    matched = [row for row in groups.get("groups", []) if row.get("status") == "completed" and (row.get("match_count") or 0) > 0]
+                    if matched:
+                        chips = "".join('<span class="tg-group-chip">' + escape(str(row["label"])) + ' <b>' + str(row["match_count"]) + '</b></span>' for row in matched)
+                        st.html('<div class="tg-group-strip" aria-label="계산된 작용기 패턴 일치 수">' + chips + '</div>')
+                        st.caption("작용기 패턴 일치 · ‘작용기’ 보기를 선택하면 해당 원자를 강조합니다.")
+                    elif groups.get("status") == "completed":
+                        st.caption("현재 작용기 정의에서 일치 없음 · 작용기 부재를 입증하지 않습니다.")
+                    else:
+                        st.caption("작용기 표시 범위 미확인")
+                displayed_atoms = selected_groups["highlight_atoms"] if mode == "작용기" else highlights
+                highlight_role = "descriptive_functional_groups" if mode == "작용기" else None
+                with drawing.container():
+                    svg = show_molecule(profile["mol"], displayed_atoms, width=620, height=310,
+                                        show_atom_indices=show_indices, highlight_role=highlight_role)
+                review["display_layer"] = {"mode": mode, **copy.deepcopy(selected_groups), "displayed_atoms": list(displayed_atoms),
+                                           "scope": "Descriptive annotations are separate from stored toxicology rule alerts."}
                 with st.container(horizontal=True, vertical_alignment="center"):
                     if st.button("구조 확대", icon=":material/zoom_in:", key="structure_expand"):
-                        show_structure_detail(profile["mol"], highlights, show_indices)
+                        show_structure_detail(profile["mol"], displayed_atoms, show_indices, highlight_role)
                     with st.popover("보기·저장", icon=":material/tune:"):
                         st.toggle("원자 번호 보기", value=show_indices, key="structure_atom_indices",
                                   help="정규화 구조의 0부터 시작하는 인덱스입니다. 입력 문자열의 순서와 다를 수 있습니다.")
@@ -517,15 +613,17 @@ def render_sar_results(res):
                             st.download_button("구조 SVG", svg, "toxiguard-structure.svg", "image/svg+xml",
                                                icon=":material/download:", key="parent_structure_svg")
                         st.code(profile["canonical_smiles"], language="text")
+                if mode == "작용기":
+                    st.caption("청록색 = 선택한 작용기 패턴의 원자 · 독성 신호·위험도 아님")
                 if summary["unspecified_stereo_count"]:
                     st.warning(f'미지정 입체 요소 {summary["unspecified_stereo_count"]}개 · 원본 상태를 보존했으며 배치를 추정하지 않았습니다.')
             else:
                 st.info("원본 구조를 처리하지 못해 분자 그림을 보류했습니다.")
             if review["highlighting_status"] == "withheld":
-                st.warning("강조 원자 점검이 완료되지 않아 강조를 보류했습니다. 저장된 원본 기록은 유지합니다.")
-            elif highlights:
+                st.warning("규칙 강조 원자 점검이 완료되지 않아 규칙 강조를 보류했습니다. 저장된 원본 기록은 유지합니다.")
+            elif highlights and st.session_state.get("structure_overlay_mode") != "작용기":
                 st.caption("반투명 강조 = 일치 규칙의 원자 · 독성 확률 아님")
-            else:
+            elif st.session_state.get("structure_overlay_mode") != "작용기":
                 st.caption("빨강·파랑은 원소 색상 · 규칙 강조 없음")
             features = render_structure_features(profile["canonical_smiles"] if profile else None)
     with signal_col:
@@ -535,6 +633,8 @@ def render_sar_results(res):
             if res.get("historical_evidence"):
                 st.warning("로컬 문헌 기록 · 출처 미검증")
         render_structure_audit(review["structure_audit"], rule_atom_audit=review["rule_atom_audit"], key_prefix="parent")
+        render_structure_origin(review["structure_origin"])
+    st.session_state.structure_review_export = copy.deepcopy(review)
     render_review_next_step()
     st.button("시험자료·출처 검토 열기", icon=":material/description:", key="sar_open_evidence_review", on_click=_open_evidence_review)
     tabs = st.tabs(["근거의 구성", "구조·물성", "분해·불순물", "검토·내보내기"])
@@ -681,7 +781,9 @@ if workspace == "Toxicity Evidence Review":
     st.stop()
 
 def render_compound_name():
-    name = st.text_input("Compound Name", value=st.session_state.get("workbench_compound_name", ""),
+    if "compound_name_input" not in st.session_state:
+        st.session_state.compound_name_input = st.session_state.get("workbench_compound_name", "")
+    name = st.text_input("Compound Name",
                          placeholder="화합물 또는 프로젝트의 이름", key="compound_name_input",
                          help="사용자 표시 이름입니다. 입력한 SMILES와의 물질 동일성을 자동 확인하지 않습니다.")
     st.session_state.workbench_compound_name = name
@@ -690,31 +792,31 @@ def render_compound_name():
 
 
 def render_structure_inputs(name):
-    input_smiles = st.text_area("SMILES String", key="smiles", height=92,
-        placeholder="이름이나 추가 주석 없이 표준 SMILES를 입력하세요.",
-        help="원본의 원소·전하·동위원소·입체 정보는 유지합니다. 이름·CX 주석·미정 원소를 포함한 입력은 현재 지원하지 않습니다.")
-    st.session_state.workbench_smiles = input_smiles
-    if st.button("구조 신호 분석", type="primary", width="stretch", icon=":material/saved_search:"):
-        if input_smiles:
-            with st.spinner("입력 구조와 규칙 원자 기록을 점검하는 중..."):
-                run_assessment(name, input_smiles)
+    search_tab, manual_tab = st.tabs(["구조 검색", "SMILES 직접 입력"])
+    with search_tab:
+        candidate = render_structure_search(name, project_id=project_id)
+        if candidate:
+            selected_name = candidate.get("name") or candidate.get("query") or "선택한 구조"
+            st.session_state.pending_structure = candidate["smiles"]
+            st.session_state.pending_compound_name = selected_name
+            run_assessment(selected_name, candidate["smiles"], source_candidate=candidate)
             st.rerun()
-        else:
-            st.warning("Please provide a SMILES string.")
-    with st.expander("이름으로 구조 찾기", icon=":material/search:"):
-        allow_external = st.checkbox("Allow this compound name to be sent to PubChem / NCI", value=False,
-                                     key="external_consent:" + name)
-        if st.button("이름으로 구조 검색", key="sar_name_lookup", width="stretch", icon=":material/search:"):
-            if name:
-                found = get_smiles_from_name(name, allow_external=allow_external)
-                if found:
-                    st.session_state.pending_structure = found["smiles"]
-                    st.session_state.workbench_smiles = found["smiles"]
-                    st.session_state.identity = found
-                    run_assessment(name, found["smiles"])
-                    st.rerun()
-                else:
-                    st.error("No local match. Enter SMILES manually, or explicitly allow external lookup for this compound name.")
+    with manual_tab:
+        input_smiles = st.text_area("SMILES String", key="smiles", height=92,
+            placeholder="이름이나 추가 주석 없이 표준 SMILES를 입력하세요.",
+            help="원본의 원소·전하·동위원소·입체 정보는 유지합니다. 이름·CX 주석·미정 원소를 포함한 입력은 현재 지원하지 않습니다.")
+        st.session_state.workbench_smiles = input_smiles
+        current_structure = canonical_molecule_from_smiles(input_smiles)[1]
+        if not _origin_matches(st.session_state.get("structure_input_origin"), name, current_structure):
+            st.session_state.identity = {}
+            st.session_state.structure_input_origin = None
+        if st.button("구조 신호 분석", type="primary", width="stretch", icon=":material/saved_search:"):
+            if input_smiles:
+                with st.spinner("입력 구조와 규칙 원자 기록을 점검하는 중..."):
+                    run_assessment(name, input_smiles)
+                st.rerun()
+            else:
+                st.warning("SMILES 문자열을 입력하세요.")
 
 
 has_screening = bool(st.session_state.results and st.session_state.results.get("status") != "error")

@@ -1,11 +1,15 @@
+import hashlib
 from pathlib import Path
 from streamlit.testing.v1 import AppTest
 APP = str(Path(__file__).resolve().parents[1] / 'streamlit_app.py')
 
+def _consent_key(query):
+    return 'structure_external_consent:' + hashlib.sha256(('name\0' + query).encode()).hexdigest()
+
 def test_ntr_navigation_evaluate_reset_and_return():
     app = AppTest.from_file(APP).run(timeout=30)
     assert not app.exception
-    assert app.checkbox(key='external_consent:').value is False
+    assert app.checkbox(key=_consent_key('')).value is False
     app.radio(key='workspace').set_value('Toxicity Evidence Review').run()
     assert not app.exception
     next(b for b in app.button if b.label == 'Review evidence gaps').click().run()
@@ -23,9 +27,9 @@ def test_ntr_navigation_evaluate_reset_and_return():
 
 def test_invalid_manual_input_and_query_consent_reset():
     app = AppTest.from_file(APP).run(timeout=30)
-    app.checkbox(key='external_consent:').check().run()
-    next(t for t in app.text_input if t.label == 'Compound Name').set_value('PRIVATE-NEW').run()
-    assert not app.checkbox(key='external_consent:PRIVATE-NEW').value
+    app.checkbox(key=_consent_key('')).check().run()
+    app.text_input(key='structure_search_query').set_value('PRIVATE-NEW').run()
+    assert not app.checkbox(key=_consent_key('PRIVATE-NEW')).value
     app.radio(key='workspace').set_value('Toxicity Evidence Review').run()
     next(t for t in app.text_area if t.label == 'Reviewed NTR input (JSON)').set_value('{bad')
     next(b for b in app.button if b.label == 'Review evidence gaps').click().run()

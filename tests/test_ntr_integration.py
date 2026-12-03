@@ -14,7 +14,7 @@ def test_consent_can_enable_identity_request():
     with patch("requests.get") as get:
         get.return_value.status_code = 404
         get_smiles_from_name("synthetic-public-test", allow_external=True)
-        assert get.call_count == 2
+        assert get.call_count == 1  # PubChem no-result; no silent second-provider lookup.
 
 def test_structural_context_never_becomes_toxicity_observation():
     inp = empty_input("Synthetic A")

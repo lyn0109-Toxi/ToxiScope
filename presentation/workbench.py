@@ -35,6 +35,12 @@ def install_brand():
 .tg-snapshot span{min-width:0}.tg-snapshot b{color:#375767;font-weight:550}
 .tg-molecule-stage{width:100%;display:flex;justify-content:center;align-items:center;background:#FFF;border:1px solid #DCE4EB;border-radius:12px;overflow:hidden}
 .tg-molecule-stage svg{display:block;width:100%;height:100%}
+.tg-search-preview{display:flex;width:100%;aspect-ratio:500/230;background:#FFF;border:1px solid #DCE4EB;border-radius:12px;overflow:hidden}
+.tg-search-preview svg{display:block;width:100%;height:100%}
+.tg-group-strip{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0}
+.tg-group-chip{display:inline-flex;gap:8px;padding:5px 10px;border:1px solid #C8E6E4;border-radius:6px;background:#EEF8F7;color:#245B61;font-size:13px}
+.tg-group-chip b{font-weight:650}.tg-origin{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-left:3px solid #15868D;background:#EDF7F6;border-radius:0 7px 7px 0}
+.tg-origin span{font-size:10px;letter-spacing:1.3px;color:#557278}.tg-origin strong{font-size:15px;line-height:1.5;color:#254650;overflow-wrap:anywhere}
 .tg-heading-small{font-size:19px;letter-spacing:-.5px;font-weight:650;color:#172B3A;margin:5px 0}
 .tg-chip{display:inline-block;padding:5px 10px;font-size:12px;color:#6A4B1B;background:#FCF2E1;border-radius:5px}
 .tg-empty{min-height:165px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;background:#ECF2F5;border-radius:12px;color:#617383;margin-top:6px}
