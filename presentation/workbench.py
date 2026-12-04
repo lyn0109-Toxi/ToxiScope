@@ -11,6 +11,7 @@ import streamlit as st
 from presentation.data import screening_rule_table, finding_pareto
 from presentation.icons import install_visual_styles, svg_icon, icon_heading
 from presentation.i18n import t
+from presentation.motion import motion_asset_uri, motion_enabled
 
 INK, TEAL, AMBER, SLATE = "#172B3A", "#168C94", "#B77824", "#8796A5"
 
@@ -46,7 +47,25 @@ def install_brand():
 .tg-chip{display:inline-block;padding:5px 10px;font-size:12px;color:#6A4B1B;background:#FCF2E1;border-radius:5px}
 .tg-empty{min-height:165px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;background:#ECF2F5;border-radius:12px;color:#617383;margin-top:6px}
 .tg-empty b{font-size:18px;color:#172B3A;font-weight:550}
+.tg-brand-hero{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;min-height:210px;display:flex;align-items:center;padding:28px 32px;border:1px solid #214653;border-radius:20px;background:#081E2D;margin:0 0 14px;}
+.tg-hero-art{position:absolute;inset:-5%;z-index:0;pointer-events:none;background-image:radial-gradient(ellipse at 85% 40%,#208F9A88 0%,transparent 50%),linear-gradient(125deg,#0A2435 20%,#123E4A 60%,#0F677180);background-size:cover;background-position:center right;opacity:.8;}
+.tg-brand-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#071C2BF5 0%,#071C2BEA 38%,#071C2B80 75%,#071C2B33 100%);}
+.tg-hero-content{position:relative;z-index:2;width:100%;min-width:0;}
+.tg-brand-hero .tg-brand{color:#F7FBFC;margin:0 0 15px;}
+.tg-brand-hero .tg-brand-name{color:#F7FBFC;letter-spacing:-.6px;}
+.tg-brand-hero .tg-brand-kicker{color:#D0E7EB;font-size:10px;letter-spacing:2px;}
+.tg-brand-hero .tg-mark i{background:#65D1D0;}.tg-brand-hero .tg-mark i:last-child{background:#CFAB72;}
+.tg-brand-hero .tg-heading{color:#F7FBFC;margin:0 0 10px;max-width:780px;font-size:clamp(27px,3vw,40px);font-weight:650;letter-spacing:-1.3px;text-wrap:balance;}
+.tg-brand-hero .tg-subtitle{color:#D0E3E9;max-width:680px;font-size:14px;margin:0;}
+.tg-brand-hero[data-compact="true"]{min-height:95px;padding:13px 23px;border-radius:16px;margin-bottom:9px;}
+.tg-brand-hero[data-compact="true"] .tg-brand{margin-bottom:5px;gap:10px;}
+.tg-brand-hero[data-compact="true"] .tg-brand-name{font-size:16px;}
+.tg-brand-hero[data-compact="true"] .tg-brand-kicker{font-size:9px;letter-spacing:1.6px;}
+.tg-brand-hero[data-compact="true"] .tg-mark{grid-template-columns:repeat(2,6px);gap:2px;}
+.tg-brand-hero[data-compact="true"] .tg-mark i{width:6px;height:6px;border-radius:2px;}
+.tg-brand-hero[data-compact="true"] .tg-heading{font-size:clamp(23px,2.3vw,29px);line-height:1.2;margin:0;letter-spacing:-.9px;}
 @media(max-width:640px){.tg-brand-kicker{display:none}.tg-flow{gap:3px}.tg-step{padding:8px 4px;font-size:11px;word-break:keep-all}.tg-step b{display:block;margin-bottom:2px}.tg-heading{letter-spacing:-1px}}
+@media(max-width:640px){.tg-brand-hero{min-height:210px;padding:25px 22px;border-radius:16px;}.tg-brand-hero::after{background:linear-gradient(90deg,#071C2BF5,#071C2BC9);}.tg-brand-hero .tg-heading{font-size:29px;letter-spacing:-1px;}.tg-brand-hero .tg-subtitle{font-size:13px;line-height:1.65;}.tg-brand-hero[data-compact="true"]{padding:13px 19px;min-height:95px;}}
 </style>""")
 
 
@@ -55,7 +74,11 @@ def brand_header(title=None, subtitle=None, *, compact=False):
     subtitle = t("데이터의 상태, 신호의 차이, 다음 검토를 연결합니다.", "Connect data status, differences in signals, and the next review.") if subtitle is None else subtitle
     description = "" if compact else f'<p class="tg-subtitle">{escape(subtitle)}</p>'
     compact_class = " tg-heading-compact" if compact else ""
-    st.html(f"""<div class="tg-brand"><span class="tg-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tg-brand-name">TOxiScope</span><span class="tg-brand-kicker">{escape(t("시각적 근거 워크벤치", "VISUAL EVIDENCE WORKBENCH"))}</span></div><h1 class="tg-heading{compact_class}">{escape(title)}</h1>{description}""")
+    asset = motion_asset_uri()
+    background = f' style="background-image:url(\'{escape(asset, quote=True)}\')"' if asset else ""
+    motion = "true" if motion_enabled() else "false"
+    size = "true" if compact else "false"
+    st.html(f"""<header class="tg-brand-hero" data-motion-enabled="{motion}" data-compact="{size}"><div class="tg-hero-art" data-decorative="true" aria-hidden="true"{background}></div><div class="tg-hero-content"><div class="tg-brand"><span class="tg-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tg-brand-name">TOxiScope</span><span class="tg-brand-kicker">{escape(t("시각적 근거 워크벤치", "VISUAL EVIDENCE WORKBENCH"))}</span></div><h1 class="tg-heading{compact_class}">{escape(title)}</h1>{description}</div></header>""")
 
 
 def analysis_flow(active=0, *, compact=False):

@@ -1,7 +1,7 @@
 """Explicit, per-session interface translations; source data stays original."""
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Callable
 
 import streamlit as st
 from streamlit.runtime.scriptrunner import get_script_run_ctx
@@ -70,7 +70,7 @@ def tabs(labels: Any, *, key: str) -> Any:
     return st.tabs(labels, default=labels[0], key=widget_key, on_change=remember_tab)
 
 
-def render_language_selector() -> None:
+def render_language_selector(*, extra_control: Callable[[], Any] | None = None) -> None:
     """Keep a bilingual control available before any workspace can stop."""
     selected = st.session_state.get(LANGUAGE_KEY, "ko")
     if not isinstance(selected, str) or selected not in LANGUAGES:
@@ -83,3 +83,5 @@ def render_language_selector() -> None:
             help="메뉴와 분석 화면의 언어 · 원문과 입력 자료는 원래 언어로 보존됩니다. / "
                  "Language for menus and analysis views. Sources and entered data retain their original language.",
         )
+        if extra_control is not None:
+            extra_control()

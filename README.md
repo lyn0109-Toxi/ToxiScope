@@ -35,6 +35,20 @@ actual input edits still invalidate stale calculations or review approvals.
 Localized editor column labels use native formatting over the original rows,
 so review approvals and calculation/review fingerprints remain language-free.
 
+## Graphic design and motion
+
+The header uses the local decorative PNG in `assets/toxiscope-motion-hero.png`
+with a separate, readable text layer. A slow background pan and brief staggered
+card entrances provide optional motion; desktop cards also have a small hover
+lift. Actual molecular graphs, reported outcomes, charts and numerical labels
+remain the underlying scientific display, with no animated risk or progress
+values. The generated artwork contains no chemical structures or study data.
+
+Use **화면 움직임 / Interface motion** beside the language control to pause
+effects. The browser's `prefers-reduced-motion` setting also disables the owned
+animations and transitions. A missing artwork file uses the navy/teal fallback.
+PNG captures are static; GIF/MP4 captures demonstrate actual interface motion.
+
 ## Streamlit Cloud Deployment
 
 Use these settings when creating the app on Streamlit Community Cloud:

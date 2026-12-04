@@ -14,6 +14,7 @@ from typing import Any
 from xml.etree import ElementTree
 
 from presentation.i18n import t
+from presentation.motion import motion_enabled
 
 
 _STYLE = """<style>
@@ -138,7 +139,7 @@ def impurity_cards_html(cards: Sequence[Mapping[str, Any]], *, selected_id: str)
         subheading = _text(card.get("subheading"))
         secondary = ('<p class="tg-card-source">' + _escaped(subheading) + '</p>') if subheading and subheading != _text(card.get("headline")) else ""
         articles.append(
-            f'<li><article class="tg-impurity-card" data-row-id="{_escaped(row_id)}" '
+            f'<li class="tg-motion-card" data-motion-role="card-container"><article class="tg-impurity-card" data-row-id="{_escaped(row_id)}" '
             f'data-row-name="{_escaped(card.get("name"))}" '
             f'data-identity-status="{_escaped(card.get("identity_status"))}" data-structure-status="{_escaped(card.get("structure_status"))}" '
             f'data-selected="{str(selected).lower()}" aria-labelledby="{title_id}">'
@@ -156,7 +157,8 @@ def impurity_cards_html(cards: Sequence[Mapping[str, Any]], *, selected_id: str)
     overview = "".join(f'<div class="tg-overview-item"><strong>{value}</strong><span>{label}</span></div>'
         for label, value in ((t("표시 자료 항목", "Displayed records"), len(cards)), (t("구조 표시", "Structures displayed"), structure_count),
                             (t("구조 미표시", "Structures unavailable"), len(cards) - structure_count), (t("시험 요약 연결 항목", "Items with study summaries"), study_count)))
-    return (_STYLE + '<section class="tg-impurity-view" aria-label="' + _escaped(t("불순물 참고·후보 자료 비교. 구조와 시험 자료의 표시 범위이며 위험 점수가 아닙니다.", "Comparison of impurity references and candidates. Counts describe displayed structures and study records, not risk scores.")) + '">'
+    motion = "true" if motion_enabled() else "false"
+    return (_STYLE + '<section class="tg-impurity-view" data-motion-enabled="' + motion + '" aria-label="' + _escaped(t("불순물 참고·후보 자료 비교. 구조와 시험 자료의 표시 범위이며 위험 점수가 아닙니다.", "Comparison of impurity references and candidates. Counts describe displayed structures and study records, not risk scores.")) + '">'
             + '<div class="tg-impurity-overview" aria-label="' + _escaped(t("현재 표시 자료의 적재 범위", "Coverage of the currently displayed records")) + '">' + overview + '</div>'
             + '<ol class="tg-impurity-grid">' + "".join(articles) + '</ol></section>')
 
@@ -178,7 +180,7 @@ def assay_tiles_html(studies: Sequence[Mapping[str, Any]]) -> str:
             limitation += ('<details class="tg-assay-more"><summary>' + _escaped(t("추가 해석 한계 {count}건", "{count} additional interpretation limits", count=len(limits) - 1)) + '</summary><ul>'
                            + "".join('<li>' + _escaped(value) + '</li>' for value in limits[1:]) + '</ul></details>')
         articles.append(
-            f'<li><article class="tg-assay-card" data-study-id="{_escaped(identifier)}" '
+            f'<li class="tg-motion-card" data-motion-role="card-container"><article class="tg-assay-card" data-study-id="{_escaped(identifier)}" '
             f'data-outcome="{tone}" '
             f'data-source-group-id="{_escaped(study.get("source_group_id"))}" data-reported-result="{_escaped(study.get("reported_result"))}" '
             f'data-reporter-qualification="{_escaped(study.get("qualification_raw"))}" data-endpoint="{_escaped(study.get("endpoint"))}" '
@@ -193,7 +195,8 @@ def assay_tiles_html(studies: Sequence[Mapping[str, Any]]) -> str:
         )
     legend = ('<div class="tg-outcome-legend" aria-label="' + _escaped(t("개별 시험 보고 결과의 색상 범례", "Legend for individual reported assay outcomes")) + '"><span>' + _escaped(t("개별 시험 보고 결과", "Individual reported assay outcomes")) + '</span>'
               + "".join(_result_badge(outcome) for outcome in ("positive", "negative", "equivocal")) + '</div>')
-    return (_STYLE + '<section class="tg-assay-view" aria-label="' + _escaped(t("시험별 유전독성 보고 비교. 결과는 개별 시험 조건에 한정하며 종합 독성 판정이 아닙니다.", "Comparison of reported genotoxicity assays. Results apply to individual test conditions and are not an overall toxicity conclusion.")) + '">'
+    motion = "true" if motion_enabled() else "false"
+    return (_STYLE + '<section class="tg-assay-view" data-motion-enabled="' + motion + '" aria-label="' + _escaped(t("시험별 유전독성 보고 비교. 결과는 개별 시험 조건에 한정하며 종합 독성 판정이 아닙니다.", "Comparison of reported genotoxicity assays. Results apply to individual test conditions and are not an overall toxicity conclusion.")) + '">'
             + legend
             + '<ol class="tg-assay-grid">' + "".join(articles) + '</ol></section>')
 

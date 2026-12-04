@@ -30,6 +30,7 @@ from presentation.pharmacopoeia import render_pharmacopoeial_review
 from core.impurities import build_impurity_inventory, impurity_inventory_text
 from presentation.impurity_list import render_impurity_inventory
 from presentation.i18n import t, language, render_language_selector, tabs as localized_tabs
+from presentation.motion import install_motion_styles, motion_enabled, render_motion_control
 from presentation.app_translations import text as tx, option_text, option_formatter
 from presentation.structure_translations import display_text as structure_text
 
@@ -74,7 +75,8 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="auto"
 )
-render_language_selector()
+render_language_selector(extra_control=render_motion_control)
+install_motion_styles(motion_enabled())
 
 # --- State Management ---
 if "smiles" not in st.session_state:
