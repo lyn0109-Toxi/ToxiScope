@@ -2,9 +2,11 @@
 import base64
 from collections import Counter
 import copy
+from html.parser import HTMLParser
 import importlib
 import json
 from pathlib import Path
+from typing import Any
 from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
@@ -24,6 +26,70 @@ APAP = "CC(=O)Nc1ccc(O)cc1"
 ASPIRIN = "CC(=O)Oc1ccccc1C(=O)O"
 CAFFEINE = "Cn1c(=O)c2c(ncn2C)n(C)c1=O"
 TELMISARTAN = "CCCc1nc2c(C)cc(-c3nc4ccccc4n3C)cc2n1Cc1ccc(-c2ccccc2C(=O)O)cc1"
+
+
+class _VisualMarkup(HTMLParser):
+    def __init__(self, payloads):
+        super().__init__(convert_charrefs=True)
+        self.nodes: list[dict[str, Any]] = []
+        self.stack: list[dict[str, Any]] = []
+        for payload in payloads:
+            self.feed(payload)
+            self.stack.clear()
+
+    def handle_starttag(self, tag, attrs):
+        node = {"tag": tag, "attrs": dict(attrs), "text": [], "images": [], "descendants": []}
+        self.nodes.append(node)
+        for ancestor in self.stack:
+            ancestor["descendants"].append(node)
+            if tag == "img":
+                ancestor["images"].append(node["attrs"])
+        if tag not in {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "wbr"}:
+            self.stack.append(node)
+
+    def handle_endtag(self, tag):
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index]["tag"] == tag:
+                del self.stack[index:]
+                break
+
+    def handle_data(self, data):
+        for node in self.stack:
+            node["text"].append(data)
+
+
+def _nodes(app, class_name):
+    markup = _VisualMarkup([item.proto.body for item in app.get("html")])
+    return [node for node in markup.nodes if class_name in (node["attrs"].get("class") or "").split()]
+
+
+def _node_text(node):
+    return " ".join(" ".join(node["text"]).split())
+
+
+def _cards(app):
+    nodes = _nodes(app, "tg-impurity-card")
+    identifiers = [node["attrs"].get("data-row-id") for node in nodes]
+    assert all(isinstance(identifier, str) and identifier for identifier in identifiers)
+    assert len(identifiers) == len(set(identifiers))
+    return dict(zip(identifiers, nodes))
+
+
+def _assay_cards(app):
+    nodes = _nodes(app, "tg-assay-card")
+    identifiers = [node["attrs"].get("data-study-id") for node in nodes]
+    assert all(isinstance(identifier, str) and identifier for identifier in identifiers)
+    assert len(identifiers) == len(set(identifiers))
+    return dict(zip(identifiers, nodes))
+
+
+def _molecular_images(card):
+    return [image for image in card["images"] if image.get("data-structure-depiction") == "true"]
+
+
+def _card_number(card):
+    return _node_text(next(node for node in card["descendants"]
+                           if "tg-card-number" in (node["attrs"].get("class") or "").split()))
 
 
 def _assess(name="acetaminophen", smiles=APAP, *, app=None):
@@ -56,6 +122,8 @@ def _select(app, row):
         app.text_input(key="impurity_name_query").set_value("").run(timeout=45)
     _picker(app).set_value(row["row_id"]).run(timeout=45)
     assert not app.exception and _picker(app).value == row["row_id"]
+    assert [identifier for identifier, card in _cards(app).items()
+            if card["attrs"].get("data-selected") == "true"] == [row["row_id"]]
 
 
 def _frame(app):
@@ -67,8 +135,10 @@ def _study_frame(app):
 
 
 def _text(app):
-    return "\n".join(str(item.value) for group in
-                     (app.markdown, app.caption, app.warning, app.info, app.error) for item in group)
+    native = "\n".join(str(item.value) for group in
+                       (app.markdown, app.caption, app.warning, app.info, app.error) for item in group)
+    return native + "\n" + "\n".join(_node_text(node) for name in
+        ("tg-impurity-card", "tg-assay-card", "tg-evidence-facts") for node in _nodes(app, name))
 
 
 def _download(download, key):
@@ -154,16 +224,24 @@ def test_apap_list_preserves_every_source_occurrence_while_grouping_only_explici
     assert len({source["occurrence_id"] for source in four_ap["source_assertions"]}) == 3
     assert {source["scope"]["material"] for source in four_ap["source_assertions"]} == {"drug_substance", "drug_product"}
     assert len({row["row_id"] for row in rows}) == len(rows)
-    table = _frame(app)
-    assert len(table) == len(rows)
-    for row, (_, displayed) in zip(rows, table.iterrows()):
-        image = displayed["구조"]
+    cards = _cards(app)
+    assert set(cards) == {row["row_id"] for row in rows}
+    assert len(_frame(app)) == len(rows)  # The collapsed provenance audit remains complete.
+    assert any(item.label == "목록 전체 표 · 출처·구조 범위" and not item.proto.expanded for item in app.expander)
+    for row in rows:
+        card = cards[row["row_id"]]
+        assert card["attrs"]["data-identity-status"] == row["identity_status"]
+        assert card["attrs"]["data-structure-status"] == row["structure"]["status"]
+        assert row["name"] in _node_text(card)
+        images = _molecular_images(card)
         if row["structure"]["canonical_smiles"]:
+            assert len(images) == 1 and images[0].get("alt")
+            image = images[0]["src"]
             assert image.startswith("data:image/svg+xml;base64,")
             svg = base64.b64decode(image.split(",", 1)[1], validate=True).decode()
             assert "Isomeric SMILES: " + row["structure"]["canonical_smiles"] + "." in _svg_description(svg)
         else:
-            assert pd.isna(image)
+            assert images == []
     assert report["completeness"] == "not_established" and report["customer_sample_status"] == "not_assessed"
     assert "동일 물질·독립 연구의 수를 뜻하지 않음" in _text(app)
 
@@ -177,6 +255,8 @@ def test_bp_and_edqm_k_remain_distinct_unknown_items_and_usp_j_is_only_an_exact_
     for row in (ep_k, bp_k):
         _unknown(row)
         assert _detail_svg(app, row) is None
+        assert _molecular_images(_cards(app)[row["row_id"]]) == []
+        assert "구조 미표시" in _node_text(_cards(app)[row["row_id"]])
         assert not any(str(item.key).startswith("impurity_study:") for item in app.selectbox)
         assert "문자·이름만으로 구조를 추정하지 않습니다" in _text(app)
         assert "자료 공백을 음성 또는 안전으로 해석하지 않습니다" in _text(app)
@@ -218,7 +298,25 @@ def test_named_reference_graphs_show_individual_external_studies_separately_from
     assert columns[result_index + 1:result_index + 3] == ["보고 요약", "보고자의 조건·평가"]
     assert set(frame["시험 기록 ID"]) == {study["study_id"] for study in evidence["studies"]}
     assert set(frame["보고 결과"]) >= {"보고상 양성", "보고상 음성"}
+    tiles = _assay_cards(app)
+    assert set(tiles) == {study["study_id"] for study in evidence["studies"]}
+    assert any(item.label == "시험 기록 전체 표 · 조건·원문 위치" and not item.proto.expanded for item in app.expander)
     for study in evidence["studies"]:
+        tile = tiles[study["study_id"]]
+        assert tile["attrs"]["data-reported-result"] == study["reported_result"]
+        assert tile["attrs"]["data-source-group-id"] == study["source_group_id"]
+        assert tile["attrs"]["data-endpoint"] == study["endpoint"]
+        assert tile["attrs"]["data-reporter-qualification"] == (study["reporter_qualification"] or "")
+        tile_text = _node_text(tile)
+        assert {"positive": "보고상 양성", "negative": "보고상 음성", "equivocal": "보고상 불명확"}[study["reported_result"]] in tile_text
+        assert study["assay"] in tile_text and study["result_summary"] in tile_text
+        assert study["test_system"] in tile_text
+        if study["dose_text"]:
+            assert study["dose_text"] in tile_text
+        if study["exposure_time"]:
+            assert study["exposure_time"] in tile_text
+        if study["reporter_qualification"]:
+            assert "보고자의 조건·평가" in tile_text
         displayed = frame.loc[frame["시험 기록 ID"] == study["study_id"]].iloc[0]
         assert displayed["시험계"] == study["test_system"]
         assert displayed["원문 위치"] == study["source"]["locator"]
@@ -231,6 +329,7 @@ def test_named_reference_graphs_show_individual_external_studies_separately_from
         assert study["test_article"]["cas"] == evidence["chemical_reference"]["cas"]
     assert evidence["overall_genotoxicity_conclusion"] is evidence["ich_m7_class"] is evidence["acceptable_intake"] is None
     assert evidence["customer_sample_observation"] == "not_assessed"
+    assert all(str(item.value).casefold() not in {"safe", "low risk", "ich m7 class 5", "안전", "안전 확인"} for item in app.metric)
     rule = row["rule_assessment"]
     assert rule["canonical_smiles"] == row["structure"]["canonical_smiles"]
     assert rule["class"] == "Not assigned (expert review required)" and rule["impurity_exposure"] is None
@@ -266,6 +365,7 @@ def test_telmisartan_codes_and_reference_materials_do_not_invent_structures_or_s
     assert materials
     for row in official:
         _unknown(row)
+        assert _molecular_images(_cards(app)[row["row_id"]]) == []
     assert all(pd.isna(displayed["구조"]) for row, (_, displayed) in zip(rows, _frame(app).iterrows())
                if row["origin_kind"] == "official_reference")
     for row in rows:
@@ -299,6 +399,32 @@ def test_known_legacy_bromine_name_graph_conflict_is_quarantined_with_the_raw_as
     assert "명칭에 bromine이 있지만 저장 그래프에는 Br 원자가 없습니다" in _text(app)
 
 
+def test_visual_cards_withhold_a_misbound_graph_and_its_assay_tiles_without_rewriting_raw_evidence():
+    parent = _assess()
+    report = copy.deepcopy(_inventory(parent))
+    row = next(row for row in report["rows"] if row["name"] == "4-Aminophenol")
+    assert row["genotoxicity"]["studies"]
+    row["structure"]["graph_fingerprint"] = parent.session_state["results"]["structure_audit"]["graph_fingerprint"]
+    assert row["structure"]["graph_fingerprint"] != row["structure"]["audit"]["graph_fingerprint"]
+    original = copy.deepcopy(report)
+    component = AppTest.from_string("""
+import streamlit as st
+from presentation.impurity_list import render_impurity_inventory
+render_impurity_inventory(st.session_state['inventory'])
+""")
+    component.session_state["inventory"] = report
+    with patch("streamlit.download_button", wraps=st.download_button) as download:
+        component.run(timeout=45)
+        _select(component, row)
+    card = _cards(component)[row["row_id"]]
+    assert _molecular_images(card) == []
+    assert "구조 미표시" in _node_text(card) and "연결 미확인" in _node_text(card)
+    assert _assay_cards(component) == {}
+    assert not any(str(item.key).startswith("impurity_study:") for item in component.selectbox)
+    assert component.session_state["inventory"] == original
+    assert json.loads(_download(download, "impurities_inventory_download")) == original
+
+
 def test_prediction_rows_remain_unobserved_hypotheses_without_parent_dose_or_ttc_as_impurity_exposure():
     app = _assess("Synthetic ester runtime fixture", "CC(=O)OCC")
     report = _inventory(app)
@@ -306,6 +432,10 @@ def test_prediction_rows_remain_unobserved_hypotheses_without_parent_dose_or_ttc
     assert predictions and report["parent_dose_is_impurity_exposure"] is False
     assert len(_picker(app).options) == len(set(_picker(app).options))
     assert _frame(app)["번호"].is_unique
+    cards = _cards(app)
+    numbers = [_card_number(cards[row["row_id"]]) for row in predictions]
+    assert len(numbers) == len(set(numbers))
+    assert numbers == [label.split(" · ", 1)[0] for label in _picker(app).options]
     for row in predictions:
         assert row["formation_status"] == "not_established" and row["customer_sample_status"] == "not_assessed"
         assert row["impurity_exposure"] is None

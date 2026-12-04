@@ -219,6 +219,13 @@ counts of independent impurities, detected compounds or mandatory tests. Other
 compounds retain official discovery links and an explicit not-loaded state.
 Customer names/structures are not automatically sent to external services.
 
+The comparison view uses responsive structure cards with consistent image
+sizes and visible candidate/unknown labels. Qualified assay summaries appear
+beside their reported outcomes, with the full source tables and metadata in
+expandable details. Colours distinguish information types rather than safety
+or toxicity ranks. Selecting a card's numbered detail does not change the
+parent assessment or assign an impurity exposure.
+
 The inventory is versioned `public-compendial-sources.v2`. The initial 16
 records were checked on 2026-12-03 UTC; the two caffeine records were added
 on 2026-12-04 UTC. Each record retains its own check date. It is not a live,

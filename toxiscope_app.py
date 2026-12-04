@@ -699,62 +699,63 @@ def render_sar_results(res):
                 st.info("제형 입력이 마지막 분석과 다릅니다. 자료의 각조 범위를 확인하고 현재 조건으로 다시 분석하세요.")
             st.download_button("약전 공개자료 JSON", json.dumps(pharmacopoeial_review, ensure_ascii=True, indent=2),
                 "toxiguard-pharmacopoeial-review.json", "application/json", key="pharmacopoeial_review_download", icon=":material/download:")
-        icon_heading("반응 예측·로컬 참조 기록", "route")
-        products = st.session_state.degradants
-        origin_filter = st.selectbox("분해 기록 구분", ["전체 기록", "반응 규칙 예측", "미검증 로컬 참조"], key="degradation_origin_filter")
-        if origin_filter == "반응 규칙 예측":
-            products = [item for item in products if item.get("origin_kind") == "reaction_prediction"]
-        elif origin_filter == "미검증 로컬 참조":
-            products = [item for item in products if item.get("origin_kind") != "reaction_prediction"]
-        if products:
-            st.caption("약전 수록·고객 시료의 검출·실제 분해를 확정한 기록이 아닙니다.")
-            if "degradant_detail" in st.session_state and st.session_state.degradant_detail not in range(len(products)):
-                del st.session_state["degradant_detail"]
-            selection = st.selectbox("살펴볼 분해·불순물", range(len(products)), format_func=lambda n:
-                ("[반응 가설] " if products[n].get("origin_kind") == "reaction_prediction" else "[미검증 참조] ") +
-                products[n].get("name", products[n].get("pathway", str(n))), key="degradant_detail")
-            item = products[selection]
-            x, y = st.columns([1, 1.2])
-            with x:
-                item_profile = build_structure_profile(item.get("smiles"))
-                product_assessment = item.get("structure_assessment")
-                product_assessment = product_assessment if isinstance(product_assessment, dict) else {}
-                product_rule_audit = audit_rule_atoms(product_assessment)
-                product_bound = bool(item_profile and item_profile["canonical_smiles"] == product_assessment.get("canonical_smiles") == product_rule_audit.get("canonical_smiles")
-                                     and item_profile["structure_audit"]["graph_fingerprint"] == product_rule_audit.get("graph_fingerprint"))
-                if product_rule_audit.get("status") == "passed" and not product_bound:
-                    product_rule_audit = copy.deepcopy(product_rule_audit)
-                    product_rule_audit.update(status="failed", trusted_highlight_atoms=None)
-                    product_rule_audit["checks"].append({"check_id": "display_binding", "status": "failed", "detail": "Product display graph is not bound to the stored product assessment."})
-                product_atoms = product_rule_audit.get("trusted_highlight_atoms") if product_rule_audit.get("status") == "passed" and product_bound else None
-                if item_profile:
-                    show_molecule(item_profile["mol"], product_atoms or [], width=480, height=260)
-                    if product_atoms is None:
-                        st.caption("제품별 원자 매핑 점검 미완료 · 강조 보류")
-                else:
-                    st.info("구조 자료 미등록 · 평가 미실행")
-            with y:
-                st.badge("반응 규칙의 생성 가설" if item.get("origin_kind") == "reaction_prediction" else "미검증 로컬 참조", color="gray")
-                st.write(item.get("pathway"))
-                st.caption(item.get("condition"))
-                st.caption("실제 생성·검출·약전 적합성 미확정")
-                st.write(item.get("structural_explanation"))
-                st.caption(item.get("class"))
-                if item.get("source_url"):
-                    st.link_button("출처 보기", item["source_url"])
-            with st.expander("생성물 원문·근거·한계"):
-                st.json(item, expanded=False)
-            render_structure_audit(item_profile["structure_audit"] if item_profile else product_assessment.get("structure_audit"),
-                                   rule_atom_audit=product_rule_audit, key_prefix=f"product:{selection}")
-        else:
-            st.caption("이 구분에서 표시할 기록 없음 · 불순물 부재나 약전 미수재를 뜻하지 않습니다.")
-        package = st.session_state.evidence_package or {}
-        matches = package.get("known_impurity_matches", [])
-        if matches:
-            with st.expander("로컬 불순물 참조 · 분류 주장 미검증"):
-                st.dataframe(pd.DataFrame(matches), hide_index=True, width="stretch", alt="출처 확인이 필요한 로컬 불순물·분류 주장")
-        with st.expander("기존 로컬 참조 지도 · 원문 확인 필요"):
-            st.json(package.get("regulatory_profile", {}), expanded=False)
+        with st.expander("반응 가설·로컬 기록 상세", icon=":material/route:"):
+            icon_heading("반응 예측·로컬 참조 기록", "route")
+            products = st.session_state.degradants
+            origin_filter = st.selectbox("분해 기록 구분", ["전체 기록", "반응 규칙 예측", "미검증 로컬 참조"], key="degradation_origin_filter")
+            if origin_filter == "반응 규칙 예측":
+                products = [item for item in products if item.get("origin_kind") == "reaction_prediction"]
+            elif origin_filter == "미검증 로컬 참조":
+                products = [item for item in products if item.get("origin_kind") != "reaction_prediction"]
+            if products:
+                st.caption("약전 수록·고객 시료의 검출·실제 분해를 확정한 기록이 아닙니다.")
+                if "degradant_detail" in st.session_state and st.session_state.degradant_detail not in range(len(products)):
+                    del st.session_state["degradant_detail"]
+                selection = st.selectbox("살펴볼 분해·불순물", range(len(products)), format_func=lambda n:
+                    ("[반응 가설] " if products[n].get("origin_kind") == "reaction_prediction" else "[미검증 참조] ") +
+                    products[n].get("name", products[n].get("pathway", str(n))), key="degradant_detail")
+                item = products[selection]
+                x, y = st.columns([1, 1.2])
+                with x:
+                    item_profile = build_structure_profile(item.get("smiles"))
+                    product_assessment = item.get("structure_assessment")
+                    product_assessment = product_assessment if isinstance(product_assessment, dict) else {}
+                    product_rule_audit = audit_rule_atoms(product_assessment)
+                    product_bound = bool(item_profile and item_profile["canonical_smiles"] == product_assessment.get("canonical_smiles") == product_rule_audit.get("canonical_smiles")
+                                         and item_profile["structure_audit"]["graph_fingerprint"] == product_rule_audit.get("graph_fingerprint"))
+                    if product_rule_audit.get("status") == "passed" and not product_bound:
+                        product_rule_audit = copy.deepcopy(product_rule_audit)
+                        product_rule_audit.update(status="failed", trusted_highlight_atoms=None)
+                        product_rule_audit["checks"].append({"check_id": "display_binding", "status": "failed", "detail": "Product display graph is not bound to the stored product assessment."})
+                    product_atoms = product_rule_audit.get("trusted_highlight_atoms") if product_rule_audit.get("status") == "passed" and product_bound else None
+                    if item_profile:
+                        show_molecule(item_profile["mol"], product_atoms or [], width=480, height=260)
+                        if product_atoms is None:
+                            st.caption("제품별 원자 매핑 점검 미완료 · 강조 보류")
+                    else:
+                        st.info("구조 자료 미등록 · 평가 미실행")
+                with y:
+                    st.badge("반응 규칙의 생성 가설" if item.get("origin_kind") == "reaction_prediction" else "미검증 로컬 참조", color="gray")
+                    st.write(item.get("pathway"))
+                    st.caption(item.get("condition"))
+                    st.caption("실제 생성·검출·약전 적합성 미확정")
+                    st.write(item.get("structural_explanation"))
+                    st.caption(item.get("class"))
+                    if item.get("source_url"):
+                        st.link_button("출처 보기", item["source_url"])
+                with st.expander("생성물 원문·근거·한계"):
+                    st.json(item, expanded=False)
+                render_structure_audit(item_profile["structure_audit"] if item_profile else product_assessment.get("structure_audit"),
+                                       rule_atom_audit=product_rule_audit, key_prefix=f"product:{selection}")
+            else:
+                st.caption("이 구분에서 표시할 기록 없음 · 불순물 부재나 약전 미수재를 뜻하지 않습니다.")
+            package = st.session_state.evidence_package or {}
+            matches = package.get("known_impurity_matches", [])
+            if matches:
+                with st.expander("로컬 불순물 참조 · 분류 주장 미검증"):
+                    st.dataframe(pd.DataFrame(matches), hide_index=True, width="stretch", alt="출처 확인이 필요한 로컬 불순물·분류 주장")
+            with st.expander("기존 로컬 참조 지도 · 원문 확인 필요"):
+                st.json(package.get("regulatory_profile", {}), expanded=False)
     with tabs[3]:
         icon_heading("검토 자료와 내보내기", "document")
         package = st.session_state.evidence_package or {}

@@ -15,6 +15,8 @@ from urllib.parse import urlsplit
 import pandas as pd
 import streamlit as st
 
+from presentation.impurity_graphics import assay_tiles_html, definition_list_html, impurity_cards_html
+
 
 _SCHEMA = "impurity-evidence-inventory.v1"
 _ALL = "__all_impurity_origins__"
@@ -56,6 +58,20 @@ _COVERAGE = {
 }
 _RESULTS = {"positive": "보고상 양성", "negative": "보고상 음성", "equivocal": "보고상 불명확"}
 _STUDY_TYPES = {"in_vitro": "시험관 내", "in_vivo": "생체 내"}
+_QUALIFICATION_DISPLAY = {
+    "positive_only_without_S9": "S9 미첨가 조건에서만 양성",
+    "unconfirmed; not_repeated": "미확인 · 반복시험 미실시",
+    "standard_and_extended_protocols": "표준·연장 노출 프로토콜",
+    "summary_of_multiple_feed_and_gavage_variants": "사료·경구위관 투여 변형의 요약",
+}
+_CONDITION_DISPLAY = {
+    "with_and_without_S9": "S9 첨가·미첨가",
+    "without_S9": "S9 미첨가",
+    "with_S9": "S9 첨가",
+    "single_oral_dose": "단회 경구 투여",
+    "oral_gavage": "경구위관 투여",
+    "feed_and_oral_gavage": "사료·경구위관 투여",
+}
 
 
 def _text(value: Any) -> str:
@@ -253,6 +269,34 @@ def _list_frame(rows: list[Mapping[str, Any]]) -> pd.DataFrame:
     return pd.DataFrame(records, columns=["번호", "구조", "이름·출처 표기", "출처의 원래 표기", "자료 구분", "동일성 범위", "구조 범위", "출처 기록", "유전독성 자료"])
 
 
+def _card_facts(rows: list[Mapping[str, Any]], frame: pd.DataFrame) -> list[dict[str, Any]]:
+    cards = []
+    for row, display in zip(rows, frame.to_dict("records")):
+        structure = row.get("structure")
+        identity = _text(row.get("identity_status"))
+        source_first = identity in {"source_linked_candidate", "unresolved_source_item"} and display["출처의 원래 표기"] != "미기록"
+        authorities = list(dict.fromkeys(_text(item.get("pharmacopoeia")) for item in _source_assertions(row)
+                                        if _text(item.get("pharmacopoeia"))))
+        cards.append({
+            "row_id": row["row_id"], "number": display["번호"], "name": display["이름·출처 표기"],
+            "headline": display["출처의 원래 표기"] if source_first else display["이름·출처 표기"],
+            "subheading": display["이름·출처 표기"] if source_first else display["출처의 원래 표기"],
+            "image_uri": display["구조"],
+            "image_alt": _name(row) + "의 " + display["구조 범위"] + ". 표준품 동일성·고객 시료 검출 확인이 아닙니다.",
+            "identity_status": identity, "structure_status": _text(structure.get("status")) if isinstance(structure, Mapping) else "",
+            "identity_label": display["동일성 범위"], "structure_label": display["구조 범위"],
+            "origin_label": display["자료 구분"], "coverage_label": display["유전독성 자료"],
+            "source_label": f"출처 기록 {display['출처 기록']}건" + (" · " + " · ".join(authorities) if authorities else ""),
+            "has_studies": bool(_studies(row)),
+        })
+    return cards
+
+
+def _assay_context(study: Mapping[str, Any]) -> str:
+    values = [_text(study.get(field)) for field in ("metabolic_activation", "species", "route", "dose_text", "exposure_time")]
+    return " · ".join(_CONDITION_DISPLAY.get(value, value) for value in values if value) or "조건 세부기록 미확인"
+
+
 def _render_sources(row: Mapping[str, Any]):
     assertions = _source_assertions(row)
     if not assertions:
@@ -286,11 +330,11 @@ def _render_identity_candidate(row: Mapping[str, Any]):
         st.caption("공식 검색 색인 표기와 별도 참고 구조의 연결 후보 · 표준품 동일성·전체 원문·COA 미확인")
         source = candidate.get("identity_source")
         source = source if isinstance(source, Mapping) else {}
-        st.table({"후보 명칭": _value(candidate.get("name")), "CAS 기록": _value(candidate.get("cas")),
+        st.html(definition_list_html({"후보 명칭": _value(candidate.get("name")), "CAS 기록": _value(candidate.get("cas")),
             "공식 표기": _value(candidate.get("designation")), "공식 표기 접근 범위": _value(source.get("access_scope")),
             "출처 확인일 기록": _value(source.get("checked_on")),
             "전체 출처·COA 검토": "미확인 · 색인 메타데이터 연결", "표준품 동일성": "미확인"},
-            alt="선택된 불순물 후보의 이름·CAS와 공식 색인 자료 접근 범위. 표준품 동일성 확인이 아닙니다.")
+            label="선택된 불순물 후보의 이름·CAS와 공식 색인 자료 접근 범위. 표준품 동일성 확인이 아닙니다."))
         url = _safe_url(source.get("url"))
         if url:
             st.link_button("후보의 공식 표기 출처", url, icon=":material/open_in_new:")
@@ -319,8 +363,20 @@ def _render_studies(row: Mapping[str, Any], *, key_prefix: str, context: Any):
     if not studies:
         st.info(_coverage(row) + " · 자료 공백을 음성 또는 안전으로 해석하지 않습니다.")
     else:
-        st.dataframe(_study_frame(studies), hide_index=True, width="stretch",
-            alt="선택한 불순물의 개별 유전독성 시험 보고 결과, 조건, 출처와 보고자의 한정 사항. 종합 안전 판정이 아닙니다.")
+        st.html(assay_tiles_html([{
+            "study_id": study["study_id"], "source_group_id": _value(study.get("source_group_id")),
+            "reported_result": study["reported_result"], "result_label": _RESULTS[study["reported_result"]],
+            "type_label": _STUDY_TYPES[study["study_type"]], "assay": study["assay"],
+            "summary": _value(study.get("result_summary")),
+            "qualification": _QUALIFICATION_DISPLAY.get(_text(study.get("reporter_qualification")), _text(study.get("reporter_qualification"))),
+            "qualification_raw": _text(study.get("reporter_qualification")), "endpoint": _text(study.get("endpoint")),
+            "limitations": _strings(study.get("limitations")),
+            "system": _value(study.get("test_system")),
+            "context": _assay_context(study), "source_label": _value(study["source"].get("publisher")),
+        } for study in studies]))
+        with st.expander("시험 기록 전체 표 · 조건·원문 위치", expanded=False, icon=":material/table_view:"):
+            st.dataframe(_study_frame(studies), hide_index=True, width="stretch",
+                alt="선택한 불순물의 개별 유전독성 시험 보고 결과, 조건, 출처와 보고자의 한정 사항. 종합 안전 판정이 아닙니다.")
         study_by_id = {study["study_id"]: study for study in studies}
         selected = st.selectbox("시험 출처·한계 보기", list(study_by_id),
             format_func=lambda identifier: study_by_id[identifier]["assay"] + " · " + identifier,
@@ -329,14 +385,14 @@ def _render_studies(row: Mapping[str, Any], *, key_prefix: str, context: Any):
         source, article = study["source"], study["test_article"]
         with st.expander("선택 시험의 근거·조건·한계", expanded=False, icon=":material/description:"):
             st.write(_value(study.get("result_summary")))
-            st.table({"시험물질": _value(article.get("name")), "CAS": _value(article.get("cas")),
+            st.html(definition_list_html({"시험물질": _value(article.get("name")), "CAS": _value(article.get("cas")),
                 "시험물질 형태": _value(article.get("form")), "종말점": _value(study.get("endpoint")),
                 "보고자의 조건·평가": _value(study.get("reporter_qualification")),
                 "발행처": _value(source.get("publisher")), "자료 날짜": _value(source.get("date")),
                 "원문 위치": _value(source.get("locator")), "접근 범위": _value(source.get("access_kind")),
                 "출처 확인일 기록": _value(study.get("source_checked_on")),
                 "원시험 독립 검토": "미수행", "출처 그룹 ID": _value(study.get("source_group_id"))},
-                alt="선택된 시험의 시험물질, 원문 위치, 접근 범위와 검토 한계")
+                label="선택된 시험의 시험물질, 원문 위치, 접근 범위와 검토 한계"))
             for limitation in _strings(study.get("limitations")):
                 st.caption(limitation)
             st.link_button("시험 요약 출처 열기", source["url"], icon=":material/open_in_new:")
@@ -383,18 +439,26 @@ def _render_rules(row: Mapping[str, Any]):
 
 def _render_detail(row: Mapping[str, Any], *, key_prefix: str, context: Any):
     st.markdown("### " + _name(row))
-    st.caption(_IDENTITIES.get(_text(row.get("identity_status")), "동일성 범위 미확인"))
-    svg = _depiction(row, width=520, height=280)
-    if svg:
-        st.image(svg, width="stretch", alt=_name(row) + "의 " + _structure_label(row, True) + ". 고객 시료 검출·표준품 동일성 확인이 아닙니다.")
-    else:
-        st.info(_structure_label(row, False) + " · 출처의 문자·이름만으로 구조를 추정하지 않습니다.")
+    svg = _depiction(row, width=400, height=210)
     structure = row.get("structure")
-    if isinstance(structure, Mapping):
-        st.caption(_structure_label(row, bool(svg)) + " · 생성 여부·고객 시료 검출·노출량 미확정")
-        source_url = _safe_url(structure.get("source_url"))
-        if source_url:
-            st.link_button("참고 구조 출처", source_url, icon=":material/open_in_new:")
+    picture, facts = st.columns([1, 1.35], gap="medium", vertical_alignment="center")
+    with picture:
+        if svg:
+            st.image(svg, width="stretch", alt=_name(row) + "의 " + _structure_label(row, True) + ". 고객 시료 검출·표준품 동일성 확인이 아닙니다.")
+        else:
+            st.info(_structure_label(row, False) + " · 출처의 문자·이름만으로 구조를 추정하지 않습니다.")
+    with facts:
+        st.caption(_IDENTITIES.get(_text(row.get("identity_status")), "동일성 범위 미확인"))
+        st.html(definition_list_html({
+            "구조 범위": _structure_label(row, bool(svg)),
+            "자료에 기재된 표기": " · ".join(dict.fromkeys(_strings(row.get("raw_designations")))) or "미기록",
+            "유전독성 자료": _coverage(row),
+            "생성·고객 시료 검출·노출량": "미확정",
+        }, label="선택한 불순물의 구조·출처·시험 자료 범위"))
+        if isinstance(structure, Mapping):
+            source_url = _safe_url(structure.get("source_url"))
+            if source_url:
+                st.link_button("참고 구조 출처", source_url, icon=":material/open_in_new:")
     _render_identity_candidate(row)
     _render_sources(row)
     _render_studies(row, key_prefix=key_prefix, context=context)
@@ -432,13 +496,16 @@ def render_impurity_inventory(report: Any, *, key_prefix: str = "impurities") ->
     if not rows:
         st.info("현재 연결된 불순물 자료가 없습니다. 불순물 부재나 유전독성 음성을 뜻하지 않습니다.")
         return
-    query = st.text_input("불순물 이름·출처 표기 검색", key="impurity_name_query", placeholder="이름 또는 출처의 표기")
     origin_options = [_ALL] + list(dict.fromkeys(_text(row.get("origin_kind")) for row in rows))
     if st.session_state.get("impurity_origin_filter", _ALL) not in origin_options:
         st.session_state["impurity_origin_filter"] = _ALL
-    origin = st.selectbox("불순물 자료 구분", origin_options,
-        format_func=lambda value: "모든 자료" if value == _ALL else _ORIGINS.get(value, "자료 구분 미확인"),
-        key="impurity_origin_filter")
+    search_column, origin_column = st.columns([1.3, 1], gap="small")
+    with search_column:
+        query = st.text_input("불순물 이름·출처 표기 검색", key="impurity_name_query", placeholder="이름 또는 출처의 표기")
+    with origin_column:
+        origin = st.selectbox("불순물 자료 구분", origin_options,
+            format_func=lambda value: "모든 자료" if value == _ALL else _ORIGINS.get(value, "자료 구분 미확인"),
+            key="impurity_origin_filter")
     needle = query.casefold().strip()
     visible = [row for row in rows if (origin == _ALL or row.get("origin_kind") == origin)
         and (not needle or needle in " ".join([_name(row)] + _strings(row.get("raw_designations"))).casefold())]
@@ -446,18 +513,27 @@ def render_impurity_inventory(report: Any, *, key_prefix: str = "impurities") ->
     if not visible:
         st.info("선택한 검색·자료 구분에 해당하는 항목이 없습니다.")
         return
-    st.dataframe(_list_frame(visible), hide_index=True, width="stretch", row_height=100,
-        column_config={"구조": st.column_config.ImageColumn("구조", width=180,
-            help="저장 구조와 기술적 점검이 연결된 실제 2D 그림. 표준품 동일성이나 시료 검출 확인이 아닙니다."),
-            "이름·출처 표기": st.column_config.TextColumn(width="large"),
-            "출처 기록": st.column_config.NumberColumn(format="%d")},
-        alt="불순물 자료 항목별 이름, 실제 참고 또는 예측 구조, 동일성 범위, 출처 기록과 유전독성 자료의 적재 범위")
+    gallery = st.empty()
     context = {"parent": report.get("parent_context"), "inventory": report.get("inventory_fingerprint"),
         "origin": origin, "query": query, "options": [[row["row_id"], _name(row)] for row in visible]}
     by_id = {row["row_id"]: row for row in visible}
     labels = {row["row_id"]: f"{index:02d} · {_name(row)}" for index, row in enumerate(visible, start=1)}
     preferred_index = next((index for index, row in enumerate(visible) if _studies(row)), 0)
+    st.caption("번호로 상세 선택 · 카드의 번호와 선택 목록을 연결해 보세요.")
     selected = st.selectbox("불순물 상세 선택", list(by_id), format_func=lambda identifier: labels[identifier],
         index=preferred_index, key="impurity_row:" + key_prefix + ":" + _digest(context),
         help="새 목록에서는 출처 시험 요약이 연결된 첫 항목을 먼저 표시합니다. 독성·위험의 순위가 아닙니다.")
-    _render_detail(by_id[selected], key_prefix=key_prefix, context=context)
+    selected_id = _text(selected)
+    if selected_id not in by_id:
+        selected_id = _text(visible[preferred_index]["row_id"])
+    frame = _list_frame(visible)
+    with gallery.container():
+        st.html(impurity_cards_html(_card_facts(visible, frame), selected_id=selected_id))
+    with st.expander("목록 전체 표 · 출처·구조 범위", expanded=False, icon=":material/table_view:"):
+        st.dataframe(frame, hide_index=True, width="stretch", row_height=100,
+            column_config={"구조": st.column_config.ImageColumn("구조", width=180,
+                help="저장 구조와 기술적 점검이 연결된 실제 2D 그림. 표준품 동일성이나 시료 검출 확인이 아닙니다."),
+                "이름·출처 표기": st.column_config.TextColumn(width="large"),
+                "출처 기록": st.column_config.NumberColumn(format="%d")},
+            alt="불순물 자료 항목별 이름, 실제 참고 또는 예측 구조, 동일성 범위, 출처 기록과 유전독성 자료의 적재 범위")
+    _render_detail(by_id[selected_id], key_prefix=key_prefix, context=context)

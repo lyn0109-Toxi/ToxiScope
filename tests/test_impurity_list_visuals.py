@@ -2,6 +2,7 @@
 from copy import deepcopy
 import base64
 import json
+from xml.etree import ElementTree
 
 import pytest
 from streamlit.testing.v1 import AppTest
@@ -9,6 +10,7 @@ from streamlit.testing.v1 import AppTest
 from core.impurities import build_impurity_inventory
 from core.pharmacopoeia import build_pharmacopoeial_review
 from presentation.impurity_list import _depiction, _list_frame
+from presentation.impurity_graphics import _local_svg_uri
 
 
 APAP = "CC(=O)Nc1ccc(O)cc1"
@@ -39,6 +41,15 @@ def _picker(app):
 
 def _text(app):
     return "\n".join(item.value for family in (app.markdown, app.caption, app.info, app.warning) for item in family)
+
+
+def _html(app):
+    return "\n".join(item.proto.body for item in app.get("html"))
+
+
+def _articles(app, family):
+    root = ElementTree.fromstring("<root>" + _html(app) + "</root>")
+    return [element for element in root.iter("article") if element.get("class") == family]
 
 
 def _frame(app, column):
@@ -82,8 +93,8 @@ def test_identity_candidate_is_not_verified_reference_standard(inventory):
     assert len(app.get("image")) == 1
     assert "명칭·CAS 연결 후보 · 표준품 동일성 미확인" in _text(app)
     assert "공식 검색 색인 표기와 별도 참고 구조의 연결 후보" in _text(app)
-    assert "official_search_index_metadata" in str(app.table[0].value)
-    assert "미확인 · 색인 메타데이터 연결" in str(app.table[0].value)
+    assert "official_search_index_metadata" in _html(app)
+    assert "미확인 · 색인 메타데이터 연결" in _html(app)
     assert any(item.proto.url == candidate["identity_candidate"]["identity_source"]["url"]
                for item in app.get("link_button"))
 
@@ -109,7 +120,8 @@ def test_selected_study_retains_unconfirmed_qualification():
     picker = next(item for item in app.selectbox if item.key.startswith("impurity_study:"))
     picker.select("th-ntp-mouse-marrow-sce").run()
     assert not app.exception
-    assert "unconfirmed; not_repeated" in str(app.table[0].value)
+    assert "unconfirmed; not_repeated" in _html(app)
+    assert "미확인 · 반복시험 미실시" in _html(app)
     assert "반복되지 않아 미확인" in _text(app)
 
 
@@ -323,3 +335,108 @@ def test_download_preserves_study_and_source_provenance(inventory, monkeypatch):
     assert len(row["source_assertions"]) > 1
     assert all(study["source"]["locator"] for study in row["genotoxicity"]["studies"])
     assert row["impurity_exposure"] is None
+
+
+def test_visible_cards_reconcile_exact_source_rows_and_selected_picker(inventory):
+    app = _start(inventory)
+    cards = _articles(app, "tg-impurity-card")
+    assert [card.get("data-row-id") for card in cards] == [row["row_id"] for row in inventory["rows"]]
+    for card, row in zip(cards, inventory["rows"]):
+        assert card.get("data-identity-status") == row["identity_status"]
+        assert card.get("data-structure-status") == row["structure"]["status"]
+        contents = " ".join(card.itertext())
+        assert row["name"] in contents
+        assert all(designation in contents for designation in row["raw_designations"])
+        images = card.findall(".//img")
+        assert bool(images) == bool(_depiction(row, width=280, height=150))
+        if images:
+            assert images[0].get("data-structure-depiction") == "true"
+            assert "고객 시료 검출 확인이 아닙니다" in images[0].get("alt")
+    chosen = [card for card in cards if card.get("data-selected") == "true"]
+    assert len(chosen) == 1
+    assert chosen[0].get("data-row-id") == _picker(app).value
+    _picker(app).select(inventory["rows"][-1]["row_id"]).run()
+    selected_cards = [card for card in _articles(app, "tg-impurity-card") if card.get("data-selected") == "true"]
+    assert selected_cards[0].get("data-row-id") == inventory["rows"][-1]["row_id"]
+
+
+def test_unknown_and_conflicting_cards_have_no_molecular_image(inventory):
+    unknown = deepcopy(_find(inventory, "unresolved_source_item"))
+    conflict = deepcopy(_find(inventory, "reference_name_linked"))
+    conflict.update(identity_status="identity_conflict", row_id="conflict")
+    conflict["structure"].update(status="withheld_identity_conflict", canonical_smiles=None, graph_fingerprint=None)
+    app = _start({**inventory, "rows": [unknown, conflict]})
+    cards = _articles(app, "tg-impurity-card")
+    assert all(not card.findall(".//img") for card in cards)
+    assert all("구조 미표시" in " ".join(card.itertext()) for card in cards)
+    assert "동일성 충돌로 구조 보류" in " ".join(cards[1].itertext())
+    assert not _articles(app, "tg-assay-card")
+
+
+def test_candidate_cards_use_exact_source_designation_as_readable_title(inventory):
+    candidate = _find(inventory, "source_linked_candidate")
+    app = _start({**inventory, "rows": [candidate]})
+    card = _articles(app, "tg-impurity-card")[0]
+    assert card.find(".//h4").text == candidate["raw_designations"][0]
+    assert candidate["name"] in " ".join(card.itertext())
+    assert "표준품 동일성 미확인" in " ".join(card.itertext())
+
+
+def test_assay_graphics_keep_each_report_and_all_qualifications(inventory):
+    row = _find(inventory, "reference_name_linked")
+    app = _start({**inventory, "rows": [row]})
+    tiles = _articles(app, "tg-assay-card")
+    studies = row["genotoxicity"]["studies"]
+    assert [tile.get("data-study-id") for tile in tiles] == [study["study_id"] for study in studies]
+    for tile, study in zip(tiles, studies):
+        assert tile.get("data-reported-result") == study["reported_result"]
+        assert tile.get("data-source-group-id") == study["source_group_id"]
+        assert tile.get("data-reporter-qualification") == (study["reporter_qualification"] or "")
+        assert tile.get("data-endpoint") == study["endpoint"]
+        contents = " ".join(tile.itertext())
+        assert study["result_summary"] in contents
+        assert study["test_system"] in contents
+        assert all(limitation in contents for limitation in study["limitations"])
+        if study["reporter_qualification"]:
+            assert study["reporter_qualification"] in contents
+    assert "green" not in _html(app)
+    assert "red" not in _html(app)
+    assert "risk-score" not in _html(app)
+
+
+def test_full_audit_tables_are_collapsed_and_mobile_facts_have_vertical_labels(inventory):
+    app = _start(inventory)
+    for label in ("목록 전체 표 · 출처·구조 범위", "시험 기록 전체 표 · 조건·원문 위치"):
+        expander = next(item for item in app.expander if item.label == label)
+        assert expander.proto.expanded is False
+    assert "tg-evidence-facts" in _html(app)
+    assert "<dt>생성·고객 시료 검출·노출량</dt><dd>미확정</dd>" in _html(app)
+    assert not app.table
+    assert len(_frame(app, "시험 구분")) == len(_find(inventory, "reference_name_linked")["genotoxicity"]["studies"])
+
+
+def test_graphics_escape_names_designations_and_source_qualifiers(inventory):
+    row = deepcopy(_find(inventory, "reference_name_linked"))
+    malicious = '<img src=x onerror="alert(1)"> & <script>bad()</script>'
+    row.update(name=malicious, name_ko=malicious, row_id='row" data-injected="yes')
+    row["raw_designations"] = [malicious]
+    row["genotoxicity"]["studies"][0]["reporter_qualification"] = malicious
+    app = _start({**inventory, "rows": [row]})
+    cards, tiles = _articles(app, "tg-impurity-card"), _articles(app, "tg-assay-card")
+    assert cards[0].get("data-row-id") == row["row_id"]
+    assert malicious in " ".join(cards[0].itertext())
+    assert malicious in " ".join(tiles[0].itertext())
+    root = ElementTree.fromstring("<root>" + _html(app) + "</root>")
+    assert not list(root.iter("script"))
+    assert len(list(root.iter("img"))) == 1
+    assert all(not key.lower().startswith("on") and key != "data-injected" for item in root.iter() for key in item.attrib)
+
+
+@pytest.mark.parametrize("svg", [
+    '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"><path /></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><image href="https://example.org/image.png" /></svg>',
+])
+def test_graphics_reject_active_or_external_svg_images(svg):
+    uri = "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
+    assert _local_svg_uri(uri) is None
