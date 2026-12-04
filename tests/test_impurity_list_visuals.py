@@ -2,6 +2,7 @@
 from copy import deepcopy
 import base64
 import json
+import re
 from xml.etree import ElementTree
 
 import pytest
@@ -10,7 +11,7 @@ from streamlit.testing.v1 import AppTest
 from core.impurities import build_impurity_inventory
 from core.pharmacopoeia import build_pharmacopoeial_review
 from presentation.impurity_list import _depiction, _list_frame
-from presentation.impurity_graphics import _local_svg_uri
+from presentation.impurity_graphics import _local_svg_uri, assay_tiles_html
 
 
 APAP = "CC(=O)Nc1ccc(O)cc1"
@@ -390,6 +391,11 @@ def test_assay_graphics_keep_each_report_and_all_qualifications(inventory):
     assert [tile.get("data-study-id") for tile in tiles] == [study["study_id"] for study in studies]
     for tile, study in zip(tiles, studies):
         assert tile.get("data-reported-result") == study["reported_result"]
+        assert tile.get("data-outcome") == study["reported_result"]
+        badge = tile.find(".//span[@class='tg-result-label']")
+        assert badge is not None and badge.get("data-outcome") == study["reported_result"]
+        label = {"positive": "보고상 양성", "negative": "보고상 음성", "equivocal": "보고상 불명확"}[study["reported_result"]]
+        assert label in " ".join(badge.itertext())
         assert tile.get("data-source-group-id") == study["source_group_id"]
         assert tile.get("data-reporter-qualification") == (study["reporter_qualification"] or "")
         assert tile.get("data-endpoint") == study["endpoint"]
@@ -399,9 +405,85 @@ def test_assay_graphics_keep_each_report_and_all_qualifications(inventory):
         assert all(limitation in contents for limitation in study["limitations"])
         if study["reporter_qualification"]:
             assert study["reporter_qualification"] in contents
-    assert "green" not in _html(app)
-    assert "red" not in _html(app)
     assert "risk-score" not in _html(app)
+
+
+@pytest.mark.parametrize("outcome,label,symbol", [
+    ("positive", "보고상 양성", "+"),
+    ("negative", "보고상 음성", "−"),
+    ("equivocal", "보고상 불명확", "?"),
+    ("not_assessed", "보고 결과 미확인", "·"),
+    ("negative_not_confirmed", "보고 결과 미확인", "·"),
+    ("", "보고 결과 미확인", "·"),
+    (None, "보고 결과 미확인", "·"),
+    ('positive" onclick="bad()"><script>bad()</script>', "보고 결과 미확인", "·"),
+])
+def test_outcome_badge_uses_raw_enum_preserves_qualification_and_keeps_unknown_neutral(outcome, label, symbol):
+    record = {
+        "study_id": "SYNTHETIC-OUTCOME", "source_group_id": "SYNTHETIC-SOURCE", "reported_result": outcome,
+        "result_label": "Contradictory caller label: 보고상 음성 / SAFE",
+        "type_label": "시험관 내", "assay": "Synthetic assay", "summary": "Synthetic result limited to the stated assay conditions.",
+        "qualification": "미확인 · 반복시험 미실시", "qualification_raw": "unconfirmed; not_repeated",
+        "system": "Synthetic test system", "context": "S9 미첨가 · 4 h", "source_label": "Synthetic source",
+        "endpoint": "synthetic_endpoint", "limitations": ["No overall safety conclusion.", "No customer sample observation."],
+    }
+    before = deepcopy(record)
+    root = ElementTree.fromstring("<root>" + assay_tiles_html([record]) + "</root>")
+    tile = next(root.iter("article"))
+    tone = outcome if outcome in {"positive", "negative", "equivocal"} else "unknown"
+    assert tile.get("data-outcome") == tone
+    assert tile.get("data-reported-result") == (outcome or "")
+    badge = tile.find(".//span[@class='tg-result-label']")
+    assert badge is not None and badge.get("data-outcome") == tone
+    assert label in " ".join(badge.itertext())
+    marker = badge.find(".//span[@class='tg-outcome-symbol']")
+    assert marker is not None and marker.text == symbol and marker.get("aria-hidden") == "true"
+    assert badge.find(".//span[@class='tg-result-symbol']") is None
+    assert tile.get("data-reporter-qualification") == record["qualification_raw"]
+    contents = " ".join(tile.itertext())
+    assert record["summary"] in contents and record["qualification"] in contents
+    assert all(limitation in contents for limitation in record["limitations"])
+    assert "Contradictory caller label" not in contents and "SAFE" not in contents
+    if tone == "unknown":
+        assert "보고상 음성" not in " ".join(badge.itertext()) and "보고상 양성" not in " ".join(badge.itertext())
+    legend = root.find(".//div[@class='tg-outcome-legend']")
+    assert legend is not None
+    assert [item.get("data-outcome") for item in legend.findall("span[@class='tg-result-label']")] == ["positive", "negative", "equivocal"]
+    scope = next(root.iter("section")).get("aria-label")
+    assert scope is not None and "종합 독성 판정이 아닙니다" in scope
+    assert not list(root.iter("script"))
+    assert all(not key.lower().startswith("on") for item in root.iter() for key in item.attrib)
+    assert record == before
+
+
+def test_outcome_badges_have_distinct_colour_rules_and_unknown_keeps_the_neutral_base():
+    markup = assay_tiles_html([])
+    assert ".tg-outcome-symbol{" in markup and ".tg-result-symbol" not in markup
+    styles = {}
+    for outcome in ("positive", "negative", "equivocal"):
+        rule = re.search(r'\.tg-result-label\[data-outcome="' + outcome + r'"\]\{([^}]+)\}', markup)
+        assert rule is not None
+        styles[outcome] = dict(item.split(":", 1) for item in rule.group(1).split(";") if ":" in item)
+        assert re.search(r'\.tg-assay-card\[data-outcome="' + outcome + r'"\]\{border-left:', markup)
+    assert len({style["color"] for style in styles.values()}) == 3
+    assert len({style["background"] for style in styles.values()}) == 3
+    base = re.search(r'\.tg-result-label\{([^}]+)\}', markup)
+    assert base is not None
+    neutral = dict(item.split(":", 1) for item in base.group(1).split(";") if ":" in item)
+    assert neutral["background"] not in {style["background"] for style in styles.values()}
+
+
+def test_unrecognized_study_result_is_withheld_by_the_component_instead_of_coloured_negative(inventory):
+    row = deepcopy(_find(inventory, "reference_name_linked"))
+    invalid = row["genotoxicity"]["studies"][0]
+    invalid["reported_result"] = "not_assessed"
+    app = _start({**inventory, "rows": [row]})
+    tiles = _articles(app, "tg-assay-card")
+    assert invalid["study_id"] not in {tile.get("data-study-id") for tile in tiles}
+    assert invalid["study_id"] not in _frame(app, "시험 기록 ID")["시험 기록 ID"].tolist()
+    assert len(tiles) == len(row["genotoxicity"]["studies"]) - 1
+    assert "일부 시험 항목은 출처·형식·동일성 연결을 확인하지 못해" in _text(app)
+    assert app.session_state["inventory"]["rows"][0]["genotoxicity"]["studies"][0]["reported_result"] == "not_assessed"
 
 
 def test_full_audit_tables_are_collapsed_and_mobile_facts_have_vertical_labels(inventory):

@@ -44,6 +44,15 @@ _STYLE = """<style>
 .tg-assay-card{height:100%;box-sizing:border-box;padding:15px 17px;border:1px solid #D7E1E6;border-radius:14px;background:#FFFFFF;overflow-wrap:anywhere;}
 .tg-assay-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;}
 .tg-result-label{display:inline-block;border:1px solid #66818D;border-radius:7px;padding:3px 8px;color:#172B3A;background:#F1F5F7;font-size:.78rem;font-weight:650;}
+.tg-result-label[data-outcome="positive"]{color:#912C42;background:#FCEBF0;border-color:#D58697;}
+.tg-result-label[data-outcome="negative"]{color:#165944;background:#E8F5EE;border-color:#7EB49E;}
+.tg-result-label[data-outcome="equivocal"]{color:#7A5015;background:#FFF4DD;border-color:#C8A055;}
+.tg-outcome-symbol{font-weight:750;margin-right:5px;}
+.tg-assay-card[data-outcome="positive"]{border-left:3px solid #B83E56;}
+.tg-assay-card[data-outcome="negative"]{border-left:3px solid #2D806A;}
+.tg-assay-card[data-outcome="equivocal"]{border-left:3px solid #B67A17;}
+.tg-outcome-legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px;}
+.tg-outcome-legend>span:first-child{font-size:.78rem;color:#425D6B;}
 .tg-context-label{font-size:.73rem;line-height:1.5;color:#425D6B;background:#F3F7F8;border-radius:7px;padding:3px 7px;}
 .tg-assay-name{font-size:.96rem;line-height:1.4;margin:0 0 8px;font-weight:650;}
 .tg-assay-summary{font-size:.85rem;line-height:1.65;margin:0 0 9px;}
@@ -61,6 +70,7 @@ _STYLE = """<style>
 .tg-evidence-facts dd{font-size:.87rem;line-height:1.6;margin:0;overflow-wrap:anywhere;}
 @media(max-width:1050px){.tg-impurity-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:600px){.tg-impurity-grid,.tg-assay-grid{grid-template-columns:minmax(0,1fr);}.tg-impurity-overview{grid-template-columns:repeat(2,minmax(0,1fr));}.tg-assay-card{padding:14px;}}
+@media(max-width:600px){.tg-outcome-legend>span:first-child{flex-basis:100%;}}
 </style>"""
 
 
@@ -76,6 +86,14 @@ def _text(value: Any) -> str:
 
 def _escaped(value: Any) -> str:
     return escape(_text(value), quote=True)
+
+
+def _result_badge(outcome: str) -> str:
+    tone = outcome if outcome in {"positive", "negative", "equivocal"} else "unknown"
+    symbol = {"positive": "+", "negative": "−", "equivocal": "?", "unknown": "·"}[tone]
+    label = {"positive": "보고상 양성", "negative": "보고상 음성", "equivocal": "보고상 불명확", "unknown": "보고 결과 미확인"}[tone]
+    return (f'<span class="tg-result-label" data-outcome="{tone}">'
+            f'<span class="tg-outcome-symbol" aria-hidden="true">{symbol}</span>' + _escaped(label) + '</span>')
 
 
 def _local_svg_uri(value: Any) -> str | None:
@@ -141,10 +159,12 @@ def impurity_cards_html(cards: Sequence[Mapping[str, Any]], *, selected_id: str)
 
 
 def assay_tiles_html(studies: Sequence[Mapping[str, Any]]) -> str:
-    """Display each assay report, without voting, merging or safety colours."""
+    """Colour individual reported outcomes while retaining conditions and limits."""
     articles = []
     for study in studies:
         identifier = _text(study.get("study_id"))
+        outcome = _text(study.get("reported_result"))
+        tone = outcome if outcome in {"positive", "negative", "equivocal"} else "unknown"
         title_id = "tg-assay-" + hashlib.sha256(identifier.encode()).hexdigest()[:16]
         qualifier = _text(study.get("qualification"))
         qualification = ('<p class="tg-assay-qualification"><strong>보고자의 조건·평가</strong> · ' + _escaped(qualifier) + '</p>') if qualifier else ""
@@ -156,10 +176,11 @@ def assay_tiles_html(studies: Sequence[Mapping[str, Any]]) -> str:
                            + "".join('<li>' + _escaped(value) + '</li>' for value in limits[1:]) + '</ul></details>')
         articles.append(
             f'<li><article class="tg-assay-card" data-study-id="{_escaped(identifier)}" '
+            f'data-outcome="{tone}" '
             f'data-source-group-id="{_escaped(study.get("source_group_id"))}" data-reported-result="{_escaped(study.get("reported_result"))}" '
             f'data-reporter-qualification="{_escaped(study.get("qualification_raw"))}" data-endpoint="{_escaped(study.get("endpoint"))}" '
             f'aria-labelledby="{title_id}"><div class="tg-assay-top">'
-            f'<span class="tg-result-label">{_escaped(study.get("result_label"))}</span>'
+            + _result_badge(outcome) +
             f'<span class="tg-context-label">{_escaped(study.get("type_label"))}</span></div>'
             f'<h4 class="tg-assay-name" id="{title_id}">{_escaped(study.get("assay"))}</h4>'
             f'<p class="tg-assay-summary">{_escaped(study.get("summary"))}</p>{qualification}'
@@ -167,7 +188,10 @@ def assay_tiles_html(studies: Sequence[Mapping[str, Any]]) -> str:
             f'<strong>조건</strong> · {_escaped(study.get("context"))}</p>{limitation}'
             f'<p class="tg-assay-source">{_escaped(study.get("source_label"))}</p></article></li>'
         )
+    legend = ('<div class="tg-outcome-legend" aria-label="개별 시험 보고 결과의 색상 범례"><span>개별 시험 보고 결과</span>'
+              + "".join(_result_badge(outcome) for outcome in ("positive", "negative", "equivocal")) + '</div>')
     return (_STYLE + '<section class="tg-assay-view" aria-label="시험별 유전독성 보고 비교. 결과는 개별 시험 조건에 한정하며 종합 독성 판정이 아닙니다.">'
+            + legend
             + '<ol class="tg-assay-grid">' + "".join(articles) + '</ol></section>')
 
 

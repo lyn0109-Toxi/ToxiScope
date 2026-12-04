@@ -2,9 +2,12 @@
 from pathlib import Path
 import copy
 import json
+from unittest.mock import patch
+from xml.etree import ElementTree
 
 import pandas as pd
 import pyarrow as pa
+import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 
@@ -150,6 +153,22 @@ def _snapshot_bar(app):
     return next(item.proto.body for item in app.get("html") if 'class="tg-snapshot"' in item.proto.body)
 
 
+def test_exact_product_brand_is_used_in_page_configuration_sidebar_and_each_workspace_header():
+    with patch("streamlit.set_page_config", wraps=st.set_page_config) as config:
+        app = _start_workbench()
+        assert config.call_args.kwargs["page_title"] == "TOxiScope"
+        assert any(item.value.startswith("TOxiScope · ") for item in app.caption)
+        for workspace in ("Strategy Dashboard", "Toxicity Evidence Review"):
+            if app.radio(key="workspace").value != workspace:
+                app.radio(key="workspace").set_value(workspace).run(timeout=30)
+            assert not app.exception
+            assert "### TOxiScope" in [item.value for item in app.sidebar.get("markdown")]
+            payload = next(item.proto.body for item in app.get("html") if 'class="tg-brand-name"' in item.proto.body)
+            header = ElementTree.fromstring("<root>" + payload + "</root>")
+            assert [item.text for item in header.findall(".//*[@class='tg-brand-name']")] == ["TOxiScope"]
+        assert all(call.kwargs["page_title"] == "TOxiScope" for call in config.call_args_list)
+
+
 def test_default_workbench_separates_analysis_views_and_retains_the_review_flow():
     app = _start_workbench()
     assert app.segmented_control(key="analysis_view").value == "구조 신호"
@@ -273,7 +292,9 @@ def test_local_name_lookup_requires_explicit_application_without_external_reques
     assert app.session_state["results"] is None
     assert app.text_area(key="smiles").value == ""
     candidate = app.session_state["structure_search_report"]["candidates"][0]
-    assert candidate["raw_provider_smiles"] == get_local_smiles("Atorvastatin")["smiles"]
+    local_reference = get_local_smiles("Atorvastatin")
+    assert local_reference is not None
+    assert candidate["raw_provider_smiles"] == local_reference["smiles"]
     app.button(key="structure_candidate_apply").click().run(timeout=30)
     assert not app.exception
     expected = candidate["smiles"]
@@ -329,6 +350,7 @@ def test_molecule_renderer_uses_canonical_atom_indices_and_preserves_edited_inpu
         root = ET.fromstring(drawings[0])
         description = root.find("{http://www.w3.org/2000/svg}desc")
         assert description is not None
+        assert description.text is not None
         assert "RDKit two-dimensional depiction" in description.text
         assert "Highlighted submitted atom indices: 1, 2" in description.text
         assert {item.get("class") for item in root.iter() if item.tag.endswith("ellipse")} >= {"atom-1", "atom-2"}

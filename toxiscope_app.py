@@ -65,7 +65,7 @@ except ImportError as e:
 
 # --- Page Configuration ---
 st.set_page_config(
-    page_title="ToxiGuard | Visual evidence workbench",
+    page_title="TOxiScope",
     page_icon=":material/hub:",
     layout="wide",
     initial_sidebar_state="auto"
@@ -138,7 +138,7 @@ if "pending_compound_name" in st.session_state:
 
 # --- UI Layout ---
 with st.sidebar:
-    st.markdown("### ToxiGuard")
+    st.markdown("### TOxiScope")
     st.caption("VISUAL EVIDENCE WORKBENCH")
     workspace = st.radio("Workspace", ["Strategy Dashboard", "Toxicity Evidence Review"], key="workspace", format_func=lambda value: {"Strategy Dashboard": "분석 워크벤치", "Toxicity Evidence Review": "근거 검토"}[value])
     with st.expander("프로젝트 설정", expanded=False, icon=":material/tune:"):
@@ -924,4 +924,4 @@ else:
             empty_signal()
             st.caption("입력·변환 점검과 독성 판단은 구분합니다.")
 
-st.caption(f"ToxiGuard · {project_id} · 출처와 검토 상태를 보존하는 분석 워크벤치")
+st.caption(f"TOxiScope · {project_id} · 출처와 검토 상태를 보존하는 분석 워크벤치")

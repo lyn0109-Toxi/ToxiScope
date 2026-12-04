@@ -52,7 +52,7 @@ def install_brand():
 def brand_header(title="근거를 한눈에.", subtitle="데이터의 상태, 신호의 차이, 다음 검토를 연결합니다.", *, compact=False):
     description = "" if compact else f'<p class="tg-subtitle">{escape(subtitle)}</p>'
     compact_class = " tg-heading-compact" if compact else ""
-    st.html(f"""<div class="tg-brand"><span class="tg-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tg-brand-name">ToxiGuard</span><span class="tg-brand-kicker">VISUAL EVIDENCE WORKBENCH</span></div><h1 class="tg-heading{compact_class}">{escape(title)}</h1>{description}""")
+    st.html(f"""<div class="tg-brand"><span class="tg-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tg-brand-name">TOxiScope</span><span class="tg-brand-kicker">VISUAL EVIDENCE WORKBENCH</span></div><h1 class="tg-heading{compact_class}">{escape(title)}</h1>{description}""")
 
 
 def analysis_flow(active=0, *, compact=False):

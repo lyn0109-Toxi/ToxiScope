@@ -1,4 +1,4 @@
-# ToxiScope AI
+# TOxiScope
 
 Rule-based structural alert screening and regulatory evidence review with
 impurity evidence, degradation profiling, and draft narrative support.
@@ -222,8 +222,10 @@ Customer names/structures are not automatically sent to external services.
 The comparison view uses responsive structure cards with consistent image
 sizes and visible candidate/unknown labels. Qualified assay summaries appear
 beside their reported outcomes, with the full source tables and metadata in
-expandable details. Colours distinguish information types rather than safety
-or toxicity ranks. Selecting a card's numbered detail does not change the
+expandable details. Rose, teal and amber distinguish reported positive,
+negative and equivocal assay outcomes, alongside symbols, text and a legend.
+These are individual study outcomes, not overall safety or toxicity ranks.
+Selecting a card's numbered detail does not change the
 parent assessment or assign an impurity exposure.
 
 The inventory is versioned `public-compendial-sources.v2`. The initial 16
