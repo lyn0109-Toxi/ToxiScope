@@ -25,7 +25,7 @@ ACETAMINOPHEN = "CC(=O)Nc1ccc(O)cc1"
 def _start():
     app = AppTest.from_file(APP).run(timeout=30)
     assert not app.exception
-    next(item for item in app.text_input if item.label == "Project ID").set_value(PROJECT).run(timeout=30)
+    app.text_input(key='main_project_id').set_value(PROJECT).run(timeout=30)
     assert not app.exception
     return app
 
@@ -34,7 +34,7 @@ def _assess(source=ACETAMINOPHEN, *, name=NAME):
     app = _start()
     app.text_input(key="compound_name_input").set_value(name)
     app.text_area(key="smiles").set_value(source)
-    next(button for button in app.button if button.label == "구조 신호 분석").click().run(timeout=30)
+    app.button(key='sar_run_assessment').click().run(timeout=30)
     assert not app.exception
     return app
 
@@ -156,7 +156,7 @@ def test_external_consent_and_cached_candidates_are_bound_to_exact_query_type_an
     assert app.session_state["results"] is None
     _search(app, "aspirin", query_type="name")
     assert any(button.key == "structure_candidate_apply" for button in app.button)
-    next(item for item in app.text_input if item.label == "Project ID").set_value(PROJECT + "-OTHER").run(timeout=30)
+    app.text_input(key='main_project_id').set_value(PROJECT + "-OTHER").run(timeout=30)
     assert not app.exception
     assert not any(button.key == "structure_candidate_apply" for button in app.button)
     assert app.session_state["results"] is None
@@ -224,7 +224,7 @@ def test_reanalysis_after_a_manual_equivalent_smiles_edit_records_manual_origin_
     assert not app.exception
     assert app.session_state["identity"] == {} and app.session_state["structure_input_origin"] is None
     assert app.session_state["assessment_structure_origin"] == previous
-    next(button for button in app.button if button.label == "구조 신호 분석").click().run(timeout=30)
+    app.button(key='sar_run_assessment').click().run(timeout=30)
     assert not app.exception
     origin = app.session_state["assessment_structure_origin"]
     assert origin["kind"] == "manual_smiles" and origin["candidate"] is None
@@ -278,7 +278,7 @@ def test_a_new_assessment_cannot_reuse_selected_group_atoms_from_the_previous_gr
     old = copy.deepcopy(app.session_state["structure_review_export"])
     assert old["display_layer"]["selected_ids"] == ["phenol"]
     app.text_area(key="smiles").set_value("N#CC")
-    next(button for button in app.button if button.label == "구조 신호 분석").click().run(timeout=30)
+    app.button(key='sar_run_assessment').click().run(timeout=30)
     assert not app.exception
     review = app.session_state["structure_review_export"]
     assert review["assessment_canonical_smiles"] == "CC#N"
@@ -304,7 +304,7 @@ def _evaluated_review(app):
     app.session_state["ntr_docs"] = [document]
     app.session_state["ntr_assertions"] = [assertion]
     app.run(timeout=30)
-    next(button for button in app.button if button.label == "Review evidence gaps").click().run(timeout=30)
+    next(button for button in app.button if str(button.key).startswith('ntr_evaluate:')).click().run(timeout=30)
     assert not app.exception
     assert app.session_state["ntr_review_export"]["result"] is not None
     saved = {
@@ -324,7 +324,7 @@ def test_descriptive_group_selection_changes_only_real_svg_annotations_and_prese
     app = _assess()
     review_state = _evaluated_review(app)
     app.segmented_control(key="analysis_view").set_value("용출 비교").run(timeout=30)
-    next(button for button in app.button if button.label == "Calculate f2 and simulation").click().run(timeout=30)
+    app.button(key='be_calculate').click().run(timeout=30)
     assert not app.exception
     be_result = copy.deepcopy(app.session_state["be_result"].to_dict())
     be_export = copy.deepcopy(app.session_state["be_export"])

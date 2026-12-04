@@ -13,6 +13,28 @@ are retained as unverified source records, not independently confirmed evidence.
 Workflow checks assess software output completeness and traceability, not
 scientific validation or regulatory acceptance.
 
+## Interface language
+
+Use **언어 / Language → 한국어 / English** at the top of any workspace.
+Korean is the default, and the choice belongs to the current session. Menus,
+controls, charts, structure/impurity cards and authored review guidance switch
+languages. Frozen public-source summaries have explicit, source-scoped English
+display translations; modified or unknown source text retains its original
+wording. Scientific names, SMILES/CAS identifiers, customer input, uploaded
+documents, source excerpts, original audit tables and report/export payloads
+retain their original values and language. No translation service is called.
+
+Language changes preserve canonical widget values, analysis snapshots,
+dissolution profiles/settings/results and NTR source/review state. Translations
+are resolved per session at render time. Native widget formatters capture the
+current render's labels; their keys and internal option values stay stable.
+Native choice values are re-emitted when their wire labels change, and tabs
+retain a language-independent selection index. Pending dissolution edits are
+committed through the original editor before its translated columns change;
+actual input edits still invalidate stale calculations or review approvals.
+Localized editor column labels use native formatting over the original rows,
+so review approvals and calculation/review fingerprints remain language-free.
+
 ## Streamlit Cloud Deployment
 
 Use these settings when creating the app on Streamlit Community Cloud:

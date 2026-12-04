@@ -10,6 +10,7 @@ import streamlit as st
 
 from presentation.data import screening_rule_table, finding_pareto
 from presentation.icons import install_visual_styles, svg_icon, icon_heading
+from presentation.i18n import t
 
 INK, TEAL, AMBER, SLATE = "#172B3A", "#168C94", "#B77824", "#8796A5"
 
@@ -49,87 +50,128 @@ def install_brand():
 </style>""")
 
 
-def brand_header(title="근거를 한눈에.", subtitle="데이터의 상태, 신호의 차이, 다음 검토를 연결합니다.", *, compact=False):
+def brand_header(title=None, subtitle=None, *, compact=False):
+    title = t("근거를 한눈에.", "Evidence, at a glance.") if title is None else title
+    subtitle = t("데이터의 상태, 신호의 차이, 다음 검토를 연결합니다.", "Connect data status, differences in signals, and the next review.") if subtitle is None else subtitle
     description = "" if compact else f'<p class="tg-subtitle">{escape(subtitle)}</p>'
     compact_class = " tg-heading-compact" if compact else ""
-    st.html(f"""<div class="tg-brand"><span class="tg-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tg-brand-name">TOxiScope</span><span class="tg-brand-kicker">VISUAL EVIDENCE WORKBENCH</span></div><h1 class="tg-heading{compact_class}">{escape(title)}</h1>{description}""")
+    st.html(f"""<div class="tg-brand"><span class="tg-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tg-brand-name">TOxiScope</span><span class="tg-brand-kicker">{escape(t("시각적 근거 워크벤치", "VISUAL EVIDENCE WORKBENCH"))}</span></div><h1 class="tg-heading{compact_class}">{escape(title)}</h1>{description}""")
 
 
 def analysis_flow(active=0, *, compact=False):
-    labels = ["문제 정의", "데이터 품질", "비교·차이", "시나리오", "검토"]
+    labels = [t("문제 정의", "Define"), t("데이터 품질", "Data quality"), t("비교·차이", "Compare"), t("시나리오", "Scenarios"), t("검토", "Review")]
     icons = ["document", "layers", "scan", "chart", "route"]
     steps = "".join(f'<div class="tg-step {"active" if n == active else ""}"><b>{svg_icon(icons[n], 13)} {n+1:02d}</b>{label}</div>' for n, label in enumerate(labels))
-    st.html(f'<div class="tg-flow{" tg-flow-compact" if compact else ""}" aria-label="분석 흐름: 문제 정의, 데이터 품질, 비교와 차이, 시나리오, 검토">{steps}</div>')
+    st.html(f'<div class="tg-flow{" tg-flow-compact" if compact else ""}" aria-label="{escape(t("분석 흐름: 문제 정의, 데이터 품질, 비교와 차이, 시나리오, 검토", "Analysis flow: define, data quality, compare differences, scenarios, review"), quote=True)}">{steps}</div>')
 
 
 def snapshot_bar(project_id, compound_name, dose=None):
-    dose_label = f"{dose:g} mg/day · 입력값" if isinstance(dose, (int, float)) and not isinstance(dose, bool) else "용량 미기록"
-    st.html(f'<div class="tg-snapshot">{svg_icon("clock", 15)}<b>분석 스냅샷</b>'
-            f'<span>{escape(str(project_id or "프로젝트 미연결"))} / {escape(str(compound_name or "제출 구조"))}</span>'
+    dose_label = t("{dose:g} mg/day · 입력값", "{dose:g} mg/day · entered value", dose=dose) if isinstance(dose, (int, float)) and not isinstance(dose, bool) else t("용량 미기록", "Dose not recorded")
+    st.html(f'<div class="tg-snapshot">{svg_icon("clock", 15)}<b>{escape(t("분석 스냅샷", "Analysis snapshot"))}</b>'
+            f'<span>{escape(str(project_id or t("프로젝트 미연결", "Project unlinked")))} / {escape(str(compound_name or t("제출 구조", "Submitted structure")))}</span>'
             f'<span>· {escape(dose_label)}</span></div>')
 
 
 def empty_signal():
-    st.html(f'<div class="tg-empty"><span style="display:flex;align-items:center;gap:17px;color:#11777F">{svg_icon("molecule",42)}{svg_icon("arrow",20)}{svg_icon("scan",38)}</span><b>분자에서 근거까지</b><span>구조를 입력하면 일치 규칙과 근거 지도를 표시합니다.</span></div>')
+    st.html(f'<div class="tg-empty"><span style="display:flex;align-items:center;gap:17px;color:#11777F">{svg_icon("molecule",42)}{svg_icon("arrow",20)}{svg_icon("scan",38)}</span><b>{escape(t("분자에서 근거까지", "From molecules to evidence"))}</b><span>{escape(t("구조를 입력하면 일치 규칙과 근거 지도를 표시합니다.", "Enter a structure to see rule matches and the evidence map."))}</span></div>')
 
 
 def render_rule_chart(result):
     data = screening_rule_table(result)
     if data.empty:
-        st.info("일치 규칙 없음 · 변이원성 미확정")
+        st.info(t("일치 규칙 없음 · 변이원성 미확정", "No matched rule · mutagenicity undetermined"))
         return
+    from presentation.screening_visuals import _rule_label
+
+    data = data.copy(deep=True)
+    data["규칙"] = data["규칙"].map(_rule_label)
     base = alt.Chart(data).encode(y=alt.Y("규칙:N", sort="-x", title=None, axis=alt.Axis(labelLimit=210)),
-        x=alt.X("일치 수:Q", title="SMARTS 패턴 일치 수", axis=alt.Axis(tickMinStep=1)),
-        tooltip=["규칙:N", "일치 수:Q", "일치 원자 수:Q"])
+        x=alt.X("일치 수:Q", title=t("SMARTS 패턴 일치 수", "SMARTS pattern matches"), axis=alt.Axis(tickMinStep=1)),
+        tooltip=[alt.Tooltip("규칙:N", title=t("규칙", "Rule")), alt.Tooltip("일치 수:Q", title=t("일치 수", "Matches")), alt.Tooltip("일치 원자 수:Q", title=t("일치 원자 수", "Matched atoms"))])
     bars = base.mark_bar(color=TEAL, cornerRadiusEnd=4, size=18)
     labels = base.mark_text(align="left", dx=7, color=INK).encode(text="일치 수:Q")
     chart = (bars + labels).properties(height=max(100, len(data)*42)).configure_view(stroke=None)
-    st.altair_chart(chart, width="stretch", key="sar_rule_chart", alt="입력 분자에서 실제 일치한 SMARTS 규칙별 패턴 수; 독성 확률이 아님")
-    st.caption("패턴 일치 수 · 독성 확률이나 독립된 실험 수가 아닙니다.")
+    st.altair_chart(chart, width="stretch", key="sar_rule_chart", alt=t("입력 분자에서 실제 일치한 SMARTS 규칙별 패턴 수; 독성 확률이 아님", "Actual SMARTS pattern matches in the submitted molecule; not toxicity probabilities"))
+    st.caption(t("패턴 일치 수 · 독성 확률이나 독립된 실험 수가 아닙니다.", "Pattern-match counts are neither toxicity probabilities nor independent experiments."))
+
+
+def _evidence_label(value):
+    labels = {
+        "structural rule match": t("구조 규칙 일치", "Structural rule match"),
+        "structural screening observation": t("구조 선별 기록", "Structural screening record"),
+        "unverified local assay assertion": t("미확인 로컬 시험 주장", "Unverified local assay assertion"),
+        "unverified local historical assertion": t("미확인 로컬 이력 주장", "Unverified local historical assertion"),
+        "unverified identity lookup candidate": t("미확인 물질 검색 후보", "Unverified identity lookup candidate"),
+        "unverified local impurity reference": t("미확인 로컬 불순물 참고", "Unverified local impurity reference"),
+        "predicted degradation product": t("예측 분해산물", "Predicted degradation product"),
+    }
+    return labels.get(value, value)
+
+
+def _finding_label(value):
+    labels = {
+        "가능한 불일치": t("가능한 불일치", "Possible disagreement"),
+        "범위 차이": t("범위 차이", "Scope difference"),
+        "근거 연결·검토 공백": t("근거 연결·검토 공백", "Evidence linkage / review gap"),
+        "출처·연결 확인": t("출처·연결 확인", "Source / linkage check"),
+        "비교 범위 미정": t("비교 범위 미정", "Comparison scope unspecified"),
+        "값 차이 검토": t("값 차이 검토", "Value difference review"),
+        "예측·관찰 차이": t("예측·관찰 차이", "Prediction / observation difference"),
+        "프로젝트 범위 차이": t("프로젝트 범위 차이", "Project scope difference"),
+        "상세 평가 범위 밖": t("상세 평가 범위 밖", "Outside detailed assessment scope"),
+        "추출 한계": t("추출 한계", "Extraction limitation"),
+        "비교 한계": t("비교 한계", "Comparison limitation"),
+        "입력 형식 확인": t("입력 형식 확인", "Input format check"),
+        "기타 검토 항목": t("기타 검토 항목", "Other review items"),
+        "유형 미기재": t("유형 미기재", "Type not recorded"),
+    }
+    return labels.get(value, value)
 
 
 def evidence_mix_chart(evidence):
-    counts = Counter(str(e.get("evidence_type") or "미분류") for e in evidence or [])
+    counts = Counter(_evidence_label(str(e.get("evidence_type"))) if e.get("evidence_type") else t("미분류", "Unclassified") for e in evidence or [])
     if not counts:
-        st.caption("현재 분석의 근거 항목이 없습니다.")
+        st.caption(t("현재 분석의 근거 항목이 없습니다.", "No evidence records are attached to this analysis."))
         return
     frame = pd.DataFrame([{"근거 유형": key, "항목 수": value} for key, value in counts.items()])
     chart = alt.Chart(frame).mark_bar(color=TEAL, cornerRadiusEnd=3).encode(
-        x=alt.X("항목 수:Q", title="기록 수", axis=alt.Axis(tickMinStep=1)),
+        x=alt.X("항목 수:Q", title=t("기록 수", "Record count"), axis=alt.Axis(tickMinStep=1)),
         y=alt.Y("근거 유형:N", title=None, sort="-x", axis=alt.Axis(labelLimit=230)),
-        tooltip=["근거 유형:N", "항목 수:Q"],
+        tooltip=[alt.Tooltip("근거 유형:N", title=t("근거 유형", "Evidence type")), alt.Tooltip("항목 수:Q", title=t("항목 수", "Items"))],
     ).properties(height=max(130,len(frame)*35)).configure_view(stroke=None)
-    st.altair_chart(chart, width="stretch", key="sar_evidence_chart", alt="근거 유형별 실제 기록 수; 과학적 타당성이나 독립성의 점수가 아님")
+    st.altair_chart(chart, width="stretch", key="sar_evidence_chart", alt=t("근거 유형별 실제 기록 수; 과학적 타당성이나 독립성의 점수가 아님", "Actual record counts by evidence type; not scores of scientific validity or independence"))
 
 
 def render_summary(results, degradants, be_result, ntr_report, project_id):
-    icon_heading("프로젝트의 다음 질문", "route", level=2)
+    icon_heading(t("프로젝트의 다음 질문", "The project's next questions"), "route", level=2)
     c1, c2, c3 = st.columns(3)
     with c1:
-        st.metric("구조 규칙 일치", len(results.get("expert_alerts", [])) if results and results.get("status") != "error" else "—", border=True)
+        st.metric(t("구조 규칙 일치", "Structural rule matches"), len(results.get("expert_alerts", [])) if results and results.get("status") != "error" else "—", border=True)
     with c2:
-        st.metric("근거 연결·검토 공백", ntr_report.get("summary", {}).get("coverage_gaps", "—") if ntr_report else "—", border=True)
+        st.metric(t("근거 연결·검토 공백", "Evidence linkage / review gaps"), ntr_report.get("summary", {}).get("coverage_gaps", "—") if ntr_report else "—", border=True)
     with c3:
-        st.metric("용출 f2 · 기술 통계", be_result.f2 if be_result else "—", border=True)
+        st.metric(t("용출 f2 · 기술 통계", "Dissolution f2 · descriptive"), be_result.f2 if be_result else "—", border=True)
     left, right = st.columns([1.05,1])
     with left:
         with st.container(border=True):
-            st.markdown("#### 01 / 근거가 어디에 모여 있나")
+            st.markdown("#### 01 / " + t("근거가 어디에 모여 있나", "Where the evidence records are"))
             evidence_mix_chart(results.get("evidence_objects", []) if results else [])
     with right:
         with st.container(border=True):
-            st.markdown("#### 02 / 어떤 검토가 남아 있나")
+            st.markdown("#### 02 / " + t("어떤 검토가 남아 있나", "What still needs review"))
             pareto = finding_pareto(ntr_report)
             if pareto.empty:
-                st.caption("이 프로젝트·화합물의 근거 검토를 실행하면 확인 항목을 표시합니다.")
+                st.caption(t("이 프로젝트·화합물의 근거 검토를 실행하면 확인 항목을 표시합니다.", "Run the evidence review for this project and compound to see review items."))
             else:
+                pareto = pareto.copy(deep=True)
+                pareto["항목"] = pareto["항목"].map(_finding_label)
                 chart = alt.Chart(pareto).mark_bar(color=AMBER,cornerRadiusEnd=3).encode(
-                    x=alt.X("건수:Q",title="검토 항목 수",axis=alt.Axis(tickMinStep=1)),
-                    y=alt.Y("항목:N",title=None,sort="-x"),tooltip=["항목:N","건수:Q"],
+                    x=alt.X("건수:Q",title=t("검토 항목 수", "Review item count"),axis=alt.Axis(tickMinStep=1)),
+                    y=alt.Y("항목:N",title=None,sort="-x"),tooltip=[alt.Tooltip("항목:N", title=t("항목", "Item")), alt.Tooltip("건수:Q", title=t("건수", "Count"))],
                 ).properties(height=max(150,len(pareto)*32)).configure_view(stroke=None)
-                st.altair_chart(chart,width="stretch",key="project_finding_chart",alt="활성 프로젝트 근거 검토에서 생성된 유형별 확인 항목 수")
-    st.caption("— 미실행·미연결 · 모든 지표는 기술적 요약이며 안전성·규제 승인을 뜻하지 않습니다.")
-    with st.expander("검토 루프 · 발견과 다음 확인"):
-        st.text_area("관찰한 차이", key=f"learning_observation:{project_id}", placeholder="자료에서 직접 확인한 차이를 기록하세요.")
-        st.text_area("다음에 확인할 근거", key=f"learning_next:{project_id}", placeholder="필요한 자료·조건·전문가 검토를 기록하세요.")
-        st.caption("사용자 작성 메모 · 전문가의 승인이나 관찰 사실을 자동 생성하지 않습니다.")
+                st.altair_chart(chart,width="stretch",key="project_finding_chart",alt=t("활성 프로젝트 근거 검토에서 생성된 유형별 확인 항목 수", "Review item counts by type from the active project's evidence review"))
+    st.caption(t("— 미실행·미연결 · 모든 지표는 기술적 요약이며 안전성·규제 승인을 뜻하지 않습니다.", "— Not run or unlinked · all metrics are descriptive summaries, not safety findings or regulatory approval."))
+    with st.expander(t("검토 루프 · 발견과 다음 확인", "Review loop · findings and next checks")):
+        st.text_area(t("관찰한 차이", "Differences observed"), key=f"learning_observation:{project_id}", placeholder=t("자료에서 직접 확인한 차이를 기록하세요.", "Record differences directly identified in the supplied material."))
+        st.text_area(t("다음에 확인할 근거", "Evidence to check next"), key=f"learning_next:{project_id}", placeholder=t("필요한 자료·조건·전문가 검토를 기록하세요.", "Record the materials, conditions, or expert review needed next."))
+        st.caption(t("사용자 작성 메모 · 전문가의 승인이나 관찰 사실을 자동 생성하지 않습니다.", "User-authored notes · expert approval and observed facts are not generated automatically."))

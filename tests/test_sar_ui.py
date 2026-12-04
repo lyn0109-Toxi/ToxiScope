@@ -11,9 +11,9 @@ APP = str(Path(__file__).resolve().parents[1] / "streamlit_app.py")
 def _assess(smiles):
     app = AppTest.from_file(APP).run(timeout=30)
     assert not app.exception
-    next(t for t in app.text_input if t.label == "Compound Name").set_value("Screening regression")
+    app.text_input(key='compound_name_input').set_value("Screening regression")
     app.text_area(key="smiles").set_value(smiles)
-    next(b for b in app.button if b.label == "구조 신호 분석").click().run(timeout=30)
+    app.button(key='sar_run_assessment').click().run(timeout=30)
     assert not app.exception
     return app
 
@@ -28,12 +28,12 @@ def test_no_alert_ui_requires_review_without_safe_or_negative_calls():
     assert app.session_state["results"]["status"] == "review"
     text = _visible_text(app)
     assert "does not establish safety" in text
-    assert "No trained statistical model is implemented" in text
+    assert "학습된 통계 모델은 구현되어 있지 않습니다" in text
     assert "Validated through Harness" not in text
     assert "Class 5" not in text
     assert "Concordant negative" not in text
     assert not any("No " in item.value and "alert" in item.value for item in app.success)
-    assert any(m.label == "Statistical model" and m.value == "Not implemented" for m in app.metric)
+    assert any(m.label == "통계 모델" and m.value == "미구현" for m in app.metric)
 
 
 def test_rule_match_ui_has_atom_mapping_and_no_probability():
@@ -52,8 +52,8 @@ def test_local_historical_dossier_is_visibly_unverified():
     app = _assess("Nc1ccccc1")
     assert app.session_state["results"]["status"] == "review"
     text = _visible_text(app)
-    assert "Local historical toxicology dossier (unverified)" in text
-    assert "have not been independently verified" in text
+    assert "미검증 로컬 독성 기록" in text
+    assert "독립적으로 확인되지 않았습니다" in text
     assert "Confirmed in historical toxicology studies" not in text
     assert "Class 2" not in text
 
@@ -67,7 +67,7 @@ def test_invalid_smiles_ui_reports_error_without_crashing():
 def test_legacy_cached_screen_is_cleared_without_clearing_other_workspaces():
     app = AppTest.from_file(APP).run(timeout=30)
     app.segmented_control(key="analysis_view").set_value("용출 비교").run(timeout=30)
-    next(b for b in app.button if b.label == "Calculate f2 and simulation").click().run(timeout=30)
+    app.button(key='be_calculate').click().run(timeout=30)
     assert not app.exception
     be_result = app.session_state["be_result"]
     app.segmented_control(key="analysis_view").set_value("구조 신호").run(timeout=30)
@@ -90,7 +90,7 @@ def test_legacy_cached_screen_is_cleared_without_clearing_other_workspaces():
     app.segmented_control(key="analysis_view").set_value("용출 비교").run(timeout=30)
     assert not app.exception
     assert any(m.label == "f2 · 기술 통계" and float(m.value) == be_result.f2 for m in app.metric)
-    assert any(b.label == "Calculate f2 and simulation" for b in app.button)
+    assert any(b.key == 'be_calculate' for b in app.button)
 
 
 def test_orphaned_legacy_package_is_cleared_before_ntr_context_export():

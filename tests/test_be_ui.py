@@ -25,7 +25,7 @@ def _start(profile=None):
 
 
 def _calculate(app):
-    next(button for button in app.button if button.label == "Calculate f2 and simulation").click().run(timeout=30)
+    app.button(key='be_calculate').click().run(timeout=30)
     assert not app.exception
     return app
 
@@ -49,7 +49,7 @@ def _assert_cleared(app):
     assert app.session_state["be_result"] is None
     assert app.session_state["be_export"] is None
     assert not any(metric.label == "f2 · 기술 통계" for metric in app.metric)
-    assert not any(item.proto.label == "Download dissolution calculation + provenance"
+    assert not any(str(item.key).startswith("be_download:")
                    for item in app.get("download_button"))
     charts = [*app.get("vega_lite_chart"), *app.get("arrow_vega_lite_chart")]
     assert not any(item.proto.alt.startswith("현재 입력의 정규모형") for item in charts)
@@ -108,9 +108,9 @@ def test_changed_calculation_controls_or_project_clear_old_result_and_download(c
     elif control == "backend":
         app.selectbox(key="be_backend").set_value(value).run(timeout=30)
     elif control == "project":
-        next(item for item in app.text_input if item.label == "Project ID").set_value(value).run(timeout=30)
+        app.text_input(key='main_project_id').set_value(value).run(timeout=30)
     else:
-        next(item for item in app.text_input if item.label == "Compound Name").set_value(value).run(timeout=30)
+        app.text_input(key='compound_name_input').set_value(value).run(timeout=30)
     _assert_cleared(app)
 
 
@@ -140,8 +140,8 @@ def test_invalid_profiles_display_validation_errors_before_charting(invalid_kind
     else:
         profile.loc[1, "Test Mean (%)"] = 101
     app = _start(profile)
-    assert any("Profile validation failed" in item.value for item in app.error)
-    assert next(button for button in app.button if button.label == "Calculate f2 and simulation").disabled
+    assert any(item.value.startswith("입력 점검 실패:") for item in app.error)
+    assert app.button(key='be_calculate').disabled
     charts = [*app.get("vega_lite_chart"), *app.get("arrow_vega_lite_chart")]
     assert not any(item.proto.alt.startswith(("입력된 기준품과 시험품", "입력된 각 측정 시점", "현재 입력의 정규모형"))
                    for item in charts)
@@ -187,5 +187,5 @@ def test_duplicate_column_profile_is_rejected_before_the_editor_can_crash():
     profile.columns = ["Time (min)", "Reference Mean (%)", "Reference SD", "Reference n",
                        "Test Mean (%)", "Test SD", "Test SD"]
     app = _start(profile)
-    assert any("seven unique dissolution columns" in item.value for item in app.error)
+    assert any("중복 없는 용출 데이터 7개 열" in item.value for item in app.error)
     assert not any(metric.label == "f2 · 기술 통계" for metric in app.metric)

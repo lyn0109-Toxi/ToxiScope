@@ -113,12 +113,12 @@ def test_selected_findings_and_full_provenance_remain_accessible_with_blocked_ex
     for document in app.session_state["ntr_docs"]:
         assert document.sha256 in rendered_json
         assert document.segments[0].text in rendered_json
-    next(item for item in app.button if item.label == "Review evidence gaps").click().run(timeout=30)
+    next(item for item in app.button if str(item.key).startswith('ntr_evaluate:')).click().run(timeout=30)
     assert not app.exception
-    assert any("Evaluation blocked" in item.value for item in app.error)
+    assert any(item.value.startswith("평가 차단:") for item in app.error)
     assert app.session_state["ntr_review_export"]["evaluation_error"]
     assert app.session_state["ntr_review_export"]["project_review"]["findings"]
-    assert any(item.proto.label == "Download review + provenance" for item in app.get("download_button"))
+    assert any(str(item.key).startswith("ntr_download:") for item in app.get("download_button"))
 
 
 def test_heatmap_keeps_unknown_unrequested_rejected_and_scope_states_separate():

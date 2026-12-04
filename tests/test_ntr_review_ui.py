@@ -45,12 +45,12 @@ def _seed(app, pairs):
 
 
 def _evaluate(app):
-    next(button for button in app.button if button.label == "Review evidence gaps").click().run(timeout=30)
+    next(button for button in app.button if str(button.key).startswith('ntr_evaluate:')).click().run(timeout=30)
     assert not app.exception
 
 
 def _manual_input(app):
-    return next(item for item in app.text_area if item.label == "Reviewed NTR input (JSON)")
+    return next(item for item in app.text_area if str(item.key).startswith('ntr_input:'))
 
 
 def _text(app):
@@ -69,7 +69,7 @@ def test_possible_conflicts_visible_and_exportable_even_when_legacy_evaluation_b
     assert before["schema"] == "toxiscope-ntr-review-2"
     assert before["project_review"]["schema"] == "toxiscope-ntr-project-review.v1"
     _evaluate(app)
-    assert any("Evaluation blocked" in item.value for item in app.error)
+    assert any(item.value.startswith("평가 차단:") for item in app.error)
     export = app.session_state["ntr_review_export"]
     assert export["evaluation_error"]
     assert export["result"] is None
@@ -99,9 +99,9 @@ def test_reference_and_prediction_remain_distinct_and_review_columns_are_availab
     assert editor_frames
     assert {"Scope " + field for field in ("subject", "endpoint", "system", "exposure", "timepoint", "study_id")} <= set(editor_frames[0].columns)
     _evaluate(app)
-    assert any("Evaluation blocked" in item.value for item in app.error)
-    assert "not independently observed facts" in _text(app)
-    assert "automatically an observation" in _text(app)
+    assert any(item.value.startswith("평가 차단:") for item in app.error)
+    assert "독립적으로 관찰된 사실이 아닙니다" in _text(app)
+    assert "관찰 사실로 자동 승인하지 않습니다" in _text(app)
 
 
 def test_empty_and_malformed_input_keep_review_and_download_without_negative_finding():
@@ -118,14 +118,14 @@ def test_empty_and_malformed_input_keep_review_and_download_without_negative_fin
     _manual_input(app).set_value("{malformed").run(timeout=30)
     assert not app.exception
     _evaluate(app)
-    assert any("Evaluation blocked" in item.value for item in app.error)
+    assert any(item.value.startswith("평가 차단:") for item in app.error)
     export = app.session_state["ntr_review_export"]
     assert export["result"] is None
     assert export["evaluation_error"]
     assert export["documents"][0]["sha256"] == document.sha256
     assert export["raw_manual_input"] == "{malformed"
     assert app.get("download_button")
-    assert "not a negative finding" in _text(app)
+    assert "음성 결과가 아닙니다" in _text(app)
 
 
 def test_changed_manual_input_or_source_review_clears_old_result():
@@ -180,7 +180,7 @@ def test_project_compound_workspaces_restore_evidence_and_clear_only_active_work
     assert not app.exception
     assert app.session_state["ntr_docs"] == []
     app = _seed(app, [_evidence("negative", number=2)])
-    next(button for button in app.button if button.label == "Clear NTR workspace").click().run(timeout=30)
+    app.button(key='ntr_clear').click().run(timeout=30)
     assert app.session_state["ntr_docs"] == []
     app.text_input(key="ntr_compound_name").set_value(original_name).run(timeout=30)
     assert not app.exception
@@ -222,9 +222,9 @@ def test_legacy_evidence_with_unknown_project_is_preserved_unbound():
     assert saved["documents"][0] == document.to_dict()
     assert saved["assertions"][0] == assertion.to_dict()
     assert saved["previous_context_key"] == "unmatched-previous-project-context"
-    assert any("Legacy evidence could not be matched" in item.value for item in app.warning)
-    assert any(item.proto.label == "Download unbound legacy evidence + provenance" for item in app.get("download_button"))
-    next(button for button in app.button if button.label == "Clear NTR workspace").click().run(timeout=30)
+    assert any("기존 근거를 현재 프로젝트·물질에 연결하지 못했습니다" in item.value for item in app.warning)
+    assert any(item.key == "ntr_unbound_download" for item in app.get("download_button"))
+    app.button(key='ntr_clear').click().run(timeout=30)
     assert not app.exception
     assert app.session_state["ntr_unbound_legacy_workspace"] == quarantined
 
@@ -243,7 +243,7 @@ def test_legacy_evidence_with_matching_context_is_adopted_without_loss():
     assert app.session_state["ntr_docs"][0].to_dict() == document.to_dict()
     assert app.session_state["ntr_assertions"][0].to_dict() == assertion.to_dict()
     assert app.session_state["ntr_review_export"]["documents"][0] == document.to_dict()
-    assert not any("Legacy evidence could not be matched" in item.value for item in app.warning)
+    assert not any("기존 근거를 현재 프로젝트·물질에 연결하지 못했습니다" in item.value for item in app.warning)
 
 
 def test_valid_json_with_invalid_field_types_keeps_review_and_export_available():
@@ -251,11 +251,11 @@ def test_valid_json_with_invalid_field_types_keeps_review_and_export_available()
     manual = {"context_of_use": {"target_endpoint": ["Cardiotoxicity"]}}
     _manual_input(app).set_value(json.dumps(manual)).run(timeout=30)
     assert not app.exception
-    assert any("Manual input requires correction" in item.value for item in app.warning)
+    assert any("수동 입력을 수정해야 합니다" in item.value for item in app.warning)
     assert app.session_state["ntr_review_export"]["manual_input"] == manual
     assert app.session_state["ntr_project_review"]["decision"] == "Expert review required"
     _evaluate(app)
-    assert any("Evaluation blocked" in item.value for item in app.error)
+    assert any(item.value.startswith("평가 차단:") for item in app.error)
     export = app.session_state["ntr_review_export"]
     assert export["result"] is None
     assert export["evaluation_error"]

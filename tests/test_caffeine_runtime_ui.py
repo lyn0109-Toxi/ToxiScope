@@ -41,8 +41,8 @@ def test_runpy_entry_applies_actual_caffeine_with_nondefault_context_after_a_cac
         with patch("requests.sessions.Session.request", side_effect=AssertionError("Local Caffeine lookup must not transmit data")) as network:
             app = AppTest.from_file("streamlit_app.py").run(timeout=30)
             assert not app.exception
-            next(item for item in app.selectbox if item.label == "Dosage Form").set_value("Injectable")
-            next(item for item in app.number_input if item.label == "Daily Dose (mg/day)").set_value(17.5)
+            app.selectbox(key='main_dosage_form').set_value("Injectable")
+            app.number_input(key='main_daily_dose').set_value(17.5)
             app.text_input(key="structure_search_query").set_value("caffeine")
             app.button(key="sar_name_lookup").click().run(timeout=30)
             assert not app.exception and app.session_state["results"] is None
@@ -73,8 +73,8 @@ def test_real_caffeine_review_and_dissolution_work_keep_classes_approvals_and_nu
     with patch("requests.sessions.Session.request", side_effect=AssertionError("The local workflow must remain offline")) as network:
         app = AppTest.from_file(APP).run(timeout=30)
         assert not app.exception
-        next(item for item in app.text_input if item.label == "Project ID").set_value("SYNTHETIC-CAFFEINE-RUNTIME")
-        next(item for item in app.selectbox if item.label == "Dosage Form").set_value("Injectable")
+        app.text_input(key='main_project_id').set_value("SYNTHETIC-CAFFEINE-RUNTIME")
+        app.selectbox(key='main_dosage_form').set_value("Injectable")
         app.text_input(key="structure_search_query").set_value("caffeine")
         app.button(key="sar_name_lookup").click().run(timeout=30)
         app.button(key="structure_candidate_apply").click().run(timeout=30)
@@ -88,7 +88,7 @@ def test_real_caffeine_review_and_dissolution_work_keep_classes_approvals_and_nu
         assert assessment["expert_alerts"] == []
 
         app.segmented_control(key="analysis_view").set_value("용출 비교").run(timeout=30)
-        next(button for button in app.button if button.label == "Calculate f2 and simulation").click().run(timeout=30)
+        app.button(key='be_calculate').click().run(timeout=30)
         assert not app.exception
         saved_be = app.session_state["be_result"]
         be_payload = copy.deepcopy(saved_be.to_dict())
@@ -109,7 +109,7 @@ def test_real_caffeine_review_and_dissolution_work_keep_classes_approvals_and_nu
         doc_payload, assertion_payload = document.to_dict(), assertion.to_dict()
         app.session_state["ntr_docs"], app.session_state["ntr_assertions"] = [document], [assertion]
         app.run(timeout=30)
-        next(button for button in app.button if button.label == "Review evidence gaps").click().run(timeout=30)
+        next(button for button in app.button if str(button.key).startswith('ntr_evaluate:')).click().run(timeout=30)
         assert not app.exception and app.session_state["ntr_review_export"]["result"] is not None
         saved_evaluation = copy.deepcopy(app.session_state["ntr_evaluation_state"])
         saved_review = copy.deepcopy(app.session_state["ntr_review_export"])

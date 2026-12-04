@@ -1,4 +1,5 @@
 """Local, source-linked NTR review; legacy assessment stays optional and separate."""
+from presentation.i18n import selectbox as localized_selectbox
 import hashlib
 import json
 from typing import Any
@@ -15,6 +16,8 @@ from nora.assertions import (
 )
 from nora.evidence_review import build_project_review
 from presentation.ntr_visuals import render_ntr_charts
+from presentation.i18n import t
+from presentation.ntr_translations import source_kind_label, evidence_kind_label, option_formatter
 from ntr_bridge import (
     empty_input,
     context_key,
@@ -122,113 +125,126 @@ def _table_rows(rows):
 def _render_project_review(report, project_id, name, manual_input, assertions, docs, package, key_prefix):
     context = manual_input.get("context_of_use", {}) if isinstance(manual_input, dict) else {}
     endpoint = context.get("target_endpoint") if isinstance(context, dict) else None
-    endpoint = endpoint if isinstance(endpoint, str) and endpoint.strip() else "미지정"
-    st.caption(f"{project_id or '프로젝트 미지정'} / {name or '물질 미지정'} · 요청 범위: {endpoint}")
+    endpoint = endpoint if isinstance(endpoint, str) and endpoint.strip() else t("미지정", "Unspecified")
+    st.caption(t("{project} / {compound} · 요청 범위: {endpoint}", "{project} / {compound} · Requested scope: {endpoint}",
+        project=project_id or t("프로젝트 미지정", "Project unspecified"), compound=name or t("물질 미지정", "Compound unspecified"), endpoint=endpoint))
     summary = report.get("summary", {})
     with st.container(horizontal=True, wrap=True, gap="small"):
-        st.metric("자료", len(docs), width=155, border=True,
-                  help="업로드 문서 수. 독립 연구 수가 아닙니다.")
-        st.metric("주장", len(assertions), width=155, border=True,
-                  help="제안·승인·수정·거절 상태를 모두 포함합니다.")
-        st.metric("검토된 주장", sum(a.review_status in {"승인", "수정"} for a in assertions),
-                  width=155, border=True, help="사용자가 승인·수정한 주장 수. 과학적 검증을 뜻하지 않습니다.")
-        st.metric("값 차이 후보", summary.get("possible_conflicts", 0), width=155, border=True,
-                  help="동일 필드에서 비교 대상으로 남은 서로 다른 단일 값의 후보 수. 전체 검토 항목 수나 확정된 과학적 충돌 수가 아닙니다.")
-        st.metric("미확인 필드", summary.get("coverage_gaps", 0), width=155, border=True,
-                  help="현재 추출·검토 자료의 연결이 확인되지 않은 필드 수.")
+        st.metric(t("자료", "Documents"), len(docs), width=170, border=True,
+                  help=t("업로드 문서 수. 독립 연구 수가 아닙니다.", "Uploaded documents, not independent studies."))
+        st.metric(t("주장", "Assertions"), len(assertions), width=170, border=True,
+                  help=t("제안·승인·수정·거절 상태를 모두 포함합니다.", "Includes proposed, approved, edited and rejected assertions."))
+        st.metric(t("검토된 주장", "Reviewed"), sum(a.review_status in {"승인", "수정"} for a in assertions),
+                  width=170, border=True, help=t("사용자가 승인·수정한 주장 수. 과학적 검증을 뜻하지 않습니다.", "User-approved or edited assertions; not scientific validation."))
+        st.metric(t("값 차이 후보", "Value differences"), summary.get("possible_conflicts", 0), width=170, border=True,
+                  help=t("동일 필드에서 비교 대상으로 남은 서로 다른 단일 값의 후보 수. 전체 검토 항목 수나 확정된 과학적 충돌 수가 아닙니다.", "Different scalar values retained for comparison within the same field; not the total review-item count or confirmed scientific conflicts."))
+        st.metric(t("미확인 필드", "Unconfirmed"), summary.get("coverage_gaps", 0), width=170, border=True,
+                  help=t("현재 추출·검토 자료의 연결이 확인되지 않은 필드 수.", "Fields without a confirmed link to the current extracted/reviewed evidence."))
     render_ntr_charts(report, assertions, docs, key_prefix=key_prefix)
 
     findings = report.get("findings", [])
     if findings:
         finding_map = {finding["finding_id"]: finding for finding in findings}
         revision = hashlib.sha256(json.dumps(list(finding_map), sort_keys=True).encode()).hexdigest()[:12]
-        kind_labels = {"possible_conflict": "값 차이 후보", "source_issue": "출처 확인",
-            "scope_review": "범위 확인", "scope_difference": "범위 차이",
-            "project_scope_mismatch": "프로젝트 범위", "coverage_gap": "필드 근거",
-            "extraction_limit": "추출 한계", "out_of_scope": "지원 범위 밖",
-            "input_issue": "입력 확인", "possible_value_difference": "목록 차이"}
-        selected = st.selectbox("상세 검토 항목", list(finding_map),
-            format_func=lambda item: f"{kind_labels.get(finding_map[item].get('kind'), '검토 항목')} · {finding_map[item].get('field_path') or '문서'}",
+        kind_labels = {"possible_conflict": t("값 차이 후보", "Possible value difference"), "source_issue": t("출처 확인", "Source check"),
+            "scope_review": t("범위 확인", "Scope check"), "scope_difference": t("범위 차이", "Scope difference"),
+            "project_scope_mismatch": t("프로젝트 범위", "Project scope"), "coverage_gap": t("필드 근거", "Field evidence"),
+            "extraction_limit": t("추출 한계", "Extraction limit"), "out_of_scope": t("지원 범위 밖", "Outside supported scope"),
+            "input_issue": t("입력 확인", "Input check"), "possible_value_difference": t("목록 차이", "List difference")}
+        finding_labels = {item: f"{kind_labels.get(finding.get('kind'), t('검토 항목', 'Review item'))} · {finding.get('field_path') or t('문서', 'Document')}"
+                          for item, finding in finding_map.items()}
+        selected = localized_selectbox(t("상세 검토 항목", "Review item details"), list(finding_map),
+            format_func=finding_labels.__getitem__,
             key="ntr_finding:" + key_prefix + ":" + revision)
         finding = finding_map[selected]
-        with st.expander("선택 항목 · 근거와 범위", expanded=False):
+        with st.expander(t("선택 항목 · 근거와 범위", "Selected item · evidence and scope"), expanded=False):
             st.write(finding.get("detail", ""))
             st.caption(finding.get("uncertainty", "Expert review required."))
             st.json({"finding_id": finding.get("finding_id"), "scope": finding.get("scope", {}),
                      "provenance": finding.get("provenance", []),
                      "review_state": finding.get("review_state", "needs_expert_review")}, expanded=False)
-    with st.expander("근거·방법·한계", expanded=False):
-        st.caption("전문가 검토 필요 · 자동 추출의 빈칸은 음성 결과가 아닙니다.")
-        st.caption("The endpoint is the requested review scope, not an observed toxicity finding. "
-                   "Manual input values and template fields do not count as source-linked observations.")
-        st.caption("Research prototype: deterministic evidence review, not toxicity prediction or regulatory acceptance. "
+    with st.expander(t("근거·방법·한계", "Evidence, methods and limitations"), expanded=False):
+        st.caption(t("전문가 검토 필요 · 자동 추출의 빈칸은 음성 결과가 아닙니다.", "Expert review required · empty extraction is not a negative finding."))
+        st.caption(t("Endpoint는 요청된 검토 범위이며 관찰된 독성 결과가 아닙니다. 수동 입력과 템플릿 필드는 출처가 연결된 관찰로 집계하지 않습니다.",
+                    "The endpoint is the requested review scope, not an observed toxicity finding. Manual input values and template fields do not count as source-linked observations."))
+        st.caption(t("연구용 시제품: 결정론적 근거 검토이며 독성 예측이나 규제 수용 판정이 아닙니다. 관찰·예측·참고 맥락·미검토 주장을 구분합니다. 추출 실패·빈 결과는 독성이나 근거의 부재를 확정하지 않습니다.",
+                   "Research prototype: deterministic evidence review, not toxicity prediction or regulatory acceptance. "
                    "Observation, prediction, reference context and unreviewed assertions remain distinct. "
-                   "Empty or failed extraction does not establish absence of toxicity or evidence.")
+                   "Empty or failed extraction does not establish absence of toxicity or evidence."))
         st.json(report.get("scope", {}), expanded=False)
         if report.get("coverage"):
             st.dataframe(pd.DataFrame(_table_rows(report["coverage"])), hide_index=True, width="stretch",
-                         alt="Intake field coverage with assertion identifiers and source locations")
+                         column_config={"field_path": t("평가 필드 경로", "Field path"), "review_state": t("검토 상태", "Review state"),
+                                        "assertion_ids": t("주장 ID", "Assertion IDs"), "source_locations": t("출처 위치", "Source locations"),
+                                        "detail": t("상세", "Details")},
+                         alt=t("주장 ID와 출처 위치를 포함한 입력 필드 검토 범위", "Intake field coverage with assertion identifiers and source locations"))
         if findings:
             st.dataframe(pd.DataFrame(_table_rows([
                 {key: finding.get(key, "") for key in
                  ("kind", "field_path", "title", "detail", "uncertainty", "review_state")}
                 for finding in findings
-            ])), hide_index=True, width="stretch", alt="All source-linked findings requiring expert review")
+            ])), hide_index=True, width="stretch",
+                column_config={"kind": t("항목 유형", "Finding kind"), "field_path": t("평가 필드 경로", "Field path"),
+                    "title": t("제목", "Title"), "detail": t("상세", "Details"), "uncertainty": t("불확실성", "Uncertainty"),
+                    "review_state": t("검토 상태", "Review state")},
+                alt=t("전문가 검토가 필요한 출처 연결 항목 전체", "All source-linked findings requiring expert review"))
         for limitation in report.get("limitations", []):
             st.caption(limitation)
-        st.caption("ToxiScope results stay separate from customer observations. They do not populate NAM/AI outcomes.")
+        st.caption(t("ToxiScope 결과는 고객 관찰과 별도로 유지하며 NAM/AI 결과를 채우지 않습니다.", "ToxiScope results stay separate from customer observations. They do not populate NAM/AI outcomes."))
         st.json(context_snapshot(project_id, name, package), expanded=False)
         st.json(report, expanded=False)
 
 
 def render_ntr_panel(project_id, name, package):
-    st.subheader("NTR · 프로젝트 근거 검토")
-    st.caption("검토 지원 · 독성/규제 판정 아님")
+    st.subheader(t("NTR · 프로젝트 근거 검토", "NTR · project evidence review"))
+    st.caption(t("검토 지원 · 독성/규제 판정 아님", "Review support · no toxicity or regulatory determination"))
     download_slot = st.empty()
     key = _activate_workspace(project_id, name, package)
     st.session_state.ntr_context_key = context_key(project_id, name, package)
     quarantine = st.session_state.get("ntr_unbound_legacy_workspace")
     if quarantine:
-        st.warning("Legacy evidence could not be matched to this project and compound. "
-                   "It remains separate from the active review and is preserved for download; verify its project assignment before reuse.")
-        with st.expander("Unbound legacy evidence and provenance"):
+        st.warning(t("기존 근거를 현재 프로젝트·물질에 연결하지 못했습니다. 활성 검토와 별도로 다운로드할 수 있도록 보존했습니다. 재사용 전에 프로젝트 배정을 확인하세요.",
+                   "Legacy evidence could not be matched to this project and compound. It remains separate from the active review and is preserved for download; verify its project assignment before reuse."))
+        with st.expander(t("미배정 기존 근거와 출처", "Unbound legacy evidence and provenance")):
             st.json(quarantine, expanded=False)
-            st.download_button("Download unbound legacy evidence + provenance",
+            st.download_button(t("미배정 기존 근거·출처 다운로드", "Download unbound legacy evidence + provenance"),
                 json.dumps(quarantine, ensure_ascii=False, indent=2, default=str),
                 "toxiscope-ntr-unbound-legacy.json", "application/json", key="ntr_unbound_download")
     overview_slot = st.container()
     prefix = key + ":" + str(st.session_state.ntr_generation)
     docs = st.session_state.ntr_docs
     assertions = st.session_state.ntr_assertions
-    with st.expander("자료 추가·출처 분류", expanded=False):
-        st.caption("허용된 자료만 업로드하세요. 서버 내 처리 · 세션 내 보관 · 닫기 전 다운로드 · OCR 없음 · 추출 실패는 근거 부재가 아닙니다.")
+    with st.expander(t("자료 추가·출처 분류", "Add documents and classify sources"), expanded=False):
+        st.caption(t("허용된 자료만 업로드하세요. 서버 내 처리 · 세션 내 보관 · 닫기 전 다운로드 · OCR 없음 · 추출 실패는 근거 부재가 아닙니다.", "Upload authorized documents only. Server-side processing · session storage · download before closing · no OCR · extraction failure does not establish missing evidence."))
         source_options = ["unclassified", "customer_evidence", "external_reference"]
-        source_kind = st.selectbox("Source type", source_options, key="ntr_source:" + prefix)
-        uploads = st.file_uploader("PDF, DOCX, CSV, XLSX, JSON or TXT", accept_multiple_files=True,
+        source_labels = option_formatter(source_options, source_kind_label)
+        source_kind = localized_selectbox(t("출처 유형", "Source type"), source_options, format_func=source_labels, key="ntr_source:" + prefix)
+        uploads = st.file_uploader(t("PDF, DOCX, CSV, XLSX, JSON 또는 TXT", "PDF, DOCX, CSV, XLSX, JSON or TXT"), accept_multiple_files=True,
             type=["pdf", "docx", "csv", "xlsx", "json", "txt"], key="ntr_upload:" + prefix)
-        if st.button("Extract locally", key="ntr_extract:" + prefix):
+        if st.button(t("서버 내 추출", "Extract locally"), key="ntr_extract:" + prefix):
             for upload in uploads or []:
                 if upload.size > 10 * 1024 * 1024:
-                    st.error("Maximum document size: 10 MB.")
+                    st.error(t("최대 문서 크기: 10 MB.", "Maximum document size: 10 MB."))
                     continue
                 document = extract_document(upload.getvalue(), upload.name, upload.type)
                 document.source_kind = source_kind
                 if any(d.sha256 == document.sha256 for d in docs):
-                    st.info("Duplicate file skipped: " + document.name)
+                    st.info(t("중복 파일 제외: {name}", "Duplicate file skipped: {name}", name=document.name))
                     continue
                 docs.append(document)
                 assertions.extend(extract_assertions_from_documents([document]))
             _save_workspace(key)
             st.rerun()
         for document in docs:
-            document.source_kind = st.selectbox(document.name + " · source classification", source_options,
+            document.source_kind = localized_selectbox(document.name + t(" · 출처 분류", " · source classification"), source_options,
                 index=source_options.index(document.source_kind) if document.source_kind in source_options else 0,
+                format_func=source_labels,
                 key="kind:" + document.document_id)
             for warning in document.warnings:
                 st.warning(warning)
-            with st.expander(document.name + " · provenance"):
+            with st.expander(document.name + t(" · 출처", " · provenance")):
                 st.json(document.to_dict(), expanded=False)
-        if st.button("Clear NTR workspace", key="ntr_clear"):
+        if st.button(t("NTR 작업 공간 비우기", "Clear NTR workspace"), key="ntr_clear"):
             st.session_state.ntr_docs = []
             st.session_state.ntr_assertions = []
             st.session_state.ntr_generation += 1
@@ -236,11 +252,12 @@ def render_ntr_panel(project_id, name, package):
             st.session_state.ntr_evaluation_state = None
             _save_workspace(key)
             st.rerun()
-    with st.expander("주장 검토 · 값/유형/범위", expanded=False):
-        st.caption("Regex extraction proposes claims only. Approve/edit after reading the cited excerpt. "
+    with st.expander(t("주장 검토 · 값/유형/범위", "Review assertions · value/kind/scope"), expanded=False):
+        st.caption(t("정규식 추출은 주장 후보만 제안합니다. 인용 발췌를 읽은 뒤 승인·수정하세요. 근거 유형과 범위를 직접 지정하세요. 어떤 주장도 관찰 사실로 자동 승인하지 않습니다. 값·유형·범위 변경 시 재승인이 필요합니다. 외부 참고자료와 미분류 출처는 고객 사실로 승격하지 않습니다.",
+                   "Regex extraction proposes claims only. Approve/edit after reading the cited excerpt. "
                    "Choose evidence kind and scope explicitly; no claim is automatically an observation. "
                    "Changing a value, evidence kind or scope requires renewed approval. "
-                   "External references and unclassified sources cannot become customer facts.")
+                   "External references and unclassified sources cannot become customer facts."))
         if assertions:
             rows = assertion_table_rows(assertions)
             # Streamlit retains editor deltas by widget key. Revision the key
@@ -252,26 +269,39 @@ def render_ntr_panel(project_id, name, package):
             editable = {"제안/수정 값", "검토 상태", "검토 메모", "Evidence kind"}
             editable.update("Scope " + field for field in _SCOPE_KEYS)
             column_config = {
-                "검토 상태": st.column_config.SelectboxColumn(options=REVIEW_STATUS_OPTIONS),
-                "Evidence kind": st.column_config.SelectboxColumn(options=list(_EVIDENCE_KINDS)),
+                "검토 상태": st.column_config.SelectboxColumn(t("검토 상태", "Review status"), options=REVIEW_STATUS_OPTIONS, format_func=option_formatter(REVIEW_STATUS_OPTIONS)),
+                "Evidence kind": st.column_config.SelectboxColumn(t("근거 유형", "Evidence kind"), options=list(_EVIDENCE_KINDS), format_func=option_formatter(_EVIDENCE_KINDS, evidence_kind_label)),
             }
-            column_config.update({"Scope " + field: st.column_config.TextColumn("Scope " + field)
+            labels = {"Assertion ID": ("주장 ID", "Assertion ID"), "분류": ("분류", "Category"),
+                "평가 필드": ("평가 필드", "Assessment field"), "Field Path": ("필드 경로", "Field path"),
+                "제안/수정 값": ("제안/수정 값", "Proposed/edited value"), "Original extracted value": ("최초 추출 값", "Original extracted value"),
+                "형식": ("형식", "Value type"), "출처 문서": ("출처 문서", "Source document"), "출처 위치": ("출처 위치", "Source location"),
+                "근거 발췌": ("근거 발췌", "Source excerpt"), "Extraction heuristic (uncalibrated)": ("추출 휴리스틱 (미보정)", "Extraction heuristic (uncalibrated)"),
+                "검토 메모": ("검토 메모", "Reviewer note")}
+            column_config.update({column: st.column_config.Column(t(*label)) for column, label in labels.items()})
+            for column in ("분류", "평가 필드"):
+                options = list(dict.fromkeys(row[column] for row in rows))
+                column_config[column] = st.column_config.SelectboxColumn(t(*labels[column]),
+                    options=options, format_func=option_formatter(options), disabled=True)
+            scope_labels = {"subject": ("대상", "Subject"), "endpoint": ("Endpoint", "Endpoint"), "system": ("시험계", "System"),
+                            "exposure": ("노출", "Exposure"), "timepoint": ("시점", "Timepoint"), "study_id": ("연구 ID", "Study ID")}
+            column_config.update({"Scope " + field: st.column_config.TextColumn(t("범위 · {field}", "Scope · {field}", field=t(*scope_labels[field])))
                                   for field in _SCOPE_KEYS})
             edited = st.data_editor(pd.DataFrame(rows), hide_index=True, width="stretch",
-                alt="Review extracted assertions, evidence kinds and study scopes",
+                alt=t("추출된 주장·근거 유형·연구 범위 검토", "Review extracted assertions, evidence kinds and study scopes"),
                 disabled=[c for c in rows[0] if c not in editable], column_config=column_config,
                 key="ntr_review:" + prefix + ":" + ":".join(a.assertion_id for a in assertions) + ":" + editor_revision)
             assertions = assertions_from_table_rows(edited.to_dict("records"), assertions)
             st.session_state.ntr_assertions = assertions
         else:
-            st.info("No proposed assertions. You may enter reviewed data below; absent extraction is not a negative finding.")
-    with st.expander("고급 입력 · 요청 범위와 수동 JSON", expanded=False):
-        st.caption("Manual entries are user-supplied, not independently verified. Default AI/NAM streams are disabled. "
-                   "Review every enabled field, source and use context; do not treat template values as observations.")
+            st.info(t("제안된 주장이 없습니다. 아래에 검토한 데이터를 입력할 수 있습니다. 빈 추출 결과는 음성 결과가 아닙니다.", "No proposed assertions. You may enter reviewed data below; absent extraction is not a negative finding."))
+    with st.expander(t("고급 입력 · 요청 범위와 수동 JSON", "Advanced input · requested scope and manual JSON"), expanded=False):
+        st.caption(t("수동 입력은 사용자가 제공한 값이며 독립적으로 검증하지 않았습니다. 기본 AI/NAM 스트림은 꺼져 있습니다. 활성 필드·출처·사용 맥락을 모두 검토하고 템플릿 값을 관찰로 해석하지 마세요.",
+                   "Manual entries are user-supplied, not independently verified. Default AI/NAM streams are disabled. Review every enabled field, source and use context; do not treat template values as observations."))
         initial_raw = st.session_state.get("ntr_manual_raw")
         if initial_raw is None:
             initial_raw = json.dumps(empty_input(name).to_dict(), ensure_ascii=False, indent=2)
-        raw = st.text_area("Reviewed NTR input (JSON)", initial_raw, height=300, key="ntr_input:" + prefix)
+        raw = st.text_area(t("검토된 NTR 입력 (JSON)", "Reviewed NTR input (JSON)"), initial_raw, height=300, key="ntr_input:" + prefix)
         st.session_state.ntr_manual_raw = raw
     manual_input, input_error = None, None
     try:
@@ -287,7 +317,7 @@ def render_ntr_panel(project_id, name, package):
         except (ValueError, TypeError, KeyError, AttributeError) as exc:
             input_error = str(exc)
     if input_error:
-        st.warning("Manual input requires correction. Source-linked project review and export remain available: " + input_error)
+        st.warning(t("수동 입력을 수정해야 합니다. 출처 연결 프로젝트 검토와 내보내기는 계속 사용할 수 있습니다: {error}", "Manual input requires correction. Source-linked project review and export remain available: {error}", error=input_error))
     report = build_project_review(assertions, docs, project_id=project_id, compound_name=name,
                                   assessment_input=manual_input)
     st.session_state.ntr_project_review = report
@@ -299,12 +329,13 @@ def render_ntr_panel(project_id, name, package):
     if cached and cached.get("fingerprint") != fingerprint:
         st.session_state.ntr_evaluation_state = None
         cached = None
-        st.info("Previous legacy assessment output was cleared because the inputs, evidence review, sources or structural context changed.")
-    with st.expander("시나리오 · 기존 규칙 평가 (미보정)", expanded=False):
-        st.caption("The original fixed-rule assessment is optional and supports early hepatotoxicity only; "
+        st.info(t("입력·근거 검토·출처 또는 구조 맥락이 변경되어 이전 규칙 평가 결과를 지웠습니다.", "Previous legacy assessment output was cleared because the inputs, evidence review, sources or structural context changed."))
+    with st.expander(t("시나리오 · 기존 규칙 평가 (미보정)", "Scenario · legacy rule assessment (uncalibrated)"), expanded=False):
+        st.caption(t("기존 고정 규칙 평가는 선택 사항이며 초기 간독성만 지원합니다. 다른 Endpoint는 평가할 수 없습니다(R0). R0–R5는 미보정 근거 역할 표지이며 안전 점수가 아닙니다. 관찰·해석이라는 필드명도 규칙 엔진 출력이며 독립적으로 관찰된 사실이 아닙니다.",
+                   "The original fixed-rule assessment is optional and supports early hepatotoxicity only; "
                    "other endpoints remain unevaluable (R0). R0–R5 are uncalibrated evidence-role labels, not safety scores. "
-                   "Its fields labelled observations and interpretations are rule-engine output, not independently observed facts.")
-        if st.button("Review evidence gaps", key="ntr_evaluate:" + prefix, type="primary"):
+                   "Its fields labelled observations and interpretations are rule-engine output, not independently observed facts."))
+        if st.button(t("근거 공백 검토", "Review evidence gaps"), key="ntr_evaluate:" + prefix, type="primary"):
             cached = {"fingerprint": fingerprint, "manual_input": manual_input,
                       "reviewed_input": None, "result": None, "evaluation_error": None}
             try:
@@ -321,18 +352,22 @@ def render_ntr_panel(project_id, name, package):
             st.session_state.ntr_evaluation_state = cached
         evaluation_error = cached.get("evaluation_error") if cached else None
         if evaluation_error:
-            st.error(f"Evaluation blocked: {evaluation_error}")
+            st.error(t("평가 차단: {error}", "Evaluation blocked: {error}", error=evaluation_error))
         legacy_result = cached.get("result") if cached else None
         if legacy_result:
             a, b, c = st.columns(3)
-            a.metric("Legacy evidence role (uncalibrated)", legacy_result.get("evidence_role_code", "Not evaluated"))
-            b.metric("Legacy data-gap prompts", len(legacy_result.get("data_gaps", [])))
-            c.metric("Legacy enabled evidence flags", legacy_result.get("evidence_stream_count", 0))
-            st.warning("This optional legacy result is uncalibrated rule-engine output. It does not establish observed toxicity, safety, or regulatory acceptance.")
+            a.metric(t("기존 근거 역할 (미보정)", "Legacy evidence role (uncalibrated)"), legacy_result.get("evidence_role_code", t("미평가", "Not evaluated")))
+            b.metric(t("기존 데이터 공백 항목", "Legacy data-gap prompts"), len(legacy_result.get("data_gaps", [])))
+            c.metric(t("기존 활성 근거 표지", "Legacy enabled evidence flags"), legacy_result.get("evidence_stream_count", 0))
+            st.warning(t("선택적 기존 결과는 미보정 규칙 엔진 출력입니다. 관찰된 독성·안전·규제 수용을 확정하지 않습니다.", "This optional legacy result is uncalibrated rule-engine output. It does not establish observed toxicity, safety, or regulatory acceptance."))
             if legacy_result.get("data_gaps"):
                 st.dataframe(pd.DataFrame(_table_rows(legacy_result["data_gaps"])), hide_index=True, width="stretch",
-                             alt="Optional legacy rule-engine data-gap prompts")
-            with st.expander("Legacy rules, uncertainty & full result"):
+                             column_config={"code": t("코드", "Code"), "title": t("제목", "Title"),
+                                 "description": t("설명", "Description"), "criticality": t("검토 우선도", "Review priority"),
+                                 "rule_id": t("규칙 ID", "Rule ID"), "effect": t("영향", "Effect"),
+                                 "recommendation": t("권고", "Recommendation")},
+                             alt=t("선택적 기존 규칙 엔진의 데이터 공백 항목", "Optional legacy rule-engine data-gap prompts"))
+            with st.expander(t("기존 규칙·불확실성·전체 결과", "Legacy rules, uncertainty & full result")):
                 st.json(legacy_result, expanded=False)
     export = build_review_export(report, docs, assertions, project_id=project_id, compound_name=name,
         package=package, manual_input=manual_input,
@@ -343,6 +378,6 @@ def render_ntr_panel(project_id, name, package):
     export["review_fingerprint"] = fingerprint
     st.session_state.ntr_review_export = export
     with download_slot:
-        st.download_button("Download review + provenance", json.dumps(export, ensure_ascii=False, indent=2, default=str),
+        st.download_button(t("검토·출처 다운로드", "Download review + provenance"), json.dumps(export, ensure_ascii=False, indent=2, default=str),
                            "toxiscope-ntr-review.json", "application/json", key="ntr_download:" + prefix, width="content")
     _save_workspace(key)

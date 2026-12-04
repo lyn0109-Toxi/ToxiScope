@@ -90,11 +90,11 @@ def _start():
 
 def _assess(app=None, *, smiles=ACETAMINOPHEN, dose=500.0, name=NAME):
     app = _start() if app is None else app
-    next(item for item in app.text_input if item.label == "Project ID").set_value(PROJECT)
-    next(item for item in app.number_input if item.label == "Daily Dose (mg/day)").set_value(dose)
+    app.text_input(key='main_project_id').set_value(PROJECT)
+    app.number_input(key='main_daily_dose').set_value(dose)
     app.text_input(key="compound_name_input").set_value(name)
     app.text_area(key="smiles").set_value(smiles)
-    next(button for button in app.button if button.label == "구조 신호 분석").click().run(timeout=30)
+    app.button(key='sar_run_assessment').click().run(timeout=30)
     assert not app.exception
     return app
 
@@ -157,7 +157,7 @@ def test_dose_change_warns_and_reanalysis_exports_correct_bound_units_and_execut
     app = _assess()
     before = copy.deepcopy(app.session_state["results"])
     assert before["ttc_info"]["limit_ppm"] == 20.0
-    next(item for item in app.number_input if item.label == "Daily Dose (mg/day)").set_value(250.0).run(timeout=30)
+    app.number_input(key='main_daily_dose').set_value(250.0).run(timeout=30)
     assert not app.exception
     assert app.session_state["results"] == before
     assert any("용량 변경" in item.value and "마지막 분석 스냅샷" in item.value for item in app.warning)
@@ -168,7 +168,7 @@ def test_dose_change_warns_and_reanalysis_exports_correct_bound_units_and_execut
     assert app.session_state["ntr_review_export"]["structural_context"]["package"] == {}
     app.radio(key="workspace").set_value("Strategy Dashboard").run(timeout=30)
     app.segmented_control(key="analysis_view").set_value("구조 신호").run(timeout=30)
-    next(button for button in app.button if button.label == "구조 신호 분석").click().run(timeout=30)
+    app.button(key='sar_run_assessment').click().run(timeout=30)
     assert not app.exception
     result = app.session_state["results"]
     ttc = result["ttc_info"]
@@ -182,7 +182,7 @@ def test_dose_change_warns_and_reanalysis_exports_correct_bound_units_and_execut
     exported = json.loads(json.dumps(package, allow_nan=False))
     assert exported["assessment"]["ttc_info"] == ttc
     assert exported["assessment"]["screening_inventory"] == result["screening_inventory"]
-    narrative = next(item.value for item in app.text_area if item.label == "Narrative Preview")
+    narrative = next(item for item in app.text_area if str(item.key).startswith('narrative_preview:')).value
     assert "Calculated concentration at entered dose: 40 ppm" in narrative
     assert "Entered drug daily dose (snapshot): 250 mg/day" in narrative
     assert qsar.TTC_CALCULATION_VERSION in narrative
@@ -194,7 +194,7 @@ def test_legacy_ttc_conversion_is_reset_without_losing_valid_be_or_ntr_work():
     app = _assess()
     documents, assertions = _seed_matching_ntr(app)
     app.segmented_control(key="analysis_view").set_value("용출 비교").run(timeout=30)
-    next(button for button in app.button if button.label == "Calculate f2 and simulation").click().run(timeout=30)
+    app.button(key='be_calculate').click().run(timeout=30)
     assert not app.exception
     be = copy.deepcopy(app.session_state["be_result"].to_dict())
     be_export = copy.deepcopy(app.session_state["be_export"])

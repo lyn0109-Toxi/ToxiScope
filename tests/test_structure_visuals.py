@@ -130,6 +130,7 @@ def test_contradictory_identity_flags_are_not_promoted_by_the_component():
 
 def test_fragments_charge_isotopes_and_stereo_warnings_are_actual_record_values():
     audit = audit_structure("[13CH3][NH2+]CC(O)C.[Cl-]")
+    before = deepcopy(audit)
     assert audit["status"] == "passed"
     app = _app(audit)
     metadata = _metadata(app)
@@ -142,8 +143,18 @@ def test_fragments_charge_isotopes_and_stereo_warnings_are_actual_record_values(
     fragments = next(frame.value for frame in app.dataframe if "조각 SMILES" in frame.value.columns)
     assert len(fragments) == len(audit["fragments"])
     assert fragments["형식 전하"].tolist() == [str(item["formal_charge"]) for item in audit["fragments"]]
-    assert all(message in _text(app) for message in audit["warnings"])
+    for message in (
+        "연결되지 않은 모든 성분을 유지했으며 염 제거·부모 조각 선택을 하지 않았습니다.",
+        "가능 입체 요소가 미지정 상태이며 배치를 추정하지 않았습니다.",
+        "동위원소 표기를 그래프·분자식에 유지했으며 동위원소 동일성을 독립적으로 확인하지 않았습니다.",
+    ):
+        assert message in _text(app)
     assert "제형·염형 또는 물질 동일성의 확인이 아닙니다" in _text(app)
+    app.session_state["ui_language"] = "en"
+    app.run(timeout=30)
+    assert not app.exception
+    assert all(message in _text(app) for message in audit["warnings"])
+    assert audit == before and app.session_state["audit"] == before
 
 
 def test_unknown_individual_check_status_remains_unknown():

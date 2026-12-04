@@ -95,12 +95,12 @@ def _card_number(card):
 def _assess(name="acetaminophen", smiles=APAP, *, app=None):
     app = AppTest.from_file(APP).run(timeout=45) if app is None else app
     assert not app.exception
-    next(item for item in app.text_input if item.label == "Project ID").set_value("SYNTHETIC-IMPURITY-LIST")
-    next(item for item in app.number_input if item.label == "Daily Dose (mg/day)").set_value(500.0)
-    next(item for item in app.selectbox if item.label == "Dosage Form").set_value("Injectable")
+    app.text_input(key='main_project_id').set_value("SYNTHETIC-IMPURITY-LIST")
+    app.number_input(key='main_daily_dose').set_value(500.0)
+    app.selectbox(key='main_dosage_form').set_value("Injectable")
     app.text_input(key="compound_name_input").set_value(name)
     app.text_area(key="smiles").set_value(smiles)
-    next(button for button in app.button if button.label == "구조 신호 분석").click().run(timeout=45)
+    app.button(key='sar_run_assessment').click().run(timeout=45)
     assert not app.exception
     return app
 
@@ -176,7 +176,7 @@ def _unknown(row):
 
 def _saved_side_work(app):
     app.segmented_control(key="analysis_view").set_value("용출 비교").run(timeout=45)
-    next(button for button in app.button if button.label == "Calculate f2 and simulation").click().run(timeout=45)
+    app.button(key='be_calculate').click().run(timeout=45)
     assert not app.exception
     be = app.session_state["be_result"]
     saved = {"be": be, "be_payload": copy.deepcopy(be.to_dict()), "be_export": copy.deepcopy(app.session_state["be_export"])}
@@ -194,7 +194,7 @@ def _saved_side_work(app):
     )
     app.session_state["ntr_docs"], app.session_state["ntr_assertions"] = [document], [assertion]
     app.run(timeout=45)
-    next(button for button in app.button if button.label == "Review evidence gaps").click().run(timeout=45)
+    next(button for button in app.button if str(button.key).startswith('ntr_evaluate:')).click().run(timeout=45)
     assert not app.exception and app.session_state["ntr_review_export"]["result"] is not None
     saved.update(documents=[item.to_dict() for item in app.session_state["ntr_docs"]],
                  assertions=[item.to_dict() for item in app.session_state["ntr_assertions"]],
@@ -481,7 +481,7 @@ def test_individual_impurity_and_study_selection_preserves_parent_sar_groups_app
         assert network.call_count == 0
     assert app.text_area(key="smiles").value == APAP
     assert app.text_input(key="compound_name_input").value == "acetaminophen"
-    assert next(item for item in app.number_input if item.label == "Daily Dose (mg/day)").value == 500.0
+    assert app.number_input(key='main_daily_dose').value == 500.0
     assert app.session_state["results"] == assessment and app.session_state["evidence_package"] == package
     assert app.session_state["structure_review_export"]["functional_groups"] == groups
     assert _inventory(app) == report
@@ -512,7 +512,7 @@ def test_json_and_narrative_exports_keep_all_row_provenance_and_parent_scope_whi
     assert exported["stored_impurity_inventory"] == stored["impurity_inventory"]
     assert app.session_state["evidence_package"] == stored
     assert all(row["formation_status"] == "not_established" for row in report["rows"])
-    narrative = next(item.value for item in app.text_area if item.label == "Narrative Preview")
+    narrative = next(item for item in app.text_area if str(item.key).startswith('narrative_preview:')).value
     assert narrative == exported["narrative"]
     assert all(row["row_id"] in narrative for row in report["rows"])
     assert all(source["url"] in narrative for row in report["rows"] for source in row["source_assertions"] if source["url"])

@@ -28,7 +28,7 @@ SOURCE_LABELS = {
 def _start():
     app = AppTest.from_file(APP).run(timeout=30)
     assert not app.exception
-    next(item for item in app.text_input if item.label == "Project ID").set_value(PROJECT)
+    app.text_input(key='main_project_id').set_value(PROJECT)
     return app
 
 
@@ -36,7 +36,7 @@ def _assess(name="acetaminophen", source=APAP, *, app=None):
     app = _start() if app is None else app
     app.text_input(key="compound_name_input").set_value(name)
     app.text_area(key="smiles").set_value(source)
-    next(button for button in app.button if button.label == "구조 신호 분석").click().run(timeout=30)
+    app.button(key='sar_run_assessment').click().run(timeout=30)
     assert not app.exception
     return app
 
@@ -74,7 +74,7 @@ def _side_work(app):
     )
     app.session_state["ntr_docs"], app.session_state["ntr_assertions"] = [document], [assertion]
     app.run(timeout=30)
-    next(button for button in app.button if button.label == "Review evidence gaps").click().run(timeout=30)
+    next(button for button in app.button if str(button.key).startswith('ntr_evaluate:')).click().run(timeout=30)
     assert not app.exception and app.session_state["ntr_review_export"]["result"] is not None
     saved = {"ntr_review": copy.deepcopy(app.session_state["ntr_review_export"]),
              "ntr_evaluation": copy.deepcopy(app.session_state["ntr_evaluation_state"]),
@@ -82,7 +82,7 @@ def _side_work(app):
              "assertions": [item.to_dict() for item in app.session_state["ntr_assertions"]]}
     app.radio(key="workspace").set_value("Strategy Dashboard").run(timeout=30)
     app.segmented_control(key="analysis_view").set_value("용출 비교").run(timeout=30)
-    next(button for button in app.button if button.label == "Calculate f2 and simulation").click().run(timeout=30)
+    app.button(key='be_calculate').click().run(timeout=30)
     assert not app.exception
     saved["be_result"] = copy.deepcopy(app.session_state["be_result"].to_dict())
     saved["be_export"] = copy.deepcopy(app.session_state["be_export"])
@@ -214,12 +214,12 @@ def test_api_and_tablet_scopes_are_retained_when_dosage_form_changes_without_tra
     package = copy.deepcopy(app.session_state["evidence_package"])
     _record_pickers(app)[0].set_value("usp-apap-api").run(timeout=30)
     assert _record_metadata(app)["자료의 물질 범위"] == "원료의약품"
-    next(item for item in app.selectbox if item.label == "Dosage Form").set_value("Injectable").run(timeout=30)
+    app.selectbox(key='main_dosage_form').set_value("Injectable").run(timeout=30)
     assert not app.exception
     assert app.session_state["pharmacopoeial_review_export"] == old_report
     assert app.session_state["evidence_package"] == package
     assert any("제형 입력이 마지막 분석과 다릅니다" in item.value for item in app.info)
-    next(button for button in app.button if button.label == "구조 신호 분석").click().run(timeout=30)
+    app.button(key='sar_run_assessment').click().run(timeout=30)
     assert not app.exception
     report = app.session_state["pharmacopoeial_review_export"]
     assert report["input"]["dosage_form"] == "Injectable"
@@ -277,7 +277,7 @@ def test_source_json_and_narrative_export_use_fresh_bound_records_and_preserve_o
     assert exported["pharmacopoeial_review"] == report
     assert exported["stored_pharmacopoeial_review"] == original["pharmacopoeial_review"]
     assert app.session_state["evidence_package"] == original
-    narrative = next(item.value for item in app.text_area if item.label == "Narrative Preview")
+    narrative = next(item for item in app.text_area if str(item.key).startswith('narrative_preview:')).value
     assert narrative == exported["narrative"]
     assert "not a compliance assessment" in narrative and "acceptance limits are not verified" in narrative
     assert all(record["url"] in narrative for record in report["records"])
@@ -335,7 +335,7 @@ def test_rejected_new_structure_clears_the_previous_source_export_instead_of_rel
     app = _assess()
     old = copy.deepcopy(app.session_state["pharmacopoeial_review_export"])
     app.text_area(key="smiles").set_value("ClCC trailing-name")
-    next(button for button in app.button if button.label == "구조 신호 분석").click().run(timeout=30)
+    app.button(key='sar_run_assessment').click().run(timeout=30)
     assert not app.exception and app.session_state["results"]["status"] == "error"
     assert app.session_state["pharmacopoeial_review_export"] is None
     assert app.session_state["evidence_export"] is None

@@ -26,10 +26,10 @@ def _start():
 
 def _assess(smiles, app=None):
     app = _start() if app is None else app
-    next(item for item in app.text_input if item.label == "Project ID").set_value(PROJECT)
+    app.text_input(key='main_project_id').set_value(PROJECT)
     app.text_input(key="compound_name_input").set_value(NAME)
     app.text_area(key="smiles").set_value(smiles)
-    next(button for button in app.button if button.label == "구조 신호 분석").click().run(timeout=30)
+    app.button(key='sar_run_assessment').click().run(timeout=30)
     assert not app.exception
     return app
 
@@ -198,7 +198,7 @@ def test_corrupt_stored_rule_maps_withhold_highlights_warn_and_export_fresh_fail
     assert exported["narrative"] != stored_narrative
     assert "Fresh stored-rule atom consistency: failed" in exported["narrative"]
     assert "Stored findings are not a fresh verified rule claim; reassessment is required." in exported["narrative"]
-    assert next(item for item in app.text_area if item.label == "Narrative Preview").value == exported["narrative"]
+    assert next(item for item in app.text_area if str(item.key).startswith('narrative_preview:')).value == exported["narrative"]
     assert review["raw_assessment_preserved"] is True
     app.button(key="sar_open_evidence_review").click().run(timeout=30)
     assert not app.exception
@@ -248,7 +248,7 @@ def test_explicit_rejected_assessment_replaces_old_audit_without_exposing_old_pa
     app = _assess("ClCC")
     old_hash = app.session_state["structure_review_export"]["structure_audit"]["graph_fingerprint"]
     app.text_area(key="smiles").set_value("ClCC trailing-name")
-    next(button for button in app.button if button.label == "구조 신호 분석").click().run(timeout=30)
+    app.button(key='sar_run_assessment').click().run(timeout=30)
     assert not app.exception
     review = app.session_state["structure_review_export"]
     assert app.session_state["results"]["status"] == "error"

@@ -173,14 +173,14 @@ def test_default_workbench_separates_analysis_views_and_retains_the_review_flow(
     app = _start_workbench()
     assert app.segmented_control(key="analysis_view").value == "구조 신호"
     assert list(app.segmented_control(key="analysis_view").options) == ["구조 신호", "용출 비교", "프로젝트 요약"]
-    assert not any(button.label == "Calculate f2 and simulation" for button in app.button)
+    assert not any(button.key == 'be_calculate' for button in app.button)
     assert app.session_state["results"] is None
     flow = next(str(item.proto) for item in app.get("html") if "문제 정의" in str(item.proto))
     assert [flow.rindex(label) for label in ("문제 정의", "데이터 품질", "비교·차이", "시나리오", "검토")] == sorted(
         flow.rindex(label) for label in ("문제 정의", "데이터 품질", "비교·차이", "시나리오", "검토")
     )
     _view(app, "용출 비교")
-    assert any(button.label == "Calculate f2 and simulation" for button in app.button)
+    assert any(button.key == 'be_calculate' for button in app.button)
     assert not any(item.proto.alt.startswith("현재 입력의 정규모형") for item in _charts(app))
     _view(app, "프로젝트 요약")
     assert any(metric.label == "용출 f2 · 기술 통계" and metric.value == "—" for metric in app.metric)
@@ -191,14 +191,14 @@ def test_analysis_view_navigation_preserves_sar_be_inputs_settings_and_exports()
     app = _start_workbench()
     app.text_input(key="compound_name_input").set_value("Synthetic navigation candidate")
     app.text_area(key="smiles").set_value("c1ccc(cc1)[N+](=O)[O-]")
-    next(button for button in app.button if button.label == "구조 신호 분석").click().run(timeout=30)
+    app.button(key='sar_run_assessment').click().run(timeout=30)
     assert not app.exception
     sar_before = copy.deepcopy(app.session_state["results"])
     package_before = copy.deepcopy(app.session_state["evidence_package"])
     _view(app, "용출 비교")
     app.number_input(key="be_simulation_runs").set_value(200)
     app.number_input(key="be_seed").set_value(271)
-    next(button for button in app.button if button.label == "Calculate f2 and simulation").click().run(timeout=30)
+    app.button(key='be_calculate').click().run(timeout=30)
     assert not app.exception
     result_before = copy.deepcopy(app.session_state["be_result"].to_dict())
     export_before = copy.deepcopy(app.session_state["be_export"])
@@ -235,7 +235,7 @@ def test_analysis_view_navigation_preserves_sar_be_inputs_settings_and_exports()
 def _screen_candidate(app, name="Synthetic source candidate"):
     app.text_input(key="compound_name_input").set_value(name)
     app.text_area(key="smiles").set_value("c1ccc(cc1)[N+](=O)[O-]")
-    next(button for button in app.button if button.label == "구조 신호 분석").click().run(timeout=30)
+    app.button(key='sar_run_assessment').click().run(timeout=30)
     assert not app.exception
     return app
 
@@ -259,7 +259,7 @@ def test_project_switch_excludes_old_structural_context_and_retains_labeled_snap
     snapshot = copy.deepcopy(app.session_state["results"])
     package = copy.deepcopy(app.session_state["evidence_package"])
     original_project = app.session_state["assessment_project_id"]
-    next(item for item in app.text_input if item.label == "Project ID").set_value("SYNTHETIC-OTHER-PROJECT").run(timeout=30)
+    app.text_input(key='main_project_id').set_value("SYNTHETIC-OTHER-PROJECT").run(timeout=30)
     assert not app.exception
     assert original_project in _snapshot_bar(app)
     _view(app, "프로젝트 요약")
@@ -269,7 +269,7 @@ def test_project_switch_excludes_old_structural_context_and_retains_labeled_snap
     export = app.session_state["ntr_review_export"]
     assert export["structural_context"]["package"] == {}
     assert export["structural_context"]["project_id"] == "SYNTHETIC-OTHER-PROJECT"
-    assert any("Structural context is excluded" in item.value for item in app.warning)
+    assert any("구조 맥락을 제외했습니다" in item.value for item in app.warning)
     assert app.session_state["results"] == snapshot
     assert app.session_state["evidence_package"] == package
 
@@ -338,7 +338,7 @@ def test_molecule_renderer_uses_canonical_atom_indices_and_preserves_edited_inpu
         app = _start_workbench()
         app.text_input(key="compound_name_input").set_value("Synthetic canonical-index fixture")
         app.text_area(key="smiles").set_value("ClCC")
-        next(button for button in app.button if button.label == "구조 신호 분석").click().run(timeout=30)
+        app.button(key='sar_run_assessment').click().run(timeout=30)
         assert not app.exception
         result = copy.deepcopy(app.session_state["results"])
         package = copy.deepcopy(app.session_state["evidence_package"])
