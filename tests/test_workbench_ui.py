@@ -365,10 +365,15 @@ def test_noncanonical_degradant_drawing_binds_highlights_without_rewriting_raw_p
         app.run(timeout=30)
     assert not app.exception
     from rdkit import Chem
-    calls = [call for call in draw.call_args_list if Chem.MolToSmiles(call.args[0], isomericSmiles=True) == assessed["canonical_smiles"]]
+    child_calls = [call for call in draw.call_args_list if Chem.MolToSmiles(call.args[0], isomericSmiles=True) == assessed["canonical_smiles"]]
+    calls = [call for call in child_calls if call.kwargs.get("width") == 480 and call.kwargs.get("height") == 260]
     assert len(calls) == 1
     assert _indexed_molecule(calls[0].args[0]) == _indexed_molecule(Chem.MolFromSmiles(assessed["canonical_smiles"]))
-    assert calls[0].kwargs["highlight_atoms"] == sorted({index for alert in assessed["expert_alerts"]
-                                                       for match in alert["matched_atoms"] for index in match})
+    expected_atoms = sorted({index for alert in assessed["expert_alerts"]
+                             for match in alert["matched_atoms"] for index in match})
+    assert calls[0].kwargs["highlight_atoms"] == expected_atoms
+    for call in child_calls:
+        assert _indexed_molecule(call.args[0]) == _indexed_molecule(Chem.MolFromSmiles(assessed["canonical_smiles"]))
+        assert set(call.kwargs.get("highlight_atoms") or []) <= set(expected_atoms)
     assert app.session_state["degradants"][0] == before
     assert app.session_state["degradants"][0]["smiles"] == "ClCC"

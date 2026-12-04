@@ -199,6 +199,8 @@ software regression checks, not scientific validation or regulatory acceptance.
 - `core/evidence.py`: evidence objects and source traceability
 - `core/compendial.py`: unverified legacy impurity-reference leads with exact name and technical graph binding
 - `core/pharmacopoeia.py`: scoped USP/Ph. Eur./BP/KP public-source review, with unknown coverage and no compliance determination
+- `core/impurities.py`: source-scoped impurity/reference list with separate candidate structures, assay summaries and SMARTS results
+- `core/genotoxicity.py`: exact-graph lookup of curated public assay summaries, without an overall safety or ICH M7 verdict
 - `core/degradation.py`: predicted degradation product assessment
 - `core/harness.py`: software workflow checks and worker-report style manifest
 - `core/reporting.py`: draft narrative generation with screening limitations
@@ -206,17 +208,21 @@ software regression checks, not scientific validation or regulatory acceptance.
 
 ## Pharmacopoeial impurity references
 
-The **분해·불순물** tab adds separate USP–NF, Ph. Eur. (EP), BP and KP source
-cards, book filters, source details and JSON exports. A small offline inventory
-currently contains **16 checked public records** for acetaminophen/paracetamol,
-aspirin and telmisartan: seven USP previews, five EDQM CRS records and four BP
+The **분해·불순물** tab starts with a searchable list of names, structure
+drawings, source designations, identity scope and genotoxicity evidence. Source
+details retain separate USP–NF, Ph. Eur. (EP), BP and KP cards, book filters and
+JSON exports. A small offline inventory currently contains **18 checked public
+records** for acetaminophen/paracetamol, aspirin, telmisartan and caffeine:
+eight USP previews, six EDQM CRS records and four BP
 analytical-example/reference-standard records. These are source records, not
 counts of independent impurities, detected compounds or mandatory tests. Other
 compounds retain official discovery links and an explicit not-loaded state.
 Customer names/structures are not automatically sent to external services.
 
-The inventory is versioned `public-compendial-sources.v1`, with sources checked
-on 2026-12-03. It is not a live, complete or licensed pharmacopoeia database.
+The inventory is versioned `public-compendial-sources.v2`. The initial 16
+records were checked on 2026-12-03 UTC; the two caffeine records were added
+on 2026-12-04 UTC. Each record retains its own check date. It is not a live,
+complete or licensed pharmacopoeia database.
 Full monographs, current effective editions, appendices, numerical acceptance
 limits and product-specific applicability have not been verified. Citation
 years, BP example versions and standard-leaflet versions remain distinct from
@@ -233,6 +239,36 @@ the tablet preview lists A. BP's lettered example peaks and EDQM's J/K records
 are not automatically mapped to chemical identities or to USP letters. Optional
 4-aminophenol/salicylic-acid reference drawings are separate name-linked PubChem
 graphs, not verification of a pharmacopoeial standard or customer material.
+
+The caffeine USP preview lists Related Compounds C, D and F and Theophylline
+RS; the EDQM suitability material has no individual component structures in
+the loaded public record. Seven USP lettered entries across acetaminophen and
+caffeine have separately labelled name/CAS candidates from official search-index
+metadata and PubChem reference graphs. Full standard pages and certificates of
+analysis were not reviewed. Those candidates do not resolve the original
+letter-only source records or establish standard/sample identity. Unresolved
+letters, peak mixtures and suitability materials retain an unknown structure.
+
+The source-linked genotoxicity snapshot contains **16 assay summaries for three
+named reference chemicals**: 4-aminophenol, salicylic acid and theophylline. The
+sources are NIHS/MHLW, European Commission SCCS opinions and NTP TR473. Each
+summary retains the test article, assay, activation, reported conditions,
+qualified result, source locator and study grouping. Missing conditions stay
+unknown. These authority summaries were reviewed; the underlying original
+study reports were not independently reviewed. A positive or negative assay
+does not assign an overall genotoxicity conclusion, safety, ICH M7 class or
+acceptable intake. Differing endpoints and shared source groups are not votes
+or independent replications. Data not loaded is not a negative result.
+
+Literature attaches only to an exact supported reference graph, with chemical
+ID and CAS checks in the view. Salts, isotopes, stereochemistry and positional
+isomers are not normalized away to borrow evidence. Each row's limited SMARTS
+screen remains separate from reported assays; the parent drug dose and TTC
+calculation are not copied into an impurity exposure. A specifically identified
+legacy brominated-name/non-brominated-graph conflict is quarantined while its
+raw record remains available for audit. JSON and draft TXT exports preserve
+source scope, candidate status and study qualifications. The inventory is not
+a complete impurity identification or experimental formation assessment.
 
 For KP, the [official MFDS notice](https://mfds.go.kr/brd/m_211/view.do?seq=14975)
 and annex distribution route were checked. The compound-specific annex text

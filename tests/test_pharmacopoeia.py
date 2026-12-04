@@ -292,7 +292,10 @@ def test_local_legacy_leads_remain_unverified_and_separate_from_official_records
 
 
 def test_named_pubchem_reference_graphs_are_separate_from_pharmacopoeial_identity_and_observation():
-    expected = {"4-Aminophenol": "Nc1ccc(O)cc1", "Salicylic Acid": "O=C(O)c1ccccc1O"}
+    expected = {"4-Aminophenol": "Nc1ccc(O)cc1", "Salicylic Acid": "O=C(O)c1ccccc1O",
+                "Theophylline": "Cn1c(=O)c2[nH]cnc2n(C)c1=O"}
+    expected_metadata = {"4-Aminophenol": (403, "2026-12-03"), "Salicylic Acid": (338, "2026-12-03"),
+                         "Theophylline": (2153, "2026-12-04")}
     seen = set()
     for parent in PARENTS:
         for record in review(parent["id"])["records"]:
@@ -303,6 +306,7 @@ def test_named_pubchem_reference_graphs_are_separate_from_pharmacopoeial_identit
                 name = item["chemical_identity"]
                 seen.add(name)
                 assert name in expected
+                assert (reference["cid"], reference["checked_on"]) == expected_metadata[name]
                 assert urlparse(reference["source_url"]).hostname == "pubchem.ncbi.nlm.nih.gov"
                 assert reference["identity_verified"] is False
                 assert item["detected_in_customer_sample"] is None

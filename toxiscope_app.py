@@ -26,6 +26,8 @@ from presentation.functional_groups import render_functional_group_selector
 from presentation.structure_search import render_structure_search, render_structure_origin
 from core.pharmacopoeia import SCHEMA as PHARMACOPOEIAL_REVIEW_SCHEMA, build_pharmacopoeial_review, pharmacopoeial_review_text
 from presentation.pharmacopoeia import render_pharmacopoeial_review
+from core.impurities import build_impurity_inventory, impurity_inventory_text
+from presentation.impurity_list import render_impurity_inventory
 
 # Add the current directory to sys.path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -125,6 +127,7 @@ if legacy_screening_reset:
     st.session_state.structure_review_export = None
     st.session_state.evidence_export = None
     st.session_state.pharmacopoeial_review_export = None
+    st.session_state.impurity_inventory_export = None
 
 if "pending_structure" in st.session_state:
     st.session_state.smiles = st.session_state.pop("pending_structure")
@@ -154,6 +157,7 @@ def run_assessment(compound_name, smiles_value, *, source_candidate=None):
     st.session_state.structure_review_export = None
     st.session_state.evidence_export = None
     st.session_state.pharmacopoeial_review_export = None
+    st.session_state.impurity_inventory_export = None
     package = build_harnessed_evidence_package(
         compound_name,
         smiles_value,
@@ -581,6 +585,9 @@ def render_sar_results(res):
         (res.get("structure_audit") or {}).get("input_smiles"), dosage_form=snapshot_dosage_form)
     review["pharmacopoeial_review"] = copy.deepcopy(pharmacopoeial_review)
     st.session_state.pharmacopoeial_review_export = copy.deepcopy(pharmacopoeial_review)
+    impurity_inventory = build_impurity_inventory(pharmacopoeial_review, st.session_state.degradants)
+    review["impurity_inventory"] = copy.deepcopy(impurity_inventory)
+    st.session_state.impurity_inventory_export = copy.deepcopy(impurity_inventory)
     groups: dict[str, Any] = describe_functional_groups(profile["structure_audit"]["input_smiles"] if profile else None)
     if profile and (groups.get("canonical_smiles") != profile["canonical_smiles"]
                     or groups.get("graph_fingerprint") != profile["structure_audit"]["graph_fingerprint"]):
@@ -685,13 +692,13 @@ def render_sar_results(res):
             st.code(profile["canonical_smiles"], language="text")
         st.dataframe(pd.DataFrame(genotoxic_alert_rows(res)), hide_index=True, width="stretch", alt="규칙 일치 및 미검증 로컬 기록의 구분")
     with tabs[2]:
-        icon_heading("약전 불순물 · 분해 가설", "route")
-        st.caption("공식 공개 자료 · 미검증 로컬 참조 · 반응 규칙 예측의 출처와 범위를 구분합니다.")
-        render_pharmacopoeial_review(pharmacopoeial_review)
-        if snapshot_dosage_form != dosage_form:
-            st.info("제형 입력이 마지막 분석과 다릅니다. 자료의 각조 범위를 확인하고 현재 조건으로 다시 분석하세요.")
-        st.download_button("약전 공개자료 JSON", json.dumps(pharmacopoeial_review, ensure_ascii=True, indent=2),
-            "toxiguard-pharmacopoeial-review.json", "application/json", key="pharmacopoeial_review_download", icon=":material/download:")
+        render_impurity_inventory(impurity_inventory)
+        with st.expander("약전별 공개 자료·원문 확인", icon=":material/menu_book:"):
+            render_pharmacopoeial_review(pharmacopoeial_review)
+            if snapshot_dosage_form != dosage_form:
+                st.info("제형 입력이 마지막 분석과 다릅니다. 자료의 각조 범위를 확인하고 현재 조건으로 다시 분석하세요.")
+            st.download_button("약전 공개자료 JSON", json.dumps(pharmacopoeial_review, ensure_ascii=True, indent=2),
+                "toxiguard-pharmacopoeial-review.json", "application/json", key="pharmacopoeial_review_download", icon=":material/download:")
         icon_heading("반응 예측·로컬 참조 기록", "route")
         products = st.session_state.degradants
         origin_filter = st.selectbox("분해 기록 구분", ["전체 기록", "반응 규칙 예측", "미검증 로컬 참조"], key="degradation_origin_filter")
@@ -751,11 +758,13 @@ def render_sar_results(res):
     with tabs[3]:
         icon_heading("검토 자료와 내보내기", "document")
         package = st.session_state.evidence_package or {}
-        narrative = generate_regulatory_narrative(res, st.session_state.get("assessment_compound_name") or "the submitted compound") + "\n\n" + pharmacopoeial_review_text(pharmacopoeial_review)
+        narrative = generate_regulatory_narrative(res, st.session_state.get("assessment_compound_name") or "the submitted compound") + "\n\n" + pharmacopoeial_review_text(pharmacopoeial_review) + "\n\n" + impurity_inventory_text(impurity_inventory)
         export_package = {**package, "narrative": narrative, "structure_review": copy.deepcopy(review),
-                          "pharmacopoeial_review": copy.deepcopy(pharmacopoeial_review)}
+                          "pharmacopoeial_review": copy.deepcopy(pharmacopoeial_review), "impurity_inventory": copy.deepcopy(impurity_inventory)}
         if package.get("pharmacopoeial_review") != pharmacopoeial_review:
             export_package["stored_pharmacopoeial_review"] = copy.deepcopy(package.get("pharmacopoeial_review"))
+        if package.get("impurity_inventory") != impurity_inventory:
+            export_package["stored_impurity_inventory"] = copy.deepcopy(package.get("impurity_inventory"))
         if package.get("narrative") != narrative:
             export_package["stored_narrative"] = package.get("narrative")
         st.session_state.evidence_export = copy.deepcopy(export_package)

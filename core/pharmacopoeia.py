@@ -65,7 +65,7 @@ def build_pharmacopoeial_review(compound_name, smiles, *, dosage_form=None) -> d
             coverage = "structure_unavailable"
         authorities.append({**authority, "coverage_status": coverage, "record_ids": associated,
             "monograph_fulltext_reviewed": False, "completeness": "not_established",
-            "requirement_status": "not_established", "source_checked_on": SOURCE_CHECKED_ON,
+            "requirement_status": "not_established", "source_checked_on": max([record["source_checked_on"] for record in records if record["pharmacopoeia"] == authority["id"]] or [SOURCE_CHECKED_ON]),
             "search_terms": [selected["name"] if selected else compound_name] if isinstance(compound_name, str) else [],
             "limits": None,
             "needs_review": ["현재 적용할 각조·제형·판·추보의 원문과 허용기준 확인이 필요합니다.",
@@ -78,7 +78,7 @@ def build_pharmacopoeial_review(compound_name, smiles, *, dosage_form=None) -> d
     dataset_digest = hashlib.sha256(json.dumps({"records": PUBLIC_RECORDS, "parents": PARENTS, "authority_sources": AUTHORITY_SOURCES}, ensure_ascii=True, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     return {
         "schema": SCHEMA, "catalogue_version": CATALOGUE_VERSION, "catalogue_fingerprint": dataset_digest,
-        "source_checked_on": SOURCE_CHECKED_ON, "automatic_live_search": False,
+        "source_checked_on": max([record["source_checked_on"] for record in records] or [SOURCE_CHECKED_ON]), "automatic_live_search": False,
         "input": {"compound_name": compound_name if isinstance(compound_name, str) else None,
                   "canonical_smiles": structure["canonical_smiles"], "graph_fingerprint": structure["graph_fingerprint"],
                   "input_sha256": structure["input_sha256"], "dosage_form": dosage_form if isinstance(dosage_form, str) else None},

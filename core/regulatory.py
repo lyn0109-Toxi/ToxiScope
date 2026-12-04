@@ -20,6 +20,7 @@ from .qsar import (
 )
 from .reporting import generate_regulatory_narrative
 from .pharmacopoeia import SCHEMA as PHARMACOPOEIAL_REVIEW_SCHEMA, build_pharmacopoeial_review, pharmacopoeial_review_text
+from .impurities import build_impurity_inventory, impurity_inventory_text
 
 
 def assess_genotoxicity(smiles, drug_substance_smiles=None, daily_dose_mg=10, compound_name="Submitted compound"):
@@ -54,6 +55,7 @@ def build_evidence_package(compound_name, smiles, daily_dose_mg=10, *, dosage_fo
     degradants = predict_degradation_products(smiles, parent_name=compound_name)
     regulatory_profile = get_regulatory_profile(compound_name, smiles)
     compendial_review = build_pharmacopoeial_review(compound_name, smiles, dosage_form=dosage_form)
+    impurity_inventory = build_impurity_inventory(compendial_review, degradants)
     return {
         "assessment": assessment,
         "known_impurity_matches": known_matches,
@@ -63,7 +65,8 @@ def build_evidence_package(compound_name, smiles, daily_dose_mg=10, *, dosage_fo
         "guideline_sources": GUIDELINE_SOURCES,
         "source_review_version": PHARMACOPOEIAL_REVIEW_SCHEMA,
         "pharmacopoeial_review": compendial_review,
-        "narrative": generate_regulatory_narrative(assessment, compound_name or "the submitted compound") + "\n\n" + pharmacopoeial_review_text(compendial_review),
+        "impurity_inventory": impurity_inventory,
+        "narrative": generate_regulatory_narrative(assessment, compound_name or "the submitted compound") + "\n\n" + pharmacopoeial_review_text(compendial_review) + "\n\n" + impurity_inventory_text(impurity_inventory),
         "harness_manifest": get_harness_manifest(),
     }
 
