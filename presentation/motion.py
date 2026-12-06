@@ -52,39 +52,83 @@ def motion_asset_uri(path: str | Path | None = None) -> str | None:
 def install_motion_styles(enabled: bool) -> None:
     """Install scoped effects and explicit off/reduced-motion overrides.
 
-    Only the decorative hero layer and card containers move. Molecule depictions,
-    assay outcome badges, charts and numerical values are never animated alone.
+    Translation is limited to decorative layers and navigation chrome. Evidence
+    cards use opacity and boundary feedback; molecular graphs, assay labels,
+    charts and numerical values remain fixed within their original containers.
     """
     enabled = enabled is True
     rules = """
 @keyframes tg-ambient-pan{
-  from{transform:scale(1.04) translate3d(-1%,0,0);}
-  to{transform:scale(1.09) translate3d(1.2%,-1.2%,0);}
+  from{transform:scale(1.04) translate3d(-1.5%,0,0);}
+  to{transform:scale(1.1) translate3d(1.8%,-1.2%,0);}
 }
 @keyframes tg-card-enter{
-  from{opacity:0;transform:translate3d(0,9px,0);}
+  from{opacity:0;}
+  to{opacity:1;}
+}
+@keyframes tg-step-enter{
+  from{opacity:0;transform:translate3d(0,5px,0);}
   to{opacity:1;transform:translate3d(0,0,0);}
+}
+@keyframes tg-nora-greet{
+  0%,100%{transform:translate3d(0,0,0) rotate(-1deg);}
+  50%{transform:translate3d(0,-7px,0) rotate(1deg);}
+}
+@keyframes tg-nora-orbit-sway{
+  from{transform:rotate(-7deg);}
+  to{transform:rotate(8deg);}
+}
+@keyframes tg-nora-spark-drift{
+  0%,100%{opacity:.72;transform:translate3d(0,0,0) rotate(45deg);}
+  50%{opacity:1;transform:translate3d(2px,-4px,0) rotate(60deg);}
 }
 .tg-brand-hero[data-motion-enabled="true"] .tg-hero-art{
   animation:tg-ambient-pan 26s ease-in-out infinite alternate;
 }
+.tg-brand-hero[data-motion-enabled="true"] .tg-nora-body{
+  animation:tg-nora-greet 6s ease-in-out infinite;
+}
+.tg-brand-hero[data-motion-enabled="true"] .tg-nora-orbit{
+  animation:tg-nora-orbit-sway 12s ease-in-out infinite alternate;
+}
+.tg-brand-hero[data-motion-enabled="true"] .tg-nora-spark{
+  animation:tg-nora-spark-drift 7s ease-in-out infinite;
+}
+.tg-brand-hero[data-motion-enabled="true"] .tg-nora-spark-b{
+  animation-duration:8s;animation-delay:-3s;
+}
 [data-motion-enabled="true"] .tg-motion-card{
-  opacity:1;transform:translate3d(0,0,0);
+  opacity:1;
   animation:tg-card-enter 420ms cubic-bezier(.2,.65,.3,1) backwards;
   animation-delay:var(--tg-enter-delay,0ms);
-  transition:transform 180ms ease-out,box-shadow 180ms ease-out;
+  transition:box-shadow 180ms ease-out,border-color 180ms ease-out;
 }
+[data-motion-enabled="true"].tg-flow .tg-step{
+  animation:tg-step-enter 440ms cubic-bezier(.2,.65,.3,1) backwards;
+  animation-delay:var(--tg-step-delay,0ms);
+}
+[data-motion-enabled="true"].tg-flow .tg-step:nth-child(2){--tg-step-delay:45ms;}
+[data-motion-enabled="true"].tg-flow .tg-step:nth-child(3){--tg-step-delay:90ms;}
+[data-motion-enabled="true"].tg-flow .tg-step:nth-child(4){--tg-step-delay:135ms;}
+[data-motion-enabled="true"].tg-flow .tg-step:nth-child(5){--tg-step-delay:180ms;}
 [data-motion-enabled="true"] .tg-impurity-grid>li.tg-motion-card:nth-child(3n+2),
 [data-motion-enabled="true"] .tg-assay-grid>li.tg-motion-card:nth-child(3n+2){--tg-enter-delay:55ms;}
 [data-motion-enabled="true"] .tg-impurity-grid>li.tg-motion-card:nth-child(3n),
 [data-motion-enabled="true"] .tg-assay-grid>li.tg-motion-card:nth-child(3n){--tg-enter-delay:110ms;}
 @media(hover:hover) and (pointer:fine){
   [data-motion-enabled="true"] .tg-motion-card:hover{
-    transform:translate3d(0,-3px,0);box-shadow:0 9px 22px #172B3A12;
+    box-shadow:0 10px 28px #172B3A1A;
+  }
+  .tg-record:hover,.tg-note:hover,.tg-next:hover,.tg-result:hover{
+    box-shadow:0 8px 24px #172B3A0D;border-color:#9ABEC4;
+  }
+  .tg-flow .tg-step:hover{
+    border-color:#8AB8BE;background-color:#F0F7F7;
   }
 }
 """ if enabled else """
-.tg-brand-hero .tg-hero-art,.tg-motion-card{
+.tg-brand-hero .tg-hero-art,.tg-motion-card,.tg-flow .tg-step,
+.tg-nora-scene,.tg-nora-scene *{
   animation:none!important;transition:none!important;transform:none!important;
 }
 """
@@ -92,12 +136,25 @@ def install_motion_styles(enabled: bool) -> None:
     # settings both stop effects, including styles emitted by an earlier rerun.
     overrides = """
 .tg-brand-hero[data-motion-enabled="false"] .tg-hero-art,
-[data-motion-enabled="false"] .tg-motion-card{
+[data-motion-enabled="false"] .tg-motion-card,
+.tg-flow[data-motion-enabled="false"] .tg-step,
+[data-motion-enabled="false"] .tg-nora-scene,
+[data-motion-enabled="false"] .tg-nora-scene *{
   animation:none!important;transition:none!important;transform:none!important;
 }
 @media(prefers-reduced-motion:reduce){
-  .tg-brand-hero .tg-hero-art,.tg-motion-card{
+  .tg-brand-hero .tg-hero-art,.tg-motion-card,.tg-flow .tg-step,
+  .tg-nora-scene,.tg-nora-scene *{
     animation:none!important;transition:none!important;transform:none!important;
+  }
+}
+.tg-motion-card:focus-within,.tg-record:focus-within,.tg-note:focus-within,
+.tg-next:focus-within,.tg-result:focus-within{
+  outline:2px solid #168C94;outline-offset:3px;box-shadow:0 0 0 5px #168C9414;
+}
+@media(hover:none),(pointer:coarse){
+  .tg-motion-card:hover,.tg-flow .tg-step:hover{
+    transform:none!important;
   }
 }
 """

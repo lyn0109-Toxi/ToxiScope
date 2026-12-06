@@ -39,8 +39,8 @@ so review approvals and calculation/review fingerprints remain language-free.
 
 The header uses the local decorative PNG in `assets/toxiscope-motion-hero.png`
 with a separate, readable text layer. A slow background pan and brief staggered
-card entrances provide optional motion; desktop cards also have a small hover
-lift. Actual molecular graphs, reported outcomes, charts and numerical labels
+card entrances provide optional motion; desktop cards also have subtle hover
+shadows and keyboard focus outlines. Actual molecular graphs, reported outcomes, charts and numerical labels
 remain the underlying scientific display, with no animated risk or progress
 values. The generated artwork contains no chemical structures or study data.
 
@@ -48,6 +48,13 @@ Use **화면 움직임 / Interface motion** beside the language control to pause
 effects. The browser's `prefers-reduced-motion` setting also disables the owned
 animations and transitions. A missing artwork file uses the navy/teal fallback.
 PNG captures are static; GIF/MP4 captures demonstrate actual interface motion.
+
+NORA uses the existing blue-glass shield artwork, with its own reserved space
+beside the header on desktop and mobile. The transparent PNG character, slow
+decorative orbit, gentle greeting and navigation/card transitions share the
+same motion setting. NORA's greeting is decoration; it does not signal model
+activity, expert review or an analysis in progress. The guide has a bilingual
+caption and an embedded local vector alternative when the PNG is unavailable.
 
 ## Streamlit Cloud Deployment
 

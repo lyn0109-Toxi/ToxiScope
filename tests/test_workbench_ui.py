@@ -1,6 +1,7 @@
 """Visual workbench regressions preserve data, uncertainty and review state."""
 from pathlib import Path
 import copy
+from html.parser import HTMLParser
 import json
 from unittest.mock import patch
 from xml.etree import ElementTree
@@ -154,6 +155,30 @@ def _snapshot_bar(app):
 
 
 def test_exact_product_brand_is_used_in_page_configuration_sidebar_and_each_workspace_header():
+    class BrandNames(HTMLParser):
+        # Headers contain valid HTML void images; molecular SVGs elsewhere in
+        # this file still use the XML parser for their separate graph checks.
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.names: list[str] = []
+            self.depth = 0
+
+        def handle_starttag(self, tag, attrs):
+            if tag == "span":
+                if self.depth:
+                    self.depth += 1
+                elif "tg-brand-name" in (dict(attrs).get("class") or "").split():
+                    self.names.append("")
+                    self.depth = 1
+
+        def handle_data(self, data):
+            if self.depth:
+                self.names[-1] += data
+
+        def handle_endtag(self, tag):
+            if tag == "span" and self.depth:
+                self.depth -= 1
+
     with patch("streamlit.set_page_config", wraps=st.set_page_config) as config:
         app = _start_workbench()
         assert config.call_args.kwargs["page_title"] == "TOxiScope"
@@ -164,8 +189,9 @@ def test_exact_product_brand_is_used_in_page_configuration_sidebar_and_each_work
             assert not app.exception
             assert "### TOxiScope" in [item.value for item in app.sidebar.get("markdown")]
             payload = next(item.proto.body for item in app.get("html") if 'class="tg-brand-name"' in item.proto.body)
-            header = ElementTree.fromstring("<root>" + payload + "</root>")
-            assert [item.text for item in header.findall(".//*[@class='tg-brand-name']")] == ["TOxiScope"]
+            header = BrandNames()
+            header.feed(payload)
+            assert header.depth == 0 and header.names == ["TOxiScope"]
         assert all(call.kwargs["page_title"] == "TOxiScope" for call in config.call_args_list)
 
 

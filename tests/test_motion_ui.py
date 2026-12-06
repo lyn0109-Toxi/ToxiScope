@@ -1,6 +1,7 @@
 """Decorative motion must preserve scientific records and accessible opt-outs."""
 import base64
 import copy
+import hashlib
 from html.parser import HTMLParser
 from io import BytesIO
 import json
@@ -22,6 +23,10 @@ from nora.evidence import EvidenceAssertion, extract_document
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = str(ROOT / "streamlit_app.py")
+# Existing 320 x 320 public web copy of the user-specified blue shield NORA,
+# preserved byte for byte from the quick-motion-png JSON's `nora` asset.
+NORA_WEB_COPY_SHA256 = "aa4263e768c7b4a1cf9773004080605983d4ee2fb3c7aa9b6d6338093f4a0e19"
+NORA_WEB_COPY_BYTES = 17_234
 
 
 class _Markup(HTMLParser):
@@ -29,13 +34,17 @@ class _Markup(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.nodes: list[dict[str, Any]] = []
         self.styles: list[dict[str, Any]] = []
+        self.stack: list[dict[str, Any]] = []
         self.active_style: dict[str, Any] | None = None
         for payload in payloads:
             self.feed(payload)
+            self.stack.clear()
 
     def handle_starttag(self, tag, attrs):
-        node = {"tag": tag, "attrs": dict(attrs)}
+        node = {"tag": tag, "attrs": dict(attrs), "ancestors": tuple(self.stack), "text": []}
         self.nodes.append(node)
+        if tag not in {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}:
+            self.stack.append(node)
         if tag == "style":
             self.active_style = {"attrs": dict(attrs), "text": []}
             self.styles.append(self.active_style)
@@ -43,10 +52,16 @@ class _Markup(HTMLParser):
     def handle_data(self, data):
         if self.active_style is not None:
             self.active_style["text"].append(data)
+        for node in self.stack:
+            node["text"].append(data)
 
     def handle_endtag(self, tag):
         if tag == "style":
             self.active_style = None
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index]["tag"] == tag:
+                del self.stack[index:]
+                break
 
 
 def _markup(app):
@@ -55,6 +70,38 @@ def _markup(app):
 
 def _class(node, name):
     return name in (node["attrs"].get("class") or "").split()
+
+
+def _nora_art(markup, *, compact, locale, source="local-png"):
+    scenes = [node for node in markup.nodes if _class(node, "tg-nora-scene")]
+    assert len(scenes) == 1
+    scene = scenes[0]
+    assert scene["tag"] == "figure" and scene["attrs"]["data-character"] == "nora"
+    assert scene["attrs"]["data-compact"] == str(compact).lower()
+    assert scene["attrs"]["data-art-source"] == source
+    visual = next(node for node in markup.nodes if _class(node, "tg-nora-visual"))
+    assert scene in visual["ancestors"]
+    assert visual["attrs"]["aria-hidden"] == "true" and visual["attrs"]["data-decorative"] == "true"
+    body = next(node for node in markup.nodes if _class(node, "tg-nora-body"))
+    assert visual in body["ancestors"]
+    images = [node for node in markup.nodes if node["tag"] == "img" and body in node["ancestors"]]
+    assert len(images) == 1
+    image = images[0]
+    assert image["attrs"]["alt"] == "" and image["attrs"]["draggable"] == "false"
+    assert all("tabindex" not in node["attrs"] and "autofocus" not in node["attrs"]
+               for node in markup.nodes if node is visual or visual in node["ancestors"])
+    caption = next(node for node in markup.nodes if _class(node, "tg-nora-caption"))
+    assert caption["tag"] == "figcaption" and scene in caption["ancestors"]
+    assert visual not in caption["ancestors"] and caption["attrs"].get("aria-hidden") != "true"
+    caption_text = " ".join(" ".join(caption["text"]).split())
+    assert "NORA" in caption_text and ("탐색 안내" if locale == "ko" else "Interface guide") in caption_text
+    assert all(token not in caption_text.lower() for token in ("safe", "validated", "prediction", "positive", "negative"))
+    orbit = next(node for node in markup.nodes if _class(node, "tg-nora-orbit"))
+    sparks = [node for node in markup.nodes if _class(node, "tg-nora-spark")]
+    assert visual in orbit["ancestors"] and sparks
+    assert all(visual in node["ancestors"] for node in sparks)
+    assert image["attrs"]["src"].startswith("data:image/png;base64," if source == "local-png" else "data:image/svg+xml;base64,")
+    return image["attrs"]["src"]
 
 
 def _motion_styles(app):
@@ -74,11 +121,31 @@ def _media_block(css, query):
     raise AssertionError("The reduced-motion media query is incomplete")
 
 
+def _keyframe_blocks(css):
+    blocks = []
+    for match in re.finditer(r"@keyframes\s+[\w-]+\s*\{", css):
+        start, depth = match.end(), 1
+        for index in range(start, len(css)):
+            depth += (css[index] == "{") - (css[index] == "}")
+            if depth == 0:
+                blocks.append(css[start:index])
+                break
+        else:
+            raise AssertionError("An animation keyframe block is incomplete")
+    return blocks
+
+
 def _assert_motion_stopped(css):
     rules = re.findall(r"([^{}]+)\{([^{}]*)\}", css)
-    for target in (".tg-hero-art", ".tg-motion-card"):
+    for target in (".tg-hero-art", ".tg-motion-card", ".tg-step", ".tg-nora-scene",
+                   ".tg-nora-body", ".tg-nora-orbit", ".tg-nora-spark"):
         declarations = [re.sub(r"\s+", "", declarations).lower()
-                        for selector, declarations in rules if target in selector]
+                        for selector, declarations in rules
+                        if any((re.search(re.escape(target) + r"(?![\w-])", part)
+                                and not (target == ".tg-nora-scene" and part.strip().endswith("*")))
+                               or (target in {".tg-nora-body", ".tg-nora-orbit", ".tg-nora-spark"}
+                                   and ".tg-nora-scene*" in re.sub(r"\s+", "", part))
+                               for part in selector.split(","))]
         assert any(all(property + ":none!important" in rule
                        for property in ("animation", "transition", "transform")) for rule in declarations)
 
@@ -123,6 +190,57 @@ def test_bundled_hero_is_actual_local_png_and_unavailable_or_non_png_assets_have
         assert network.call_count == 0
 
 
+def test_nora_portrait_preserves_the_blue_shield_public_web_copy_and_transparency():
+    from presentation.nora_character import nora_character_html
+
+    with patch("requests.sessions.Session.request", side_effect=AssertionError("The guide must use a local asset")) as network:
+        markup = _Markup([nora_character_html()])
+        uri = _nora_art(markup, compact=False, locale="ko")
+        data = base64.b64decode(uri.split(",", 1)[1], validate=True)
+        assert data == (ROOT / "assets" / "nora-guide.png").read_bytes()
+        assert len(data) == NORA_WEB_COPY_BYTES
+        assert hashlib.sha256(data).hexdigest() == NORA_WEB_COPY_SHA256
+        with Image.open(BytesIO(data)) as portrait:
+            assert portrait.format == "PNG" and min(portrait.size) > 0
+            portrait.verify()
+        with Image.open(BytesIO(data)) as portrait:
+            alpha_low, alpha_high = portrait.convert("RGBA").getchannel("A").getextrema()
+            assert isinstance(alpha_low, int) and isinstance(alpha_high, int)
+            assert alpha_low == 0 and alpha_high > 0
+        assert network.call_count == 0
+
+
+def _character_shell():
+    import streamlit as st
+    from presentation.nora_character import nora_character_html
+
+    st.html(nora_character_html(compact=st.session_state.get("compact", False)))
+
+
+@pytest.mark.parametrize("compact,locale", [(False, "ko"), (True, "en")])
+def test_missing_nora_png_keeps_a_local_noninteractive_fallback_and_bilingual_guide_caption(compact, locale):
+    from presentation import nora_character
+
+    with patch.object(nora_character, "motion_asset_uri", return_value=None) as loader, \
+            patch("requests.sessions.Session.request", side_effect=AssertionError("Fallbacks must not fetch an asset")) as network:
+        app = AppTest.from_function(_character_shell)
+        app.session_state["compact"], app.session_state["ui_language"] = compact, locale
+        app.run(timeout=45)
+        assert not app.exception
+        assert loader.call_args.args == (ROOT / "assets" / "nora-guide.png",)
+        markup = _markup(app)
+        uri = _nora_art(markup, compact=compact, locale=locale, source="local-vector")
+        for node in markup.nodes:
+            if node["tag"] == "img":
+                assert node["attrs"]["alt"] == "" and node["attrs"]["src"].startswith("data:image/svg+xml;base64,")
+                vector = ET.fromstring(base64.b64decode(node["attrs"]["src"].split(",", 1)[1], validate=True))
+                assert vector.tag == "{http://www.w3.org/2000/svg}svg"
+                assert vector.get("aria-hidden") == "true" and vector.get("focusable") == "false"
+                assert not any(element.tag.endswith("}script") or element.tag.endswith("}image") for element in vector.iter())
+                assert not any(attribute.rsplit("}", 1)[-1] == "href" for element in vector.iter() for attribute in element.attrib)
+        assert uri.startswith("data:image/svg+xml;base64,") and network.call_count == 0
+
+
 @pytest.mark.parametrize("enabled,locale", [(True, "ko"), (False, "ko"), (True, "en"), (False, "en")])
 def test_decorative_header_has_accessible_motion_control_and_reduced_motion_override(enabled, locale):
     app = AppTest.from_function(_shell)
@@ -141,6 +259,8 @@ def test_decorative_header_has_accessible_motion_control_and_reduced_motion_over
     assert "data:image/png;base64," in art["attrs"]["style"]
     assert not art["attrs"].get("tabindex") and not art["attrs"].get("aria-label")
     assert any(node["tag"] == "h1" for node in markup.nodes)
+    character_uri = _nora_art(markup, compact=False, locale=locale)
+    assert base64.b64decode(character_uri.split(",", 1)[1], validate=True) == (ROOT / "assets" / "nora-guide.png").read_bytes()
     policy, css = _motion_styles(app)
     assert policy == ("enabled" if enabled else "disabled")
     _assert_motion_stopped(_media_block(css, r"prefers-reduced-motion\s*:\s*reduce"))
@@ -162,10 +282,12 @@ def test_animation_targets_only_decorative_layer_and_card_containers_without_ani
                 and "none!important" not in re.sub(r"\s+", "", declarations)]
     assert animated
     for selector, _ in animated:
-        assert ".tg-hero-art" in selector or ".tg-motion-card" in selector
+        assert any(target in selector for target in (".tg-hero-art", ".tg-motion-card", ".tg-step",
+                   ".tg-nora-scene", ".tg-nora-body", ".tg-nora-orbit", ".tg-nora-spark"))
         assert not re.search(r"(?:^|[\s,>])(?:svg|path|ellipse|canvas)\b", selector)
         assert all(token not in selector for token in ("tg-result-label", "tg-outcome-symbol", "stMetric", "vega"))
-    frames = re.findall(r"(?:from|to)\s*\{([^{}]*)\}", css)
+    frames = [declarations for block in _keyframe_blocks(css)
+              for _, declarations in re.findall(r"([^{}]+)\{([^{}]*)\}", block)]
     assert frames
     for frame in frames:
         properties = {item.split(":", 1)[0].strip() for item in frame.split(";") if ":" in item}
@@ -336,6 +458,7 @@ def test_motion_and_locale_cycles_preserve_graph_selection_sources_cached_models
             markup = _markup(app)
             hero = next(node for node in markup.nodes if _class(node, "tg-brand-hero"))
             assert hero["attrs"]["data-motion-enabled"] == str(enabled).lower()
+            assert _nora_art(markup, compact=True, locale=locale).startswith("data:image/png;base64,")
             galleries = [node for node in markup.nodes if _class(node, "tg-impurity-view") or _class(node, "tg-assay-view")]
             assert len(galleries) == 2
             assert all(node["attrs"]["data-motion-enabled"] == str(enabled).lower() for node in galleries)

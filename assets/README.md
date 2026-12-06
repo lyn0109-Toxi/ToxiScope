@@ -11,3 +11,18 @@ preference. No external image or font request is needed.
 
 Original PNG SHA-256:
 `1160ac92f9d0048ee039a5158988f4f84a1e174ab9287d1178715e00bccf4700`.
+
+`nora-guide.png` preserves the existing NORA blue-glass shield character: a blue
+S-shaped ribbon, white hands and feet, and a small card. It is copied without
+re-encoding from the `nora` image in the existing public
+[ToxiGuard/MediLens web artwork](https://github.com/lyn0109-Toxi/ToxiGuard-MediLens/blob/de34e65a1665ed22fd860920ce59c960b0c38f71/assets/quick-motion-png.json),
+a 320 × 320 indexed PNG with transparency. This is the established web copy;
+the full-resolution uploaded image is not bundled here.
+
+The character is interface decoration, never a representation of a chemical
+structure, measured result, expert review, model activity or autonomous analysis.
+Its greeting does not indicate that a calculation or network request is running.
+The interface provides a simplified local shield vector when the PNG is absent.
+
+Preserved web PNG SHA-256:
+`aa4263e768c7b4a1cf9773004080605983d4ee2fb3c7aa9b6d6338093f4a0e19`.
