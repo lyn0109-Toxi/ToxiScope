@@ -38,11 +38,19 @@ so review approvals and calculation/review fingerprints remain language-free.
 ## Graphic design and motion
 
 The header uses the local decorative PNG in `assets/toxiscope-motion-hero.png`
-with a separate, readable text layer. A slow background pan and brief staggered
-card entrances provide optional motion; desktop cards also have subtle hover
-shadows and keyboard focus outlines. Actual molecular graphs, reported outcomes, charts and numerical labels
-remain the underlying scientific display, with no animated risk or progress
-values. The generated artwork contains no chemical structures or study data.
+beside a quiet, opaque reading area. White information cards, clear borders and
+darker secondary text separate the evidence from the decorative background.
+Source notes, assay conditions and interpretation limits use at least 14px text
+with wider line spacing. Native main/sidebar captions use opaque text, without
+changing disabled controls or the meaning of reported outcome colors.
+Actual molecular graphs, reported outcomes, charts and numerical labels remain
+the underlying scientific display, with no animated risk or progress values.
+The generated background artwork contains no chemical structures or study data.
+
+Text, cards and navigation labels remain fully visible and stationary from the
+first frame. Short border highlights orient the reader without fading the
+content. The optional background and NORA greeting settle within 14 seconds;
+desktop hover shadows and keyboard focus outlines provide local feedback.
 
 Use **화면 움직임 / Interface motion** beside the language control to pause
 effects. The browser's `prefers-reduced-motion` setting also disables the owned
@@ -51,7 +59,7 @@ PNG captures are static; GIF/MP4 captures demonstrate actual interface motion.
 
 NORA uses the existing blue-glass shield artwork, with its own reserved space
 beside the header on desktop and mobile. The transparent PNG character, slow
-decorative orbit, gentle greeting and navigation/card transitions share the
+decorative orbit, gentle greeting and navigation/card border highlights share the
 same motion setting. NORA's greeting is decoration; it does not signal model
 activity, expert review or an analysis in progress. The guide has a bilingual
 caption and an embedded local vector alternative when the PNG is unavailable.

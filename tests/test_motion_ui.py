@@ -5,6 +5,7 @@ import hashlib
 from html.parser import HTMLParser
 from io import BytesIO
 import json
+import math
 from pathlib import Path
 import re
 from typing import Any
@@ -137,17 +138,78 @@ def _keyframe_blocks(css):
 
 def _assert_motion_stopped(css):
     rules = re.findall(r"([^{}]+)\{([^{}]*)\}", css)
-    for target in (".tg-hero-art", ".tg-motion-card", ".tg-step", ".tg-nora-scene",
+    for target in (".tg-hero-art", ".tg-motion-card", ".tg-motion-card::before", ".tg-step", ".tg-step::after", ".tg-nora-scene",
                    ".tg-nora-body", ".tg-nora-orbit", ".tg-nora-spark"):
         declarations = [re.sub(r"\s+", "", declarations).lower()
                         for selector, declarations in rules
                         if any((re.search(re.escape(target) + r"(?![\w-])", part)
+                                and ("::" in target or "::" not in part)
                                 and not (target == ".tg-nora-scene" and part.strip().endswith("*")))
                                or (target in {".tg-nora-body", ".tg-nora-orbit", ".tg-nora-spark"}
                                    and ".tg-nora-scene*" in re.sub(r"\s+", "", part))
                                for part in selector.split(","))]
         assert any(all(property + ":none!important" in rule
                        for property in ("animation", "transition", "transform")) for rule in declarations)
+
+
+def _base_rules(css):
+    """Read unconditional rules; media states are checked separately/browser-side."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    while match := re.search(r"@(?:media|keyframes)\b[^{}]*\{", css):
+        start, depth = match.end(), 1
+        for index in range(start, len(css)):
+            depth += (css[index] == "{") - (css[index] == "}")
+            if depth == 0:
+                css = css[:match.start()] + css[index + 1:]
+                break
+        else:
+            raise AssertionError("Incomplete conditional CSS")
+    return [(selector.strip(), {key.strip(): value.strip().removesuffix("!important").strip()
+             for declaration in body.split(";") if ":" in declaration
+             for key, value in [declaration.split(":", 1)]})
+            for selectors, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css)
+            for selector in selectors.split(",")]
+
+
+def _animation_state(rules, classes, pseudo=""):
+    properties = {}
+    for selector, declarations in rules:
+        if re.search(r'data-motion-enabled\s*=\s*[\'"]false', selector):
+            continue
+        subject = re.split(r"[\s>]+", selector.strip())[-1]
+        pseudos = re.findall(r"::[\w-]+", subject)
+        if "".join(pseudos) != pseudo or re.search(r"(?<!:):(?!:)", subject.replace(pseudo, "") if pseudo else subject):
+            continue
+        required = set(re.findall(r"\.([\w-]+)", subject))
+        if required and required <= classes:
+            properties.update(declarations)
+    return properties
+
+
+def _animation_end(properties, variables):
+    shorthand = properties.get("animation", "none")
+    assert shorthand != "none"
+    tokens = re.sub(r"\([^)]*\)", "", shorthand).split()
+    assert "infinite" not in tokens and "," not in " ".join(tokens)
+
+    def seconds(value: str) -> float:
+        variable = re.fullmatch(r"var\((--[\w-]+),\s*([^)]*)\)", value)
+        if variable:
+            candidates = variables.get(variable[1], [variable[2]])
+            return max(seconds(candidate) for candidate in candidates)
+        match = re.fullmatch(r"(-?(?:\d+(?:\.\d*)?|\.\d+))(ms|s)", value)
+        assert match is not None, value
+        return float(match[1]) / (1000 if match[2] == "ms" else 1)
+
+    times = [token for token in tokens if re.fullmatch(r"-?(?:\d+(?:\.\d*)?|\.\d+)(?:ms|s)", token)]
+    assert times
+    duration = seconds(properties.get("animation-duration", times[0]))
+    delay = seconds(properties.get("animation-delay", times[1] if len(times) > 1 else "0s"))
+    counts = [token for token in tokens if re.fullmatch(r"\d+(?:\.\d+)?", token)]
+    count = float(properties.get("animation-iteration-count", counts[-1] if counts else "1"))
+    assert all(math.isfinite(value) for value in (duration, delay, count))
+    assert duration > 0 and count > 0
+    return max(0, duration * count + delay)
 
 
 def _shell():
@@ -276,14 +338,18 @@ def test_animation_targets_only_decorative_layer_and_card_containers_without_ani
     app = AppTest.from_function(_shell).run(timeout=45)
     assert not app.exception
     _, css = _motion_styles(app)
-    animated = [(selector, declarations) for selector, declarations in
-                re.findall(r"([^{}]+)\{([^{}]*)\}", css)
-                if re.search(r"(?:^|;)\s*(?:animation|transition)\s*:", declarations)
-                and "none!important" not in re.sub(r"\s+", "", declarations)]
+    animated = [(selector, declarations) for selector, declarations in _base_rules(css)
+                if declarations.get("animation", "none") != "none" or declarations.get("transition", "none") != "none"]
     assert animated
-    for selector, _ in animated:
+    for selector, declarations in animated:
         assert any(target in selector for target in (".tg-hero-art", ".tg-motion-card", ".tg-step",
                    ".tg-nora-scene", ".tg-nora-body", ".tg-nora-orbit", ".tg-nora-spark"))
+        if declarations.get("animation", "none") != "none":
+            for subject in selector.split(","):
+                if ".tg-motion-card" in subject:
+                    assert subject.strip().endswith(".tg-motion-card::before")
+                if ".tg-step" in subject:
+                    assert subject.strip().endswith(".tg-step.active::after")
         assert not re.search(r"(?:^|[\s,>])(?:svg|path|ellipse|canvas)\b", selector)
         assert all(token not in selector for token in ("tg-result-label", "tg-outcome-symbol", "stMetric", "vega"))
     frames = [declarations for block in _keyframe_blocks(css)
@@ -292,6 +358,75 @@ def test_animation_targets_only_decorative_layer_and_card_containers_without_ani
     for frame in frames:
         properties = {item.split(":", 1)[0].strip() for item in frame.split(";") if ":" in item}
         assert properties <= {"opacity", "transform"}
+
+
+def _readability_shell():
+    import streamlit as st
+    from presentation.i18n import render_language_selector
+    from presentation.impurity_list import render_impurity_inventory
+    from presentation.motion import install_motion_styles, render_motion_control
+    from presentation.workbench import analysis_flow, brand_header, install_brand
+
+    render_language_selector(extra_control=render_motion_control)
+    install_brand()
+    install_motion_styles(st.session_state["ui_motion_enabled"])
+    brand_header()
+    analysis_flow()
+    render_impurity_inventory(st.session_state["inventory"], key_prefix="readability-test")
+
+
+def test_source_cards_and_navigation_are_readable_immediately_and_only_finite_decoration_moves():
+    from core.impurities import build_impurity_inventory
+    from core.pharmacopoeia import build_pharmacopoeial_review
+
+    inventory = build_impurity_inventory(build_pharmacopoeial_review("Acetaminophen", "CC(=O)Nc1ccc(O)cc1"))
+    original_inventory = copy.deepcopy(inventory)
+    app = AppTest.from_function(_readability_shell)
+    app.session_state["inventory"] = inventory
+    app.run(timeout=45)
+    assert not app.exception
+    markup = _markup(app)
+    cards = [node for node in markup.nodes if _class(node, "tg-motion-card")]
+    steps = [node for node in markup.nodes if _class(node, "tg-step")]
+    assert cards and len(steps) == 5
+    assert all("".join(node["text"]).strip() for node in cards + steps)
+    assert {node["attrs"]["data-row-id"] for node in markup.nodes if _class(node, "tg-impurity-card")} == {
+        row["row_id"] for row in inventory["rows"]}
+    assert app.session_state["inventory"] == original_inventory
+    all_rules = _base_rules("\n".join("".join(style["text"]) for style in markup.styles))
+    # Inspect all supplied styles and the actual text-bearing containers, not
+    # just the animation installer. A conflicting hidden/moving rule is a fail.
+    for node in cards + steps:
+        classes = set((node["attrs"].get("class") or "").split())
+        actual = _animation_state(all_rules, classes)
+        assert actual.get("opacity") == "1"
+        assert actual.get("animation") == "none" and actual.get("transform") == "none"
+        assert actual.get("visibility", "visible") == "visible"
+        assert actual.get("display", "block") != "none"
+    for selector, declarations in all_rules:
+        if "::" not in selector and any(target in selector for target in (".tg-motion-card", ".tg-step")):
+            assert declarations.get("opacity", "1") == "1"
+            assert declarations.get("animation", "none") == "none"
+            assert declarations.get("transform", "none") == "none"
+
+    _, css = _motion_styles(app)
+    motion_rules = _base_rules(css)
+    variables: dict[str, list[str]] = {}
+    for _, declarations in motion_rules:
+        for key, value in declarations.items():
+            if key.startswith("--"):
+                variables.setdefault(key, []).append(value)
+    owners = [(next(node for node in markup.nodes if _class(node, name)), "") for name in
+              ("tg-hero-art", "tg-nora-body", "tg-nora-orbit", "tg-nora-spark-a", "tg-nora-spark-b")]
+    owners += [(node, "::before") for node in cards]
+    owners += [(node, "::after") for node in steps if _class(node, "active")]
+    for node, pseudo in owners:
+        classes = set(node["attrs"]["class"].split())
+        properties = _animation_state(motion_rules, classes, pseudo)
+        assert 0 < _animation_end(properties, variables) <= 15
+        if pseudo:
+            assert properties.get("content") == '\"\"'
+            assert properties.get("pointer-events") == "none"
 
 
 def _prefixed(app, widget, prefix):
