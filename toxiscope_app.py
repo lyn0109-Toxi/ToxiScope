@@ -30,6 +30,7 @@ from core.pharmacopoeia import SCHEMA as PHARMACOPOEIAL_REVIEW_SCHEMA, build_pha
 from presentation.pharmacopoeia import render_pharmacopoeial_review
 from core.impurities import build_impurity_inventory, impurity_inventory_text
 from presentation.impurity_list import render_impurity_inventory
+from presentation.impurity_search import render_impurity_search
 from presentation.i18n import t, language, render_language_selector, tabs as localized_tabs
 from presentation.motion import install_motion_styles, motion_enabled, render_motion_control
 from presentation.nora_digest import render_nora_digest, invalidate_nora_digest
@@ -946,9 +947,13 @@ has_screening = bool(st.session_state.results and st.session_state.results.get("
 brand_header(compact=has_screening)
 if legacy_screening_reset:
     st.info(tx("계산·출처·표시 기준이 갱신되어 이전 구조 결과를 현재 화면에서 제외했습니다. 다시 분석해 주세요."))
-analysis_view = localized_segmented_control(tx("분석 보기"), ["구조 신호", "용출 비교", "프로젝트 요약"], format_func=option_formatter(),
+analysis_view = localized_segmented_control(tx("분석 보기"), ["구조 신호", "불순물 검색", "용출 비교", "프로젝트 요약"], format_func=option_formatter(),
                                      default="구조 신호", key="analysis_view") or "구조 신호"
-analysis_flow({"구조 신호": 2, "용출 비교": 3, "프로젝트 요약": 4}[analysis_view], compact=has_screening)
+analysis_flow({"구조 신호": 2, "불순물 검색": 1, "용출 비교": 3, "프로젝트 요약": 4}[analysis_view], compact=has_screening)
+
+if analysis_view == "불순물 검색":
+    render_impurity_search(project_id=project_id)
+    st.stop()
 
 if analysis_view != "구조 신호":
     input_name = render_compound_name()

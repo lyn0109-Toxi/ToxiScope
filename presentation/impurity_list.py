@@ -551,7 +551,7 @@ def _render_detail(row: Mapping[str, Any], *, key_prefix: str, context: Any):
             st.caption(t('원자료가 JSON 형식으로 직렬화되지 않아 표시하지 못했습니다.', 'The original data could not be serialized as JSON for display.'))
 
 
-def render_impurity_inventory(report: Any, *, key_prefix: str = "impurities") -> None:
+def render_impurity_inventory(report: Any, *, key_prefix: str = "impurities", filter_key_prefix: str | None = None) -> None:
     """Render local source records without mutating parent analysis or inputs."""
     st.markdown(t('### 불순물 · 이름·구조·근거', '### Impurities · names, structures and evidence'))
     st.caption(t('참고·후보·예측을 구분한 자료 목록 · 고객 시료 검출·생성·독성/규제 판정 아님', 'References, candidates and predictions are distinguished · not customer-sample detection, formation evidence or a toxicity/regulatory decision'))
@@ -571,17 +571,19 @@ def render_impurity_inventory(report: Any, *, key_prefix: str = "impurities") ->
         st.info(t('현재 연결된 불순물 자료가 없습니다. 불순물 부재나 유전독성 음성을 뜻하지 않습니다.', 'No impurity records are currently linked. This does not establish impurity absence or negative genotoxicity.'))
         return
     origin_options = [_ALL] + list(dict.fromkeys(_text(row.get("origin_kind")) for row in rows))
-    if st.session_state.get("impurity_origin_filter", _ALL) not in origin_options:
-        st.session_state["impurity_origin_filter"] = _ALL
+    name_key = "impurity_name_query" if filter_key_prefix is None else filter_key_prefix + "name_query"
+    origin_key = "impurity_origin_filter" if filter_key_prefix is None else filter_key_prefix + "origin_filter"
+    if st.session_state.get(origin_key, _ALL) not in origin_options:
+        st.session_state[origin_key] = _ALL
     search_column, origin_column = st.columns([1.3, 1], gap="small")
     with search_column:
-        query = st.text_input(t('불순물 이름·출처 표기 검색', 'Search impurity names or source designations'), key="impurity_name_query", placeholder=t('이름 또는 출처의 표기', 'Name or source designation'))
+        query = st.text_input(t('불순물 이름·출처 표기 검색', 'Search impurity names or source designations'), key=name_key, placeholder=t('이름 또는 출처의 표기', 'Name or source designation'))
     with origin_column:
         origin_labels = {value: t('모든 자료', 'All sources') if value == _ALL else _label(_ORIGINS.get(value, "자료 구분 미확인"))
                          for value in origin_options}
         origin = localized_selectbox(t('불순물 자료 구분', 'Impurity source type'), origin_options,
             format_func=lambda value: origin_labels[value],
-            key="impurity_origin_filter")
+            key=origin_key)
     needle = query.casefold().strip()
     visible = [row for row in rows if (origin == _ALL or row.get("origin_kind") == origin)
         and (not needle or needle in " ".join([_raw_name(row)] + _strings(row.get("raw_designations"))).casefold())]

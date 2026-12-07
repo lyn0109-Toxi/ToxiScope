@@ -190,6 +190,7 @@ _OPTIONS = {
     "Semisolid": ("반고형제", "Semisolid"),
     "Other": ("기타", "Other"),
     "구조 신호": ("구조 신호", "Structural screening"),
+    "불순물 검색": ("불순물 검색", "Impurity search"),
     "용출 비교": ("용출 비교", "Dissolution comparison"),
     "프로젝트 요약": ("프로젝트 요약", "Project overview"),
     "규칙 신호": ("규칙 신호", "Rule alerts"),

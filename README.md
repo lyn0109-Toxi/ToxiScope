@@ -181,6 +181,7 @@ race another entry.
 
 The interface follows problem definition → data quality → comparison → scenario
 → review. **구조 신호** shows the assessed molecule and actual SMARTS match counts;
+**불순물 검색** discovers loaded parent/impurity references without a prior SAR run;
 **용출 비교** separates entered mean/SD curves and percentage-point differences
 from computed normal-model simulation percentiles. **프로젝트 요약** combines
 only results linked to the active project and compound. In **근거 검토**, NTR
@@ -342,6 +343,58 @@ software regression checks, not scientific validation or regulatory acceptance.
 - `core/harness.py`: software workflow checks and worker-report style manifest
 - `core/reporting.py`: draft narrative generation with screening limitations
 - `core/bioequivalence.py`: descriptive dissolution f2 comparison and parametric simulation; clinical BE and regulatory acceptance are not established
+
+## Standalone impurity and genotoxicity search
+
+Choose **불순물 검색 / Impurity search** in the analysis-view selector. Enter a
+parent compound, impurity name, CAS identifier or original source designation
+and press **불순물 자료 검색 / Search impurity evidence**. Examples include
+`카페인`, `acetaminophen`, `4-aminophenol` and `123-30-8`. Switch to SMILES mode
+for exact supported reference-graph matching, such as `Nc1ccc(O)cc1`.
+No prior structural screening or automatic change to a selected molecule is
+required. Search does not replace SAR, dissolution or NTR inputs/results.
+
+The local catalogue covers the four public-source parents
+acetaminophen/paracetamol, aspirin, telmisartan and caffeine, plus the existing
+unverified atorvastatin, rosuvastatin and brivaracetam library profiles. Names,
+aliases, CAS text, source designations and loaded study metadata are discovery
+aids. The original reference/candidate/unknown distinctions and assay
+conditions remain intact. Exact SMILES matching preserves salts, isotopes and
+specified stereochemistry; it does not perform substructure or similarity
+search or infer a structure from an unresolved impurity letter.
+
+The selected parent inventory displays impurity names, available 2D reference
+structures, source links and individually qualified genotoxicity study
+summaries. Missing structures/studies remain unknown or not loaded. Existing
+SMARTS records stay separate from reported experimental results. No search
+result establishes customer-sample occurrence, formation, exposure, a negative
+overall genotoxicity result, safety, an ICH M7 class or an acceptable intake.
+
+`core.impurity_search.search_impurity_evidence` returns
+`impurity-evidence-search.v1`: complete source inventories plus explicit
+matched-row identifiers. `matched_inventory` makes a detached filtered view
+and retains the source inventory fingerprint. Local search is offline and has
+no automatic external lookup. Search state, selected parent and result filters
+are isolated from SAR and by project. Editing the query/type or changing the
+project removes previous results, downloads and prior external consent.
+
+For optional online discovery, explicitly allow the current text query to be
+sent to PubMed, then press the same search button. The bounded public
+[NCBI ESearch/ESummary API](https://www.ncbi.nlm.nih.gov/books/NBK25499/)
+returns at most five unreviewed bibliographic candidates (title, journal,
+publication date, PMID and source link). Only this explicitly consented call
+transmits the query. Queries in SMILES mode are not sent to PubMed. No paid API, AI extraction,
+abstract or full study retrieval is used. Network/HTTP errors, incomplete
+metadata and true zero hits are distinguished while local results remain
+available. PubMed network access must be allowed in the runtime; live service
+availability is not established by the mocked regression checks.
+
+The client returns `impurity-literature-search.v1`; its candidates and lookup
+status have a separate JSON download and are never merged into verified
+customer observations or the local experimental-study inventory. Opening the
+additional external search links sends the query to that site; the links are
+not automatically retrieved findings. Empty local/PubMed results are not proof
+of impurity absence, missing research or negative genotoxicity.
 
 ## Pharmacopoeial impurity references
 
