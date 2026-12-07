@@ -75,30 +75,36 @@ def _class(node, name):
 
 def _nora_art(markup, *, compact, locale, source="local-png"):
     scenes = [node for node in markup.nodes if _class(node, "tg-nora-scene")]
+    # This helper checks the brand header, or a standalone character fixture.
+    # The digest launcher/window can legitimately render their own same asset.
+    header_scenes = [node for node in scenes if any(_class(parent, "tg-brand-hero") for parent in node["ancestors"])]
+    if header_scenes:
+        scenes = header_scenes
     assert len(scenes) == 1
     scene = scenes[0]
+    nodes = [node for node in markup.nodes if node is scene or scene in node["ancestors"]]
     assert scene["tag"] == "figure" and scene["attrs"]["data-character"] == "nora"
     assert scene["attrs"]["data-compact"] == str(compact).lower()
     assert scene["attrs"]["data-art-source"] == source
-    visual = next(node for node in markup.nodes if _class(node, "tg-nora-visual"))
+    visual = next(node for node in nodes if _class(node, "tg-nora-visual"))
     assert scene in visual["ancestors"]
     assert visual["attrs"]["aria-hidden"] == "true" and visual["attrs"]["data-decorative"] == "true"
-    body = next(node for node in markup.nodes if _class(node, "tg-nora-body"))
+    body = next(node for node in nodes if _class(node, "tg-nora-body"))
     assert visual in body["ancestors"]
-    images = [node for node in markup.nodes if node["tag"] == "img" and body in node["ancestors"]]
+    images = [node for node in nodes if node["tag"] == "img" and body in node["ancestors"]]
     assert len(images) == 1
     image = images[0]
     assert image["attrs"]["alt"] == "" and image["attrs"]["draggable"] == "false"
     assert all("tabindex" not in node["attrs"] and "autofocus" not in node["attrs"]
-               for node in markup.nodes if node is visual or visual in node["ancestors"])
-    caption = next(node for node in markup.nodes if _class(node, "tg-nora-caption"))
+               for node in nodes if node is visual or visual in node["ancestors"])
+    caption = next(node for node in nodes if _class(node, "tg-nora-caption"))
     assert caption["tag"] == "figcaption" and scene in caption["ancestors"]
     assert visual not in caption["ancestors"] and caption["attrs"].get("aria-hidden") != "true"
     caption_text = " ".join(" ".join(caption["text"]).split())
     assert "NORA" in caption_text and ("탐색 안내" if locale == "ko" else "Interface guide") in caption_text
     assert all(token not in caption_text.lower() for token in ("safe", "validated", "prediction", "positive", "negative"))
-    orbit = next(node for node in markup.nodes if _class(node, "tg-nora-orbit"))
-    sparks = [node for node in markup.nodes if _class(node, "tg-nora-spark")]
+    orbit = next(node for node in nodes if _class(node, "tg-nora-orbit"))
+    sparks = [node for node in nodes if _class(node, "tg-nora-spark")]
     assert visual in orbit["ancestors"] and sparks
     assert all(visual in node["ancestors"] for node in sparks)
     assert image["attrs"]["src"].startswith("data:image/png;base64," if source == "local-png" else "data:image/svg+xml;base64,")

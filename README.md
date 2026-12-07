@@ -64,6 +64,68 @@ same motion setting. NORA's greeting is decoration; it does not signal model
 activity, expert review or an analysis in progress. The guide has a bilingual
 caption and an embedded local vector alternative when the PNG is unavailable.
 
+## NORA evidence digest
+
+After a current structure assessment, open **NORA 압축 요약 / NORA evidence
+digest**. The native dialog shows compact bilingual key points and a selected
+substance's graph-derived descriptors, rule findings, linked impurity/reference records and
+reported studies. Study endpoints, activation conditions, qualifications and
+missing information remain separate. Different reported assay results are not
+automatically a contradiction or an overall positive/negative verdict. Individual
+reported-study badges use red for positive, green for negative, amber for
+equivocal and neutral for unknown. They use only the structured reported assay
+result, without inferring outcomes from provider prose or SMARTS matches. Reference
+graphs and reaction hypotheses do not establish formation or customer-sample
+presence. The parent dose is not assigned as impurity exposure.
+
+This is a deterministic structured/extractive digest of available records. It
+does not call a generative language model or execute a trained toxicology model.
+Displayed summaries are capped; the source ledger, original records, explicit
+omission counts and a separate **NORA digest and sources JSON** preserve the
+scope needed for expert review. This export does not change the original SAR,
+BE or NTR outputs. The dialog belongs to the assessed raw structure, graph,
+project, name, dose and dosage form. Changing these inputs hides stale summaries
+and clears their active export and consent until the current assessment is
+restored or rerun.
+
+Opening the dialog makes no external request. In its optional source section,
+select up to three related structures in addition to the parent, review the
+displayed SMILES, grant query-specific permission and press **Fetch**. Only those
+SMILES are sent to PubChem; project labels, compound display names, doses and
+uploaded customer documents are not transmitted. Changing the selected graphs
+requires consent again. Lookup results remain in the current session; reopening
+the window does not refresh them automatically. A failed refresh replaces the
+previous facts with its explicit failure rather than showing them as current.
+
+The added retrieval uses [PubChem PUG-REST](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest)
+for exact stereo/isotope-preserving identity and provider-reported/computed
+descriptors, then [PUG-View](https://pubchem.ncbi.nlm.nih.gov/docs/pug-view) for
+pharmacology/biochemistry, toxicity and safety/hazards annotations. A unique
+returned CID and graph must match before facts are retained. Ambiguous or
+mismatched records are withheld. PubChem annotations retain underlying reference
+numbers, source links, retrieval times and available license information;
+retrieval does not independently verify the original studies. Per substance,
+the implementation caps requests at five, candidate CIDs at three, retained
+facts at 40 and response bodies at 2 MB. Each substance has a 45-second
+cooperative retrieval budget, checked between requests and streamed chunks,
+alongside socket connect/read timeouts; it is not a hard wall-clock deadline.
+Properties
+and the three annotation headings are balanced within the fact cap. Unsupported
+value types, omissions, truncation and provider errors are reported explicitly.
+No result establishes completeness, a negative toxicology finding or safety.
+
+Additional FDA UNII, NCATS GSRS, DailyMed, NTP, OECD eChemPortal, ECHA CHEM and EMA
+portals are labeled **discovery routes — not fetched**. They are fixed links,
+without prefilled customer labels, and do not count as loaded evidence. Existing
+public pharmacopoeial and curated study records retain their original source
+scope; this feature adds no access to licensed monographs or compliance verdict.
+
+The existing blue-shield NORA has a larger greeting, light trails and orbits
+inside the dialog. Decoration settles within 14 seconds; summary text is opaque
+and stationary from the first frame. The dialog's motion toggle, global motion
+toggle and operating-system reduced-motion preference each stop its animation.
+The main evidence workspace keeps its quiet background and reading contrast.
+
 ## Streamlit Cloud Deployment
 
 Use these settings when creating the app on Streamlit Community Cloud:

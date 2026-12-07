@@ -8,6 +8,7 @@ import hashlib
 import json
 import platform
 import copy
+import math
 from datetime import datetime, timezone
 from html import escape
 from typing import Any
@@ -31,6 +32,7 @@ from core.impurities import build_impurity_inventory, impurity_inventory_text
 from presentation.impurity_list import render_impurity_inventory
 from presentation.i18n import t, language, render_language_selector, tabs as localized_tabs
 from presentation.motion import install_motion_styles, motion_enabled, render_motion_control
+from presentation.nora_digest import render_nora_digest, invalidate_nora_digest
 from presentation.app_translations import text as tx, option_text, option_formatter
 from presentation.structure_translations import display_text as structure_text
 
@@ -79,8 +81,12 @@ render_language_selector(extra_control=render_motion_control)
 install_motion_styles(motion_enabled())
 
 # --- State Management ---
-if "smiles" not in st.session_state:
-    st.session_state.smiles = st.session_state.get("workbench_smiles", "")
+# Republish current edits before conditional views can unmount these widgets.
+# Native widget cleanup must not erase the input or leave an empty client field
+# paired with an older backend value when returning from BE/NTR.
+st.session_state.smiles = st.session_state.get("smiles", st.session_state.get("workbench_smiles", ""))
+st.session_state.compound_name_input = st.session_state.get(
+    "compound_name_input", st.session_state.get("workbench_compound_name", ""))
 if "results" not in st.session_state:
     st.session_state.results = None
 if "degradants" not in st.session_state:
@@ -161,6 +167,7 @@ with st.sidebar:
     st.caption(tx("규칙·출처·시뮬레이션을 구분하는 검토 도구"))
 
 def run_assessment(compound_name, smiles_value, *, source_candidate=None):
+    invalidate_nora_digest()
     st.session_state.structure_review_export = None
     st.session_state.evidence_export = None
     st.session_state.pharmacopoeial_review_export = None
@@ -236,6 +243,35 @@ def _structure_matches_snapshot(result):
         return False
     current = build_structure_profile(st.session_state.get("smiles", st.session_state.get("workbench_smiles", "")))
     return bool(current and current["canonical_smiles"] == result.get("canonical_smiles"))
+
+
+def _nora_snapshot_is_current(result):
+    """Bind the optional digest to the complete, committed assessment scope."""
+    if not isinstance(result, dict):
+        return False
+    stored = result.get("structure_audit")
+    if not isinstance(stored, dict) or stored.get("status") != "passed":
+        return False
+    current = canonical_molecule_from_smiles(st.session_state.get("smiles", ""))[1]
+    current_name = st.session_state.get("compound_name_input", st.session_state.get("workbench_compound_name", ""))
+    if workspace == "Toxicity Evidence Review":
+        current_name = st.session_state.get("ntr_compound_name", current_name)
+    package = st.session_state.get("evidence_package")
+    source_review = package.get("pharmacopoeial_review") if isinstance(package, dict) else None
+    source_input = source_review.get("input") if isinstance(source_review, dict) else None
+    snapshot_form = st.session_state.get("assessment_dosage_form") or (source_input.get("dosage_form") if isinstance(source_input, dict) else None)
+    ttc = result.get("ttc_info")
+    dose = ttc.get("daily_dose_mg") if isinstance(ttc, dict) else None
+    return bool(current.get("status") == "passed"
+                and current.get("canonical_smiles") == result.get("canonical_smiles") == stored.get("canonical_smiles")
+                and current.get("input_sha256") == stored.get("input_sha256")
+                and current.get("graph_fingerprint") == stored.get("graph_fingerprint")
+                and assessment_project_id() == project_id
+                and st.session_state.get("assessment_compound_name", "") == current_name
+                and isinstance(dose, (int, float)) and not isinstance(dose, bool)
+                and math.isfinite(dose) and _dose_matches_snapshot(result)
+                and snapshot_form == dosage_form
+                and audit_rule_atoms(result).get("status") == "passed")
 
 
 def _open_evidence_review():
@@ -613,6 +649,18 @@ def render_sar_results(res):
                   "limits": ["The annotation graph does not match the displayed input graph."]}
     review["functional_groups"] = copy.deepcopy(groups)
     alerts = toxic_alerts(res)
+    digest_profile_fields = ("canonical_smiles", "formula", "molecular_weight", "logp", "tpsa", "hbd", "hba",
+                             "rotatable_bonds", "ring_count", "heavy_atoms", "structure_audit")
+    digest_profile = {key: profile[key] for key in digest_profile_fields if key in profile} if profile else None
+    digest_audit = res.get("structure_audit") or {}
+    digest_name = st.session_state.get("assessment_compound_name", "")
+    digest_context = {"project_id": assessment_project_id(), "compound_name": digest_name,
+                      "daily_dose_mg": (res.get("ttc_info") or {}).get("daily_dose_mg"),
+                      "dosage_form": snapshot_dosage_form, "input_sha256": digest_audit.get("input_sha256"),
+                      "graph_fingerprint": digest_audit.get("graph_fingerprint")}
+    render_nora_digest(digest_name, res, impurity_inventory, structure_profile=digest_profile,
+                       context_label=f"{assessment_project_id()} / {digest_name}", context=digest_context,
+                       is_current=_nora_snapshot_is_current(res))
     map_col, signal_col = st.columns([1.25, 1])
     with map_col:
         with st.container(border=True):
@@ -829,6 +877,9 @@ def render_sar_results(res):
 
 
 install_brand()
+if (st.session_state.get("nora_digest_active_context") is not None
+        or st.session_state.get("nora_digest_export") is not None) and not _nora_snapshot_is_current(st.session_state.results):
+    invalidate_nora_digest()
 if workspace == "Toxicity Evidence Review":
     from ntr_panel import render_ntr_panel
     brand_header(t("근거의 빈틈을 찾다.", "Find the evidence gaps."), t("출처, 관찰, 예측을 구분하고 검토할 차이를 좁힙니다.", "Separate sources, observations and predictions to focus the review."))
