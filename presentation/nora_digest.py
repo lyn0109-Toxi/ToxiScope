@@ -370,7 +370,7 @@ def _story_evidence(section: Mapping[str, Any], report: Mapping[str, Any], *, ti
             if text:
                 st.write(text)
             if item.get("quote_language") == "authored_curated_bilingual_paraphrase":
-                st.caption(t("사람 작성 공개 라벨 참고 요약 · 출처의 직접 인용이나 자동 번역 아님",
+                st.caption(t("사전 작성 공개 라벨 참고 요약 · 출처의 직접 인용이나 자동 번역 아님",
                     "Authored public-label reference summary · not a direct quotation or automatic translation"))
             quote = plain(item.get("quote"))
             if quote:

@@ -440,7 +440,7 @@ def test_story_excerpts_are_bounded_and_full_original_is_preserved():
 
 
 @pytest.mark.parametrize("locale,use,warning,label", [
-    ("ko", "피로·졸림", "과량 섭취", "사람 작성 공개 라벨 참고 요약"),
+    ("ko", "피로·졸림", "과량 섭취", "사전 작성 공개 라벨 참고 요약"),
     ("en", "fatigue or drowsiness", "Excess caffeine", "Authored public-label reference summary"),
 ])
 def test_known_ingredient_story_shows_actual_scoped_uses_and_warnings(data, locale, use, warning, label):

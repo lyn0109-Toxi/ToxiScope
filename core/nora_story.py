@@ -127,7 +127,7 @@ def _profile_item(section, source):
         "text": _bi(" ".join(texts["ko"]), " ".join(texts["en"])),
         "quote": "", "quote_language": "authored_curated_bilingual_paraphrase",
         "source_ids": [source["id"]], "original_ref": _original_ref(source),
-        "qualifications": [_bi("공개된 특정 미국 경구제 라벨을 사람이 작성한 한·영 참고 요약입니다. 현재 입력 제품·제형·고객 시료와 같다는 뜻이 아닙니다.",
+        "qualifications": [_bi("공개된 특정 미국 경구제 라벨의 사전 작성 한·영 참고 요약입니다. 현재 입력 제품·제형·고객 시료와 같다는 뜻이 아닙니다.",
             "This authored bilingual reference summary concerns a specific public US oral-product label. It does not identify the submitted product, dosage form or customer sample."),
             _bi(*_SCOPE[section])], "limitations": paired_limits,
         "conditions": deepcopy(profile["product_scope"]),

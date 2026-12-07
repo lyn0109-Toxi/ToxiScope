@@ -138,7 +138,7 @@ def story_card_html(title: str, text: str, *, section: str, status: str,
         if authored:
             item_text = display_text(item.get("text"))
             if item_text:
-                entries.append('<small>' + escape(t("사람 작성 공개 라벨 참고 요약", "Authored public-label reference summary"))
+                entries.append('<small>' + escape(t("사전 작성 공개 라벨 참고 요약", "Authored public-label reference summary"))
                     + '</small><p>' + escape(item_text) + '</p>')
             continue
         if not quote:
