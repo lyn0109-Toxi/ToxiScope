@@ -76,7 +76,20 @@ def provider(monkeypatch):
 def complete(provider, *, requested=(2519,), props=None, annotations=None):
     _calls, responses = provider
     responses.extend([Response({"IdentifierList": {"CID": list(requested)}}), Response(props or properties())])
-    responses.extend(Response(value) for value in (annotations or [annotation(heading=heading) for heading in sources._HEADINGS]))
+    if annotations is None:
+        annotations = [annotation(heading=heading) for heading in sources._HEADINGS]
+    elif isinstance(annotations, dict):
+        annotations = [annotations.get(heading, annotation(heading=heading)) for heading in sources._HEADINGS]
+    responses.extend(Response(value) for value in annotations)
+
+
+def nested_annotation(*path, value="Synthetic scoped source text"):
+    payload = annotation(heading=path[-1], value=value)
+    section = payload["Record"]["Section"][0]
+    for heading in reversed(path[:-1]):
+        section = {"TOCHeading": heading, "Section": [section]}
+    payload["Record"]["Section"] = [section]
+    return payload
 
 
 def test_targets_preserve_parent_related_scope_and_unknown_codes_without_external_access(provider):
@@ -146,15 +159,17 @@ def test_complete_lookup_sends_only_smiles_and_rebuilds_bound_properties_and_ann
     report = sources.lookup_substance_sources(selected, allow_external=True)
     assert report["status"] == "source_records_loaded"
     assert report["binding"]["matched_cids"] == [2519]
-    assert len(report["records"]) == 12 and len(report["lookup_attempts"]) == 5
+    assert len(report["records"]) == 9 + len(sources._HEADINGS)
+    assert len(report["lookup_attempts"]) == sources.MAX_REQUESTS == 2 + len(sources._HEADINGS)
     assert sources.validate_source_review(report, selected)
     calls, responses = provider
-    assert not responses and len(calls) == 5
+    assert not responses and len(calls) == sources.MAX_REQUESTS
     assert calls[0]["method"] == "POST" and calls[0]["data"] == {"smiles": selected["canonical_smiles"]}
     assert calls[0]["params"]["identity_type"] == "same_stereo_isotope"
     assert SECRET not in json.dumps(calls)
     assert all(call["allow_redirects"] is False and call["stream"] is True for call in calls)
     assert all(call["url"].startswith(sources.PUBCHEM_BASE + "/rest/") for call in calls)
+    assert [call["params"]["heading"] for call in calls[2:]] == list(sources._HEADINGS)
     assert all(record["cid"] == 2519 and record["target_fingerprint"] == selected["target_fingerprint"] for record in report["records"])
     assert all(record["original_source_reviewed"] is False and record["scientific_validity_established"] is False for record in report["records"])
     descriptor = next(record for record in report["records"] if record["field"] == "MolecularWeight")
@@ -247,7 +262,7 @@ def test_streamed_response_size_and_deadline_limits_are_explicit(provider, monke
 
 
 def test_annotation_cid_scope_is_not_inferred_from_a_successful_http_response(provider):
-    complete(provider, annotations=[annotation(cid=999, value="DO NOT BIND"), annotation(), annotation(heading="Safety and Hazards")])
+    complete(provider, annotations={"Toxicity": annotation(cid=999, value="DO NOT BIND")})
     selected = target()
     report = sources.lookup_substance_sources(selected, allow_external=True)
     assert report["status"] == "partial"
@@ -259,28 +274,28 @@ def test_annotation_cid_scope_is_not_inferred_from_a_successful_http_response(pr
 def test_missing_and_unsafe_reference_links_remain_unresolved_unfetched_metadata(provider):
     payload = annotation(heading="Pharmacology and Biochemistry", ReferenceNumber=[1, 999])
     payload["Record"]["Reference"][0]["URL"] = "javascript:alert(1)"
-    complete(provider, annotations=[payload, annotation(), annotation(heading="Safety and Hazards")])
+    complete(provider, annotations={"Pharmacology and Biochemistry": payload})
     selected = target()
     report = sources.lookup_substance_sources(selected, allow_external=True)
     records = [record for record in report["records"] if record["kind"] == "pubchem_annotation"]
-    refs = records[0]["underlying_references"]
+    refs = next(record for record in records if record["heading"] == "Pharmacology and Biochemistry")["underlying_references"]
     assert refs[0]["url"] is None and refs[0]["raw_reference"]["URL"] == "javascript:alert(1)"
     assert refs[1]["resolution_status"] == "unresolved" and refs[1]["source_name"] is None
     assert all(ref["original_source_reviewed"] is False for ref in refs)
-    assert len(provider[0]) == 5 and all("example.org" not in call["url"] for call in provider[0])
+    assert len(provider[0]) == sources.MAX_REQUESTS and all("example.org" not in call["url"] for call in provider[0])
     assert sources.validate_source_review(report, selected)
 
 
 def test_record_and_value_caps_are_audited_instead_of_silent_complete_coverage(provider):
     payload = annotation(heading="Pharmacology and Biochemistry", value="a" * (sources.MAX_TEXT_LENGTH + 1))
     payload["Record"]["Section"][0]["Information"] *= sources.MAX_RECORDS + 1
-    complete(provider, annotations=[payload, annotation(), annotation(heading="Safety and Hazards")])
+    complete(provider, annotations={"Pharmacology and Biochemistry": payload})
     selected = target()
     report = sources.lookup_substance_sources(selected, allow_external=True)
     assert len(report["records"]) == sources.MAX_RECORDS
     assert report["status"] == "partial"
     assert report["truncation"]["records"] is report["truncation"]["text_values"] is True
-    record = next(record for record in report["records"] if record["kind"] == "pubchem_annotation")
+    record = next(record for record in report["records"] if record["heading"] == "Pharmacology and Biochemistry")
     assert record["value_truncated"] is True and len(record["value"]) == sources.MAX_TEXT_LENGTH
     assert record["original_value_length"] == sources.MAX_TEXT_LENGTH + 1
     assert sources.validate_source_review(report, selected)
@@ -299,7 +314,8 @@ def test_global_cap_retains_annotation_breadth_instead_of_only_the_first_heading
     report = sources.lookup_substance_sources(selected, allow_external=True)
     annotations = [record for record in report["records"] if record["kind"] == "pubchem_annotation"]
     counts = [sum(record["heading"] == heading for record in annotations) for heading in sources._HEADINGS]
-    assert min(counts) >= 10 and max(counts) - min(counts) <= 1
+    assert min(counts) >= (sources.MAX_RECORDS - 9) // len(sources._HEADINGS)
+    assert max(counts) - min(counts) <= 1
     assert report["status"] == "partial" and report["truncation"]["records"] is True
     assert sources.validate_source_review(report, selected)
 
@@ -339,7 +355,7 @@ def test_exact_requested_nested_subtree_is_kept_without_ancestor_sibling_or_pref
     selected = target()
     report = sources.lookup_substance_sources(selected, allow_external=True)
     annotations = [record for record in report["records"] if record["kind"] == "pubchem_annotation"]
-    assert len(annotations) == 6 and {record["value"] for record in annotations} == {"IN SCOPE", "IN SCOPE DETAIL"}
+    assert len(annotations) == 2 * len(sources._HEADINGS) and {record["value"] for record in annotations} == {"IN SCOPE", "IN SCOPE DETAIL"}
     assert all(any(heading in record["heading"].split(" / ") for heading in sources._HEADINGS) for record in annotations)
     assert report["status"] == ("partial" if include_outside else "source_records_loaded")
     assert ("annotation_outside_requested_heading_ignored" in report["source_issues"]) == include_outside
@@ -374,7 +390,7 @@ def test_pure_validator_rejects_stale_cross_target_or_tampered_records_without_n
 
 
 def test_all_annotation_404s_keep_computed_properties_and_explicit_partial_status(provider):
-    provider[1].extend([Response({"IdentifierList": {"CID": [2519]}}), Response(properties())] + [Response(status=404) for _ in range(3)])
+    provider[1].extend([Response({"IdentifierList": {"CID": [2519]}}), Response(properties())] + [Response(status=404) for _ in sources._HEADINGS])
     selected = target()
     report = sources.lookup_substance_sources(selected, allow_external=True)
     assert report["status"] == "partial" and len(report["records"]) == 9
@@ -402,3 +418,127 @@ def test_successful_attempt_without_its_raw_provider_snapshot_cannot_validate(pr
     binding, records, truncation, errors, status = sources._derive(selected, report["provider_snapshots"])
     report.update(binding=binding, records=records, truncation=truncation, source_issues=errors, status=status)
     assert sources.validate_source_review(report, selected) is False
+
+
+@pytest.mark.parametrize("parent,heading,topic,scope", [
+    ("Drug and Medication Information", "Drug Indication", "uses", "provider_reported_use"),
+    ("Drug and Medication Information", "Therapeutic Uses", "uses", "provider_reported_use"),
+    ("Drug and Medication Information", "Drug Warnings", "adverse_effects", "provider_reported_drug_warning"),
+    ("Use and Manufacturing", "Methods of Manufacturing", "synthesis", "provider_reported_manufacturing"),
+])
+def test_dedicated_topics_preserve_exact_source_path_and_unmodified_text_without_approval_inference(
+        provider, parent, heading, topic, scope):
+    value = "Synthetic off-label/salt/population-specific source statement; original wording."
+    complete(provider, annotations={heading: nested_annotation(parent, heading, value=value)})
+    selected = target()
+    report = sources.lookup_substance_sources(selected, allow_external=True)
+    record = next(row for row in report["records"] if row.get("requested_heading") == heading)
+    assert record["source_section_path"] == [parent, heading]
+    assert record["heading"] == f"{parent} / {heading}" and record["field"] == heading
+    assert record["value"] == value and record["claim_scope"] == scope
+    assert record["source_topic"] == sources.classify_narrative_record(record) == topic
+    assert record["underlying_references"][0]["raw_reference"]["SourceID"] == "SYN-1"
+    assert record["original_source_reviewed"] is record["scientific_validity_established"] is False
+    assert "approved" not in record["claim_scope"]
+    assert sources.validate_source_review(report, selected)
+    record["claim_scope"] = "approved_indication"
+    assert not sources.validate_source_review(report, selected)
+
+
+@pytest.mark.parametrize("path", [
+    ("Toxicity", "Toxicological Information", "Adverse Effects"),
+    ("Toxicity", "Toxicological Information", "Human Toxicity Excerpts"),
+    ("Safety and Hazards", "Hazards Identification", "GHS Classification"),
+    ("Pharmacology and Biochemistry", "Mechanism of Action"),
+    ("Pharmacology and Biochemistry", "Pharmacodynamics"),
+    ("Drug and Medication Information", "Drug Indication extra"),
+    ("Wrong parent", "Drug Indication"),
+    ("Drug and Medication Information", "Drug Labels"),
+    ("Drug and Medication Information", "Drug Indication", "Unclassified descendant"),
+])
+def test_clinical_classifier_rejects_general_hazards_and_field_or_prose_keyword_inference(path):
+    record = {"provider": "PubChem", "kind": "pubchem_annotation", "source_kind": "pubchem_annotation",
+              "retrieval_status": "loaded", "original_source_reviewed": False,
+              "scientific_validity_established": False, "heading": " / ".join(path),
+              "field": "Drug Indication", "value": "Therapeutic Uses Drug Warnings approved safe"}
+    assert sources.classify_narrative_record(record) is None
+
+
+def test_missing_clinical_heading_is_partial_even_when_broad_annotations_load(provider):
+    complete(provider)
+    provider[1][2] = Response(status=404)  # Exact Drug Indication request.
+    selected = target()
+    report = sources.lookup_substance_sources(selected, allow_external=True)
+    assert report["status"] == "partial"
+    assert "annotation_headings_not_all_retrieved" in report["source_issues"]
+    assert not any(row.get("requested_heading") == "Drug Indication" for row in report["records"])
+    assert len(provider[0]) == sources.MAX_REQUESTS
+    assert sources.validate_source_review(report, selected)
+
+
+def test_leaf_balancing_keeps_late_genotox_beside_dedicated_clinical_and_manufacturing_sources(provider):
+    payloads = {heading: nested_annotation(parent, heading) for parent, heading in sources._NARRATIVE_PATHS}
+    toxicity = annotation(heading="Toxicity")
+    template = toxicity["Record"]["Section"][0].pop("Information")[0]
+    toxicity["Record"]["Section"][0]["Section"] = [
+        {"TOCHeading": "Toxicity Summary", "Information": [deepcopy(template) for _ in range(60)]},
+        {"TOCHeading": "Genotoxicity", "Information": [{**deepcopy(template), "Name": "Synthetic genotox study summary"}]},
+    ]
+    payloads["Toxicity"] = toxicity
+    complete(provider, annotations=payloads)
+    selected = target()
+    report = sources.lookup_substance_sources(selected, allow_external=True)
+    assert report["status"] == "partial" and report["truncation"]["records"] is True
+    assert len(report["records"]) == sources.MAX_RECORDS
+    assert any(row["field"] == "Synthetic genotox study summary" for row in report["records"])
+    assert {sources.classify_narrative_record(row) for row in report["records"]} >= {
+        "uses", "adverse_effects", "synthesis"}
+    assert sources.validate_source_review(report, selected)
+
+
+def test_external_genotox_table_is_unfetched_metadata_not_an_observed_result(provider):
+    payload = annotation(heading="Toxicity")
+    payload["Record"]["Section"][0]["Information"][0]["Value"] = {
+        "ExternalTableName": "collection=synthetic_genotox&query=example"}
+    complete(provider, annotations={"Toxicity": payload})
+    selected = target()
+    report = sources.lookup_substance_sources(selected, allow_external=True)
+    assert report["status"] == "partial" and "annotation_value_type_unsupported" in report["source_issues"]
+    assert not any(row.get("requested_heading") == "Toxicity" for row in report["records"])
+    assert len(provider[0]) == sources.MAX_REQUESTS
+    assert sources.validate_source_review(report, selected)
+
+
+def test_v1_cached_review_keeps_its_original_contract_and_record_ids_without_network(provider, monkeypatch):
+    # IDs were captured from baseline d899d913's v1 implementation with these
+    # fixed synthetic inputs. A cached v1 report never becomes v2 coverage.
+    monkeypatch.setattr(sources, "_now", lambda: "2026-12-07T00:00:00+00:00")
+    complete(provider)
+    selected = target()
+    report = sources.lookup_substance_sources(selected, allow_external=True)
+    report["implementation_version"] = "pubchem-exact-graph-sources.v1"
+    report["limitations"] = list(sources._LEGACY_LIMITATIONS)
+    for field in ("lookup_attempts", "provider_snapshots"):
+        report[field] = [row for row in report[field]
+                         if row["operation"] != "annotations" or row["heading"] in sources._LEGACY_HEADINGS]
+    report["records"] = [row for row in report["records"]
+                         if row["kind"] != "pubchem_annotation" or row["heading"] in sources._LEGACY_HEADINGS]
+    for row in report["records"]:
+        if row["kind"] == "pubchem_annotation":
+            for field in ("requested_heading", "source_section_path", "source_topic", "claim_scope", "record_id"):
+                row.pop(field)
+            row["record_id"] = "substance-record-" + sources._digest(row)[:24]
+    assert [row["record_id"] for row in report["records"]] == [
+        "substance-record-0380f5234a3ae45947fdcf23", "substance-record-2e78a2166bbf722d9234b8e8",
+        "substance-record-b97307dd832e0a17955dc4b9", "substance-record-aa641c00196579befec99fd6",
+        "substance-record-f895592209d403ad0c23d24a", "substance-record-d134c2ea1364d3d75c90b136",
+        "substance-record-24387b9e9afb4b2d8531f067", "substance-record-b35a3a221c269c4f6f3ce218",
+        "substance-record-b151c4826175e739dd2396a4", "substance-record-d1d5aaf12840262fd48df573",
+        "substance-record-a93b30019141cef6725b07e5", "substance-record-8782ced7036598f658eba832",
+    ]
+    calls = len(provider[0])
+    before = deepcopy(report)
+    assert sources.validate_source_review(report, selected)
+    assert report == before and len(provider[0]) == calls
+    report["implementation_version"] = sources.SOURCE_IMPLEMENTATION_VERSION
+    assert not sources.validate_source_review(report, selected)

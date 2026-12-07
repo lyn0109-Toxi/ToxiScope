@@ -43,28 +43,29 @@ from .structure import audit_rule_atoms, canonical_molecule_from_smiles
 
 
 SCHEMA = "substance-source-review.v1"
-SOURCE_IMPLEMENTATION_VERSION = "pubchem-exact-graph-sources.v1"
+SOURCE_IMPLEMENTATION_VERSION = "pubchem-exact-graph-sources.v2"
+_LEGACY_IMPLEMENTATION_VERSION = "pubchem-exact-graph-sources.v1"
 SOURCE_CATALOGUE_CHECKED_ON = "2026-12-07"
 PUBCHEM_BASE = "https://pubchem.ncbi.nlm.nih.gov"
 PUG_REST_DOCUMENTATION = "https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest"
 PUG_VIEW_DOCUMENTATION = "https://pubchem.ncbi.nlm.nih.gov/docs/pug-view"
 MAX_CIDS = 3
 MAX_RECORDS = 40
-MAX_REQUESTS = 5
+MAX_REQUESTS = 9
 MAX_RESPONSE_BYTES = 2_000_000
 MAX_TEXT_LENGTH = 4000
 MAX_REFERENCE_COUNT = 16
 MAX_JSON_NODES = 30_000
 MAX_JSON_DEPTH = 32
 REQUEST_TIMEOUT = (3.05, 12)
-REQUEST_BUDGET_SECONDS = 45
+REQUEST_BUDGET_SECONDS = 75
 _TARGET_FIELDS = ("target_id", "role", "row_id", "name", "kind", "identity_status",
                   "canonical_smiles", "graph_fingerprint", "queryable", "unavailable_reason",
                   "formation_status", "customer_sample_status")
 _REVIEW_STATUSES = {"consent_required", "target_unavailable", "source_records_loaded", "partial",
                     "not_found", "lookup_error", "binding_failed", "ambiguous_identity"}
 _BINDING_STATUSES = {"not_assessed", "matched", "failed", "ambiguous", "unavailable"}
-_LIMITATIONS = (
+_LEGACY_LIMITATIONS = (
     "External retrieval requires explicit consent and sends this target's SMILES to PubChem only; no names or customer documents are transmitted.",
     "An exact returned graph links a PubChem record, not an independently authenticated material, pharmacopoeial standard or observed impurity.",
     "PUG-REST descriptors are computed/provider-reported properties, not measured experimental outcomes.",
@@ -73,10 +74,66 @@ _LIMITATIONS = (
     "This bounded snapshot does not establish completeness, impurity formation, safety, ICH M7 class, acceptable intake, bioequivalence or regulatory acceptance.",
     "Discovery portals and returned reference links remain unrequested and are not loaded evidence or independent replications.",
 )
+_LIMITATIONS = _LEGACY_LIMITATIONS + (
+    "Reported uses and drug warnings may concern different formulations, salts, populations, off-label uses or historical sources; they do not establish a current approved indication or a clinical adverse-reaction rate for this material.",
+    "Reported manufacturing methods are source descriptions, not a verified customer process, synthesis recommendation or demonstration of novelty.",
+)
 _PROPERTIES = ("SMILES", "IUPACName", "MolecularFormula", "MolecularWeight", "ExactMass", "XLogP",
                "Charge", "HBondDonorCount", "HBondAcceptorCount", "TPSA")
-_HEADINGS = ("Pharmacology and Biochemistry", "Toxicity", "Safety and Hazards")
+_LEGACY_HEADINGS = ("Pharmacology and Biochemistry", "Toxicity", "Safety and Hazards")
+# Exact PUG-View TOC headings, not text searches. Dedicated requests prevent a
+# long pharmacology, toxicity or GHS section from hiding these separate topics.
+_HEADINGS = ("Drug Indication", "Therapeutic Uses", "Drug Warnings", "Methods of Manufacturing",
+             *_LEGACY_HEADINGS)
+_NARRATIVE_PATHS = {
+    ("Drug and Medication Information", "Drug Indication"): ("uses", "provider_reported_use"),
+    ("Drug and Medication Information", "Therapeutic Uses"): ("uses", "provider_reported_use"),
+    ("Drug and Medication Information", "Drug Warnings"): ("adverse_effects", "provider_reported_drug_warning"),
+    ("Use and Manufacturing", "Methods of Manufacturing"): ("synthesis", "provider_reported_manufacturing"),
+}
 _UNITS = {"MolecularWeight": "g/mol", "ExactMass": "Da", "TPSA": "Å²", "Charge": "elementary charge"}
+
+
+def _source_contract(implementation_version):
+    if implementation_version == _LEGACY_IMPLEMENTATION_VERSION:
+        return _LEGACY_HEADINGS, 5, _LEGACY_LIMITATIONS
+    if implementation_version == SOURCE_IMPLEMENTATION_VERSION:
+        return _HEADINGS, MAX_REQUESTS, _LIMITATIONS
+    return None
+
+
+def _narrative_path(path, requested_heading=None):
+    result = _NARRATIVE_PATHS.get(tuple(path))
+    if result is None and len(path) == 1 and requested_heading == path[0]:
+        # A heading-specific response may omit its enclosing TOC heading. It
+        # must still be the exact requested node, never a Name/text keyword.
+        matches = [value for key, value in _NARRATIVE_PATHS.items() if key[-1] == path[0]]
+        result = matches[0] if len(matches) == 1 else None
+    return result
+
+
+def classify_narrative_record(record) -> str | None:
+    """Classify source headings, never infer a clinical claim from prose.
+
+    ``uses`` means source-reported use, including potentially off-label or
+    formulation-specific statements. ``adverse_effects`` covers drug warnings,
+    not a verified adverse reaction or incidence estimate. Generic toxicity,
+    occupational Adverse Effects, GHS, MOA and overdose data do not qualify.
+    This classifier does not authenticate a snapshot; use validate_source_review.
+    """
+    if (not isinstance(record, Mapping) or record.get("provider") != "PubChem"
+            or record.get("kind") != "pubchem_annotation"
+            or record.get("source_kind") != "pubchem_annotation"
+            or record.get("retrieval_status") != "loaded"
+            or record.get("original_source_reviewed") is not False
+            or record.get("scientific_validity_established") is not False
+            or not _text(record.get("heading"))):
+        return None
+    path = record["heading"].split(" / ")
+    if "source_section_path" in record and record["source_section_path"] != path:
+        return None
+    result = _narrative_path(path, record.get("requested_heading"))
+    return result[0] if result else None
 
 
 def _now() -> str:
@@ -526,26 +583,8 @@ def _property_records(target, row, snapshot):
     return records, None
 
 
-def _annotation_records(target, snapshot):
-    payload, cid = snapshot["payload"], snapshot["cid"]
-    requested_heading = snapshot.get("heading")
-    if not isinstance(requested_heading, str) or requested_heading not in _HEADINGS:
-        return [], {"errors": ["annotation_requested_heading_unsupported"], "records": False, "text_values": False, "references": False}
-    record = payload.get("Record")
-    if not isinstance(record, dict) or record.get("RecordType") != "CID" or type(record.get("RecordNumber")) is not int or record["RecordNumber"] != cid:
-        return [], {"errors": ["annotation_record_cid_mismatch"], "records": False, "text_values": False, "references": False}
-    references = record.get("Reference", [])
-    if not isinstance(references, list) or any(not isinstance(ref, dict) or not _cid(ref.get("ReferenceNumber")) for ref in references):
-        return [], {"errors": ["annotation_reference_table_malformed"], "records": False, "text_values": False, "references": False}
-    if len({ref["ReferenceNumber"] for ref in references}) != len(references):
-        return [], {"errors": ["annotation_reference_numbers_duplicated"], "records": False, "text_values": False, "references": False}
-    by_number = {ref["ReferenceNumber"]: ref for ref in references}
-    sections = record.get("Section")
-    flags = {"errors": [], "records": False, "text_values": False, "references": False}
-    if not isinstance(sections, list):
-        flags["errors"].append("annotation_sections_missing")
-        return [], flags
-    records, requested_heading_seen = [], False
+def _annotation_sections(sections, requested_heading, flags):
+    requested_heading_seen = False
     pending: list[tuple[Any, tuple[str, ...]]] = [(section, ()) for section in reversed(sections)]
     while pending:
         section, ancestors = pending.pop()
@@ -561,68 +600,120 @@ def _annotation_records(target, snapshot):
             flags["errors"].append("annotation_information_malformed")
             continue
         pending.extend((child, path) for child in reversed(children))
-        # A heading-specific PUG-View response can include enclosing sections.
-        # Only the exact requested node and its descendants contribute facts;
-        # similarly named nodes, ancestors and siblings are not its evidence.
+        # Responses may include enclosing sections. Prefixes and siblings are
+        # not evidence for this exact requested node and its descendants.
         if requested_heading not in path:
             if info_rows:
                 flags["errors"].append("annotation_outside_requested_heading_ignored")
             continue
-        for info in info_rows:
-            if len(records) >= MAX_RECORDS:
-                flags["records"] = True
-                return records, flags
-            if not isinstance(info, dict) or not isinstance(info.get("Value"), dict):
-                flags["errors"].append("annotation_value_malformed")
-                continue
-            value_record = info["Value"]
-            strings = value_record.get("StringWithMarkup")
-            numbers = value_record.get("Number")
-            if isinstance(strings, list) and strings and all(isinstance(item, dict) and isinstance(item.get("String"), str) for item in strings):
-                value = "\n".join(item["String"] for item in strings)
-            elif isinstance(numbers, list) and numbers and all(type(item) in (int, float) and math.isfinite(item) for item in numbers):
-                value = deepcopy(numbers)
-            else:
-                flags["errors"].append("annotation_value_type_unsupported")
-                continue
-            original_length = len(value)
-            truncated = original_length > MAX_TEXT_LENGTH
-            if truncated:
-                value = value[:MAX_TEXT_LENGTH]
-                flags["text_values"] = True
-            numbers_raw = info.get("ReferenceNumber")
-            reference_numbers = numbers_raw if isinstance(numbers_raw, list) else [numbers_raw] if _cid(numbers_raw) else []
-            if any(not _cid(number) for number in reference_numbers):
-                flags["errors"].append("annotation_reference_number_malformed")
-                continue
-            if len(reference_numbers) > MAX_REFERENCE_COUNT:
-                flags["references"] = True
-            refs = []
-            for number in reference_numbers[:MAX_REFERENCE_COUNT]:
-                raw = by_number.get(number)
-                refs.append({"reference_number": number, "source_name": raw.get("SourceName") if raw else None,
-                    "source_id": raw.get("SourceID") if raw else None, "name": raw.get("Name") if raw else None,
-                    "description": raw.get("Description") if raw else None, "url": _safe_url(raw.get("URL")) if raw else None,
-                    "license": {key: deepcopy(raw[key]) for key in ("LicenseNote", "LicenseURL") if raw and key in raw},
-                    "resolution_status": "resolved" if raw else "unresolved", "original_source_reviewed": False,
-                    "raw_reference": deepcopy(raw)})
-            if not refs:
-                refs = [{"reference_number": None, "source_name": None, "source_id": None, "name": None,
-                         "description": None, "url": None, "license": {}, "resolution_status": "not_supplied",
-                         "original_source_reviewed": False, "raw_reference": None}]
-            heading = " / ".join(path)
-            field = info.get("Name") if _text(info.get("Name"), 300) else path[-1]
-            records.append(_record(target, cid, "pubchem_annotation", heading, field, value,
-                value_record.get("Unit") if _text(value_record.get("Unit"), 100) else None,
-                f"{PUBCHEM_BASE}/compound/{cid}#section=" + quote(path[-1], safe=""), snapshot["fetched_at_utc"], refs,
-                value_truncated=truncated, original_value_length=original_length,
-                annotation_references=deepcopy(info.get("Reference", [])), extended_references=deepcopy(info.get("ExtendedReference", []))))
+        if info_rows:
+            yield path, info_rows
     if not requested_heading_seen:
         flags["errors"].append("annotation_requested_heading_missing")
+
+
+def _annotation_rows(sections, requested_heading, flags, *, legacy):
+    groups = _annotation_sections(sections, requested_heading, flags)
+    if legacy:
+        for path, rows in groups:
+            for info in rows:
+                yield path, info
+        return
+    # A late leaf such as genotoxicity must not disappear merely because a
+    # preceding toxicity section has 40 entries. No value/prose is classified.
+    groups = list(groups)
+    priority_leaves = {"EFSA Genotoxicity", "Genotoxicity", "Mutagenicity", "Genetic Toxicity"}
+    groups.sort(key=lambda group: 0 if (group[0][-1] in priority_leaves
+        or _narrative_path(group[0], requested_heading)) else 1)
+    for offset in range(max((len(rows) for _path_value, rows in groups), default=0)):
+        for path, rows in groups:
+            if offset < len(rows):
+                yield path, rows[offset]
+
+
+def _annotation_records(target, snapshot, *, implementation_version=SOURCE_IMPLEMENTATION_VERSION):
+    payload, cid = snapshot["payload"], snapshot["cid"]
+    headings, _max_requests, _limitations = _source_contract(implementation_version)
+    legacy = implementation_version == _LEGACY_IMPLEMENTATION_VERSION
+    requested_heading = snapshot.get("heading")
+    if not isinstance(requested_heading, str) or requested_heading not in headings:
+        return [], {"errors": ["annotation_requested_heading_unsupported"], "records": False, "text_values": False, "references": False}
+    record = payload.get("Record")
+    if not isinstance(record, dict) or record.get("RecordType") != "CID" or type(record.get("RecordNumber")) is not int or record["RecordNumber"] != cid:
+        return [], {"errors": ["annotation_record_cid_mismatch"], "records": False, "text_values": False, "references": False}
+    references = record.get("Reference", [])
+    if not isinstance(references, list) or any(not isinstance(ref, dict) or not _cid(ref.get("ReferenceNumber")) for ref in references):
+        return [], {"errors": ["annotation_reference_table_malformed"], "records": False, "text_values": False, "references": False}
+    if len({ref["ReferenceNumber"] for ref in references}) != len(references):
+        return [], {"errors": ["annotation_reference_numbers_duplicated"], "records": False, "text_values": False, "references": False}
+    by_number = {ref["ReferenceNumber"]: ref for ref in references}
+    sections = record.get("Section")
+    flags = {"errors": [], "records": False, "text_values": False, "references": False}
+    if not isinstance(sections, list):
+        flags["errors"].append("annotation_sections_missing")
+        return [], flags
+    records = []
+    for path, info in _annotation_rows(sections, requested_heading, flags, legacy=legacy):
+        if len(records) >= MAX_RECORDS:
+            flags["records"] = True
+            return records, flags
+        if not isinstance(info, dict) or not isinstance(info.get("Value"), dict):
+            flags["errors"].append("annotation_value_malformed")
+            continue
+        value_record = info["Value"]
+        strings = value_record.get("StringWithMarkup")
+        numbers = value_record.get("Number")
+        if isinstance(strings, list) and strings and all(isinstance(item, dict) and isinstance(item.get("String"), str) for item in strings):
+            value = "\n".join(item["String"] for item in strings)
+        elif isinstance(numbers, list) and numbers and all(type(item) in (int, float) and math.isfinite(item) for item in numbers):
+            value = deepcopy(numbers)
+        else:
+            flags["errors"].append("annotation_value_type_unsupported")
+            continue
+        original_length = len(value)
+        truncated = original_length > MAX_TEXT_LENGTH
+        if truncated:
+            value = value[:MAX_TEXT_LENGTH]
+            flags["text_values"] = True
+        numbers_raw = info.get("ReferenceNumber")
+        reference_numbers = numbers_raw if isinstance(numbers_raw, list) else [numbers_raw] if _cid(numbers_raw) else []
+        if any(not _cid(number) for number in reference_numbers):
+            flags["errors"].append("annotation_reference_number_malformed")
+            continue
+        if len(reference_numbers) > MAX_REFERENCE_COUNT:
+            flags["references"] = True
+        refs = []
+        for number in reference_numbers[:MAX_REFERENCE_COUNT]:
+            raw = by_number.get(number)
+            refs.append({"reference_number": number, "source_name": raw.get("SourceName") if raw else None,
+                "source_id": raw.get("SourceID") if raw else None, "name": raw.get("Name") if raw else None,
+                "description": raw.get("Description") if raw else None, "url": _safe_url(raw.get("URL")) if raw else None,
+                "license": {key: deepcopy(raw[key]) for key in ("LicenseNote", "LicenseURL") if raw and key in raw},
+                "resolution_status": "resolved" if raw else "unresolved", "original_source_reviewed": False,
+                "raw_reference": deepcopy(raw)})
+        if not refs:
+            refs = [{"reference_number": None, "source_name": None, "source_id": None, "name": None,
+                     "description": None, "url": None, "license": {}, "resolution_status": "not_supplied",
+                     "original_source_reviewed": False, "raw_reference": None}]
+        heading = " / ".join(path)
+        field = info.get("Name") if _text(info.get("Name"), 300) else path[-1]
+        metadata = {}
+        if not legacy:
+            narrative = _narrative_path(path, requested_heading)
+            metadata = {"requested_heading": requested_heading, "source_section_path": list(path),
+                        "source_topic": narrative[0] if narrative else "other_annotation",
+                        "claim_scope": narrative[1] if narrative else "provider_annotation_summary"}
+        records.append(_record(target, cid, "pubchem_annotation", heading, field, value,
+            value_record.get("Unit") if _text(value_record.get("Unit"), 100) else None,
+            f"{PUBCHEM_BASE}/compound/{cid}#section=" + quote(path[-1], safe=""), snapshot["fetched_at_utc"], refs,
+            value_truncated=truncated, original_value_length=original_length,
+            annotation_references=deepcopy(info.get("Reference", [])), extended_references=deepcopy(info.get("ExtendedReference", [])),
+            **metadata))
     return records, flags
 
 
-def _derive(target, snapshots):
+def _derive(target, snapshots, *, implementation_version=SOURCE_IMPLEMENTATION_VERSION):
+    headings, _max_requests, _limitations = _source_contract(implementation_version)
     binding, records, errors = _empty_binding("unavailable"), [], []
     truncation = {"cids": False, "records": False, "text_values": False, "references": False}
     searches = [snapshot for snapshot in snapshots if snapshot["operation"] == "identity_search"]
@@ -648,11 +739,11 @@ def _derive(target, snapshots):
         errors.append(error)
     seen_headings, annotation_buckets = set(), []
     for snapshot in annotations:
-        if snapshot["cid"] != row["CID"] or snapshot["heading"] not in _HEADINGS or snapshot["heading"] in seen_headings:
+        if snapshot["cid"] != row["CID"] or snapshot["heading"] not in headings or snapshot["heading"] in seen_headings:
             errors.append("annotation_snapshot_scope_mismatch")
             continue
         seen_headings.add(snapshot["heading"])
-        values, flags = _annotation_records(target, snapshot)
+        values, flags = _annotation_records(target, snapshot, implementation_version=implementation_version)
         annotation_buckets.append(values)
         errors.extend(flags["errors"])
         for field in truncation:
@@ -671,7 +762,7 @@ def _derive(target, snapshots):
                 advanced = True
         if not advanced:
             break
-    if len(seen_headings) != len(_HEADINGS):
+    if len(seen_headings) != len(headings):
         errors.append("annotation_headings_not_all_retrieved")
     status = "partial" if errors or any(truncation.values()) else "source_records_loaded"
     return binding, records, truncation, list(dict.fromkeys(errors)), status
@@ -719,18 +810,22 @@ def validate_source_review(review, target) -> bool:
     """Rebuild a bounded source snapshot without fetching or trusting flags."""
     if not _valid_target(target) or not isinstance(review, dict) or not _tree_ok(review):
         return False
-    if (review.get("schema") != SCHEMA or review.get("implementation_version") != SOURCE_IMPLEMENTATION_VERSION
+    contract = _source_contract(review.get("implementation_version"))
+    if contract is None:
+        return False
+    headings, max_requests, limitations = contract
+    if (review.get("schema") != SCHEMA
             or review.get("target_fingerprint") != target["target_fingerprint"]
             or review.get("target") != _target_copy(target) or not isinstance(review.get("status"), str)
             or review["status"] not in _REVIEW_STATUSES
             or review.get("automatic_external_lookup") is not False
             or review.get("discovery_links") != _discovery_links(target["name"])
-            or review.get("limitations") != list(_LIMITATIONS)
+            or review.get("limitations") != list(limitations)
             or review.get("source_checked_on") != SOURCE_CATALOGUE_CHECKED_ON):
         return False
     attempts, snapshots = review.get("lookup_attempts"), review.get("provider_snapshots")
-    if (not isinstance(attempts, list) or len(attempts) > MAX_REQUESTS
-            or not isinstance(snapshots, list) or len(snapshots) > MAX_REQUESTS
+    if (not isinstance(attempts, list) or len(attempts) > max_requests
+            or not isinstance(snapshots, list) or len(snapshots) > max_requests
             or not isinstance(review.get("records"), list) or len(review["records"]) > MAX_RECORDS):
         return False
     if review["status"] in ("consent_required", "target_unavailable"):
@@ -751,7 +846,7 @@ def validate_source_review(review, target) -> bool:
         operation = attempt["operation"]
         if operation == "properties" and (not cids or len(cids) > MAX_CIDS):
             return False
-        if operation == "annotations" and (not _cid(attempt.get("cid")) or attempt.get("heading") not in _HEADINGS):
+        if operation == "annotations" and (not _cid(attempt.get("cid")) or attempt.get("heading") not in headings):
             return False
         expected = _request_spec(operation, target, cids=cids, cid=attempt.get("cid"), heading=attempt.get("heading"))
         if any(attempt.get(field) != expected[field] for field in expected) or not _text(attempt.get("attempted_at_utc"), 100):
@@ -781,7 +876,8 @@ def validate_source_review(review, target) -> bool:
                         and snapshot.get("payload_fingerprint") == attempt.get("response_fingerprint")]
             if len(matching) != 1:
                 return False
-    binding, records, truncation, errors, status = _derive(target, snapshots)
+    binding, records, truncation, errors, status = _derive(target, snapshots,
+        implementation_version=review["implementation_version"])
     if not snapshots and attempts and attempts[0].get("status") == "not_found":
         status, errors = "not_found", ["provider_404_not_a_negative_result"]
     return bool(review.get("binding") == binding and review["records"] == records

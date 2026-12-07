@@ -67,9 +67,11 @@ caption and an embedded local vector alternative when the PNG is unavailable.
 ## NORA evidence digest
 
 After a current structure assessment, open **NORA 압축 요약 / NORA evidence
-digest**. The native dialog shows compact bilingual key points and a selected
-substance's graph-derived descriptors, rule findings, linked impurity/reference records and
-reported studies. Study endpoints, activation conditions, qualifications and
+digest**. Select a substance to read a narrative beginning **이 성분은… / This
+ingredient…**, followed by reported uses, adverse effects/warnings, manufacturing
+information and qualified genotoxicity findings. Technical counts, graph-derived
+descriptors, linked impurity/reference records and individual studies remain
+available in supporting details. Study endpoints, activation conditions, qualifications and
 missing information remain separate. Different reported assay results are not
 automatically a contradiction or an overall positive/negative verdict. Individual
 reported-study badges use red for positive, green for negative, amber for
@@ -77,6 +79,25 @@ equivocal and neutral for unknown. They use only the structured reported assay
 result, without inferring outcomes from provider prose or SMARTS matches. Reference
 graphs and reaction hypotheses do not establish formation or customer-sample
 presence. The parent dose is not assigned as impurity exposure.
+
+Two small, graph-bound bilingual reference profiles summarize selected public
+US DailyMed labels for oral caffeine and acetaminophen products. They retain the
+specific product, route, strength, population, label version/date and checked
+sections. These are authored reference-label summaries, not live label queries,
+customer-product verification or a comprehensive list of indications. An oral
+reference label does not establish applicability to an injectable project. The
+caffeine reference concerns an OTC alertness-aid tablet, not neonatal caffeine
+citrate. Conditional warnings are not reported as common-event rates.
+
+Other retrieved medical text remains labeled as original source wording. A
+PubChem indication/therapeutic-use section can include off-label, combination,
+population or dosage-form-specific claims; the story does not turn it into a
+product approval or treatment recommendation. Mechanism of action alone is not
+an indication. GHS, occupational hazards, animal toxicity and overdose passages
+are not automatically a list of ordinary clinical adverse effects. Manufacturing
+descriptions do not establish novelty or a customer's actual synthesis route.
+Missing evidence stays explicitly unavailable rather than becoming an ordinary
+synthesis claim, a negative assay or a low/high genotoxicity-risk estimate.
 
 This is a deterministic structured/extractive digest of available records. It
 does not call a generative language model or execute a trained toxicology model.
@@ -100,19 +121,22 @@ previous facts with its explicit failure rather than showing them as current.
 The added retrieval uses [PubChem PUG-REST](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest)
 for exact stereo/isotope-preserving identity and provider-reported/computed
 descriptors, then [PUG-View](https://pubchem.ncbi.nlm.nih.gov/docs/pug-view) for
+drug indication, therapeutic uses, drug warnings, manufacturing methods,
 pharmacology/biochemistry, toxicity and safety/hazards annotations. A unique
 returned CID and graph must match before facts are retained. Ambiguous or
 mismatched records are withheld. PubChem annotations retain underlying reference
 numbers, source links, retrieval times and available license information;
 retrieval does not independently verify the original studies. Per substance,
-the implementation caps requests at five, candidate CIDs at three, retained
-facts at 40 and response bodies at 2 MB. Each substance has a 45-second
+the current implementation caps requests at nine, candidate CIDs at three,
+retained facts at 40 and response bodies at 2 MB. Each substance has a 75-second
 cooperative retrieval budget, checked between requests and streamed chunks,
 alongside socket connect/read timeouts; it is not a hard wall-clock deadline.
-Properties
-and the three annotation headings are balanced within the fact cap. Unsupported
+Properties and annotation topics are balanced within the fact cap. Unsupported
 value types, omissions, truncation and provider errors are reported explicitly.
 No result establishes completeness, a negative toxicology finding or safety.
+Earlier v1 source snapshots retain their original three-heading contract and
+continue to validate offline. They do not acquire the newly requested clinical
+or manufacturing coverage without an explicit refresh.
 
 Additional FDA UNII, NCATS GSRS, DailyMed, NTP, OECD eChemPortal, ECHA CHEM and EMA
 portals are labeled **discovery routes — not fetched**. They are fixed links,

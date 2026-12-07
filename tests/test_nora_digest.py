@@ -381,3 +381,66 @@ def test_omitted_substance_still_has_qualified_records_and_mixed_result_review_i
     assert any(item["kind"] == "substance_display_omitted" for item in report["review_queue"])
     records = [source["record"] for source in report["sources"] if source["source_kind"] == "reported_study_summary"]
     assert len(records) == 5 and all(record["limitations"] for record in records)
+
+
+def test_parent_narrative_uses_trusted_bilingual_reference_label_with_its_own_oral_product_scope():
+    assessment, inventory = inputs()
+    report = digest.build_nora_digest("Acetaminophen", assessment, inventory)
+    parent = substance(report, "Acetaminophen")
+    story = parent["narrative"]
+    assert report["narrative"] == story
+    assert story["lead"]["ko"].startswith("이 성분은")
+    assert "가벼운 통증" in story["lead"]["ko"] and "해열" in story["lead"]["ko"]
+    assert "Severe liver injury" in story["lead"]["en"]
+    assert "same submitted product or dosage form" in story["lead"]["en"]
+    item = story["sections"]["uses"]["items"][0]
+    assert item["quote"] == "" and item["quote_language"] == "authored_curated_bilingual_paraphrase"
+    assert item["conditions"]["route"] == "oral"  # The current inventory is Injectable.
+    assert item["conditions"]["strength"] == "500 mg per gelcap"
+    assert item["claim_scope"] == "curated_reference_label_use"
+    profile = original(report, item["original_ref"])
+    assert profile == report["originals"]["curated_clinical_profiles"]["parent"]
+    assert profile["provenance"]["customer_product_verified"] is False
+    assert profile["provenance"]["approval_status"] == "not_assessed"
+    for related in report["substances"][1:]:
+        assert related["narrative"]["sections"]["uses"]["items"] == []
+        assert "not inherited" in related["narrative"]["lead"]["en"]
+
+
+def test_parent_fresh_exact_graph_studies_have_original_pointers_and_qualified_narrative():
+    assessment, inventory = inputs("Synthetic exact reference", "Nc1ccc(O)cc1")
+    report = digest.build_nora_digest("Synthetic exact reference", assessment, inventory)
+    parent = report["substances"][0]
+    assert len(parent["studies"]) == 5
+    assert report["counts"]["study_records"] == 5
+    items = parent["narrative"]["sections"]["genotoxicity"]["items"]
+    assert len(items) == 5
+    for item in items:
+        source_study = original(report, item["original_ref"])
+        assert item["quote"] == source_study["result_summary"]
+        assert item["conditions"]["metabolic_activation"] == source_study["metabolic_activation"]
+        assert item["reporter_qualification"] == source_study["reporter_qualification"]
+    assert "no overall high-risk or safety verdict" in parent["narrative"]["sections"]["genotoxicity"]["text"]["en"]
+
+
+def test_narrative_uses_all_accepted_original_records_beyond_display_caps_and_is_export_stable(monkeypatch):
+    assessment, inventory = inputs()
+    target = make_source_targets("Acetaminophen", assessment, inventory)[1]
+    review = source_review(monkeypatch, target)
+    monkeypatch.setattr(digest, "MAX_EXTERNAL_FACTS", 1)
+    monkeypatch.setattr(digest, "MAX_POINT_CHARS", 60)
+    report = digest.build_nora_digest("Acetaminophen", assessment, inventory, source_reviews=[review])
+    row = substance(report, "4-Aminophenol")
+    assert len(row["external_facts"]) == 1
+    story = row["narrative"]
+    assert len(story["sections"]["uses"]["items"]) == 2
+    assert len(story["sections"]["adverse_effects"]["items"]) == 1
+    assert len(story["sections"]["synthesis"]["items"]) == 1
+    for section in ("uses", "adverse_effects", "synthesis"):
+        for item in story["sections"][section]["items"]:
+            record = original(report, item["original_ref"])
+            assert item["quote"] == record["value"]
+            assert len(item["quote"]) > digest.MAX_POINT_CHARS
+            assert item["source_review_status"] == review["status"]
+    assert report == digest.build_nora_digest("Acetaminophen", assessment, inventory, source_reviews=[review])
+    assert json.loads(json.dumps(report, ensure_ascii=False))["narrative"] == report["narrative"]

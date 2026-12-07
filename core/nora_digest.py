@@ -164,11 +164,14 @@ def build_nora_digest(compound_name, assessment, inventory, *, structure_profile
     the source module's pure target/CID/graph validator before contributing facts.
     """
     from .substance_sources import make_source_targets, validate_inventory_context, validate_source_review
+    from .clinical_profiles import get_clinical_profile
+    from .nora_story import build_substance_story
 
     originals, json_ok = _snapshot({"assessment": assessment, "inventory": inventory,
         "structure_profile": _profile(structure_profile)})
     review_snapshot, reviews_json_ok = _snapshot([] if source_reviews is None else source_reviews)
     originals["source_reviews"] = review_snapshot
+    originals["curated_clinical_profiles"] = {}
     label, label_ok = _snapshot({"compound_name": compound_name, "context_label": context_label})
     assessment = originals["assessment"] if isinstance(originals["assessment"], dict) else {}
     inventory = originals["inventory"] if isinstance(originals["inventory"], dict) else {}
@@ -332,6 +335,38 @@ def build_nora_digest(compound_name, assessment, inventory, *, structure_profile
             substance["structure"].update(status="withheld", canonical_smiles=None, graph_fingerprint=None)
             substance["gaps"].append(review("source_row_unconfirmed", "항목의 출처 내용·형식을 확인하지 못해 보류했습니다.",
                 "The row's source content or format could not be confirmed and was withheld.", ref=ref))
+        elif row is None:
+            # Parent evidence follows the current exact graph, never its label
+            # or historical dossier. Preserve this freshly loaded reference
+            # dataset beside the submitted originals so every pointer resolves.
+            expected = get_genotoxicity_evidence(target["canonical_smiles"])
+            originals["parent_genotoxicity"] = deepcopy(expected)
+            substance["studies"] = deepcopy(expected["studies"])
+            for index, study in enumerate(expected["studies"]):
+                study_ref = f"originals#/parent_genotoxicity/studies/{index}"
+                sid = source("reported_study_summary", study, study_ref,
+                    identity=[expected["dataset_fingerprint"], study["study_id"]])
+                substance["source_ids"].append(sid)
+                study_ids.add(sid)
+                study_groups.add(study["source_group_id"])
+                report["counts"]["study_record_occurrences"] += 1
+                if index < MAX_STUDY_SUMMARIES:
+                    substance["summary_points"].append(fact("reported_study",
+                        f"{study['assay']} · 보고 결과 {study['reported_result']}: {study['result_summary']}",
+                        f"{study['endpoint'].replace('_', ' ')} · reported {study['reported_result']}: " + _STUDY_SUMMARIES_EN.get(study['result_summary'], 'Original source summary: ' + study['result_summary']),
+                        [sid], study_ref,
+                        conditions={key: deepcopy(study.get(key)) for key in ("test_system", "species", "metabolic_activation", "route", "dose_text", "exposure_time", "study_date")},
+                        qualifications=[study.get("reporter_qualification")], limitations=deepcopy(study["limitations"]),
+                        reported_result=study["reported_result"], endpoint=study["endpoint"], source_group_id=study["source_group_id"],
+                        quoted_summary=study["result_summary"], reporter_qualification=study.get("reporter_qualification")))
+                else:
+                    report["compression"]["study_summaries_omitted"] += 1
+            if len({study["reported_result"] for study in expected["studies"]}) > 1:
+                substance["gaps"].append(review("different_reported_results", "서로 다른 결과·조건을 개별 기록별로 비교해야 합니다.",
+                    "Different reported endpoints/results require record-level comparison; no overall verdict is inferred.", substance["source_ids"], "originals#/parent_genotoxicity"))
+            if not substance["studies"]:
+                substance["gaps"].append(review("studies_not_loaded", "검증된 연결의 시험 요약 미적재 · 음성 결과가 아닙니다.",
+                    "Bound study summaries are not loaded; this is not a negative finding.", ref="originals#/parent_genotoxicity"))
         elif row is not None:
             for index, assertion in enumerate(row.get("source_assertions", [])):
                 state = "loaded" if row.get("origin_kind") in {"official_reference", "official_identity_candidate"} else "local_unverified"
@@ -402,6 +437,9 @@ def build_nora_digest(compound_name, assessment, inventory, *, structure_profile
             chosen = set(balanced[:max(0, MAX_EXTERNAL_FACTS - len(substance["external_facts"]))])
             for record_index, record in enumerate(records):
                 sid = source("external_" + record["kind"], record, review_ref + f"/records/{record_index}")
+                ledger[sid].update(source_review_status=envelope.get("status"),
+                    source_review_truncation=deepcopy(envelope.get("truncation", {})),
+                    source_review_limitations=deepcopy(envelope.get("limitations", [])))
                 substance["source_ids"].append(sid)
                 report["counts"]["external_records"] += 1
                 if record_index in chosen:
@@ -415,7 +453,22 @@ def build_nora_digest(compound_name, assessment, inventory, *, structure_profile
             if not records:
                 substance["gaps"].append(review("external_records_not_loaded", "외부 기록 미적재 · 검색 링크나 조회 실패는 음성 결과가 아닙니다.",
                     "External records are not loaded; discovery links or lookup failures are not negative findings.", ref=review_ref))
+        if row_ok and target["queryable"]:
+            profile = get_clinical_profile(target["canonical_smiles"])
+            if profile is not None:
+                originals["curated_clinical_profiles"][target_id] = deepcopy(profile)
+                # JSON Pointer escaping retains arbitrary target row IDs.
+                profile_key = target_id.replace("~", "~0").replace("/", "~1")
+                sid = source("curated_public_label_profile", profile,
+                    "originals#/curated_clinical_profiles/" + profile_key)
+                profile_sources = profile.get("sources", [])
+                if profile_sources:
+                    ledger[sid].update(url=profile_sources[0].get("url"),
+                        access_kind="authored_curated_public_label_summary",
+                        source_checked_on=profile_sources[0].get("checked_at_utc"))
+                substance["source_ids"].append(sid)
         substance["source_ids"] = list(dict.fromkeys(substance["source_ids"]))
+        substance["narrative"] = build_substance_story(substance, ledger)
         if target_index < MAX_SUBSTANCES:
             report["substances"].append(substance)
         else:
@@ -427,6 +480,7 @@ def build_nora_digest(compound_name, assessment, inventory, *, structure_profile
                 substance["source_ids"], ref)
 
     report["sources"] = list(ledger.values())
+    report["narrative"] = deepcopy(next((item["narrative"] for item in report["substances"] if item["id"] == "parent"), None))
     report["counts"].update(substances_displayed=len(report["substances"]), study_records=len(study_ids), study_source_groups=len(study_groups))
     report["summary_points"].append(fact("loaded_record_scope", f"물질 보기 {len(report['substances'])}개 · 출처 시험 기록 {len(study_ids)}개. 독립 검증 횟수가 아닙니다.",
         f"{len(report['substances'])} substance views and {len(study_ids)} loaded study records; these are not independent replications.",

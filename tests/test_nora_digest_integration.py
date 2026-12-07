@@ -312,6 +312,8 @@ def test_explicit_source_action_retrieves_only_selected_graphs_and_exports_exact
     transport = _SourceTransport([parent, related])
     backend = importlib.import_module("core.substance_sources")
     ui = importlib.import_module("presentation.nora_digest")
+    requests_per_target = 2 + len(backend._HEADINGS)
+    expected_requests = requests_per_target * 2
     with patch("requests.sessions.Session.request", side_effect=transport) as http, \
             patch.object(ui, "lookup_substance_sources", wraps=backend.lookup_substance_sources) as lookup:
         _open_digest(app)
@@ -326,7 +328,7 @@ def test_explicit_source_action_retrieves_only_selected_graphs_and_exports_exact
         assert not app.exception
         export = copy.deepcopy(app.session_state["nora_digest_export"])
         assert json.loads(downloads["nora-evidence-digest.json"]) == export
-        assert lookup.call_count == 2 and http.call_count == 10
+        assert lookup.call_count == 2 and http.call_count == expected_requests
         assert {call.args[0]["target_id"] for call in lookup.call_args_list} == {"parent", related["target_id"]}
         assert all(call.kwargs == {"allow_external": True} for call in lookup.call_args_list)
         assert {call["data"]["smiles"] for call in transport.calls if call["method"] == "POST"} == {
@@ -340,9 +342,9 @@ def test_explicit_source_action_retrieves_only_selected_graphs_and_exports_exact
             assert backend.validate_source_review(review, target)
             assert review["status"] == "source_records_loaded" and review["binding"]["status"] == "matched"
             assert review["transmitted_query"] == {"type": "smiles", "value": target["canonical_smiles"]}
-            assert len(review["provider_snapshots"]) == 5
+            assert len(review["provider_snapshots"]) == requests_per_target
             annotations = [record for record in review["records"] if record["kind"] == "pubchem_annotation"]
-            assert len(annotations) == 3
+            assert len(annotations) == len(backend._HEADINGS)
             for record in annotations:
                 assert record["value"] == SOURCE_QUOTE and record["original_source_reviewed"] is False
                 assert record["scientific_validity_established"] is False
@@ -356,6 +358,26 @@ def test_explicit_source_action_retrieves_only_selected_graphs_and_exports_exact
         assert digest["counts"]["external_records"] == sum(len(review["records"]) for review in reports)
         assert digest["counts"]["discovery_links"] == sum(len(review["discovery_links"]) for review in reports)
         ledger = {source["id"]: source for source in digest["sources"]}
+        for substance in digest["substances"]:
+            story = substance["narrative"]
+            assert story["lead"]["ko"].startswith("이 성분은")
+            assert story["lead"]["en"].startswith("This ingredient")
+            assert set(story["source_ids"]) <= ledger.keys()
+            for section in story["sections"].values():
+                for item in section["items"]:
+                    assert set(item["source_ids"]) <= ledger.keys()
+                    assert _original(digest, item["original_ref"])
+        parent_story = next(row["narrative"] for row in digest["substances"] if row["id"] == "parent")
+        reference_use = next(item for item in parent_story["sections"]["uses"]["items"]
+                             if item["claim_scope"] == "curated_reference_label_use")
+        # This fixture's project is Injectable; the oral reference label stays
+        # explicitly product-scoped rather than inheriting the project route.
+        assert reference_use["conditions"]["route"] == "oral"
+        assert export["app_context"]["dosage_form"] == "Injectable"
+        related_story = next(row["narrative"] for row in digest["substances"]
+                             if row["id"] == related["target_id"])
+        assert not any(item.get("claim_scope") == "curated_reference_label_use"
+                       for item in related_story["sections"]["uses"]["items"])
         for source in ledger.values():
             if source["source_kind"].startswith("external_"):
                 assert source["state"] == "loaded"
@@ -372,7 +394,7 @@ def test_explicit_source_action_retrieves_only_selected_graphs_and_exports_exact
         downloads.clear()
         assert _open_digest(app) == export
         assert downloads["nora-evidence-digest.json"] == saved_bytes
-        assert lookup.call_count == 2 and http.call_count == 10
+        assert lookup.call_count == 2 and http.call_count == expected_requests
         # A failed explicit refresh must replace stale fetched facts, retaining
         # the failed attempt as a retrieval issue rather than a negative result.
         _prefixed(app, "multiselect", "nora_digest_targets_").set_value([related["target_id"]]).run(timeout=45)
@@ -387,7 +409,7 @@ def test_explicit_source_action_retrieves_only_selected_graphs_and_exports_exact
         assert all(attempt["status"] == "lookup_error" for attempt in failed["lookup_attempts"][-2:])
         assert failed["digest"]["counts"]["study_records"] == digest["counts"]["study_records"]
         assert app.session_state["evidence_package"] == parent_package
-        assert http.call_count == 10
+        assert http.call_count == expected_requests
 
 
 def test_foreign_or_relabelled_cached_source_review_is_withheld_even_under_the_current_parent_cache_key():

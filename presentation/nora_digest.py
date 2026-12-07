@@ -17,7 +17,8 @@ from core.substance_sources import make_source_targets, lookup_substance_sources
 from presentation.i18n import language, t
 from presentation.impurity_translations import study_text
 from presentation.motion import motion_enabled
-from presentation.nora_digest_graphics import display_text, fact_html, launcher_html, plain, stage_html
+from presentation.nora_digest_graphics import (display_text, fact_html, launcher_html, plain, stage_html,
+    story_card_html, story_lead_html)
 
 
 _EXPORT_SCHEMA = "nora-digest-window-export.v1"
@@ -357,8 +358,93 @@ def _render_ledger(report: Mapping[str, Any]) -> None:
                     st.code(payload, language="json")
 
 
+def _story_evidence(section: Mapping[str, Any], report: Mapping[str, Any], *, title: str) -> None:
+    items = _mappings(section.get("items"))
+    if not items:
+        return
+    sources = {plain(item.get("id")) or plain(item.get("source_id")): item for item in _mappings(report.get("sources"))}
+    with st.expander(t("{title} · 원문·출처 확인", "{title} · original wording and sources", title=title), expanded=False):
+        for index, item in enumerate(items, 1):
+            st.markdown("**" + t("근거 {number}", "Evidence {number}", number=index) + "**")
+            text = display_text(item.get("text"))
+            if text:
+                st.write(text)
+            if item.get("quote_language") == "authored_curated_bilingual_paraphrase":
+                st.caption(t("사람 작성 공개 라벨 참고 요약 · 출처의 직접 인용이나 자동 번역 아님",
+                    "Authored public-label reference summary · not a direct quotation or automatic translation"))
+            quote = plain(item.get("quote"))
+            if quote:
+                st.caption(t("보존된 기록의 원문 · 자동 번역하지 않음", "Retained record wording · without automatic translation"))
+                # st.text avoids interpreting source Markdown or HTML as UI.
+                st.text(quote)
+            for qualification in _lines(item.get("qualifications")) + _lines(item.get("limitations")):
+                st.write(qualification)
+            conditions = item.get("conditions")
+            if isinstance(conditions, Mapping) and conditions:
+                st.write(t("이 기록의 제품·시험·노출 범위", "Product, assay and exposure scope for this record"))
+                payload = _json(conditions)
+                if payload:
+                    st.code(payload, language="json")
+            identifiers = item.get("source_ids")
+            identifiers = [plain(value) for value in identifiers if plain(value)] if isinstance(identifiers, list) else []
+            st.write(t("출처 ID: ", "Source IDs: ") + (", ".join(identifiers) or t("미기록", "Not recorded")))
+            pointer = plain(item.get("original_ref"))
+            if pointer:
+                st.write(t("원자료 위치: ", "Original-data pointer: ") + pointer)
+            for identifier in identifiers:
+                source = sources.get(identifier, {})
+                url = _safe_url(source.get("url")) or _safe_url(source.get("source_url"))
+                if url:
+                    st.link_button(t("출처 열기 · {id}", "Open source · {id}", id=identifier), url,
+                        icon=":material/open_in_new:")
+            references = item.get("underlying_references")
+            references = [references] if isinstance(references, Mapping) else _mappings(references)
+            for reference in references:
+                url = _safe_url(reference.get("url")) or _safe_url(reference.get("URL"))
+                label = (plain(reference.get("title")) or plain(reference.get("Name"))
+                    or plain(reference.get("source_name")) or plain(reference.get("SourceName")))
+                if url:
+                    st.link_button(t("기록에 연결된 원출처 · ", "Record-linked underlying source · ") + (label or url), url,
+                        icon=":material/open_in_new:")
+            payload = _json(item)
+            if payload:
+                st.code(payload, language="json")
+
+
+def _story_section(section: Mapping[str, Any], report: Mapping[str, Any], *, kind: str, title: str) -> None:
+    items = _mappings(section.get("items"))
+    text = display_text(section.get("text")) or t("이 물질에 직접 연결된 자료가 적재되지 않았습니다.",
+        "No records directly linked to this substance are loaded.")
+    # Individual assays keep their complete conditions together below. Picking
+    # one result as a preview would give it prominence over the other outcomes.
+    previews = [] if kind == "genotoxicity" else [item for item in items if plain(item.get("quote"))
+        or item.get("quote_language") == "authored_curated_bilingual_paraphrase"][:2]
+    st.html(story_card_html(display_text(section.get("title")) or title, text, section=kind,
+        status=plain(section.get("status")) or "not_loaded", excerpts=previews,
+        item_count=len(items)))
+    _story_evidence(section, report, title=title)
+
+
+def _render_story(substance: Mapping[str, Any], report: Mapping[str, Any]) -> None:
+    narrative = substance.get("narrative")
+    narrative = narrative if isinstance(narrative, Mapping) else {}
+    lead = display_text(narrative.get("lead")) or t("이 성분은 현재 연결된 자료만으로 치료 용도·이상반응을 설명할 수 없습니다. 아래에서 자료가 있는 범위를 확인하세요.",
+        "This ingredient has no loaded narrative of therapeutic uses or adverse effects. Review the available evidence scope below.")
+    st.html(story_lead_html(lead, target_id=plain(substance.get("target_id")) or plain(substance.get("id"))))
+    sections = narrative.get("sections")
+    sections = sections if isinstance(sections, Mapping) else {}
+    titles = {"uses": t("치료 용도·적응증", "Therapeutic uses and indications"),
+        "adverse_effects": t("이상반응·부작용", "Adverse effects"),
+        "synthesis": t("합성·생성 관련 특이사항", "Synthesis and formation notes"),
+        "genotoxicity": t("유전독성 관련 특이사항", "Genotoxicity notes")}
+    for pair in (("uses", "adverse_effects"), ("synthesis", "genotoxicity")):
+        for column, kind in zip(st.columns(2), pair):
+            with column:
+                section = sections.get(kind)
+                _story_section(section if isinstance(section, Mapping) else {}, report, kind=kind, title=titles[kind])
+
+
 def _render_substances(report: Mapping[str, Any], *, context_id: str, state: dict[str, Any]) -> None:
-    st.markdown("### " + t("물질별 압축 보기", "Substance-by-substance digest"))
     substances = _mappings(report.get("substances"))
     by_id = {plain(item.get("target_id")) or plain(item.get("id")): item for item in substances}
     by_id.pop("", None)
@@ -378,20 +464,26 @@ def _render_substances(report: Mapping[str, Any], *, context_id: str, state: dic
     state["selected_substance"] = selected
     for substance in [by_id[selected]]:
         with st.container(border=True):
-            name = _label_name(substance) or display_text(substance.get("title")) or t("이름 미확인", "Name unavailable")
-            st.html('<h4 style="font-size:18px;line-height:1.6;margin:0 0 8px;overflow-wrap:anywhere;">' + escape(name) + '</h4>')
             identity = _substance_scope_label(substance.get("identity_status"), identity=True)
             origin = _substance_scope_label(substance.get("origin_kind"))
             st.write(origin + " · " + identity)
-            points = substance.get("summary_points", substance.get("facts", []))
-            _facts(points, studies=substance.get("studies"), shared_rule_limits=_shared_rule_limits(report))
-            if _mappings(substance.get("external_facts")):
-                st.markdown("**" + t("외부 제공자 기록 · 계산값·요약", "External provider records · calculations and annotations") + "**")
-                st.write(t("PubChem이 제공한 계산값·주석입니다. 측정 시험 결과나 원출처의 독립 검증으로 바꾸어 해석하지 않습니다.",
-                           "These are PubChem-provided calculations or annotations, not measured assay outcomes or independent verification of the original sources."))
-                _facts(substance.get("external_facts"), compact_provider_limits=True)
-            for gap in _lines(substance.get("gaps")):
-                st.write(gap)
+            if substance.get("origin_kind") == "reaction_prediction":
+                st.info(t("선택한 항목은 반응 규칙의 예측 구조입니다. 실제 생성·검출은 미확인이며 부모 성분의 치료 용도·부작용·용량을 이 구조에 적용하지 않습니다.",
+                    "The selected item is a reaction-rule predicted graph. Formation and detection are unconfirmed; the parent's therapeutic uses, adverse effects and dose do not apply to this graph."))
+            elif (plain(substance.get("target_id")) or plain(substance.get("id"))) != "parent":
+                st.caption(t("선택한 관련 물질 자체의 기록 범위입니다. 부모 성분의 용도·용량을 상속하지 않습니다.",
+                    "These records concern the selected related substance itself. The parent's uses and dose are not inherited."))
+            _render_story(substance, report)
+            with st.expander(t("이 물질의 구조·시험·외부 기록 상세", "Supporting structure, assay and external records for this substance"), expanded=False):
+                points = substance.get("summary_points", substance.get("facts", []))
+                _facts(points, studies=substance.get("studies"), shared_rule_limits=_shared_rule_limits(report))
+                if _mappings(substance.get("external_facts")):
+                    st.markdown("**" + t("외부 제공자 기록 · 계산값·요약", "External provider records · calculations and annotations") + "**")
+                    st.write(t("PubChem이 제공한 계산값·주석입니다. 측정 시험 결과나 원출처의 독립 검증으로 바꾸어 해석하지 않습니다.",
+                               "These are PubChem-provided calculations or annotations, not measured assay outcomes or independent verification of the original sources."))
+                    _facts(substance.get("external_facts"), compact_provider_limits=True)
+                for gap in _lines(substance.get("gaps")):
+                    st.write(gap)
             with st.expander(t("연결한 원본·시험 조건", "Linked originals and assay conditions"), expanded=False):
                 payload = _json(substance)
                 if payload:
@@ -442,7 +534,9 @@ def _show_dialog(name: Any, assessment: Any, inventory: Any, *, structure_profil
                    "Decoration settles within 14 seconds. Text is visible and stationary from the first frame. Reduced-motion preferences take priority."))
         state["window_motion"] = local_motion
         st.html(stage_html(name, motion=motion_enabled() and local_motion, context_label=context_label))
-        download_slot = st.empty()
+        # Populate this earlier container only after processing an explicitly
+        # requested lookup, so the selected story precedes technical controls.
+        story_slot = st.container()
         _source_controls(context_id, targets, state)
         reviews, rejected = _accepted_reviews(state, targets)
         for target_name in rejected:
@@ -476,14 +570,15 @@ def _show_dialog(name: Any, assessment: Any, inventory: Any, *, structure_profil
             st.error(t("NORA 요약을 구성하지 못했습니다: {error}", "The NORA digest could not be built: {error}", error=str(exc)))
             st.session_state.pop(_EXPORT_KEY, None)
             return
-        st.markdown("### " + t("현재 자료의 핵심", "Key points from current records"))
-        _facts(report.get("summary_points"), shared_rule_limits=_shared_rule_limits(report))
-        compression = report.get("compression")
-        if isinstance(compression, Mapping) and any(type(compression.get(field)) is int and compression[field] > 0
-                for field in ("substances_omitted", "study_summaries_omitted", "external_fact_summaries_omitted", "text_fields_truncated")):
-            st.write(t("표시 길이·건수를 줄인 항목이 있습니다. 전체 기록·조건은 원자료 스냅샷과 JSON에 보존합니다.",
-                       "Some displayed text or record counts are capped. Complete records and conditions are retained in the original snapshot and JSON."))
-        _render_substances(report, context_id=context_id, state=state)
+        with story_slot:
+            _render_substances(report, context_id=context_id, state=state)
+        with st.expander(t("자료 범위·건수 · 요약 보조 정보", "Record scope and counts · supporting details"), expanded=False):
+            _facts(report.get("summary_points"), shared_rule_limits=_shared_rule_limits(report))
+            compression = report.get("compression")
+            if isinstance(compression, Mapping) and any(type(compression.get(field)) is int and compression[field] > 0
+                    for field in ("substances_omitted", "study_summaries_omitted", "external_fact_summaries_omitted", "text_fields_truncated")):
+                st.write(t("표시 길이·건수를 줄인 항목이 있습니다. 전체 기록·조건은 원자료 스냅샷과 JSON에 보존합니다.",
+                           "Some displayed text or record counts are capped. Complete records and conditions are retained in the original snapshot and JSON."))
         with st.expander(t("출처 원장 · 불러온 기록과 탐색 경로", "Source ledger · loaded records and discovery routes"), expanded=False):
             _render_ledger(report)
         with st.expander(t("남은 확인 · 자료·연결의 공백", "Review queue · evidence and linkage gaps"), expanded=False):
@@ -495,10 +590,9 @@ def _show_dialog(name: Any, assessment: Any, inventory: Any, *, structure_profil
         encoded = _json(export)
         if encoded:
             st.session_state[_EXPORT_KEY] = deepcopy(export)
-            with download_slot.container():
-                st.download_button(t("NORA 요약·출처 JSON", "NORA digest and sources JSON"), encoded,
-                    file_name="nora-evidence-digest.json", mime="application/json", key="nora_digest_download_" + context_id[:20],
-                    icon=":material/download:")
+            st.download_button(t("NORA 요약·출처 JSON", "NORA digest and sources JSON"), encoded,
+                file_name="nora-evidence-digest.json", mime="application/json", key="nora_digest_download_" + context_id[:20],
+                icon=":material/download:")
         if st.button(t("창 닫기", "Close window"), key="nora_digest_close_" + context_id[:20]):
             st.session_state[_OPEN_KEY] = None
             st.rerun()

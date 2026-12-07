@@ -282,7 +282,7 @@ def test_successful_explicit_lookup_uses_real_validator_and_visible_provider_fac
     _prefixed(app, "checkbox", "nora_digest_consent_").check().run(timeout=45)
     _prefixed(app, "button", "nora_digest_fetch_").click().run(timeout=45)
     assert not app.exception
-    assert len(calls) == 5
+    assert len(calls) == 2 + len(source._HEADINGS)
     export = app.session_state["nora_digest_export"]
     review = export["source_reviews"][0]
     assert source.validate_source_review(review, review["target"])
@@ -297,7 +297,7 @@ def test_successful_explicit_lookup_uses_real_validator_and_visible_provider_fac
     assert "not measured assay outcomes" in " ".join(item.value for item in app.markdown) or "계산값·주석" in " ".join(item.value for item in app.markdown)
     assert export["digest"]["originals"]["inventory"] == data["inventory"]
     _prefixed(app, "toggle", "nora_digest_window_motion_").set_value(False).run(timeout=45)
-    assert len(calls) == 5
+    assert len(calls) == 2 + len(source._HEADINGS)
 
 
 @pytest.mark.parametrize("locale", ["ko", "en"])
@@ -343,3 +343,122 @@ def test_assay_badges_use_only_explicit_reported_study_outcomes_without_inferenc
     for kind in ("limited_rule_screen", "external_property", "external_annotation", "computed_structure_descriptor"):
         markup = fact_html("Positive wording is not an assay outcome", kind=kind, reported_result="positive")
         assert 'class="tg-digest-outcome"' not in markup
+
+
+@pytest.mark.parametrize("locale,prefix", [("ko", "이 성분은"), ("en", "This ingredient")])
+def test_ingredient_story_precedes_technical_counts_and_keeps_unknown_sections_explicit(data, locale, prefix):
+    # A known drug name alone must not provide clinical claims for another graph.
+    assessment = assess_mutagenicity("CCO", daily_dose_mg=500)
+    inventory = build_impurity_inventory(build_pharmacopoeial_review(data["name"], assessment["canonical_smiles"]))
+    app = _start({**data, "assessment": assessment, "inventory": inventory, "context": {**data["context"],
+        "input_sha256": assessment["structure_audit"]["input_sha256"],
+        "graph_fingerprint": assessment["structure_audit"]["graph_fingerprint"]}})
+    if locale == "en":
+        app.radio(key="ui_language").set_value(locale).run(timeout=45)
+    _open(app)
+    markup = _html(app)
+    assert 'data-nora-story="lead" data-target-id="parent"><p>' + prefix in markup
+    assert markup.index('data-nora-digest="window"') < markup.index('data-nora-story="lead"')
+    assert markup.index('data-nora-story="lead"') < markup.index('data-fact-kind="loaded_record_scope"')
+    for kind in ("uses", "adverse_effects"):
+        assert 'data-nora-story="' + kind + '" data-evidence-status="not_loaded"' in markup
+    count_label = "자료 범위·건수 · 요약 보조 정보" if locale == "ko" else "Record scope and counts · supporting details"
+    assert any(item.label == count_label and not item.proto.expanded for item in app.expander)
+    assert not app.exception
+
+
+def test_story_original_quotes_have_clickable_sources_and_original_data_pointers(data, monkeypatch):
+    from presentation.nora_digest import build_nora_digest as original
+    quote = "Synthetic provider wording <untranslated>; therapeutic use was recorded for this target only."
+    pointer = "originals#/source_reviews/0/records/0"
+    def build(*args, **kwargs):
+        report = original(*args, **kwargs)
+        report["sources"].append({"id": "synthetic-clinical-source", "state": "loaded",
+            "title": "Synthetic provider record", "url": "https://example.org/record", "original_refs": [pointer]})
+        parent = next(item for item in report["substances"] if item["target_id"] == "parent")
+        parent["narrative"] = {"lead": {"ko": "이 성분은 합성 시험용 출처에 용도가 기록되어 있습니다.",
+            "en": "This ingredient has uses recorded in a synthetic test source."}, "sections": {"uses": {
+                "status": "source_linked", "text": {"ko": "조회한 제공자 기록의 원문입니다.", "en": "Wording from the retrieved provider record."},
+                "items": [{"id": "synthetic-entry", "quote": quote, "quote_language": "original_provider_text",
+                    "source_ids": ["synthetic-clinical-source"], "original_ref": pointer,
+                    "qualifications": ["Synthetic fixture; not independent source verification"],
+                    "underlying_references": [{"title": "Synthetic underlying reference", "url": "https://example.org/original"}]}]}}}
+        return report
+    monkeypatch.setattr("presentation.nora_digest.build_nora_digest", build)
+    app = _open(_start(data))
+    markup = _html(app)
+    assert "Synthetic provider wording &lt;untranslated&gt;" in markup
+    assert "출처 원문 · 번역하지 않음" in markup
+    assert any(item.value == quote for item in app.text)
+    assert any(pointer in item.value for item in app.markdown)
+    links = {item.proto.url for item in app.get("link_button")}
+    assert {"https://example.org/record", "https://example.org/original"} <= links
+    exported = app.session_state["nora_digest_export"]["digest"]
+    entry = next(item for item in exported["substances"] if item["target_id"] == "parent")["narrative"]["sections"]["uses"]["items"][0]
+    assert entry["quote"] == quote and entry["original_ref"] == pointer
+    _prefixed(app, "button", "nora_digest_close_").click().run(timeout=45)
+    app.radio(key="ui_language").set_value("en").run(timeout=45)
+    _open(app)
+    assert "Synthetic provider wording &lt;untranslated&gt;" in _html(app)
+    assert "Source wording · original language" in _html(app)
+    assert any(item.value == quote for item in app.text)
+
+
+def test_selected_predicted_target_story_never_inherits_parent_clinical_claims(data, monkeypatch):
+    from presentation.nora_digest import build_nora_digest as original
+    def build(*args, **kwargs):
+        report = original(*args, **kwargs)
+        parent = next(item for item in report["substances"] if item["target_id"] == "parent")
+        parent["narrative"] = {"lead": {"ko": "이 성분은 부모 구조의 합성 시험 기록입니다.", "en": "This ingredient is the parent test record."},
+            "sections": {"uses": {"status": "source_linked", "text": {"ko": "Parent-only clinical claim", "en": "Parent-only clinical claim"},
+                "items": [{"quote": "Parent-only treatment and dose", "source_ids": [], "original_ref": "synthetic#/parent"}]}}}
+        report["substances"].append({"id": "synthetic-prediction", "target_id": "synthetic-prediction", "name": "Synthetic related graph",
+            "origin_kind": "reaction_prediction", "identity_status": "predicted_graph"})
+        return report
+    monkeypatch.setattr("presentation.nora_digest.build_nora_digest", build)
+    app = _open(_start(data))
+    _prefixed(app, "selectbox", "nora_digest_substance_").set_value("synthetic-prediction").run(timeout=45)
+    assert not app.exception
+    markup = _html(app)
+    assert 'data-nora-story="lead" data-target-id="synthetic-prediction"><p>이 성분은' in markup
+    assert "Parent-only clinical claim" not in markup and "Parent-only treatment and dose" not in markup
+    assert any("부모 성분의 치료 용도·부작용·용량을 이 구조에 적용하지 않습니다" in item.value for item in app.info)
+    assert 'data-nora-story="uses" data-evidence-status="not_loaded"' in markup
+    assert 'data-nora-story="adverse_effects" data-evidence-status="not_loaded"' in markup
+
+
+def test_story_excerpts_are_bounded_and_full_original_is_preserved():
+    from presentation.nora_digest_graphics import story_card_html
+    quote = "<source>" + "Original provider text. " * 40
+    item = {"quote": quote, "qualifications": [{"ko": "조건별 기록", "en": "Condition-specific record"}]}
+    before = deepcopy(item)
+    markup = story_card_html("Uses", "Source-linked record", section="uses", status="source_linked", excerpts=[item], item_count=3)
+    assert "&lt;source&gt;" in markup and "<source>" not in markup
+    assert "표시 발췌" in markup and "1/3" in markup
+    assert quote[500:] not in markup
+    assert item == before
+
+
+@pytest.mark.parametrize("locale,use,warning,label", [
+    ("ko", "피로·졸림", "과량 섭취", "사람 작성 공개 라벨 참고 요약"),
+    ("en", "fatigue or drowsiness", "Excess caffeine", "Authored public-label reference summary"),
+])
+def test_known_ingredient_story_shows_actual_scoped_uses_and_warnings(data, locale, use, warning, label):
+    app = _start(data)
+    if locale == "en":
+        app.radio(key="ui_language").set_value(locale).run(timeout=45)
+    _open(app)
+    markup = _html(app)
+    assert use in markup and warning in markup and label in markup
+    assert "200 mg" in markup
+    # The bilingual clinical text is a labeled authored paraphrase, rather than
+    # a fabricated provider quotation or evidence for this customer's product.
+    assert 'data-nora-story="uses" data-evidence-status="source_linked"' in markup
+    assert 'data-nora-story="adverse_effects" data-evidence-status="source_linked"' in markup
+    assert "customer-sample identity has not been verified" in markup.casefold() or "고객 시료의 동일성은 확인하지 않았습니다" in markup
+    narrative = next(item for item in app.session_state["nora_digest_export"]["digest"]["substances"]
+        if item["target_id"] == "parent")["narrative"]
+    item = narrative["sections"]["uses"]["items"][0]
+    assert item["quote"] == "" and item["quote_language"] == "authored_curated_bilingual_paraphrase"
+    assert item["conditions"]["route"] == "oral"
+    assert any("dailymed.nlm.nih.gov" in link.proto.url for link in app.get("link_button"))
