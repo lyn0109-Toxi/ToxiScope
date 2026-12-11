@@ -1,0 +1,835 @@
+{
+  "source": {
+    "id": "gibson-2009",
+    "title": "Pharmaceutical Preformulation and Formulation: A Practical Guide from Candidate Drug Selection to Commercial Dosage Form",
+    "edition": "2",
+    "year": 2009,
+    "filename": "Pharm Preform & Form Mark Gibson 09.pdf",
+    "sha256": "6857eb4fe1254e2a44ffdb556f1c1988b4e2e536b67858b3954bd37c44982437",
+    "pages": 559
+  },
+  "records": [
+    {
+      "id": "lactose",
+      "name_ko": "유당",
+      "name_en": "Lactose",
+      "aliases": [
+        "락토오스",
+        "lactose monohydrate",
+        "anhydrous lactose"
+      ],
+      "functions": [
+        {
+          "ko": "희석제·충전제",
+          "en": "Diluent / filler"
+        }
+      ],
+      "dosage_forms": [
+        {
+          "ko": "경구 정제",
+          "en": "Oral tablets"
+        }
+      ],
+      "summary": {
+        "ko": "정제 충전제로 소개되며, 무수형과 일수화물의 압축·수분 관련 특성을 구분해 검토하는 항목입니다.",
+        "en": "A tablet filler whose anhydrous and monohydrate forms require separate review of compaction and moisture-related behavior."
+      },
+      "review_points": [
+        {
+          "ko": "아민을 가진 원료의약품과 배합할 때에는 수분·온도·배합 조건을 포함한 적합성 근거를 확인합니다.",
+          "en": "For an amine-containing API, review compatibility evidence together with moisture, temperature and mixture conditions."
+        },
+        {
+          "ko": "무수 β-유당에 대한 직타·고습도 관련 설명을 다른 유당 형태에 그대로 적용하지 않습니다.",
+          "en": "Do not transfer the direct-compression and high-humidity observations for anhydrous beta-lactose to every lactose form."
+        }
+      ],
+      "grade_note": {
+        "ko": "무수형·일수화물과 분무건조 등 가공 형태를 구분합니다.",
+        "en": "Distinguish anhydrous, monohydrate and processed forms such as spray-dried lactose."
+      },
+      "references": [
+        {
+          "pdf_page": 404,
+          "printed_page": 391,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 8",
+          "label": "Common Tablet Diluents"
+        },
+        {
+          "pdf_page": 414,
+          "printed_page": 401,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 12",
+          "label": "Direct Compression Fillers"
+        },
+        {
+          "pdf_page": 245,
+          "printed_page": 232,
+          "chapter": "6. Preformulation as an Aid to Product Design in Early Drug Development",
+          "table": "Table 15 and accompanying text",
+          "label": "Known Reactivities of Some Functional Groups; lactose compatibility discussion"
+        }
+      ]
+    },
+    {
+      "id": "microcrystalline-cellulose",
+      "name_ko": "미결정셀룰로오스",
+      "name_en": "Microcrystalline cellulose",
+      "aliases": [
+        "MCC",
+        "미결정 셀룰로오스"
+      ],
+      "functions": [
+        {
+          "ko": "희석제·충전제",
+          "en": "Diluent / filler"
+        },
+        {
+          "ko": "붕해제",
+          "en": "Disintegrant"
+        }
+      ],
+      "dosage_forms": [
+        {
+          "ko": "경구 정제",
+          "en": "Oral tablets"
+        }
+      ],
+      "summary": {
+        "ko": "압축성이 좋은 충전제로 소개되며, 모세관 작용을 통한 붕해 기능도 함께 다룹니다.",
+        "en": "Described as a filler with strong compactibility and a disintegration role through wicking."
+      },
+      "review_points": [
+        {
+          "ko": "높은 압축 정도에서는 붕해 작용이 감소할 수 있다는 자료의 조건을 확인합니다.",
+          "en": "Review the source observation that high compaction can reduce disintegrant action."
+        },
+        {
+          "ko": "직타용 충전제 비교의 유동성·압축성 설명을 사용 등급과 공정에 맞춰 검토합니다.",
+          "en": "Check the direct-compression flow and compaction discussion against the selected grade and process."
+        }
+      ],
+      "grade_note": {
+        "ko": "일반 미결정셀룰로오스와 실리카를 포함한 공동가공 제품을 구분합니다.",
+        "en": "Distinguish microcrystalline cellulose from co-processed products containing silica."
+      },
+      "references": [
+        {
+          "pdf_page": 404,
+          "printed_page": 391,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 8",
+          "label": "Common Tablet Diluents"
+        },
+        {
+          "pdf_page": 411,
+          "printed_page": 398,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 11",
+          "label": "Commonly Used Disintegrants"
+        },
+        {
+          "pdf_page": 414,
+          "printed_page": 401,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 12 and accompanying text",
+          "label": "Direct Compression Fillers; co-processed excipient examples"
+        }
+      ]
+    },
+    {
+      "id": "dibasic-calcium-phosphate-dihydrate",
+      "name_ko": "인산수소칼슘 이수화물",
+      "name_en": "Dibasic calcium phosphate dihydrate",
+      "aliases": [
+        "dicalcium phosphate dihydrate",
+        "이염기성 인산칼슘 이수화물"
+      ],
+      "functions": [
+        {
+          "ko": "희석제·충전제",
+          "en": "Diluent / filler"
+        }
+      ],
+      "dosage_forms": [
+        {
+          "ko": "경구 정제",
+          "en": "Oral tablets"
+        }
+      ],
+      "summary": {
+        "ko": "직타용 충전제 표에서 유동성이 좋고 취성에 의해 거동하는 재료로 소개됩니다.",
+        "en": "Listed as a direct-compression filler with good flow and brittle behavior."
+      },
+      "review_points": [
+        {
+          "ko": "해당 표에서는 스스로 붕해하지 않는 분류에 있으므로 처방 전체의 붕해 설계를 확인합니다.",
+          "en": "The source places it in the non-disintegrating category; review disintegration at the formulation level."
+        },
+        {
+          "ko": "미결정셀룰로오스 또는 직타용 전분과의 조합 설명을 실제 배합 근거와 구분합니다.",
+          "en": "Treat the discussion of combination with microcrystalline cellulose or directly compressible starch as a source lead to assess in the actual blend."
+        }
+      ],
+      "grade_note": {
+        "ko": "이 기록의 직타 설명은 이수화물에 해당하며, 다른 수화 상태로 자동 확장하지 않습니다.",
+        "en": "The direct-compression entry concerns the dihydrate and is not automatically extended to other hydration states."
+      },
+      "references": [
+        {
+          "pdf_page": 414,
+          "printed_page": 401,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 12",
+          "label": "Direct Compression Fillers"
+        },
+        {
+          "pdf_page": 404,
+          "printed_page": 391,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 8",
+          "label": "Common Tablet Diluents; dicalcium phosphate entry"
+        }
+      ]
+    },
+    {
+      "id": "starch",
+      "name_ko": "전분",
+      "name_en": "Starch",
+      "aliases": [
+        "starches",
+        "전분 및 유도체"
+      ],
+      "functions": [
+        {
+          "ko": "희석제·충전제",
+          "en": "Diluent / filler"
+        },
+        {
+          "ko": "결합제",
+          "en": "Binder"
+        },
+        {
+          "ko": "붕해제",
+          "en": "Disintegrant"
+        }
+      ],
+      "dosage_forms": [
+        {
+          "ko": "경구 정제",
+          "en": "Oral tablets"
+        }
+      ],
+      "summary": {
+        "ko": "충전·결합·붕해 등 여러 기능으로 다루어지며, 기능과 제조 방법에 따라 검토 항목이 달라집니다.",
+        "en": "Discussed as a multifunctional filler, binder and disintegrant, with review needs depending on function and processing."
+      },
+      "review_points": [
+        {
+          "ko": "결합제로 사용하는 전분 페이스트 준비와 붕해제로 사용하는 경우의 작용을 구분합니다.",
+          "en": "Distinguish starch-paste preparation for binding from its use as a disintegrant."
+        },
+        {
+          "ko": "붕해, 정제 강도, 유동성 사이의 균형을 처방·공정 조건과 함께 검토합니다.",
+          "en": "Review the balance between disintegration, tablet strength and flow together with formulation and process conditions."
+        }
+      ],
+      "grade_note": {
+        "ko": "일반 전분, 호화전분, 직타용 전분은 자료에서 별도 항목이므로 구분합니다.",
+        "en": "The source discusses starch, pregelatinized starch and directly compressible starch as separate entries."
+      },
+      "references": [
+        {
+          "pdf_page": 404,
+          "printed_page": 391,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 8",
+          "label": "Common Tablet Diluents"
+        },
+        {
+          "pdf_page": 411,
+          "printed_page": 398,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 11 and accompanying text",
+          "label": "Commonly Used Disintegrants"
+        },
+        {
+          "pdf_page": 418,
+          "printed_page": 405,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 13",
+          "label": "Commonly Used Granulating Agents"
+        },
+        {
+          "pdf_page": 414,
+          "printed_page": 401,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 12",
+          "label": "Direct Compression Fillers"
+        }
+      ]
+    },
+    {
+      "id": "magnesium-stearate",
+      "name_ko": "스테아르산마그네슘",
+      "name_en": "Magnesium stearate",
+      "aliases": [
+        "마그네슘 스테아레이트"
+      ],
+      "functions": [
+        {
+          "ko": "활택제",
+          "en": "Lubricant"
+        }
+      ],
+      "dosage_forms": [
+        {
+          "ko": "경구 정제",
+          "en": "Oral tablets"
+        }
+      ],
+      "summary": {
+        "ko": "금형 벽면과 정제 사이의 마찰을 줄이는 경계 활택제로 소개되며, 소수성과 공급원 차이가 주요 검토점입니다.",
+        "en": "Described as a boundary lubricant for reducing tablet–die-wall friction, with hydrophobicity and source variability as key review points."
+      },
+      "review_points": [
+        {
+          "ko": "공급원을 변경할 때에는 압축성과 용출에 미치는 영향을 확인합니다.",
+          "en": "Assess effects on compaction and dissolution when changing the source."
+        },
+        {
+          "ko": "혼합 시간과 첨가 순서는 정제 강도·젖음·붕해에 영향을 줄 수 있으므로 실제 공정 자료를 검토합니다.",
+          "en": "Review process evidence for mixing time and addition order because these may affect tablet strength, wetting and disintegration."
+        }
+      ],
+      "grade_note": {
+        "ko": "자료는 지방산염 조성·표면적·공급원 차이를 다룹니다. 동일 명칭만으로 기능적 동등성을 가정하지 않습니다.",
+        "en": "The discussion covers fatty-acid salt composition, surface area and supplier differences; the shared name does not establish functional equivalence."
+      },
+      "references": [
+        {
+          "pdf_page": 405,
+          "printed_page": 392,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 9 and accompanying text",
+          "label": "Lubricants and Their Usage"
+        },
+        {
+          "pdf_page": 406,
+          "printed_page": 393,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Figure 18 and accompanying text",
+          "label": "Effect of magnesium stearate mixing time on the strength of compacts"
+        }
+      ]
+    },
+    {
+      "id": "sodium-stearyl-fumarate",
+      "name_ko": "푸마르산스테아릴나트륨",
+      "name_en": "Sodium stearyl fumarate",
+      "aliases": [
+        "스테아릴푸마르산나트륨"
+      ],
+      "functions": [
+        {
+          "ko": "활택제",
+          "en": "Lubricant"
+        }
+      ],
+      "dosage_forms": [
+        {
+          "ko": "경구 정제",
+          "en": "Oral tablets"
+        }
+      ],
+      "summary": {
+        "ko": "금속 스테아레이트보다 소수성이 낮고 부분적으로 용해되는 경계 활택제로 표에 제시됩니다.",
+        "en": "Listed as a boundary lubricant that is less hydrophobic than metallic stearates and partially soluble."
+      },
+      "review_points": [
+        {
+          "ko": "비교 특성만으로 처방의 용출이나 활택 성능이 확보된 것으로 해석하지 않습니다.",
+          "en": "The comparative property does not establish dissolution or lubrication performance in a particular formulation."
+        },
+        {
+          "ko": "자료의 활택제 비교를 사용 목적과 실제 제조 조건에 맞춰 검토합니다.",
+          "en": "Assess the source comparison against the intended function and actual manufacturing conditions."
+        }
+      ],
+      "grade_note": {
+        "ko": "표는 세부 등급별 비교 자료를 제공하지 않습니다. 공급 등급은 별도로 확인합니다.",
+        "en": "The table does not provide a comparison by individual grade; verify the supplied grade separately."
+      },
+      "references": [
+        {
+          "pdf_page": 405,
+          "printed_page": 392,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 9",
+          "label": "Lubricants and Their Usage"
+        }
+      ]
+    },
+    {
+      "id": "polyethylene-glycol-4000-6000",
+      "name_ko": "폴리에틸렌글리콜 4000·6000",
+      "name_en": "Polyethylene glycol 4000 and 6000",
+      "aliases": [
+        "PEG 4000",
+        "PEG 6000",
+        "마크로골 4000",
+        "마크로골 6000"
+      ],
+      "functions": [
+        {
+          "ko": "활택제",
+          "en": "Lubricant"
+        }
+      ],
+      "dosage_forms": [
+        {
+          "ko": "경구 정제",
+          "en": "Oral tablets"
+        }
+      ],
+      "summary": {
+        "ko": "가용성 활택제로 제시되며, 표에서는 지방산염보다 활택 작용이 낮은 것으로 비교합니다.",
+        "en": "Listed as soluble lubricants, with lower lubricant activity than fatty-acid salts in the source comparison."
+      },
+      "review_points": [
+        {
+          "ko": "수용성이라는 특성과 실제 활택 성능을 구분하여 검토합니다.",
+          "en": "Review solubility separately from actual lubrication performance."
+        },
+        {
+          "ko": "표의 결과를 다른 분자량의 PEG에 자동 적용하지 않습니다.",
+          "en": "Do not automatically extend the entry to PEG of other molecular weights."
+        }
+      ],
+      "grade_note": {
+        "ko": "자료에 명시된 PEG 4000과 PEG 6000을 대상으로 한 기록입니다.",
+        "en": "This record is limited to the PEG 4000 and PEG 6000 named in the source."
+      },
+      "references": [
+        {
+          "pdf_page": 405,
+          "printed_page": 392,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 9",
+          "label": "Lubricants and Their Usage"
+        }
+      ]
+    },
+    {
+      "id": "sodium-lauryl-sulfate",
+      "name_ko": "라우릴황산나트륨",
+      "name_en": "Sodium lauryl sulfate",
+      "aliases": [
+        "SLS",
+        "소듐 라우릴 설페이트"
+      ],
+      "functions": [
+        {
+          "ko": "활택제",
+          "en": "Lubricant"
+        },
+        {
+          "ko": "습윤제",
+          "en": "Wetting agent"
+        }
+      ],
+      "dosage_forms": [
+        {
+          "ko": "경구 정제",
+          "en": "Oral tablets"
+        }
+      ],
+      "summary": {
+        "ko": "활택제 표에서 가용성 재료로 제시되며, 습윤제 기능도 함께 기재됩니다.",
+        "en": "Listed in the lubricant table as a soluble material that also acts as a wetting agent."
+      },
+      "review_points": [
+        {
+          "ko": "활택과 습윤 중 어떤 기능을 목적으로 사용하는지 구분합니다.",
+          "en": "Distinguish whether the intended function is lubrication or wetting."
+        },
+        {
+          "ko": "기능 표에 수록된 사실을 처방의 적합성이나 안전성 판정으로 해석하지 않습니다.",
+          "en": "Inclusion in the functional table does not determine formulation compatibility or safety."
+        }
+      ],
+      "grade_note": {
+        "ko": "표의 일반명 기록이며, 세부 공급 등급의 동등성은 제시되지 않습니다.",
+        "en": "This is a generic-name table entry without evidence of equivalence among supplier grades."
+      },
+      "references": [
+        {
+          "pdf_page": 405,
+          "printed_page": 392,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 9",
+          "label": "Lubricants and Their Usage"
+        }
+      ]
+    },
+    {
+      "id": "sodium-starch-glycolate",
+      "name_ko": "전분글리콜산나트륨",
+      "name_en": "Sodium starch glycolate",
+      "aliases": [
+        "SSG",
+        "소듐 스타치 글리콜레이트"
+      ],
+      "functions": [
+        {
+          "ko": "붕해제",
+          "en": "Disintegrant"
+        }
+      ],
+      "dosage_forms": [
+        {
+          "ko": "경구 정제",
+          "en": "Oral tablets"
+        }
+      ],
+      "summary": {
+        "ko": "물과 접촉하면 빠르게 팽윤하는 분말형 붕해제로 소개됩니다.",
+        "en": "Described as a powdered disintegrant that swells rapidly on contact with water."
+      },
+      "review_points": [
+        {
+          "ko": "과립 내·외 첨가 위치와 정제 매트릭스가 붕해 거동에 미치는 영향을 검토합니다.",
+          "en": "Review how intragranular or extragranular placement and the tablet matrix affect disintegration."
+        },
+        {
+          "ko": "붕해제 일반 논의의 수분·소수성 활택제 영향을 해당 처방에서 확인합니다.",
+          "en": "Check the general discussion of moisture and hydrophobic lubricants against the particular formulation."
+        }
+      ],
+      "grade_note": {
+        "ko": "해당 표의 일반명 기록으로, 세부 등급별 팽윤·압축 자료는 별도 확인이 필요합니다.",
+        "en": "The source provides a generic-name entry; grade-specific swelling and compaction data require separate review."
+      },
+      "references": [
+        {
+          "pdf_page": 411,
+          "printed_page": 398,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 11 and accompanying text",
+          "label": "Commonly Used Disintegrants"
+        }
+      ]
+    },
+    {
+      "id": "croscarmellose-sodium",
+      "name_ko": "크로스카르멜로오스나트륨",
+      "name_en": "Croscarmellose sodium",
+      "aliases": [
+        "CCS",
+        "크로스카멜로스 나트륨"
+      ],
+      "functions": [
+        {
+          "ko": "붕해제",
+          "en": "Disintegrant"
+        }
+      ],
+      "dosage_forms": [
+        {
+          "ko": "경구 정제",
+          "en": "Oral tablets"
+        }
+      ],
+      "summary": {
+        "ko": "물 접촉 시 팽윤하는 붕해제로 표에 기재됩니다.",
+        "en": "Listed as a disintegrant that swells on contact with water."
+      },
+      "review_points": [
+        {
+          "ko": "과립 내·외 분포와 압축 조건을 포함하여 붕해 성능을 검토합니다.",
+          "en": "Review disintegration performance with intragranular/extragranular distribution and compaction conditions."
+        },
+        {
+          "ko": "붕해제 일반 논의에 있는 수분 흡수·활택제 혼합 영향을 실제 보관·공정 조건에서 확인합니다.",
+          "en": "Assess the general discussion of moisture uptake and lubricant mixing in the actual storage and process conditions."
+        }
+      ],
+      "grade_note": {
+        "ko": "자료는 일반명과 기능을 제시하며 개별 제조사 등급을 구별하지 않습니다.",
+        "en": "The source identifies the generic material and function without distinguishing individual manufacturer grades."
+      },
+      "references": [
+        {
+          "pdf_page": 410,
+          "printed_page": 397,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Text / Disintegration",
+          "label": "Disintegration discussion"
+        },
+        {
+          "pdf_page": 411,
+          "printed_page": 398,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 11 and accompanying text",
+          "label": "Commonly Used Disintegrants"
+        }
+      ]
+    },
+    {
+      "id": "crospovidone",
+      "name_ko": "크로스포비돈",
+      "name_en": "Crospovidone",
+      "aliases": [
+        "크로스 포비돈"
+      ],
+      "functions": [
+        {
+          "ko": "붕해제",
+          "en": "Disintegrant"
+        }
+      ],
+      "dosage_forms": [
+        {
+          "ko": "경구 정제",
+          "en": "Oral tablets"
+        }
+      ],
+      "summary": {
+        "ko": "모세관 작용이 높은 붕해제로 표에 제시됩니다.",
+        "en": "Listed as a disintegrant with high wicking activity."
+      },
+      "review_points": [
+        {
+          "ko": "단순 팽윤량만으로 붕해 시간을 설명하지 않는다는 본문의 논의를 함께 검토합니다.",
+          "en": "Review the accompanying discussion that swelling magnitude alone does not explain disintegration time."
+        },
+        {
+          "ko": "첨가 위치·유동성·정제 강도·수분 영향을 처방 단위로 검토합니다.",
+          "en": "Assess placement, flow, tablet strength and moisture effects at formulation level."
+        }
+      ],
+      "grade_note": {
+        "ko": "이 붕해제 기록과 결합제로 제시된 PVP 기록을 구분합니다.",
+        "en": "Keep this disintegrant record separate from the PVP binder entry."
+      },
+      "references": [
+        {
+          "pdf_page": 411,
+          "printed_page": 398,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 11 and accompanying text",
+          "label": "Commonly Used Disintegrants"
+        },
+        {
+          "pdf_page": 418,
+          "printed_page": 405,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 13",
+          "label": "Commonly Used Granulating Agents; separate PVP entry"
+        }
+      ]
+    },
+    {
+      "id": "polyvinylpyrrolidone",
+      "name_ko": "폴리비닐피롤리돈",
+      "name_en": "Polyvinylpyrrolidone",
+      "aliases": [
+        "PVP",
+        "포비돈",
+        "povidone"
+      ],
+      "functions": [
+        {
+          "ko": "결합제",
+          "en": "Binder"
+        }
+      ],
+      "dosage_forms": [
+        {
+          "ko": "경구 정제",
+          "en": "Oral tablets"
+        }
+      ],
+      "summary": {
+        "ko": "과립 결합제로 소개되며 분자량·점도 범위와 분말 또는 용액 첨가 방식을 구분합니다.",
+        "en": "Described as a granulation binder with a range of molecular weights and viscosities and with dry or solution addition options."
+      },
+      "review_points": [
+        {
+          "ko": "분말 첨가 후 물로 과립화하는 방식에서는 불완전 수화가 과립 품질에 미치는 영향을 확인합니다.",
+          "en": "For dry addition followed by water granulation, review how incomplete hydration may affect granule quality."
+        },
+        {
+          "ko": "과립 강도 확보와 붕해·용출 사이의 균형을 검토합니다.",
+          "en": "Review the balance between granule strength and disintegration/dissolution."
+        }
+      ],
+      "grade_note": {
+        "ko": "분자량과 점도가 다른 등급을 구분하며, 붕해제인 크로스포비돈과 별도 기록으로 다룹니다.",
+        "en": "Distinguish molecular-weight and viscosity grades and keep the entry separate from the disintegrant crospovidone."
+      },
+      "references": [
+        {
+          "pdf_page": 418,
+          "printed_page": 405,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 13 and accompanying text",
+          "label": "Commonly Used Granulating Agents"
+        },
+        {
+          "pdf_page": 411,
+          "printed_page": 398,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 11",
+          "label": "Commonly Used Disintegrants"
+        }
+      ]
+    },
+    {
+      "id": "hydroxypropyl-methylcellulose",
+      "name_ko": "히드록시프로필메틸셀룰로오스",
+      "name_en": "Hydroxypropyl methylcellulose",
+      "aliases": [
+        "HPMC",
+        "히프로멜로오스",
+        "hypromellose"
+      ],
+      "functions": [
+        {
+          "ko": "결합제",
+          "en": "Binder"
+        }
+      ],
+      "dosage_forms": [
+        {
+          "ko": "경구 정제",
+          "en": "Oral tablets"
+        }
+      ],
+      "summary": {
+        "ko": "과립 결합제로 소개되며, 분자량·점도가 다른 등급을 포함합니다.",
+        "en": "Described as a granulation binder available in different molecular-weight and viscosity grades."
+      },
+      "review_points": [
+        {
+          "ko": "분말 첨가 방식의 수화 정도가 과립 품질에 미치는 영향을 확인합니다.",
+          "en": "Review hydration during dry addition and its possible effect on granule quality."
+        },
+        {
+          "ko": "결합 강도 증가에 따른 붕해·용출 변화를 해당 처방에서 확인합니다.",
+          "en": "Assess changes in disintegration and dissolution as binder strength increases in the particular formulation."
+        }
+      ],
+      "grade_note": {
+        "ko": "표의 결합제 용도에 한정한 기록입니다. 분자량·점도와 용매 조건은 사용 등급별 자료를 확인합니다.",
+        "en": "This record concerns the binder use in the table; verify molecular weight, viscosity and solvent conditions for the selected grade."
+      },
+      "references": [
+        {
+          "pdf_page": 418,
+          "printed_page": 405,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 13 and accompanying text",
+          "label": "Commonly Used Granulating Agents"
+        }
+      ]
+    },
+    {
+      "id": "methylcellulose",
+      "name_ko": "메틸셀룰로오스",
+      "name_en": "Methylcellulose",
+      "aliases": [
+        "MC",
+        "메틸 셀룰로오스"
+      ],
+      "functions": [
+        {
+          "ko": "결합제",
+          "en": "Binder"
+        }
+      ],
+      "dosage_forms": [
+        {
+          "ko": "경구 정제",
+          "en": "Oral tablets"
+        }
+      ],
+      "summary": {
+        "ko": "과립 결합제 표에 수록되며, 저점도 등급의 사용을 언급합니다.",
+        "en": "Listed as a granulation binder with a note on the use of low-viscosity grades."
+      },
+      "review_points": [
+        {
+          "ko": "점도 등급을 포함한 원료 특성을 확인합니다.",
+          "en": "Check material properties including viscosity grade."
+        },
+        {
+          "ko": "결합제 일반 논의에 따라 과립 강도와 붕해·용출의 균형을 검토합니다.",
+          "en": "Review the balance of granule strength and disintegration/dissolution in the accompanying binder discussion."
+        }
+      ],
+      "grade_note": {
+        "ko": "자료에서 저점도 등급을 언급하므로 모든 점도 등급에 같은 성능을 가정하지 않습니다.",
+        "en": "The source refers to low-viscosity grades; do not assume equal performance across viscosity grades."
+      },
+      "references": [
+        {
+          "pdf_page": 418,
+          "printed_page": 405,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 13 and accompanying text",
+          "label": "Commonly Used Granulating Agents"
+        }
+      ]
+    },
+    {
+      "id": "pregelatinized-starch",
+      "name_ko": "호화전분",
+      "name_en": "Pregelatinized starch",
+      "aliases": [
+        "전호화전분",
+        "프리젤라티나이즈드 스타치"
+      ],
+      "functions": [
+        {
+          "ko": "결합제",
+          "en": "Binder"
+        }
+      ],
+      "dosage_forms": [
+        {
+          "ko": "경구 정제",
+          "en": "Oral tablets"
+        }
+      ],
+      "summary": {
+        "ko": "과립 결합제로 소개되며, 냉수 용해성과 일반 전분보다 쉬운 조제를 언급합니다.",
+        "en": "Listed as a granulation binder, with a note on cold-water solubility and easier preparation than starch."
+      },
+      "review_points": [
+        {
+          "ko": "자료의 일반 전분 페이스트 조제 설명과 구분하여 검토합니다.",
+          "en": "Distinguish this entry from the discussion of starch-paste preparation."
+        },
+        {
+          "ko": "결합제 사용 시 과립 강도뿐 아니라 붕해·용출 특성도 함께 확인합니다.",
+          "en": "Review disintegration and dissolution alongside granule strength when using a binder."
+        }
+      ],
+      "grade_note": {
+        "ko": "표 13의 호화전분 항목입니다. 다른 전분 유도체와 세부 공급 등급은 별도로 확인합니다.",
+        "en": "This is the pregelatinized starch entry in Table 13; review other starch derivatives and supplier grades separately."
+      },
+      "references": [
+        {
+          "pdf_page": 418,
+          "printed_page": 405,
+          "chapter": "11. Oral Solid Dosage Forms",
+          "table": "Table 13 and accompanying text",
+          "label": "Commonly Used Granulating Agents"
+        }
+      ]
+    }
+  ]
+}

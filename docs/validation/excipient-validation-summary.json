@@ -1,0 +1,104 @@
+{
+  "schema": "toxiscope-excipient-validation.v1",
+  "validated_at": "2026-12-10T23:38:04.138866-06:00",
+  "base_commit": "5045c4eeb8463b5f7afdbbdbf2ea95dd4c89f0f4",
+  "scope": "Local software behavior and historical source fidelity; not formulation performance, permitted-dose, safety or regulatory validation.",
+  "environment": {
+    "python": "3.14.4",
+    "packages": {
+      "streamlit": "1.68.0",
+      "pandas": "3.0.2",
+      "numpy": "2.4.4",
+      "pypdf": "6.14.2",
+      "rdkit": "2026.3.1",
+      "pytest": "9.2.0"
+    }
+  },
+  "full_suite": {
+    "passed": 1593,
+    "subtests_passed": 27,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 1,
+    "seconds": 571.95,
+    "junit_tests_including_subtests": 1620,
+    "warning": "AnyIO pytest plugin CallSpec2 deprecation; no application failure."
+  },
+  "data_audit": {
+    "records": 15,
+    "pass": 15,
+    "needs_review": 0,
+    "unresolved_findings": 0,
+    "resolved_findings": 2,
+    "scientific_overclaim_found": false,
+    "wrong_page_or_table_number_found": false,
+    "wrong_alias_found": false,
+    "unqualified_grade_equivalence_found": false
+  },
+  "resolved_findings": [
+    {
+      "id": "starch-source-reference",
+      "status": "resolved",
+      "verification": "Added PDF414/print401/Table12, compared with source."
+    },
+    {
+      "id": "pvp-source-reference",
+      "status": "resolved",
+      "verification": "Added PDF411/print398/Table11, compared with source."
+    },
+    {
+      "id": "browser-review-restoration",
+      "status": "resolved",
+      "verification": "Actual browser KO-to-EN, lactose-to-MCC-to-no-results-to-lactose retains displayed API, grade, notes and checkbox; wire-value regression included."
+    },
+    {
+      "id": "context-change-review-marks",
+      "status": "resolved",
+      "verification": "All four context fields tested; marks cleared, notes retained, visible notice and prior-context history verified in actual downloaded JSON."
+    },
+    {
+      "id": "cached-pdf-source-binding",
+      "status": "resolved",
+      "verification": "UI and export both recheck current source hash/page count, irrespective of cached flag."
+    }
+  ],
+  "manual_checks": [
+    {
+      "id": "native-json-download",
+      "status": "pass",
+      "detail": "Initial, restored and changed-context browser downloads parsed and compared with displayed records."
+    },
+    {
+      "check": "four_candidate_comparison",
+      "status": "pass",
+      "displayed_rows": 4,
+      "native_max_selections": 4,
+      "selected_review_records": 1,
+      "review_not_inherited_by_comparison": true
+    },
+    {
+      "id": "pdf-original",
+      "status": "pass",
+      "detail": "559 pages and exact file SHA verified; source text/page search remains independent of customer review assertions."
+    }
+  ],
+  "observations": [
+    {
+      "id": "remove-upload-vs-disconnect",
+      "detail": "Removing a file from the upload list can retain its already-parsed session copy. Connected caption and separate Disconnect PDF control remain visible; explicit disconnection verified."
+    }
+  ],
+  "source_hashes_unchanged_during_final_suite": true,
+  "source_sha256": {
+    "core/excipients.py": "d3ef0eebbba78c77e0b02b95067a1bd22b38fb14bdd03b73810df8432fe85d94",
+    "core/data/excipients_gibson_2009.json": "502bfb8b59e892033c2e85857c3497c54391ef658f3e888dd3dc4ec706893c0f",
+    "presentation/excipients.py": "f0cc83b8f4038633101b8684406eb4289e704f004e747eca607a5547203da20b",
+    "toxiscope_app.py": "da2ef089bce53e779efe1e59d29b1bdedffbcee4a229cb0a903b342874876074",
+    "presentation/app_translations.py": "243364195de4b2482b2efdd455d4907ff56211c173a37838d6493576ecd41d0a",
+    "tests/test_excipients.py": "81f9a73fcca609bfbcb7cc27c647d74bd6a278043a8d6becc046ceb79ddc7f5b",
+    "tests/test_excipient_ui.py": "4a8cae62c87c4a33f519fbcab6d16a3dc29c4cb570726a5a956148f4ed73dec9",
+    "tests/test_workbench_ui.py": "e82bad1d0af16ea7cbe7c4252a2a9941d1a4f7fbe69b5127a85f5127d614401a"
+  },
+  "public_deployment_validated": false
+}

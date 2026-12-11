@@ -1,0 +1,386 @@
+{
+  "schema": "toxiscope-excipient-data-audit.v1",
+  "checked_at_utc": "2026-12-11T05:26:16.635967+00:00",
+  "dataset": "core/data/excipients_gibson_2009.json",
+  "dataset_sha256": "502bfb8b59e892033c2e85857c3497c54391ef658f3e888dd3dc4ec706893c0f",
+  "source_sha256": "6857eb4fe1254e2a44ffdb556f1c1988b4e2e536b67858b3954bd37c44982437",
+  "source_pages": 559,
+  "method": "Manual bilingual claim-level comparison against the complete cited PDF pages, including rendered tables and surrounding text. Source identity/hash/page count verified. External primary naming references used only to corroborate PVP/povidone, HPMC/hypromellose and PEG/macrogol aliases.",
+  "checked_fields": [
+    "name/aliases and grade-family scope",
+    "functions",
+    "dosage_forms",
+    "summary.ko/en",
+    "review_points.ko/en",
+    "grade_note.ko/en",
+    "references.pdf_page/printed_page/chapter/table/label"
+  ],
+  "scope": "Source fidelity for 15 historical textbook summaries, not validation of current pharmacopoeial specifications, permitted concentrations, clinical safety or formulation performance.",
+  "summary": {
+    "records": 15,
+    "pass": 15,
+    "needs_review": 0,
+    "unresolved_findings": 0,
+    "resolved_findings": 2,
+    "scientific_overclaim_found": false,
+    "wrong_page_or_table_number_found": false,
+    "wrong_alias_found": false,
+    "unqualified_grade_equivalence_found": false
+  },
+  "findings": [
+    {
+      "id": "missing-starch-table12-reference",
+      "severity": "minor_traceability",
+      "record_id": "starch",
+      "field": "grade_note",
+      "data_line": 239,
+      "issue": "The phrase about directly compressible starch being a separate source entry is correct, but the record does not cite the page containing that entry.",
+      "suggested_reference": {
+        "pdf_page": 414,
+        "printed_page": 401,
+        "chapter": "11. Oral Solid Dosage Forms",
+        "table": "Table 12",
+        "label": "Direct Compression Fillers"
+      },
+      "status": "resolved",
+      "resolved_reference": {
+        "pdf_page": 414,
+        "printed_page": 401,
+        "chapter": "11. Oral Solid Dosage Forms",
+        "table": "Table 12",
+        "label": "Direct Compression Fillers"
+      },
+      "resolution": "The required reference is present in the current record and was rechecked against the supplied PDF."
+    },
+    {
+      "id": "missing-pvp-crospovidone-reference",
+      "severity": "minor_traceability",
+      "record_id": "polyvinylpyrrolidone",
+      "field": "grade_note",
+      "data_line": 662,
+      "issue": "The statement that crospovidone is the disintegrant counterpart is correct, but the PVP record only cites the binder table.",
+      "suggested_reference": {
+        "pdf_page": 411,
+        "printed_page": 398,
+        "chapter": "11. Oral Solid Dosage Forms",
+        "table": "Table 11",
+        "label": "Commonly Used Disintegrants"
+      },
+      "status": "resolved",
+      "resolved_reference": {
+        "pdf_page": 411,
+        "printed_page": 398,
+        "chapter": "11. Oral Solid Dosage Forms",
+        "table": "Table 11",
+        "label": "Commonly Used Disintegrants"
+      },
+      "resolution": "The required reference is present in the current record and was rechecked against the supplied PDF."
+    }
+  ],
+  "records": [
+    {
+      "id": "lactose",
+      "status": "pass",
+      "cited_pages": [
+        {
+          "pdf": 404,
+          "printed": 391,
+          "table": "Table 8"
+        },
+        {
+          "pdf": 414,
+          "printed": 401,
+          "table": "Table 12"
+        },
+        {
+          "pdf": 245,
+          "printed": 232,
+          "table": "Table 15 and accompanying text"
+        }
+      ],
+      "reason": "Table 8 supports tablet filler and hydrate forms; Table 12 supports anhydrous beta-lactose compaction/moisture discussion; p232 supports amine/lactose reactions and moisture/temperature conditions. Grade distinctions are preserved.",
+      "findings": []
+    },
+    {
+      "id": "microcrystalline-cellulose",
+      "status": "pass",
+      "cited_pages": [
+        {
+          "pdf": 404,
+          "printed": 391,
+          "table": "Table 8"
+        },
+        {
+          "pdf": 411,
+          "printed": 398,
+          "table": "Table 11"
+        },
+        {
+          "pdf": 414,
+          "printed": 401,
+          "table": "Table 12 and accompanying text"
+        }
+      ],
+      "reason": "Table 8 supports compactibility; Table 11 supports wicking and loss of disintegrant action at high compression; Table 12/text supports direct-compression behavior and silicified co-processed material distinction.",
+      "findings": []
+    },
+    {
+      "id": "dibasic-calcium-phosphate-dihydrate",
+      "status": "pass",
+      "cited_pages": [
+        {
+          "pdf": 414,
+          "printed": 401,
+          "table": "Table 12"
+        },
+        {
+          "pdf": 404,
+          "printed": 391,
+          "table": "Table 8"
+        }
+      ],
+      "reason": "Table 12 explicitly identifies the dihydrate as a good-flow, brittle, non-disintegrating direct-compression filler and discusses MCC/starch combinations. The grade note does not extend this to other hydrate forms.",
+      "findings": []
+    },
+    {
+      "id": "starch",
+      "status": "pass",
+      "cited_pages": [
+        {
+          "pdf": 404,
+          "printed": 391,
+          "table": "Table 8"
+        },
+        {
+          "pdf": 411,
+          "printed": 398,
+          "table": "Table 11 and accompanying text"
+        },
+        {
+          "pdf": 418,
+          "printed": 405,
+          "table": "Table 13"
+        },
+        {
+          "pdf": 414,
+          "printed": 401,
+          "table": "Table 12"
+        }
+      ],
+      "reason": "Tables 8, 11 and 13 support filler/binder/disintegrant functions and paste preparation. The added Table 12 reference explicitly supports the separate directly-compressible-starch entry in grade_note.",
+      "findings": [
+        {
+          "id": "missing-starch-table12-reference",
+          "status": "resolved"
+        }
+      ]
+    },
+    {
+      "id": "magnesium-stearate",
+      "status": "pass",
+      "cited_pages": [
+        {
+          "pdf": 405,
+          "printed": 392,
+          "table": "Table 9 and accompanying text"
+        },
+        {
+          "pdf": 406,
+          "printed": 393,
+          "table": "Figure 18 and accompanying text"
+        }
+      ],
+      "reason": "Table 9 and p392-393 text/Figure 18 support boundary lubrication, hydrophobicity, supplier/composition/surface-area variation, mixing time, addition order and formulation-level effects. No universal performance verdict is stated.",
+      "findings": []
+    },
+    {
+      "id": "sodium-stearyl-fumarate",
+      "status": "pass",
+      "cited_pages": [
+        {
+          "pdf": 405,
+          "printed": 392,
+          "table": "Table 9"
+        }
+      ],
+      "reason": "Table 9 supports boundary lubricant, lower hydrophobicity than metallic stearates and partial solubility. Other statements are bounded review prompts, with grade equivalence expressly unestablished.",
+      "findings": []
+    },
+    {
+      "id": "polyethylene-glycol-4000-6000",
+      "status": "pass",
+      "cited_pages": [
+        {
+          "pdf": 405,
+          "printed": 392,
+          "table": "Table 9"
+        }
+      ],
+      "reason": "Table 9 groups PEG 4000 and 6000 as soluble lubricants with poorer activity than fatty-acid ester salts. Grouped source scope is retained and is not an assertion that the two grades are interchangeable.",
+      "findings": []
+    },
+    {
+      "id": "sodium-lauryl-sulfate",
+      "status": "pass",
+      "cited_pages": [
+        {
+          "pdf": 405,
+          "printed": 392,
+          "table": "Table 9"
+        }
+      ],
+      "reason": "Table 9 explicitly lists lubricant and wetting-agent roles and solubility. The review prompts do not claim safety, compatibility or grade equivalence.",
+      "findings": []
+    },
+    {
+      "id": "sodium-starch-glycolate",
+      "status": "pass",
+      "cited_pages": [
+        {
+          "pdf": 411,
+          "printed": 398,
+          "table": "Table 11 and accompanying text"
+        }
+      ],
+      "reason": "Table 11 supports powder and rapid water-contact swelling. The same page discusses intragranular/extragranular placement, matrix, moisture and hydrophobic-lubricant effects as general disintegrant considerations.",
+      "findings": []
+    },
+    {
+      "id": "croscarmellose-sodium",
+      "status": "pass",
+      "cited_pages": [
+        {
+          "pdf": 410,
+          "printed": 397,
+          "table": "Text / Disintegration"
+        },
+        {
+          "pdf": 411,
+          "printed": 398,
+          "table": "Table 11 and accompanying text"
+        }
+      ],
+      "reason": "Table 11 supports water-contact swelling and disintegrant role; p397-398 supports general disintegration and process-context review prompts. Manufacturer-grade performance is not asserted.",
+      "findings": []
+    },
+    {
+      "id": "crospovidone",
+      "status": "pass",
+      "cited_pages": [
+        {
+          "pdf": 411,
+          "printed": 398,
+          "table": "Table 11 and accompanying text"
+        },
+        {
+          "pdf": 418,
+          "printed": 405,
+          "table": "Table 13"
+        }
+      ],
+      "reason": "Table 11 supports high wicking and disintegrant role, while accompanying text supports limited swelling-only interpretation and process/moisture review. Table 13 separately identifies PVP as a binder, so distinction is traceable.",
+      "findings": []
+    },
+    {
+      "id": "polyvinylpyrrolidone",
+      "status": "pass",
+      "cited_pages": [
+        {
+          "pdf": 418,
+          "printed": 405,
+          "table": "Table 13 and accompanying text"
+        },
+        {
+          "pdf": 411,
+          "printed": 398,
+          "table": "Table 11"
+        }
+      ],
+      "reason": "Table 13/text supports binder role, molecular weight/viscosity range, addition methods, hydration and granule-strength/disintegration tradeoff. The added Table 11 reference supports the separate crospovidone disintegrant role in grade_note.",
+      "findings": [
+        {
+          "id": "missing-pvp-crospovidone-reference",
+          "status": "resolved"
+        }
+      ]
+    },
+    {
+      "id": "hydroxypropyl-methylcellulose",
+      "status": "pass",
+      "cited_pages": [
+        {
+          "pdf": 418,
+          "printed": 405,
+          "table": "Table 13 and accompanying text"
+        }
+      ],
+      "reason": "Table 13/text supports binder role, molecular-weight/viscosity grades, dry-addition hydration and strength/disintegration/dissolution considerations. Solvent conditions are deferred to grade documentation rather than repeating a potentially overbroad source solubility statement.",
+      "findings": []
+    },
+    {
+      "id": "methylcellulose",
+      "status": "pass",
+      "cited_pages": [
+        {
+          "pdf": 418,
+          "printed": 405,
+          "table": "Table 13 and accompanying text"
+        }
+      ],
+      "reason": "Table 13 identifies MC as binder and notes low-viscosity grades; nearby binder text supports granule-strength and disintegration/dissolution review. No equality across viscosity grades is claimed.",
+      "findings": []
+    },
+    {
+      "id": "pregelatinized-starch",
+      "status": "pass",
+      "cited_pages": [
+        {
+          "pdf": 418,
+          "printed": 405,
+          "table": "Table 13 and accompanying text"
+        }
+      ],
+      "reason": "Table 13 supports binder role and its historical cold-water-solubility/easier-preparation note; wording is source-attributed and grade verification remains explicit. Other starch derivatives are not treated as equivalent.",
+      "findings": []
+    }
+  ],
+  "alias_scope_notes": [
+    "Korean names are authored translations/search labels, not independently verified current Korean pharmacopoeial official names.",
+    "Lactose anhydrous/monohydrate are retained within a general lactose reference entry with explicit form distinctions; aliases are discovery aids, not sample identity or grade-equivalence evidence.",
+    "PEG 4000 and 6000 remain a jointly summarized source row; a shared entry does not establish interchangeability.",
+    "Povidone, hypromellose and macrogol mappings were corroborated as generic naming relationships only; grade-specific identity and performance remain outside this audit."
+  ],
+  "external_alias_sources": [
+    {
+      "url": "https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/Monograph1/Additive-328.pdf",
+      "supports": "Povidone and PVP are listed as polyvinylpyrrolidone synonyms."
+    },
+    {
+      "url": "https://doi.usp.org/USPNF/USPNF_M39215_05_01.html",
+      "supports": "Hypromellose is identified as hydroxypropyl methylcellulose."
+    },
+    {
+      "url": "https://www.fao.org/food/food-safety-quality/scientific-advice/jecfa/jecfa-additives/detail/en/c/151/",
+      "supports": "Macrogol and PEG are generic synonyms of polyethylene glycols."
+    },
+    {
+      "url": "https://precision.fda.gov/uniisearch/srs/unii/4r4hfi6d95",
+      "supports": "PEG 4000 includes Macrogol 4000 as a naming mapping."
+    }
+  ],
+  "repository_changes_made": false,
+  "prior_audit": {
+    "dataset_sha256": "1d5872158677f5c609f8c68e30ef8372a3ff7a59481be07c68720dbb387929cd",
+    "needs_review": 2,
+    "run_id": "source-fidelity-initial"
+  },
+  "revalidation": {
+    "source_identity_rechecked": true,
+    "two_added_references_match_suggestions": true,
+    "all_other_dataset_bytes_reconstructed_to_prior_sha256": true,
+    "source_text_extraction_and_rendered_tables_used": "Complete cited pages were reviewed as source evidence. Extracted text and rendered source tables were not treated as proof of current pharmacopoeial compliance, product identity or formulation performance.",
+    "all_15_record_statuses": "pass",
+    "scope": "Source fidelity only. This does not validate clinical safety, current regulatory acceptance, permitted concentrations, supplier-grade equivalence or product-specific compatibility.",
+    "software_suite_status": "Not asserted by this audit; the root agent is rerunning the frozen-change test suite separately."
+  }
+}

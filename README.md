@@ -182,6 +182,7 @@ race another entry.
 The interface follows problem definition → data quality → comparison → scenario
 → review. **구조 신호** shows the assessed molecule and actual SMARTS match counts;
 **불순물 검색** discovers loaded parent/impurity references without a prior SAR run;
+**부형제 검토** browses source-linked excipient summaries and project review notes;
 **용출 비교** separates entered mean/SD curves and percentage-point differences
 from computed normal-model simulation percentiles. **프로젝트 요약** combines
 only results linked to the active project and compound. In **근거 검토**, NTR
@@ -343,6 +344,37 @@ software regression checks, not scientific validation or regulatory acceptance.
 - `core/harness.py`: software workflow checks and worker-report style manifest
 - `core/reporting.py`: draft narrative generation with screening limitations
 - `core/bioequivalence.py`: descriptive dissolution f2 comparison and parametric simulation; clinical BE and regulatory acceptance are not established
+
+## Excipient reference review
+
+Open **분석 보기 → 부형제 검토 / Excipient review** without first running a
+structure assessment. Search Korean/English names and aliases, filter by
+function, inspect source pages and compare up to four materials. The initial
+catalogue contains 15 selected oral-tablet excipients summarized from Mark
+Gibson's *Pharmaceutical Preformulation and Formulation*, second edition (2009).
+Each entry retains its chapter/table, printed page and PDF page. It is a limited
+historical reference set, not a current monograph or safety database. Numerical
+use-level limits and automatic compatibility/safety decisions are not provided.
+
+The original book is not distributed with the app. An authorized user may
+connect a PDF up to 10 MB for server-side text extraction and page search. An
+exact SHA-256 and page-count match is required to attach catalogue citations to
+the uploaded file. Other PDFs remain independently searchable with their own
+PDF page numbers; their contents do not become verified catalogue facts. OCR is
+not implemented, and table extraction does not preserve the original layout.
+
+API, route, dosage form, grade/supplier, review actions and notes are scoped to
+the active project and selected excipient. They survive view, language and
+record changes within the session. Download the selected review and source
+metadata as JSON before ending the session. Exported checks are user-authored
+review records, not validation or approval; comparison candidates do not inherit
+the selected material's review. Full uploaded PDF text is excluded from exports.
+
+FDA IID and its FAQ are available as explicit external links. Current IID data
+are not automatically loaded. Review route and dosage form together, and keep
+maximum potency separate from maximum daily exposure; neither is presented as
+an allowable dose. No source file or search query is sent to an external service
+by this feature.
 
 ## Standalone impurity and genotoxicity search
 

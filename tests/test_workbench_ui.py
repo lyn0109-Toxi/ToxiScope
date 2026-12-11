@@ -198,7 +198,7 @@ def test_exact_product_brand_is_used_in_page_configuration_sidebar_and_each_work
 def test_default_workbench_separates_analysis_views_and_retains_the_review_flow():
     app = _start_workbench()
     assert app.segmented_control(key="analysis_view").value == "구조 신호"
-    assert list(app.segmented_control(key="analysis_view").options) == ["구조 신호", "불순물 검색", "용출 비교", "프로젝트 요약"]
+    assert list(app.segmented_control(key="analysis_view").options) == ["구조 신호", "불순물 검색", "부형제 검토", "용출 비교", "프로젝트 요약"]
     assert not any(button.key == 'be_calculate' for button in app.button)
     assert app.session_state["results"] is None
     flow = next(str(item.proto) for item in app.get("html") if "문제 정의" in str(item.proto))
