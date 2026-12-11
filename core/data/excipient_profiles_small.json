@@ -1,0 +1,1576 @@
+{
+  "schema": "excipient-material-profiles.v1",
+  "profiles": {
+    "lactose": {
+      "material_type": {
+        "ko": "환원성 이당류; 무수형·일수화물 및 가공 등급을 구분",
+        "en": "Reducing disaccharide; distinguish anhydrous, monohydrate and processed grades"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "α-유당 일수화물",
+            "en": "Alpha-lactose monohydrate"
+          },
+          "formula": "C12H22O11·H2O",
+          "molecular_weight": {
+            "value": 360.31,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "일수화물의 화학식량; 결정수 1분자 포함",
+              "en": "Formula mass of the monohydrate, including one water molecule"
+            }
+          },
+          "source_ids": [
+            "lactose-pubchem-alpha",
+            "lactose-sigma-l254"
+          ],
+          "smiles": "C([C@@H]1[C@@H]([C@@H]([C@H]([C@@H](O1)O[C@@H]2[C@H](O[C@@H]([C@@H]([C@H]2O)O)O)CO)O)O)O)O.O"
+        },
+        {
+          "name": {
+            "ko": "α-무수유당 참고종",
+            "en": "Alpha-anhydrous lactose reference species"
+          },
+          "formula": "C12H22O11",
+          "molecular_weight": {
+            "value": 342.3,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "PubChem CID 84571의 순수 α-유당 화학종; 상용 무수유당 등급의 α/β 조성·동일성·순도를 규정하지 않음",
+              "en": "Pure alpha-lactose species in PubChem CID 84571; does not establish alpha/beta composition, identity or purity of a commercial anhydrous-lactose grade"
+            }
+          },
+          "source_ids": [
+            "lactose-pubchem-alpha-anhydrous"
+          ],
+          "smiles": "C([C@@H]1[C@@H]([C@@H]([C@H]([C@@H](O1)O[C@@H]2[C@H](O[C@@H]([C@@H]([C@H]2O)O)O)CO)O)O)O)O"
+        }
+      ],
+      "structure": {
+        "kind": "discrete",
+        "variant_index": 0,
+        "description": {
+          "ko": "선택한 α-유당 일수화물 또는 α-무수유당 참고종의 성분 표현입니다. 상용 무수유당의 α/β 조성, 결정 격자나 가공 등급의 비정질 비율을 나타내지 않습니다.",
+          "en": "Components of the selected alpha-lactose monohydrate or water-free alpha-lactose reference species; not the alpha/beta composition of commercial anhydrous lactose, a crystal lattice or a processed grade's amorphous fraction."
+        },
+        "source_ids": [
+          "lactose-pubchem-alpha",
+          "lactose-pubchem-alpha-anhydrous",
+          "lactose-usp-definition"
+        ]
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "외관",
+            "en": "Appearance"
+          },
+          "value": {
+            "ko": "백색 결정성 분말",
+            "en": "White crystalline powder"
+          },
+          "conditions": {
+            "ko": "Wako 12-0009 시약 등급",
+            "en": "Wako guaranteed-reagent grade 12-0009"
+          },
+          "source_ids": [
+            "lactose-wako-spec"
+          ]
+        },
+        {
+          "property": {
+            "ko": "수분 규격",
+            "en": "Water specification"
+          },
+          "value": {
+            "ko": "4.0–6.0%",
+            "en": "4.0–6.0%"
+          },
+          "conditions": {
+            "ko": "Sigma L254 ACS 일수화물 제품; 모든 의약용 등급의 공통 규격 아님",
+            "en": "Sigma L254 ACS monohydrate product; not a universal pharmaceutical-grade specification"
+          },
+          "source_ids": [
+            "lactose-sigma-l254"
+          ]
+        },
+        {
+          "property": {
+            "ko": "수용액 pH",
+            "en": "Aqueous pH"
+          },
+          "value": {
+            "ko": "4.0–6.0",
+            "en": "4.0–6.0"
+          },
+          "conditions": {
+            "ko": "50 g/L 수용액, 25°C; Wako 12-0009 규격",
+            "en": "50 g/L aqueous solution at 25°C; Wako 12-0009 specification"
+          },
+          "source_ids": [
+            "lactose-wako-spec"
+          ]
+        },
+        {
+          "property": {
+            "ko": "수분에 대한 고체형 차이",
+            "en": "Solid-form moisture response"
+          },
+          "value": {
+            "ko": "결정성 α-일수화물은 낮은 흡습성; 분무건조품의 비정질 부분은 습도에 의해 재결정 가능",
+            "en": "Crystalline alpha-monohydrate has low hygroscopicity; amorphous material in spray-dried grades can recrystallize with humidity"
+          },
+          "conditions": {
+            "ko": "MEGGLE의 등급별 기술 설명; 습도 임계값은 제시하지 않음",
+            "en": "MEGGLE grade-specific technical description; no universal humidity threshold supplied"
+          },
+          "source_ids": [
+            "lactose-meggle-guide"
+          ]
+        },
+        {
+          "property": {
+            "ko": "열 거동",
+            "en": "Thermal behavior"
+          },
+          "value": {
+            "ko": "α-일수화물의 결정수 소실이 약 150°C에서 설명됨",
+            "en": "Alpha-monohydrate dehydration is described at approximately 150°C"
+          },
+          "conditions": {
+            "ko": "MEGGLE 기술 설명; 가열속도·허용 공정온도·유효기간 기준 아님",
+            "en": "MEGGLE technical description; not a heating-rate-qualified process limit or shelf-life criterion"
+          },
+          "source_ids": [
+            "lactose-meggle-guide"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "conditional",
+          "effect": {
+            "ko": "비정질 부분의 재결정으로 압축·붕해 특성이 달라질 수 있습니다.",
+            "en": "Recrystallization of amorphous material can alter compaction and disintegration."
+          },
+          "conditions": {
+            "ko": "분무건조 유당에 해당; α-일수화물 전체를 고흡습성으로 분류하지 않음",
+            "en": "Applies to spray-dried lactose; do not classify all alpha-monohydrate as highly hygroscopic."
+          },
+          "handling": {
+            "ko": "개봉 후 수분 유입과 고체형을 관리합니다.",
+            "en": "Control moisture ingress and solid form after opening."
+          },
+          "source_ids": [
+            "lactose-meggle-guide"
+          ]
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "일수화물 탈수 및 아민 배합물의 Maillard 반응을 검토합니다.",
+            "en": "Review monohydrate dehydration and Maillard reaction in amine-containing blends."
+          },
+          "conditions": {
+            "ko": "고체형·수분·API에 의존; 하나의 보편적 안전온도 없음",
+            "en": "Depends on solid form, water and API; no universal safe temperature."
+          },
+          "handling": {
+            "ko": "열이력과 배합 안정성을 함께 확인합니다.",
+            "en": "Assess thermal history together with blend stability."
+          },
+          "source_ids": [
+            "lactose-meggle-guide"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "not_established",
+          "effect": {
+            "ko": "등록 근거에서 이 인자의 재료 안정성 시험은 확인되지 않았습니다.",
+            "en": "A material-stability study for this factor was not established in the loaded evidence."
+          },
+          "conditions": {
+            "ko": "미확인 상태이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Unknown; this does not demonstrate stability."
+          },
+          "handling": {
+            "ko": "사용 등급·포장·공정 조건에 맞는 공급사 자료 또는 시험을 확인합니다.",
+            "en": "Check supplier evidence or testing for the actual grade, packaging and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "oxidation",
+          "status": "not_established",
+          "effect": {
+            "ko": "등록 근거에서 이 인자의 재료 안정성 시험은 확인되지 않았습니다.",
+            "en": "A material-stability study for this factor was not established in the loaded evidence."
+          },
+          "conditions": {
+            "ko": "미확인 상태이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Unknown; this does not demonstrate stability."
+          },
+          "handling": {
+            "ko": "사용 등급·포장·공정 조건에 맞는 공급사 자료 또는 시험을 확인합니다.",
+            "en": "Check supplier evidence or testing for the actual grade, packaging and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "ph",
+          "status": "not_established",
+          "effect": {
+            "ko": "등록 근거에서 이 인자의 재료 안정성 시험은 확인되지 않았습니다.",
+            "en": "A material-stability study for this factor was not established in the loaded evidence."
+          },
+          "conditions": {
+            "ko": "미확인 상태이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Unknown; this does not demonstrate stability."
+          },
+          "handling": {
+            "ko": "사용 등급·포장·공정 조건에 맞는 공급사 자료 또는 시험을 확인합니다.",
+            "en": "Check supplier evidence or testing for the actual grade, packaging and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "mechanical",
+          "status": "not_established",
+          "effect": {
+            "ko": "등록 근거에서 이 인자의 재료 안정성 시험은 확인되지 않았습니다.",
+            "en": "A material-stability study for this factor was not established in the loaded evidence."
+          },
+          "conditions": {
+            "ko": "미확인 상태이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Unknown; this does not demonstrate stability."
+          },
+          "handling": {
+            "ko": "사용 등급·포장·공정 조건에 맞는 공급사 자료 또는 시험을 확인합니다.",
+            "en": "Check supplier evidence or testing for the actual grade, packaging and process."
+          },
+          "source_ids": []
+        }
+      ],
+      "incompatibilities": [
+        {
+          "partner": {
+            "ko": "주로 일차 아민을 가진 성분",
+            "en": "Primarily components containing primary amines"
+          },
+          "effect": {
+            "ko": "Maillard 반응에 의한 배합 변화 가능",
+            "en": "Potential Maillard-related blend changes"
+          },
+          "conditions": {
+            "ko": "온도·수분·등급 의존; 아민 존재만으로 부적합 확정 아님",
+            "en": "Temperature-, moisture- and grade-dependent; an amine group alone does not establish incompatibility"
+          },
+          "source_ids": [
+            "lactose-meggle-guide"
+          ]
+        }
+      ],
+      "storage": {
+        "ko": "수분 유입을 줄이는 밀폐 포장을 사용하고, 특히 분무건조 등급은 개봉 후 고체형 변화를 확인합니다.",
+        "en": "Use closed packaging limiting moisture ingress; review post-opening solid-form changes particularly for spray-dried grades.",
+        "source_ids": [
+          "lactose-meggle-guide"
+        ]
+      },
+      "sources": [
+        {
+          "id": "lactose-pubchem-alpha",
+          "title": "PubChem CID 104938: alpha-Lactose monohydrate",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/104938",
+          "accessed": "2026-12-11",
+          "source_type": "database"
+        },
+        {
+          "id": "lactose-sigma-l254",
+          "title": "Sigma-Aldrich L254: D-Lactose monohydrate, ACS reagent",
+          "url": "https://www.sigmaaldrich.com/US/en/product/sial/l254",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "lactose-wako-spec",
+          "title": "FUJIFILM Wako: Lactose Monohydrate 12-0009 specification",
+          "url": "https://labchem-wako.fujifilm.com/us/product/spec_12-0009.pdf?jeAttribute=E",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "lactose-meggle-guide",
+          "title": "MEGGLE: Granulation & Tablet Compression Troubleshooting Guide, pp.13–14 (2025)",
+          "url": "https://cdn.meggle.com/uploads/sites/30/2026/06/MEGGLE-Whitepaper-Troubleshooting-guide-1.pdf?dlname=meggle-whitepaper-troubleshooting-guide.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "lactose-usp-definition",
+          "title": "USP-NF public preview: Lactose Monohydrate (2023)",
+          "url": "https://doi.usp.org/USPNF/USPNF_M44190_05_01.html",
+          "accessed": "2026-12-11",
+          "source_type": "official_monograph"
+        },
+        {
+          "id": "lactose-pubchem-alpha-anhydrous",
+          "title": "PubChem CID 84571: alpha-D-lactose, water-free reference species",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/84571",
+          "accessed": "2026-12-11",
+          "source_type": "database"
+        }
+      ]
+    },
+    "dibasic-calcium-phosphate-dihydrate": {
+      "material_type": {
+        "ko": "무기 칼슘염의 결정성 이수화물",
+        "en": "Crystalline dihydrate of an inorganic calcium salt"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "인산수소칼슘 이수화물",
+            "en": "Calcium hydrogen phosphate dihydrate"
+          },
+          "formula": "CaHPO4·2H2O",
+          "molecular_weight": {
+            "value": 172.09,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "이수화물 화학식량; 무수물과 구분",
+              "en": "Formula mass including two waters; distinct from the anhydrous form"
+            }
+          },
+          "source_ids": [
+            "dcpd-usp-fcc",
+            "dcpd-thermo-identity"
+          ],
+          "smiles": "O.O.[Ca++].OP([O-])([O-])=O"
+        },
+        {
+          "name": {
+            "ko": "인산수소칼슘 무수물",
+            "en": "Anhydrous calcium hydrogen phosphate"
+          },
+          "formula": "CaHPO4",
+          "molecular_weight": {
+            "value": 136.06,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "무수 CaHPO4 화학종의 화학식량; 이수화물에 적용하지 않으며 결정 격자를 재현하지 않음",
+              "en": "Formula mass of the water-free CaHPO4 species; not the dihydrate mass or a reproduction of a crystal lattice"
+            }
+          },
+          "source_ids": [
+            "dcpd-usp-fcc",
+            "dcpd-pubchem-anhydrous"
+          ],
+          "smiles": "OP(=O)([O-])[O-].[Ca+2]"
+        }
+      ],
+      "structure": {
+        "kind": "discrete",
+        "variant_index": 0,
+        "description": {
+          "ko": "Ca2+·HPO4 2−의 조성 표현이며, 이수화물 선택 시 물 2분자가 포함됩니다. 실제 결정 격자·배위 구조를 재현하지 않습니다.",
+          "en": "Composition depiction of Ca2+ and hydrogen phosphate, with two waters when the dihydrate is selected; not the actual coordination or crystal lattice."
+        },
+        "source_ids": [
+          "dcpd-thermo-identity",
+          "dcpd-pubchem-anhydrous"
+        ]
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "외관",
+            "en": "Appearance"
+          },
+          "value": {
+            "ko": "백색 결정·과립 또는 분말",
+            "en": "White crystals, granules or powder"
+          },
+          "conditions": {
+            "ko": "JECFA 규격의 형태 설명",
+            "en": "Physical forms described in the JECFA specification"
+          },
+          "source_ids": [
+            "dcpd-jecfa"
+          ]
+        },
+        {
+          "property": {
+            "ko": "물에 대한 용해성",
+            "en": "Water solubility"
+          },
+          "value": {
+            "ko": "실질적으로 물에 녹지 않음",
+            "en": "Practically insoluble in water"
+          },
+          "conditions": {
+            "ko": "USP FCC 및 Wako 정성 설명; 평형 용해도 수치 아님",
+            "en": "Qualitative USP FCC and Wako descriptions; not a numeric equilibrium solubility"
+          },
+          "source_ids": [
+            "dcpd-usp-fcc",
+            "dcpd-wako-sds"
+          ]
+        },
+        {
+          "property": {
+            "ko": "용매·산에 대한 거동",
+            "en": "Solvent and acid response"
+          },
+          "value": {
+            "ko": "알코올에 불용; 묽은 염산·질산에 용해",
+            "en": "Insoluble in alcohol; dissolves in dilute hydrochloric and nitric acids"
+          },
+          "conditions": {
+            "ko": "USP FCC 정성 설명; 제형 내 반응속도·pH 임계값 아님",
+            "en": "Qualitative USP FCC description; no formulation reaction rate or pH threshold established"
+          },
+          "source_ids": [
+            "dcpd-usp-fcc"
+          ]
+        },
+        {
+          "property": {
+            "ko": "가열 건조 감량",
+            "en": "Loss on drying under heating"
+          },
+          "value": {
+            "ko": "18–22%",
+            "en": "18–22%"
+          },
+          "conditions": {
+            "ko": "JECFA 이수화물 규격: 200°C, 3시간; 일반 보관 수분이나 흡습률 아님",
+            "en": "JECFA dihydrate specification: 200°C for 3 h; not storage moisture or a hygroscopicity result"
+          },
+          "source_ids": [
+            "dcpd-jecfa"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "not_established",
+          "effect": {
+            "ko": "등록 근거에서 이 인자의 재료 안정성 시험은 확인되지 않았습니다.",
+            "en": "A material-stability study for this factor was not established in the loaded evidence."
+          },
+          "conditions": {
+            "ko": "미확인 상태이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Unknown; this does not demonstrate stability."
+          },
+          "handling": {
+            "ko": "사용 등급·포장·공정 조건에 맞는 공급사 자료 또는 시험을 확인합니다.",
+            "en": "Check supplier evidence or testing for the actual grade, packaging and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "가열 중 수화 상태와 질량이 변할 수 있습니다.",
+            "en": "Heating can change hydration state and mass."
+          },
+          "conditions": {
+            "ko": "JECFA의 200°C·3시간 건조 감량 시험; 탈수 시작온도 미확정",
+            "en": "JECFA loss-on-drying test at 200°C for 3 h; dehydration onset not established."
+          },
+          "handling": {
+            "ko": "건조·과립 공정의 열이력과 수화형을 확인합니다.",
+            "en": "Review thermal history and hydrate form in drying or granulation."
+          },
+          "source_ids": [
+            "dcpd-jecfa"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "conditional",
+          "effect": {
+            "ko": "공급사 SDS는 직사광선 회피를 권고합니다.",
+            "en": "The supplier SDS recommends avoiding direct sunlight."
+          },
+          "conditions": {
+            "ko": "Wako 036-19915; 광분해 시험·속도는 미제공",
+            "en": "Wako 036-19915; photodegradation testing and rate are not supplied."
+          },
+          "handling": {
+            "ko": "실제 등급의 차광·보관 지침을 따릅니다.",
+            "en": "Follow the storage and light-protection instructions for the actual grade."
+          },
+          "source_ids": [
+            "dcpd-wako-sds"
+          ]
+        },
+        {
+          "factor": "oxidation",
+          "status": "not_established",
+          "effect": {
+            "ko": "등록 근거에서 이 인자의 재료 안정성 시험은 확인되지 않았습니다.",
+            "en": "A material-stability study for this factor was not established in the loaded evidence."
+          },
+          "conditions": {
+            "ko": "미확인 상태이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Unknown; this does not demonstrate stability."
+          },
+          "handling": {
+            "ko": "사용 등급·포장·공정 조건에 맞는 공급사 자료 또는 시험을 확인합니다.",
+            "en": "Check supplier evidence or testing for the actual grade, packaging and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "ph",
+          "status": "conditional",
+          "effect": {
+            "ko": "묽은 산에서 용해되므로 산성 배합계의 고체·이온 상태를 확인합니다.",
+            "en": "Dissolution in dilute acid warrants checking solid and ionic states in acidic blends."
+          },
+          "conditions": {
+            "ko": "정성 용해성 근거; 모든 산성 API와의 부적합을 뜻하지 않음",
+            "en": "Based on qualitative solubility; not a blanket incompatibility with acidic APIs."
+          },
+          "handling": {
+            "ko": "배합 pH와 실제 용해·안정성을 시험합니다.",
+            "en": "Test blend pH and actual dissolution and stability."
+          },
+          "source_ids": [
+            "dcpd-usp-fcc"
+          ]
+        },
+        {
+          "factor": "mechanical",
+          "status": "not_established",
+          "effect": {
+            "ko": "등록 근거에서 이 인자의 재료 안정성 시험은 확인되지 않았습니다.",
+            "en": "A material-stability study for this factor was not established in the loaded evidence."
+          },
+          "conditions": {
+            "ko": "미확인 상태이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Unknown; this does not demonstrate stability."
+          },
+          "handling": {
+            "ko": "사용 등급·포장·공정 조건에 맞는 공급사 자료 또는 시험을 확인합니다.",
+            "en": "Check supplier evidence or testing for the actual grade, packaging and process."
+          },
+          "source_ids": []
+        }
+      ],
+      "incompatibilities": [
+        {
+          "partner": {
+            "ko": "묽은 무기산",
+            "en": "Dilute mineral acids"
+          },
+          "effect": {
+            "ko": "고체가 용해될 수 있음",
+            "en": "The solid can dissolve"
+          },
+          "conditions": {
+            "ko": "용해성 관찰이며 보편적 배합 부적합 판정 아님",
+            "en": "A solubility observation, not a universal formulation incompatibility verdict"
+          },
+          "source_ids": [
+            "dcpd-usp-fcc"
+          ]
+        }
+      ],
+      "storage": {
+        "ko": "Wako SDS: 실온의 환기되는 장소에서 밀폐하고 직사광선·극단적 온도를 피합니다. 실제 의약용 등급 지침을 별도로 확인합니다.",
+        "en": "Wako SDS: keep tightly closed in a ventilated room-temperature location; avoid direct sunlight and extreme temperatures. Confirm instructions for the actual pharmaceutical grade.",
+        "source_ids": [
+          "dcpd-wako-sds"
+        ]
+      },
+      "sources": [
+        {
+          "id": "dcpd-usp-fcc",
+          "title": "USP FCC public preview: Calcium Phosphate, Dibasic (2019)",
+          "url": "https://doi.usp.org/USPFCC/FCC_F100278_07_01.html",
+          "accessed": "2026-12-11",
+          "source_type": "official_monograph"
+        },
+        {
+          "id": "dcpd-jecfa",
+          "title": "FAO/JECFA: Calcium Hydrogen Phosphate specification (2004 revision)",
+          "url": "https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/Monograph1/Additive-085.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "official_monograph"
+        },
+        {
+          "id": "dcpd-thermo-identity",
+          "title": "Thermo Scientific: Calcium hydrogen phosphate dihydrate 040233.A1 product specification",
+          "url": "https://assets.thermofisher.com/chem-specs-pdf/retrievePdf?rootSku=040233&sku=040233.A1",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "dcpd-wako-sds",
+          "title": "FUJIFILM Wako: Calcium Hydrogenphosphate Dihydrate SDS, 23-Mar-2026",
+          "url": "https://labchem-wako.fujifilm.com/sds/W01W0103-1991JGHEEN.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "dcpd-pubchem-anhydrous",
+          "title": "PubChem CID 24441: Calcium hydrogen phosphate, water-free CaHPO4 species",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24441",
+          "accessed": "2026-12-11",
+          "source_type": "database"
+        }
+      ]
+    },
+    "magnesium-stearate": {
+      "material_type": {
+        "ko": "상용 지방산 마그네슘염 혼합물; 순수 distearate와 구분",
+        "en": "Commercial magnesium-fatty-acid-salt mixture; distinct from pure distearate"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "대표 순수종: 마그네슘 디스테아레이트",
+            "en": "Representative pure species: magnesium distearate"
+          },
+          "formula": "C36H70MgO4",
+          "molecular_weight": {
+            "value": 591.27,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "JECFA의 순수 distearate 화학식량; 상용 혼합물 평균 분자량 아님",
+              "en": "JECFA formula mass of distearate; not the average molecular weight of a commercial mixture"
+            }
+          },
+          "source_ids": [
+            "mgst-jecfa",
+            "mgst-thermo-identity"
+          ],
+          "smiles": "[Mg++].CCCCCCCCCCCCCCCCCC([O-])=O.CCCCCCCCCCCCCCCCCC([O-])=O"
+        }
+      ],
+      "structure": {
+        "kind": "mixture",
+        "variant_index": 0,
+        "description": {
+          "ko": "그림은 대표 distearate 성분입니다. 상용품은 stearate·palmitate 비율이 달라 단일 구조·분자량으로 전체를 규정할 수 없습니다.",
+          "en": "The drawing represents distearate. Commercial stearate/palmitate composition varies and the material has no single defining structure or molecular weight."
+        },
+        "source_ids": [
+          "mgst-jecfa",
+          "mgst-thermo-identity",
+          "mgst-usp-definition"
+        ]
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "외관",
+            "en": "Appearance"
+          },
+          "value": {
+            "ko": "백색~유백색의 매우 미세한 분말, 기름기 있는 촉감",
+            "en": "White to off-white very fine powder with a greasy feel"
+          },
+          "conditions": {
+            "ko": "JECFA 식품첨가물 규격의 재료 설명",
+            "en": "Material description in the JECFA food-additive specification"
+          },
+          "source_ids": [
+            "mgst-jecfa"
+          ]
+        },
+        {
+          "property": {
+            "ko": "물에 대한 용해성",
+            "en": "Water solubility"
+          },
+          "value": {
+            "ko": "실질적으로 불용",
+            "en": "Practically insoluble"
+          },
+          "conditions": {
+            "ko": "JECFA 정성 용해성; 특정 로트의 수치 아님",
+            "en": "JECFA qualitative solubility; not a lot-specific numeric result"
+          },
+          "source_ids": [
+            "mgst-jecfa"
+          ]
+        },
+        {
+          "property": {
+            "ko": "유기용매에 대한 용해성",
+            "en": "Organic-solvent solubility"
+          },
+          "value": {
+            "ko": "에탄올·에테르에 실질적으로 불용, 뜨거운 에탄올에 약간 용해",
+            "en": "Practically insoluble in ethanol and ether; slightly soluble in hot ethanol"
+          },
+          "conditions": {
+            "ko": "WHO 국제약전: ethanol 약 750 g/L 시약; 상온/가열을 구분",
+            "en": "WHO International Pharmacopoeia: ethanol reagent approximately 750 g/L; distinguish ambient from heated solvent"
+          },
+          "source_ids": [
+            "mgst-who"
+          ]
+        },
+        {
+          "property": {
+            "ko": "지방산·마그네슘 조성 규격",
+            "en": "Fatty-acid and magnesium composition"
+          },
+          "value": {
+            "ko": "건조 기준 Mg 4.0–5.0%; 지방산 분획 중 stearic acid ≥40.0%, stearic+palmitic ≥90.0%",
+            "en": "Mg 4.0–5.0% on dried basis; fatty-acid fraction: stearic acid ≥40.0%, stearic+palmitic acids ≥90.0%"
+          },
+          "conditions": {
+            "ko": "JECFA 2015 규격; 로트 분석값·상용품 분자량이 아님",
+            "en": "JECFA 2015 specification; not a batch result or commercial-material molecular weight"
+          },
+          "source_ids": [
+            "mgst-jecfa"
+          ]
+        },
+        {
+          "property": {
+            "ko": "건조 감량 규격",
+            "en": "Loss-on-drying specification"
+          },
+          "value": {
+            "ko": "≤6%",
+            "en": "≤6%"
+          },
+          "conditions": {
+            "ko": "JECFA: 1 g, 105°C에서 항량; 흡습도·자유수만의 측정값 아님",
+            "en": "JECFA: 1 g at 105°C to constant weight; not hygroscopicity or free-water content alone"
+          },
+          "source_ids": [
+            "mgst-jecfa"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "not_established",
+          "effect": {
+            "ko": "등록 근거에서 이 인자의 재료 안정성 시험은 확인되지 않았습니다.",
+            "en": "A material-stability study for this factor was not established in the loaded evidence."
+          },
+          "conditions": {
+            "ko": "미확인 상태이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Unknown; this does not demonstrate stability."
+          },
+          "handling": {
+            "ko": "사용 등급·포장·공정 조건에 맞는 공급사 자료 또는 시험을 확인합니다.",
+            "en": "Check supplier evidence or testing for the actual grade, packaging and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "화재 조건에서 분해되어 자극성 연기가 발생할 수 있습니다.",
+            "en": "Decomposition in fire can release irritating fumes."
+          },
+          "conditions": {
+            "ko": "ILO/WHO ICSC의 화재 거동; 정상 공정의 분해온도 근거 아님",
+            "en": "ILO/WHO ICSC fire behavior; not a normal-process decomposition temperature."
+          },
+          "handling": {
+            "ko": "화염·점화원을 피하고 실제 열공정은 등급별로 평가합니다.",
+            "en": "Avoid ignition sources and evaluate thermal processing by grade."
+          },
+          "source_ids": [
+            "mgst-icsc"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "not_established",
+          "effect": {
+            "ko": "등록 근거에서 이 인자의 재료 안정성 시험은 확인되지 않았습니다.",
+            "en": "A material-stability study for this factor was not established in the loaded evidence."
+          },
+          "conditions": {
+            "ko": "미확인 상태이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Unknown; this does not demonstrate stability."
+          },
+          "handling": {
+            "ko": "사용 등급·포장·공정 조건에 맞는 공급사 자료 또는 시험을 확인합니다.",
+            "en": "Check supplier evidence or testing for the actual grade, packaging and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "oxidation",
+          "status": "not_established",
+          "effect": {
+            "ko": "등록 근거에서 이 인자의 재료 안정성 시험은 확인되지 않았습니다.",
+            "en": "A material-stability study for this factor was not established in the loaded evidence."
+          },
+          "conditions": {
+            "ko": "미확인 상태이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Unknown; this does not demonstrate stability."
+          },
+          "handling": {
+            "ko": "사용 등급·포장·공정 조건에 맞는 공급사 자료 또는 시험을 확인합니다.",
+            "en": "Check supplier evidence or testing for the actual grade, packaging and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "ph",
+          "status": "not_established",
+          "effect": {
+            "ko": "등록 근거에서 이 인자의 재료 안정성 시험은 확인되지 않았습니다.",
+            "en": "A material-stability study for this factor was not established in the loaded evidence."
+          },
+          "conditions": {
+            "ko": "미확인 상태이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Unknown; this does not demonstrate stability."
+          },
+          "handling": {
+            "ko": "사용 등급·포장·공정 조건에 맞는 공급사 자료 또는 시험을 확인합니다.",
+            "en": "Check supplier evidence or testing for the actual grade, packaging and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "mechanical",
+          "status": "conditional",
+          "effect": {
+            "ko": "과도한 혼합이 정제 결합력에 영향을 줄 수 있습니다.",
+            "en": "Overblending can affect tablet bonding."
+          },
+          "conditions": {
+            "ko": "JRS의 제형 비교시험; 모든 배합·혼합기에서 동일한 효과를 뜻하지 않음",
+            "en": "JRS formulation comparison; not an identical effect in every blend or mixer."
+          },
+          "handling": {
+            "ko": "혼합 시간·에너지와 정제 강도·용출을 함께 검토합니다.",
+            "en": "Review blending time and energy with tablet strength and dissolution."
+          },
+          "source_ids": [
+            "mgst-jrs-brochure"
+          ]
+        }
+      ],
+      "incompatibilities": [
+        {
+          "partner": {
+            "ko": "일부 API: omeprazole, ibuprofen 등",
+            "en": "Certain APIs including omeprazole and ibuprofen"
+          },
+          "effect": {
+            "ko": "제조사 자료에 비적합성 보고가 기재됨",
+            "en": "Manufacturer material lists reported incompatibilities"
+          },
+          "conditions": {
+            "ko": "원시험 조건은 제품 페이지에 미제공; 특정 제형에서 별도 확인 필요",
+            "en": "Original study conditions are not supplied on the product page; verify in the specific formulation"
+          },
+          "source_ids": [
+            "mgst-jrs-comparison"
+          ]
+        }
+      ],
+      "storage": {
+        "ko": "국제약전은 잘 닫힌 용기를 요구합니다. 상용 등급의 수화 상태·수분·지방산 조성을 별도로 관리합니다.",
+        "en": "The International Pharmacopoeia specifies a well-closed container. Control hydration, moisture and fatty-acid composition for the commercial grade.",
+        "source_ids": [
+          "mgst-who",
+          "mgst-jecfa"
+        ]
+      },
+      "sources": [
+        {
+          "id": "mgst-jecfa",
+          "title": "FAO/JECFA Monographs 17: Magnesium Stearate specification (2015)",
+          "url": "https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/monograph17/additive-538-m17.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "official_monograph"
+        },
+        {
+          "id": "mgst-usp-definition",
+          "title": "USP-NF public preview: Magnesium Stearate (2017)",
+          "url": "https://doi.usp.org/USPNF/USPNF_M47010_01_01.html",
+          "accessed": "2026-12-11",
+          "source_type": "official_monograph"
+        },
+        {
+          "id": "mgst-who",
+          "title": "WHO International Pharmacopoeia, 12th edition: Magnesium stearate",
+          "url": "https://digicollections.net/phint/en/d/Jb/6.1.221.html",
+          "accessed": "2026-12-11",
+          "source_type": "official_monograph"
+        },
+        {
+          "id": "mgst-thermo-identity",
+          "title": "Thermo Scientific A16244.30: Magnesium stearate product specification",
+          "url": "https://assets.thermofisher.com/chem-specs-pdf/retrievePdf?rootSku=A16244&sku=A16244.30",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "mgst-icsc",
+          "title": "ILO/WHO International Chemical Safety Card 1403: Magnesium Stearate",
+          "url": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1403&p_lang=en&p_version=2",
+          "accessed": "2026-12-11",
+          "source_type": "database"
+        },
+        {
+          "id": "mgst-jrs-comparison",
+          "title": "JRS PHARMA: PRUV comparison with magnesium stearate",
+          "url": "https://www.jrspharma.com/pharma_en/products/excipients/pruv.php",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "mgst-jrs-brochure",
+          "title": "JRS PHARMA PRUV brochure, p.4: blending comparison (manufacturer-authored document hosted by Pharma Excipients)",
+          "url": "https://www.pharmaexcipients.com/wp-content/uploads/2024/10/Pruv-Product-Brochure_JRS-Pharma.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        }
+      ]
+    },
+    "sodium-stearyl-fumarate": {
+      "material_type": {
+        "ko": "장쇄 모노에스터의 나트륨염; sodium stearoyl fumarate와 구분",
+        "en": "Sodium salt of a long-chain monoester; distinct from sodium stearoyl fumarate"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "스테아릴푸마르산나트륨",
+            "en": "Sodium stearyl fumarate"
+          },
+          "formula": "C22H39NaO4",
+          "molecular_weight": {
+            "value": 390.53,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "FDA GSRS의 sodium monostearyl fumarate 화학종; 상용 등급 규격은 별도",
+              "en": "FDA GSRS sodium monostearyl fumarate species; commercial-grade specifications remain separate"
+            }
+          },
+          "source_ids": [
+            "ssf-fda-identity"
+          ],
+          "smiles": "CCCCCCCCCCCCCCCCCCOC(=O)/C=C/C(=O)[O-].[Na+]"
+        }
+      ],
+      "structure": {
+        "kind": "discrete",
+        "variant_index": 0,
+        "description": {
+          "ko": "trans-푸마르산 모노스테아릴 에스터의 나트륨염 표현입니다. stearoyl 유도체나 sodium stearate가 아닙니다.",
+          "en": "Depiction of the sodium salt of trans-monostearyl fumarate; distinct from the stearoyl derivative and sodium stearate."
+        },
+        "source_ids": [
+          "ssf-fda-identity"
+        ]
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "외관",
+            "en": "Appearance"
+          },
+          "value": {
+            "ko": "백색 미세 분말",
+            "en": "White fine powder"
+          },
+          "conditions": {
+            "ko": "JRS PRUV 제조사 설명",
+            "en": "JRS PRUV manufacturer description"
+          },
+          "source_ids": [
+            "ssf-jrs-brochure"
+          ]
+        },
+        {
+          "property": {
+            "ko": "물에 대한 온도별 용해도",
+            "en": "Temperature-dependent water solubility"
+          },
+          "value": {
+            "ko": "25°C: 0.5 mg/100 mL; 80°C: 10 g/100 mL; 90°C: 20 g/100 mL",
+            "en": "25°C: 0.5 mg/100 mL; 80°C: 10 g/100 mL; 90°C: 20 g/100 mL"
+          },
+          "conditions": {
+            "ko": "PRUV 및 PRUV CG 제조사 표; 냉수와 가열수 조건을 혼용하지 않음",
+            "en": "Manufacturer table for PRUV and PRUV CG; distinguish cold from hot water"
+          },
+          "source_ids": [
+            "ssf-jrs-product"
+          ]
+        },
+        {
+          "property": {
+            "ko": "수용액 pH",
+            "en": "Aqueous pH"
+          },
+          "value": {
+            "ko": "약 8.5",
+            "en": "Approximately 8.5"
+          },
+          "conditions": {
+            "ko": "10% 수용액, 90°C; PRUV/PRUV CG",
+            "en": "10% aqueous solution at 90°C; PRUV/PRUV CG"
+          },
+          "source_ids": [
+            "ssf-jrs-product"
+          ]
+        },
+        {
+          "property": {
+            "ko": "융해·분해 거동",
+            "en": "Melting/decomposition behavior"
+          },
+          "value": {
+            "ko": "224–245°C에서 분해 동반",
+            "en": "224–245°C with decomposition"
+          },
+          "conditions": {
+            "ko": "PRUV/PRUV CG 제조사 표; 보관·공정 허용온도 아님",
+            "en": "PRUV/PRUV CG manufacturer table; not a permitted storage or processing temperature"
+          },
+          "source_ids": [
+            "ssf-jrs-product"
+          ]
+        },
+        {
+          "property": {
+            "ko": "수분 규격",
+            "en": "Moisture specification"
+          },
+          "value": {
+            "ko": "<5.0%",
+            "en": "<5.0%"
+          },
+          "conditions": {
+            "ko": "PRUV/PRUV CG 제조사 표; 흡습률 시험 아님",
+            "en": "PRUV/PRUV CG manufacturer table; not a hygroscopicity test"
+          },
+          "source_ids": [
+            "ssf-jrs-product"
+          ]
+        },
+        {
+          "property": {
+            "ko": "비표면적",
+            "en": "Specific surface area"
+          },
+          "value": {
+            "ko": "PRUV: 1.2–2.0 m²/g; PRUV CG: 0.3–1.0 m²/g",
+            "en": "PRUV: 1.2–2.0 m²/g; PRUV CG: 0.3–1.0 m²/g"
+          },
+          "conditions": {
+            "ko": "제조사 등급별 표; 모든 SSF 등급의 공통값 아님",
+            "en": "Manufacturer grade-specific table; not a universal value for all SSF grades"
+          },
+          "source_ids": [
+            "ssf-jrs-product"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "conditional",
+          "effect": {
+            "ko": "제조사는 과도한 수분을 피하도록 권고합니다.",
+            "en": "The manufacturer recommends protection from excessive moisture."
+          },
+          "conditions": {
+            "ko": "정량 습도·흡습 임계값은 제공하지 않음",
+            "en": "No quantitative humidity or sorption threshold is supplied."
+          },
+          "handling": {
+            "ko": "원래의 잘 닫힌 용기로 수분 유입을 줄입니다.",
+            "en": "Limit moisture ingress using the original well-closed container."
+          },
+          "source_ids": [
+            "ssf-jrs-brochure"
+          ]
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "과도한 열을 피하는 보관 지침이 있습니다.",
+            "en": "Storage guidance specifies protection from excessive heat."
+          },
+          "conditions": {
+            "ko": "보관 온도 수치 미제공; 열 거동은 물성표 참조",
+            "en": "No numeric storage temperature supplied; see the thermal-property entry."
+          },
+          "handling": {
+            "ko": "열공정의 체류시간과 실제 등급을 별도로 검토합니다.",
+            "en": "Review actual grade and residence time for thermal processing."
+          },
+          "source_ids": [
+            "ssf-jrs-brochure"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "not_established",
+          "effect": {
+            "ko": "등록 근거에서 이 인자의 재료 안정성 시험은 확인되지 않았습니다.",
+            "en": "A material-stability study for this factor was not established in the loaded evidence."
+          },
+          "conditions": {
+            "ko": "미확인 상태이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Unknown; this does not demonstrate stability."
+          },
+          "handling": {
+            "ko": "사용 등급·포장·공정 조건에 맞는 공급사 자료 또는 시험을 확인합니다.",
+            "en": "Check supplier evidence or testing for the actual grade, packaging and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "oxidation",
+          "status": "not_established",
+          "effect": {
+            "ko": "등록 근거에서 이 인자의 재료 안정성 시험은 확인되지 않았습니다.",
+            "en": "A material-stability study for this factor was not established in the loaded evidence."
+          },
+          "conditions": {
+            "ko": "미확인 상태이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Unknown; this does not demonstrate stability."
+          },
+          "handling": {
+            "ko": "사용 등급·포장·공정 조건에 맞는 공급사 자료 또는 시험을 확인합니다.",
+            "en": "Check supplier evidence or testing for the actual grade, packaging and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "ph",
+          "status": "conditional",
+          "effect": {
+            "ko": "AZD7986 시험 배합의 분해 반응이 물·염기성 조건에서 촉진됨",
+            "en": "Water and basic conditions facilitated degradation in the tested AZD7986 formulation"
+          },
+          "conditions": {
+            "ko": "특정 API·부형제 배합 연구; 보편적 pH 임계값 없음",
+            "en": "Specific API/excipient study; no universal pH threshold"
+          },
+          "handling": {
+            "ko": "동일한 반응이 가능한 API는 미세환경 pH와 수분을 검토합니다.",
+            "en": "For APIs capable of the relevant reaction, review microenvironmental pH and moisture."
+          },
+          "source_ids": [
+            "ssf-pubmed-compatibility"
+          ]
+        },
+        {
+          "factor": "mechanical",
+          "status": "conditional",
+          "effect": {
+            "ko": "미분화 등급에서 결합력·붕해 특성이 달랐다는 제조사 비교가 있습니다.",
+            "en": "Manufacturer comparisons found different bonding and disintegration with a micronized grade."
+          },
+          "conditions": {
+            "ko": "DCPD 기반 모델 정제; 모든 API 배합에 일반화하지 않음",
+            "en": "DCPD-based model tablets; do not generalize to every API formulation."
+          },
+          "handling": {
+            "ko": "입도·비표면적과 배합 성능을 함께 확인합니다.",
+            "en": "Review particle size and surface area with blend performance."
+          },
+          "source_ids": [
+            "ssf-jrs-brochure"
+          ]
+        }
+      ],
+      "incompatibilities": [
+        {
+          "partner": {
+            "ko": "AZD7986와 염기성 미세환경의 시험 배합",
+            "en": "Tested AZD7986 formulation with a basic microenvironment"
+          },
+          "effect": {
+            "ko": "SSF 유래 fumaric acid와 API의 Michael 부가 생성물이 보고됨",
+            "en": "A Michael-addition product of the API and SSF-derived fumaric acid was reported"
+          },
+          "conditions": {
+            "ko": "해당 연구의 가습 스트레스 조건(예: 50°C/75% RH); 모든 SSF·아민 배합으로 일반화하지 않음",
+            "en": "Study-specific humid stress conditions, e.g. 50°C/75% RH; do not generalize to all SSF/amine blends"
+          },
+          "source_ids": [
+            "ssf-pubmed-compatibility"
+          ]
+        }
+      ],
+      "storage": {
+        "ko": "JRS: 원래의 잘 닫힌 용기에 보관하고 과도한 열과 수분을 피합니다.",
+        "en": "JRS: retain in the original well-closed container, protected from excessive heat and moisture.",
+        "source_ids": [
+          "ssf-jrs-brochure"
+        ]
+      },
+      "sources": [
+        {
+          "id": "ssf-fda-identity",
+          "title": "FDA GSRS: Sodium Stearyl Fumarate, UNII 7CV7WJK4UI",
+          "url": "https://precision.fda.gov/ginas/app/ui/substances/6f1ab2e6-8b2c-43a9-a58c-02ca0b9c4240",
+          "accessed": "2026-12-11",
+          "source_type": "database"
+        },
+        {
+          "id": "ssf-jrs-product",
+          "title": "JRS PHARMA: PRUV and PRUV CG product properties",
+          "url": "https://www.jrspharma.com/pharma_en/products/excipients/pruv.php",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "ssf-jrs-brochure",
+          "title": "JRS PHARMA PRUV brochure, pp.2,4–7 (manufacturer-authored document hosted by Pharma Excipients)",
+          "url": "https://www.pharmaexcipients.com/wp-content/uploads/2024/10/Pruv-Product-Brochure_JRS-Pharma.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "ssf-pubmed-compatibility",
+          "title": "PubMed PMID 29860182: Ludvigsson et al., Degradation caused by incompatibility between sodium stearyl fumarate (PRUV) and AZD7986 in the drug product (2018), DOI 10.1016/j.jpba.2018.05.036",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29860182/",
+          "accessed": "2026-12-11",
+          "source_type": "database"
+        }
+      ]
+    },
+    "sodium-lauryl-sulfate": {
+      "material_type": {
+        "ko": "상용 알킬황산나트륨 혼합물; 대표 C12 순수종과 구분",
+        "en": "Commercial sodium alkyl-sulfate mixture; distinguish the representative pure C12 species"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "대표 순수종: 도데실황산나트륨",
+            "en": "Representative pure species: sodium dodecyl sulfate"
+          },
+          "formula": "C12H25NaO4S",
+          "molecular_weight": {
+            "value": 288.38,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "순수 C12 나트륨염의 화학식량; 상용 혼합물 평균 분자량 아님",
+              "en": "Formula mass of the pure C12 sodium salt; not the average molecular weight of a commercial mixture"
+            }
+          },
+          "source_ids": [
+            "sls-pubchem",
+            "sls-merck-112533"
+          ],
+          "smiles": "CCCCCCCCCCCCOS(=O)(=O)[O-].[Na+]"
+        }
+      ],
+      "structure": {
+        "kind": "mixture",
+        "variant_index": 0,
+        "description": {
+          "ko": "대표 C12 성분의 구조입니다. USP SLS는 주로 이 성분을 포함하는 알킬황산나트륨 혼합물이며 sodium laureth sulfate와 구분합니다.",
+          "en": "Structure of the representative C12 component. USP SLS is a sodium alkyl-sulfate mixture chiefly containing this component; distinguish it from sodium laureth sulfate."
+        },
+        "source_ids": [
+          "sls-pubchem",
+          "sls-usp-definition"
+        ]
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "외관",
+            "en": "Appearance"
+          },
+          "value": {
+            "ko": "작은 백색~담황색 결정",
+            "en": "Small white to pale-yellow crystals"
+          },
+          "conditions": {
+            "ko": "USP FCC의 상용 혼합물 설명",
+            "en": "USP FCC description of the commercial mixture"
+          },
+          "source_ids": [
+            "sls-usp-fcc"
+          ]
+        },
+        {
+          "property": {
+            "ko": "물에 대한 용해도",
+            "en": "Water solubility"
+          },
+          "value": {
+            "ko": "물 10 mL에 1 g이 녹아 유백광 용액 형성",
+            "en": "1 g dissolves in 10 mL water, giving an opalescent solution"
+          },
+          "conditions": {
+            "ko": "USP FCC 정성 시험 설명; 온도 미기재",
+            "en": "USP FCC test description; temperature not specified"
+          },
+          "source_ids": [
+            "sls-usp-fcc"
+          ]
+        },
+        {
+          "property": {
+            "ko": "수용액 pH",
+            "en": "Aqueous pH"
+          },
+          "value": {
+            "ko": "6–9",
+            "en": "6–9"
+          },
+          "conditions": {
+            "ko": "Merck 1.12533: 10 g/L 수용액, 20°C; 등급별 값",
+            "en": "Merck 1.12533: 10 g/L in water at 20°C; grade-specific value"
+          },
+          "source_ids": [
+            "sls-merck-112533"
+          ]
+        },
+        {
+          "property": {
+            "ko": "융점 범위",
+            "en": "Melting range"
+          },
+          "value": {
+            "ko": "204–207°C",
+            "en": "204–207°C"
+          },
+          "conditions": {
+            "ko": "Merck 1.12533 제품 자료; 열공정 허용온도 아님",
+            "en": "Merck 1.12533 product data; not a thermal-processing limit"
+          },
+          "source_ids": [
+            "sls-merck-112533"
+          ]
+        },
+        {
+          "property": {
+            "ko": "밀도",
+            "en": "Density"
+          },
+          "value": {
+            "ko": "1.1 g/cm³",
+            "en": "1.1 g/cm³"
+          },
+          "conditions": {
+            "ko": "20°C; Merck 1.12533 제품 자료",
+            "en": "20°C; Merck 1.12533 product data"
+          },
+          "source_ids": [
+            "sls-merck-112533"
+          ]
+        },
+        {
+          "property": {
+            "ko": "벌크 밀도",
+            "en": "Bulk density"
+          },
+          "value": {
+            "ko": "490–560 kg/m³",
+            "en": "490–560 kg/m³"
+          },
+          "conditions": {
+            "ko": "Merck 1.12533 제품 자료; 진밀도와 구분",
+            "en": "Merck 1.12533 product data; distinct from material density"
+          },
+          "source_ids": [
+            "sls-merck-112533"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "not_established",
+          "effect": {
+            "ko": "등록 근거에서 이 인자의 재료 안정성 시험은 확인되지 않았습니다.",
+            "en": "A material-stability study for this factor was not established in the loaded evidence."
+          },
+          "conditions": {
+            "ko": "미확인 상태이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Unknown; this does not demonstrate stability."
+          },
+          "handling": {
+            "ko": "사용 등급·포장·공정 조건에 맞는 공급사 자료 또는 시험을 확인합니다.",
+            "en": "Check supplier evidence or testing for the actual grade, packaging and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "연소 시 분해되어 황산화물 등을 발생시킬 수 있습니다.",
+            "en": "Burning can decompose the material and release sulfur oxides."
+          },
+          "conditions": {
+            "ko": "ILO/WHO 화재 정보; 융점과 분해 시작온도를 같다고 간주하지 않음",
+            "en": "ILO/WHO fire information; do not equate melting point with decomposition onset."
+          },
+          "handling": {
+            "ko": "화염·점화원을 피하고 공정 열이력은 별도 평가합니다.",
+            "en": "Avoid ignition sources and assess process thermal history separately."
+          },
+          "source_ids": [
+            "sls-icsc"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "not_established",
+          "effect": {
+            "ko": "등록 근거에서 이 인자의 재료 안정성 시험은 확인되지 않았습니다.",
+            "en": "A material-stability study for this factor was not established in the loaded evidence."
+          },
+          "conditions": {
+            "ko": "미확인 상태이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Unknown; this does not demonstrate stability."
+          },
+          "handling": {
+            "ko": "사용 등급·포장·공정 조건에 맞는 공급사 자료 또는 시험을 확인합니다.",
+            "en": "Check supplier evidence or testing for the actual grade, packaging and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "oxidation",
+          "status": "sensitive",
+          "effect": {
+            "ko": "강산화제와 반응합니다.",
+            "en": "Reacts with strong oxidants."
+          },
+          "conditions": {
+            "ko": "ILO/WHO ICSC; 대기 중 산소에 대한 산화 속도 자료는 아님",
+            "en": "ILO/WHO ICSC; not an oxidation-rate study in ambient air."
+          },
+          "handling": {
+            "ko": "강산화제와 분리합니다.",
+            "en": "Keep separate from strong oxidants."
+          },
+          "source_ids": [
+            "sls-icsc"
+          ]
+        },
+        {
+          "factor": "ph",
+          "status": "conditional",
+          "effect": {
+            "ko": "강산과 반응합니다.",
+            "en": "Reacts with strong acids."
+          },
+          "conditions": {
+            "ko": "구체 pH 임계값·분해속도는 등록 자료에서 미확인",
+            "en": "A specific pH threshold and degradation rate are not established in the loaded evidence."
+          },
+          "handling": {
+            "ko": "강산 접촉을 피하고 산성 제형은 조건별 확인합니다.",
+            "en": "Avoid strong-acid contact and verify acidic formulations under their actual conditions."
+          },
+          "source_ids": [
+            "sls-icsc"
+          ]
+        },
+        {
+          "factor": "mechanical",
+          "status": "not_established",
+          "effect": {
+            "ko": "등록 근거에서 이 인자의 재료 안정성 시험은 확인되지 않았습니다.",
+            "en": "A material-stability study for this factor was not established in the loaded evidence."
+          },
+          "conditions": {
+            "ko": "미확인 상태이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Unknown; this does not demonstrate stability."
+          },
+          "handling": {
+            "ko": "사용 등급·포장·공정 조건에 맞는 공급사 자료 또는 시험을 확인합니다.",
+            "en": "Check supplier evidence or testing for the actual grade, packaging and process."
+          },
+          "source_ids": []
+        }
+      ],
+      "incompatibilities": [
+        {
+          "partner": {
+            "ko": "강산화제·강산",
+            "en": "Strong oxidants and strong acids"
+          },
+          "effect": {
+            "ko": "반응 가능; 분리 보관 대상",
+            "en": "Reactive combinations requiring separation"
+          },
+          "conditions": {
+            "ko": "ILO/WHO ICSC; 특정 API 제형의 적합성 시험을 대체하지 않음",
+            "en": "ILO/WHO ICSC; does not replace compatibility testing of a particular API formulation"
+          },
+          "source_ids": [
+            "sls-icsc"
+          ]
+        }
+      ],
+      "storage": {
+        "ko": "Merck 1.12533은 15–25°C 보관을 제시합니다. 강산화제·강산과 분리하고 실제 의약용 등급의 지침을 확인합니다.",
+        "en": "Merck 1.12533 specifies 15–25°C storage. Keep separate from strong oxidants and acids and confirm instructions for the actual pharmaceutical grade.",
+        "source_ids": [
+          "sls-merck-112533",
+          "sls-icsc"
+        ]
+      },
+      "sources": [
+        {
+          "id": "sls-pubchem",
+          "title": "PubChem CID 3423265: Sodium Lauryl Sulfate / Sodium Dodecyl Sulfate",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/3423265",
+          "accessed": "2026-12-11",
+          "source_type": "database"
+        },
+        {
+          "id": "sls-usp-definition",
+          "title": "USP-NF public preview: Sodium Lauryl Sulfate (2020)",
+          "url": "https://doi.usp.org/USPNF/USPNF_M76790_06_01.html",
+          "accessed": "2026-12-11",
+          "source_type": "official_monograph"
+        },
+        {
+          "id": "sls-usp-fcc",
+          "title": "USP FCC public preview: Sodium Lauryl Sulfate (2008)",
+          "url": "https://doi.usp.org/USPFCC/FCC_F100564_03_01.html",
+          "accessed": "2026-12-11",
+          "source_type": "official_monograph"
+        },
+        {
+          "id": "sls-merck-112533",
+          "title": "Merck/Sigma-Aldrich 1.12533: Sodium dodecyl sulfate product properties",
+          "url": "https://www.sigmaaldrich.com/US/en/product/mm/112533",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "sls-icsc",
+          "title": "ILO/WHO International Chemical Safety Card 0502: Sodium Lauryl Sulfate",
+          "url": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0502&p_lang=en&p_version=2",
+          "accessed": "2026-12-11",
+          "source_type": "database"
+        }
+      ]
+    }
+  }
+}

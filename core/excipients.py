@@ -14,6 +14,8 @@ import json
 from pathlib import Path
 import unicodedata
 
+from .excipient_materials import SCHEMA as MATERIAL_SCHEMA, load_material_profiles, profile_fingerprint
+
 MAX_PDF_BYTES = 10 * 1024 * 1024
 MAX_PDF_PAGES = 1000
 MAX_PDF_TEXT = 8_000_000
@@ -32,7 +34,16 @@ CHECKLIST = {
 
 def load_catalogue() -> dict:
     """Read fresh source data so deployments cannot retain an older snapshot."""
-    return json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
+    catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
+    profiles = load_material_profiles()
+    identifiers = {record["id"] for record in catalogue["records"]}
+    if set(profiles) != identifiers:
+        raise ValueError("Material-profile coverage does not match the excipient catalogue")
+    catalogue["material_profile_schema"] = MATERIAL_SCHEMA
+    for record in catalogue["records"]:
+        record["material_profile"] = profiles[record["id"]]
+        record["material_profile_fingerprint"] = profile_fingerprint(record["material_profile"])
+    return catalogue
 
 
 def source_matches_reference(source_info: dict | None, source: dict | None = None) -> bool:
@@ -62,6 +73,13 @@ def search_excipients(query: str = "", function: str = "") -> list[dict]:
         searchable = [record["name_ko"], record["name_en"], *record["aliases"], *functions]
         searchable += list(record["summary"].values())
         searchable += [value for item in record["dosage_forms"] for value in item.values()]
+        profile = record["material_profile"]
+        for variant in profile["identity_variants"]:
+            searchable += list(variant["name"].values()) + [variant["formula"]]
+        for item in profile["physicochemical"]:
+            searchable += list(item["property"].values()) + list(item["value"].values())
+        for item in profile["vulnerabilities"]:
+            searchable += list(item["effect"].values())
         haystack = _normalise(" ".join(searchable))
         if all(term in haystack for term in terms):
             matches.append(record)
@@ -151,6 +169,7 @@ def build_review_export(project_id: str, excipient_ids: list[str], context: dict
         "created_at": datetime.now(timezone.utc).isoformat(),
         "project_id": str(project_id),
         "source": deepcopy(catalogue["source"]),
+        "material_profile_schema": catalogue["material_profile_schema"],
         "reference_records": [deepcopy(by_id[identifier]) for identifier in requested],
         "review": {
             "kind": "user_authored_review",
@@ -161,7 +180,7 @@ def build_review_export(project_id: str, excipient_ids: list[str], context: dict
         },
         "uploaded_source": source_binding,
         "limitations": [
-            "The catalogue is a limited summary of a 2009 textbook, not a current excipient monograph database.",
+            "Curated historical book summaries and source-linked material profiles are not a complete grade-specific monograph database.",
             "Grade, route, formulation, exposure and experimental conditions require case-specific review.",
             "No compatibility verdict, permitted dose, safety assessment or regulatory acceptance is established.",
             "FDA IID maximum potency and maximum daily exposure are distinct records, not permitted-dose limits.",

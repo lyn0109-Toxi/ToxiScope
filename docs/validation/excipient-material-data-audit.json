@@ -1,0 +1,76 @@
+{
+  "schema": "excipient-material-audit.v1",
+  "date": "2026-12-11",
+  "profiles": 15,
+  "physical_rows": 80,
+  "environment_entries": 90,
+  "reference_forms": 26,
+  "unique_source_urls": 61,
+  "environment_status_counts": {
+    "conditional": 46,
+    "not_established": 38,
+    "sensitive": 6
+  },
+  "records": {
+    "lactose": {
+      "fingerprint": "7b7c6636015ec28189eb75151c955c7660f3ae1b23968e2a08e5605f7c4a52b2",
+      "validation_errors": []
+    },
+    "dibasic-calcium-phosphate-dihydrate": {
+      "fingerprint": "19e830bf67b64337f77341ed8b3fc65ff25280e20e4f17810279833f57d3deb2",
+      "validation_errors": []
+    },
+    "magnesium-stearate": {
+      "fingerprint": "8316f7923b2a182dcd18e88218ce4b8dda209d7f19f862da61c0c245d7e2b40a",
+      "validation_errors": []
+    },
+    "sodium-stearyl-fumarate": {
+      "fingerprint": "698b2ec20693ec306504e696e8ac0e5823dcf8cb7a0159f89fc18573d62a3850",
+      "validation_errors": []
+    },
+    "sodium-lauryl-sulfate": {
+      "fingerprint": "1bf35edccd75108c8caa5c91f901d147a3dd5f2fd25937bf18cef6260434e29d",
+      "validation_errors": []
+    },
+    "microcrystalline-cellulose": {
+      "fingerprint": "c5764082291a3bfc29b9f4709644a8dbc9867a3b98d3bc30023c0619cd9a6fac",
+      "validation_errors": []
+    },
+    "starch": {
+      "fingerprint": "2ac56ad41b8bbe0bd4ac0f3c947b2172437982e9103f259bab0f64023e3d8519",
+      "validation_errors": []
+    },
+    "pregelatinized-starch": {
+      "fingerprint": "e0dee154183beb70e5ca43a93588a1f5a8f13769011027ed08ca4dc2f588df8a",
+      "validation_errors": []
+    },
+    "croscarmellose-sodium": {
+      "fingerprint": "75dd7690ce6d21bd5a333cb8a3de2f8cf4909d31838b20ec344195f8642f173f",
+      "validation_errors": []
+    },
+    "sodium-starch-glycolate": {
+      "fingerprint": "3d5286b19c9bd6395c65db997b5744ed7e115fe0e75e1ff00163527414cb9e6a",
+      "validation_errors": []
+    },
+    "polyethylene-glycol-4000-6000": {
+      "fingerprint": "b93fb0d33361715a49db93916af61dbe06509ceff119b0aa7cdcbc26604aab76",
+      "validation_errors": []
+    },
+    "polyvinylpyrrolidone": {
+      "fingerprint": "468ee7e9717c6538432751cfd910327e16d03d9d977e39d851a62c0a50f215af",
+      "validation_errors": []
+    },
+    "crospovidone": {
+      "fingerprint": "f0c1d38ead87c9c31ed7d9c1365bae551859db5c603670d423cf1bc11215870d",
+      "validation_errors": []
+    },
+    "hydroxypropyl-methylcellulose": {
+      "fingerprint": "bd5540eef4433745c8744e5c948bae92bf77ecace0a2b1d309e02259ca2c2c1c",
+      "validation_errors": []
+    },
+    "methylcellulose": {
+      "fingerprint": "7217e8257c8c3082f7a5f41f66b4df2dcb1dd0e110bb77479053b2b3fc7688c7",
+      "validation_errors": []
+    }
+  }
+}

@@ -356,6 +356,23 @@ Each entry retains its chapter/table, printed page and PDF page. It is a limited
 historical reference set, not a current monograph or safety database. Numerical
 use-level limits and automatic compatibility/safety decisions are not provided.
 
+All 15 entries also have a separate, source-linked material profile covering
+physicochemical properties, molecular formulas and form/grade-specific molecular
+weights, 2D chemical representations, environmental effects, incompatibilities
+and storage. Each value retains its measurement conditions and manufacturer or
+reference scope. Environmental review distinguishes reported sensitivity,
+conditional effects and missing evidence for moisture, heat, light, oxidation,
+pH and processing. Comparisons preserve these qualifiers and primary links.
+
+Hydrates, anhydrous reference species, commercial mixtures and polymer grades
+remain distinct. Whole-polymer mass is not inferred from a repeat-unit or
+backbone-fragment mass. Polymer diagrams are explicitly labelled parent-backbone
+fragments or repeat-unit schematics, with omitted substitutions, branches and
+crosslinks disclosed. Selecting a reference form does not verify the identity
+of the actual material. The JSON export includes profile fingerprints, sources
+and the selected reference view. See
+[material-profile validation](docs/validation/excipient-material-profiles.md).
+
 The original book is not distributed with the app. An authorized user may
 connect a PDF up to 10 MB for server-side text extraction and page search. An
 exact SHA-256 and page-count match is required to attach catalogue citations to

@@ -1,0 +1,1619 @@
+{
+  "schema": "excipient-material-profiles.v1",
+  "profiles": {
+    "microcrystalline-cellulose": {
+      "material_type": {
+        "ko": "부분 해중합한 셀룰로오스 고분자",
+        "en": "Partially depolymerized cellulose polymer"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "미결정셀룰로오스·등급별 사슬 길이 분포",
+            "en": "Microcrystalline cellulose; grade-dependent chain-length distribution"
+          },
+          "formula": "(C6H10O5)n",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "n이 일정하지 않은 고분자입니다. 로트별 평균 분자량은 본 자료에서 정하지 않았습니다.",
+              "en": "A polymer with variable n; this profile does not assign a batch-specific average molecular weight."
+            }
+          },
+          "source_ids": [
+            "mc-chebi-cellulose",
+            "mc-jecfa-mcc"
+          ]
+        }
+      ],
+      "structure": {
+        "kind": "polymer",
+        "description": {
+          "ko": "β(1→4) 결합 D-글루코피라노스 골격의 모식도입니다. 한 분자·한 사슬 길이를 뜻하지 않습니다.",
+          "en": "Schematic of a beta-(1→4)-linked D-glucopyranose backbone, not one molecule or a fixed chain length."
+        },
+        "repeat_unit": "(C6H10O5)n; beta-(1->4)-D-glucan backbone",
+        "substituent_note": {
+          "ko": "미결정셀룰로오스 골격의 반복 조성입니다. 분자 말단과 결정성·사슬 길이 분포는 별도입니다.",
+          "en": "This denotes the backbone repeat composition; end groups, crystallinity and chain-length distribution remain separate."
+        },
+        "source_ids": [
+          "mc-chebi-cellulose",
+          "mc-jecfa-mcc"
+        ]
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "외관",
+            "en": "Appearance"
+          },
+          "value": {
+            "ko": "백색의 무취 분말",
+            "en": "White, odorless powder"
+          },
+          "conditions": {
+            "ko": "JRS VIVAPUR 제품 설명",
+            "en": "JRS VIVAPUR product description"
+          },
+          "source_ids": [
+            "mc-jrs-vivapur"
+          ]
+        },
+        {
+          "property": {
+            "ko": "용해성",
+            "en": "Solubility"
+          },
+          "value": {
+            "ko": "물·에탄올·에테르·묽은 무기산에 불용성; 50 g/L NaOH에서 사실상 불용성 또는 불용성",
+            "en": "Insoluble in water, ethanol, ether and dilute mineral acids; practically insoluble or insoluble in 50 g/L NaOH"
+          },
+          "conditions": {
+            "ko": "EU E460(i) 용해성 규격의 2018년 개정 내용이며 약전 등급별 동일성을 보증하지 않습니다.",
+            "en": "2018 amendment to the EU E460(i) solubility entry; it does not establish equivalence of pharmaceutical grades."
+          },
+          "source_ids": [
+            "mc-eu-solubility"
+          ]
+        },
+        {
+          "property": {
+            "ko": "입도",
+            "en": "Particle size"
+          },
+          "value": {
+            "ko": "VIVAPUR 101: 65 µm; 102: 130 µm",
+            "en": "VIVAPUR 101: 65 micrometres; 102: 130 micrometres"
+          },
+          "conditions": {
+            "ko": "제조사 표의 레이저회절 평균 입도; 모든 MCC에 공통인 값이 아닙니다.",
+            "en": "Manufacturer table: average particle size by laser diffraction; not a universal MCC value."
+          },
+          "source_ids": [
+            "mc-jrs-vivapur"
+          ]
+        },
+        {
+          "property": {
+            "ko": "벌크밀도",
+            "en": "Bulk density"
+          },
+          "value": {
+            "ko": "VIVAPUR 101: 0.26–0.31 g/mL; 102: 0.28–0.33 g/mL",
+            "en": "VIVAPUR 101: 0.26–0.31 g/mL; 102: 0.28–0.33 g/mL"
+          },
+          "conditions": {
+            "ko": "제품별 제조사 표; 진밀도와 구분합니다.",
+            "en": "Grade-specific manufacturer table; distinguish from true density."
+          },
+          "source_ids": [
+            "mc-jrs-vivapur"
+          ]
+        },
+        {
+          "property": {
+            "ko": "저수분 등급",
+            "en": "Low-moisture grades"
+          },
+          "value": {
+            "ko": "VIVAPUR 103·112: 수분 <1.5%",
+            "en": "VIVAPUR 103 and 112: moisture below 1.5%"
+          },
+          "conditions": {
+            "ko": "해당 제품 등급의 기재값; 보관 중 흡습 속도나 모든 등급의 규격을 뜻하지 않습니다.",
+            "en": "Listed for these product grades; not a moisture-uptake rate or specification for all grades."
+          },
+          "source_ids": [
+            "mc-jrs-vivapur"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "conditional",
+          "effect": {
+            "ko": "수분 함량이 다른 등급이 존재하며 수분 민감 API 검토 시 등급 구분이 중요합니다.",
+            "en": "Grades differ in moisture content, making grade identity relevant for moisture-sensitive APIs."
+          },
+          "conditions": {
+            "ko": "VIVAPUR 저수분 등급과 표준 등급의 구분; 처방의 안정성 결과는 별도입니다.",
+            "en": "Distinction between VIVAPUR low-moisture and standard grades; formulation stability is separate."
+          },
+          "handling": {
+            "ko": "공급 등급의 수분 자료와 포장 조건을 대조합니다.",
+            "en": "Compare grade-specific moisture documentation and packaging conditions."
+          },
+          "source_ids": [
+            "mc-jrs-vivapur"
+          ]
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "SDS는 과도한 열과 점화원을 피하도록 합니다. 일반 공정온도의 안정성 한계는 아닙니다.",
+            "en": "The SDS calls for avoiding excess heat and ignition sources; it is not a normal-process stability limit."
+          },
+          "conditions": {
+            "ko": "Thermo/Acros AC38724 실험실 제품의 취급 자료",
+            "en": "Handling information for the Thermo/Acros AC38724 laboratory product"
+          },
+          "handling": {
+            "ko": "열·분진 취급과 처방 내 열안정성을 구분하여 검토합니다.",
+            "en": "Separate heat/dust handling from thermal stability in a formulation."
+          },
+          "source_ids": [
+            "mc-thermo-sds"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "not_established",
+          "effect": {
+            "ko": "선정 자료에서 빛에 대한 보편적인 분해·성능 변화 한계를 확정하지 않았습니다.",
+            "en": "The selected sources do not establish a universal degradation or performance limit for light."
+          },
+          "conditions": {
+            "ko": "특정 등급·처방·노출 조건의 정량적 스트레스 시험은 미확인입니다.",
+            "en": "Quantitative stress evidence for the exact grade, formulation and exposure is not established."
+          },
+          "handling": {
+            "ko": "미확인을 안정성 증거로 해석하지 말고 해당 조건의 자료를 확인합니다.",
+            "en": "Do not interpret this evidence gap as proof of stability; check condition-specific evidence."
+          },
+          "source_ids": [
+            "mc-jrs-vivapur",
+            "mc-thermo-sds"
+          ]
+        },
+        {
+          "factor": "oxidation",
+          "status": "conditional",
+          "effect": {
+            "ko": "강산화제가 SDS의 비상용 물질로 기재됩니다. 대기 산소에서의 분해 속도를 뜻하지 않습니다.",
+            "en": "Strong oxidizers are listed as incompatible; this does not quantify degradation in ambient oxygen."
+          },
+          "conditions": {
+            "ko": "Thermo/Acros AC38724 SDS의 물질 접촉 조건",
+            "en": "Material-contact warning in the Thermo/Acros AC38724 SDS"
+          },
+          "handling": {
+            "ko": "특정 산화제와의 접촉 근거를 확인합니다.",
+            "en": "Check evidence for contact with the specific oxidizer."
+          },
+          "source_ids": [
+            "mc-thermo-sds"
+          ]
+        },
+        {
+          "factor": "ph",
+          "status": "not_established",
+          "effect": {
+            "ko": "선정 자료에서 pH에 대한 보편적인 분해·성능 변화 한계를 확정하지 않았습니다.",
+            "en": "The selected sources do not establish a universal degradation or performance limit for pH."
+          },
+          "conditions": {
+            "ko": "특정 등급·처방·노출 조건의 정량적 스트레스 시험은 미확인입니다.",
+            "en": "Quantitative stress evidence for the exact grade, formulation and exposure is not established."
+          },
+          "handling": {
+            "ko": "미확인을 안정성 증거로 해석하지 말고 해당 조건의 자료를 확인합니다.",
+            "en": "Do not interpret this evidence gap as proof of stability; check condition-specific evidence."
+          },
+          "source_ids": [
+            "mc-eu-solubility",
+            "mc-jrs-vivapur"
+          ]
+        },
+        {
+          "factor": "mechanical",
+          "status": "conditional",
+          "effect": {
+            "ko": "입도·밀도와 압축성은 등급 선택에 관계합니다. 보편적인 과압축 임계값은 없습니다.",
+            "en": "Particle size, density and compactability matter to grade selection; no universal overcompaction threshold is given."
+          },
+          "conditions": {
+            "ko": "VIVAPUR 등급별 기능 비교",
+            "en": "VIVAPUR grade-function comparison"
+          },
+          "handling": {
+            "ko": "실제 등급과 압축 조건의 기능 자료를 대조합니다.",
+            "en": "Compare functional evidence for the actual grade and compression conditions."
+          },
+          "source_ids": [
+            "mc-jrs-vivapur"
+          ]
+        }
+      ],
+      "incompatibilities": [
+        {
+          "partner": {
+            "ko": "강산화제",
+            "en": "Strong oxidizing agents"
+          },
+          "effect": {
+            "ko": "SDS에서 분리 취급 대상으로 기재됩니다.",
+            "en": "Listed as an incompatible material in the SDS."
+          },
+          "conditions": {
+            "ko": "AC38724 실험실 원료 취급 경고이며 API 배합 시험 결과는 아닙니다.",
+            "en": "AC38724 laboratory-material handling warning, not an API compatibility experiment."
+          },
+          "source_ids": [
+            "mc-thermo-sds"
+          ]
+        }
+      ],
+      "storage": {
+        "ko": "AC38724 SDS는 밀폐하여 서늘하고 건조하며 환기되는 곳에 보관하도록 합니다. 의약용 제품에는 해당 제조사·등급의 포장·재평가 조건을 별도로 확인합니다.",
+        "en": "The AC38724 SDS specifies a tightly closed container in a cool, dry, ventilated place. For pharmaceutical material, verify the exact supplier/grade packaging and re-evaluation conditions.",
+        "source_ids": [
+          "mc-thermo-sds"
+        ]
+      },
+      "sources": [
+        {
+          "id": "mc-chebi-cellulose",
+          "title": "ChEBI CHEBI:18246: beta-(1→4)-D-glucan",
+          "url": "https://www.ebi.ac.uk/chebi/CHEBI:18246",
+          "accessed": "2026-12-11",
+          "source_type": "database"
+        },
+        {
+          "id": "mc-jecfa-mcc",
+          "title": "FAO/JECFA: Microcrystalline cellulose; formula and variable degree of polymerization",
+          "url": "https://www.fao.org/4/w6355e/w6355e0l.htm",
+          "accessed": "2026-12-11",
+          "source_type": "official_monograph"
+        },
+        {
+          "id": "mc-eu-solubility",
+          "title": "Commission Regulation (EU) 2018/75: E460(i) solubility amendment",
+          "url": "https://eur-lex.europa.eu/eli/reg/2018/75/oj/eng",
+          "accessed": "2026-12-11",
+          "source_type": "official_monograph"
+        },
+        {
+          "id": "mc-jrs-vivapur",
+          "title": "JRS PHARMA: VIVAPUR grade and physical-property table",
+          "url": "https://www.jrspharma.com/pharma_en/products/excipients/vivapur.php",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "mc-thermo-sds",
+          "title": "Thermo/Acros: Cellulose microcrystalline AC38724 SDS, revision 19-Dec-2025",
+          "url": "https://www.fishersci.com/store/msds?countryCode=US&language=en&partNumber=AC387242500&productDescription=CELLULOSE+MICROCRYSTALLI+250GR&vendorId=VN00032119",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        }
+      ]
+    },
+    "starch": {
+      "material_type": {
+        "ko": "아밀로스·아밀로펙틴을 포함하는 천연 전분 고분자군",
+        "en": "Native starch polymer family containing amylose and amylopectin"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "천연 전분·식물 기원과 조성에 따라 다름",
+            "en": "Native starch; botanical-source and composition dependent"
+          },
+          "formula": "(C6H10O5)n",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "아밀로스·아밀로펙틴의 혼합 고분자로 단일 분자량을 부여하지 않습니다.",
+              "en": "A mixture of amylose and amylopectin polymers; no single molecular weight is assigned."
+            }
+          },
+          "source_ids": [
+            "st-chebi-starch",
+            "st-sigma-corn"
+          ]
+        }
+      ],
+      "structure": {
+        "kind": "polymer",
+        "description": {
+          "ko": "주로 α(1→4) 결합의 전분 골격이며 아밀로펙틴에는 α(1→6) 가지점이 있습니다. 셀룰로오스의 β 결합과 구분합니다.",
+          "en": "A starch backbone with alpha-(1→4) chains and alpha-(1→6) branch points in amylopectin, distinct from cellulose beta linkages."
+        },
+        "repeat_unit": "(C6H10O5)n; alpha-(1->4) chains with alpha-(1->6) amylopectin branches",
+        "substituent_note": {
+          "ko": "도식은 아밀로스·아밀로펙틴의 결합 형식을 나타냅니다. 혼합 비율·사슬 길이·가지 수는 고정하지 않습니다.",
+          "en": "The schematic denotes linkage types, not a fixed component ratio, chain length or branch count."
+        },
+        "source_ids": [
+          "st-chebi-amylose",
+          "st-chebi-amylopectin",
+          "st-sigma-corn"
+        ]
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "외관",
+            "en": "Appearance"
+          },
+          "value": {
+            "ko": "백색~연한 황색의 매우 미세한 분말",
+            "en": "Very fine white to slightly yellow powder"
+          },
+          "conditions": {
+            "ko": "Roquette MAIZE STARCH B 제품",
+            "en": "Roquette MAIZE STARCH B product"
+          },
+          "source_ids": [
+            "st-roquette-maize"
+          ]
+        },
+        {
+          "property": {
+            "ko": "용해성",
+            "en": "Solubility"
+          },
+          "value": {
+            "ko": "냉수와 96% 에탄올에 사실상 불용성",
+            "en": "Practically insoluble in cold water and 96% ethanol"
+          },
+          "conditions": {
+            "ko": "Roquette MAIZE STARCH B; 호화·변성 전분으로 확장하지 않습니다.",
+            "en": "Roquette MAIZE STARCH B; not extended to pregelatinized or chemically modified starch."
+          },
+          "source_ids": [
+            "st-roquette-maize"
+          ]
+        },
+        {
+          "property": {
+            "ko": "구성 고분자",
+            "en": "Polymer constituents"
+          },
+          "value": {
+            "ko": "아밀로스와 아밀로펙틴",
+            "en": "Amylose and amylopectin"
+          },
+          "conditions": {
+            "ko": "전분군의 정의; 기원별 고정 비율은 제공하지 않습니다.",
+            "en": "Starch-family definition; no fixed botanical-source ratio is assigned."
+          },
+          "source_ids": [
+            "st-chebi-starch"
+          ]
+        },
+        {
+          "property": {
+            "ko": "벌크·탭밀도",
+            "en": "Bulk and tapped density"
+          },
+          "value": {
+            "ko": "벌크 0.53 g/mL; 탭 0.77 g/mL",
+            "en": "Bulk 0.53 g/mL; tapped 0.77 g/mL"
+          },
+          "conditions": {
+            "ko": "Roquette MAIZE STARCH B 기술 표의 제품값",
+            "en": "Product values in the Roquette MAIZE STARCH B technical table"
+          },
+          "source_ids": [
+            "st-roquette-maize"
+          ]
+        },
+        {
+          "property": {
+            "ko": "분말 유동성",
+            "en": "Powder flow"
+          },
+          "value": {
+            "ko": "자유 유동성 없음",
+            "en": "Not free-flowing"
+          },
+          "conditions": {
+            "ko": "MAIZE STARCH B; Ph.Eur. 2.9.16, 10 mm 유출구 조건",
+            "en": "MAIZE STARCH B; Ph.Eur. 2.9.16 with a 10 mm outlet"
+          },
+          "source_ids": [
+            "st-roquette-maize"
+          ]
+        },
+        {
+          "property": {
+            "ko": "호화와 결합 기능",
+            "en": "Cooking and binder function"
+          },
+          "value": {
+            "ko": "제조사는 조리 후 결합 기능을 구분해 기재합니다.",
+            "en": "The manufacturer distinguishes binder function after cooking."
+          },
+          "conditions": {
+            "ko": "MAIZE STARCH B의 용도 설명; 분해 온도를 뜻하지 않습니다.",
+            "en": "MAIZE STARCH B application description; not a decomposition temperature."
+          },
+          "source_ids": [
+            "st-roquette-maize"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "conditional",
+          "effect": {
+            "ko": "물 접촉에 따른 팽윤은 기능 변화이며 곧바로 화학적 분해를 뜻하지 않습니다.",
+            "en": "Water-contact swelling is a functional change and does not itself establish chemical degradation."
+          },
+          "conditions": {
+            "ko": "MAIZE STARCH B의 팽윤 기전·수분 흡수 맥락",
+            "en": "MAIZE STARCH B swelling and water-absorption context"
+          },
+          "handling": {
+            "ko": "건조 분말과 수화·호화 시료의 조건을 구분합니다.",
+            "en": "Distinguish dry powder from hydrated or cooked material."
+          },
+          "source_ids": [
+            "st-roquette-maize"
+          ]
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "물과 열을 이용한 조리는 결합 기능의 맥락입니다. SDS의 과열·점화 경고와 구분합니다.",
+            "en": "Cooking with water/heat relates to binder function; distinguish it from SDS excess-heat/ignition warnings."
+          },
+          "conditions": {
+            "ko": "제품의 조리·취급 맥락; 전분 전체에 공통인 온도 한계는 미설정",
+            "en": "Product cooking and handling context; no universal starch temperature limit"
+          },
+          "handling": {
+            "ko": "호화·점도 변화와 분해를 구분해 검토합니다.",
+            "en": "Review gelatinization/viscosity changes separately from degradation."
+          },
+          "source_ids": [
+            "st-roquette-maize",
+            "st-spectrum-sds"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "not_established",
+          "effect": {
+            "ko": "선정 자료에서 빛에 대한 보편적인 분해·성능 변화 한계를 확정하지 않았습니다.",
+            "en": "The selected sources do not establish a universal degradation or performance limit for light."
+          },
+          "conditions": {
+            "ko": "특정 등급·처방·노출 조건의 정량적 스트레스 시험은 미확인입니다.",
+            "en": "Quantitative stress evidence for the exact grade, formulation and exposure is not established."
+          },
+          "handling": {
+            "ko": "미확인을 안정성 증거로 해석하지 말고 해당 조건의 자료를 확인합니다.",
+            "en": "Do not interpret this evidence gap as proof of stability; check condition-specific evidence."
+          },
+          "source_ids": [
+            "st-roquette-maize",
+            "st-spectrum-sds"
+          ]
+        },
+        {
+          "factor": "oxidation",
+          "status": "conditional",
+          "effect": {
+            "ko": "SDS §7은 산화제를 비상용 물질로 기재합니다.",
+            "en": "SDS section 7 lists oxidizers as incompatible materials."
+          },
+          "conditions": {
+            "ko": "Spectrum S1552 NF 취급 경고; 대기 중 산화속도나 API 배합 판정은 아닙니다.",
+            "en": "Spectrum S1552 NF handling warning, not an ambient oxidation rate or API compatibility verdict."
+          },
+          "handling": {
+            "ko": "해당 산화제와 접촉 조건을 확인합니다.",
+            "en": "Check the particular oxidizer and contact conditions."
+          },
+          "source_ids": [
+            "st-spectrum-sds"
+          ]
+        },
+        {
+          "factor": "ph",
+          "status": "not_established",
+          "effect": {
+            "ko": "선정 자료에서 pH에 대한 보편적인 분해·성능 변화 한계를 확정하지 않았습니다.",
+            "en": "The selected sources do not establish a universal degradation or performance limit for pH."
+          },
+          "conditions": {
+            "ko": "특정 등급·처방·노출 조건의 정량적 스트레스 시험은 미확인입니다.",
+            "en": "Quantitative stress evidence for the exact grade, formulation and exposure is not established."
+          },
+          "handling": {
+            "ko": "미확인을 안정성 증거로 해석하지 말고 해당 조건의 자료를 확인합니다.",
+            "en": "Do not interpret this evidence gap as proof of stability; check condition-specific evidence."
+          },
+          "source_ids": [
+            "st-roquette-maize",
+            "st-sigma-corn"
+          ]
+        },
+        {
+          "factor": "mechanical",
+          "status": "not_established",
+          "effect": {
+            "ko": "선정 자료에서 기계적 응력에 대한 보편적인 분해·성능 변화 한계를 확정하지 않았습니다.",
+            "en": "The selected sources do not establish a universal degradation or performance limit for mechanical stress."
+          },
+          "conditions": {
+            "ko": "특정 등급·처방·노출 조건의 정량적 스트레스 시험은 미확인입니다.",
+            "en": "Quantitative stress evidence for the exact grade, formulation and exposure is not established."
+          },
+          "handling": {
+            "ko": "미확인을 안정성 증거로 해석하지 말고 해당 조건의 자료를 확인합니다.",
+            "en": "Do not interpret this evidence gap as proof of stability; check condition-specific evidence."
+          },
+          "source_ids": [
+            "st-roquette-maize",
+            "st-spectrum-sds"
+          ]
+        }
+      ],
+      "incompatibilities": [
+        {
+          "partner": {
+            "ko": "산화제",
+            "en": "Oxidizing agents"
+          },
+          "effect": {
+            "ko": "SDS §7의 비상용 물질 목록에 있습니다.",
+            "en": "Listed as incompatible in SDS section 7."
+          },
+          "conditions": {
+            "ko": "Spectrum S1552 NF 제품의 취급 자료; 일반 API 상호작용으로 확장하지 않습니다.",
+            "en": "Spectrum S1552 NF handling data; not generalized to API interactions."
+          },
+          "source_ids": [
+            "st-spectrum-sds"
+          ]
+        }
+      ],
+      "storage": {
+        "ko": "Spectrum S1552 NF SDS는 용기를 닫아 서늘하고 건조하며 환기되는 곳에 보관하도록 합니다. 식물 기원·가공·등급이 다른 전분의 유효기간으로 일반화하지 않습니다.",
+        "en": "Spectrum S1552 NF SDS specifies a closed container in a cool, dry, ventilated place. This is not a shelf-life claim for starch of other botanical sources, processing states or grades.",
+        "source_ids": [
+          "st-spectrum-sds"
+        ]
+      },
+      "sources": [
+        {
+          "id": "st-chebi-starch",
+          "title": "ChEBI CHEBI:28017: starch",
+          "url": "https://www.ebi.ac.uk/chebi/CHEBI:28017",
+          "accessed": "2026-12-11",
+          "source_type": "database"
+        },
+        {
+          "id": "st-chebi-amylose",
+          "title": "ChEBI CHEBI:28102: amylose alpha-(1→4) backbone",
+          "url": "https://www.ebi.ac.uk/chebi/CHEBI:28102",
+          "accessed": "2026-12-11",
+          "source_type": "database"
+        },
+        {
+          "id": "st-chebi-amylopectin",
+          "title": "ChEBI CHEBI:28057: amylopectin branching",
+          "url": "https://www.ebi.ac.uk/chebi/CHEBI:28057",
+          "accessed": "2026-12-11",
+          "source_type": "database"
+        },
+        {
+          "id": "st-sigma-corn",
+          "title": "Sigma-Aldrich S4126: corn starch formula and unknown whole-polymer molecular weight",
+          "url": "https://www.sigmaaldrich.com/US/en/product/sial/s4126",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "st-roquette-maize",
+          "title": "Roquette: MAIZE STARCH B technical data",
+          "url": "https://www.roquette.com/health-pharma/pharmaceutical-product-catalog/maize-starch-b",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "st-spectrum-sds",
+          "title": "Spectrum S1552: Corn starch powder NF SDS, revision 25-Jul-2025",
+          "url": "https://www.spectrumchemical.com/media/sds/S1552_AGHS.PDF",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        }
+      ]
+    },
+    "pregelatinized-starch": {
+      "material_type": {
+        "ko": "호화 상태가 제품별로 다른 전분 고분자군",
+        "en": "Starch polymer family with product-dependent pregelatinization"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "부분호화 옥수수전분·Starch 1500",
+            "en": "Partially pregelatinized maize starch; Starch 1500"
+          },
+          "formula": "(C6H10O5)n; polymer composition notation",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "분포를 가진 전분 고분자로 제품의 단일 평균 분자량이 제공되지 않았습니다.",
+              "en": "A distributed starch-polymer material; no product-wide single average molecular weight is provided."
+            }
+          },
+          "source_ids": [
+            "pg-colorcon-properties",
+            "pg-chebi-starch"
+          ]
+        },
+        {
+          "name": {
+            "ko": "완전호화 옥수수전분·LYCATAB PGS",
+            "en": "Fully pregelatinized maize starch; LYCATAB PGS"
+          },
+          "formula": "(C6H10O5)n; polymer composition notation",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "완전호화는 가공 상태이며 고정된 사슬 길이·분자량을 뜻하지 않습니다.",
+              "en": "Fully pregelatinized describes processing state, not a fixed chain length or molecular weight."
+            }
+          },
+          "source_ids": [
+            "pg-roquette-pgs",
+            "pg-chebi-starch"
+          ]
+        }
+      ],
+      "structure": {
+        "kind": "polymer",
+        "description": {
+          "ko": "전분 유래 α-글루칸 골격의 모식도이며 부분·완전호화에 따른 물리적 상태를 구분합니다.",
+          "en": "Schematic of a starch-derived alpha-glucan backbone; partial and full pregelatinization are distinct physical states."
+        },
+        "repeat_unit": "(C6H10O5)n; alpha-(1->4) chains with alpha-(1->6) amylopectin branches",
+        "substituent_note": {
+          "ko": "여기서 호화 상태는 치환도나 정확한 분자구조를 지정하지 않습니다. 사슬 길이와 입자 상태는 제품별로 다릅니다.",
+          "en": "Pregelatinization does not specify substitution degree or an exact molecule; chain length and particle state remain product dependent."
+        },
+        "source_ids": [
+          "pg-chebi-amylose",
+          "pg-chebi-amylopectin",
+          "pg-colorcon-properties",
+          "pg-roquette-pgs"
+        ]
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "호화 상태",
+            "en": "Pregelatinization state"
+          },
+          "value": {
+            "ko": "Starch 1500: 부분호화; LYCATAB PGS: 완전호화",
+            "en": "Starch 1500: partially pregelatinized; LYCATAB PGS: fully pregelatinized"
+          },
+          "conditions": {
+            "ko": "두 제조사 제품을 동일 등급으로 취급하지 않습니다.",
+            "en": "The two manufacturers’ products are not treated as one grade."
+          },
+          "source_ids": [
+            "pg-colorcon-properties",
+            "pg-roquette-pgs"
+          ]
+        },
+        {
+          "property": {
+            "ko": "수화·용해 거동",
+            "en": "Hydration and solubility"
+          },
+          "value": {
+            "ko": "Starch 1500은 부분 용해; LYCATAB PGS는 냉수에서 팽윤하며 유기용매에 사실상 불용성",
+            "en": "Starch 1500 is partly soluble; LYCATAB PGS swells in cold water and is practically insoluble in organic solvents"
+          },
+          "conditions": {
+            "ko": "각 제조사 제품 설명; 전체 호화전분의 보편적 용해도는 아닙니다.",
+            "en": "Respective manufacturer descriptions; not a universal solubility for pregelatinized starch."
+          },
+          "source_ids": [
+            "pg-colorcon-properties",
+            "pg-roquette-pgs"
+          ]
+        },
+        {
+          "property": {
+            "ko": "밀도",
+            "en": "Density"
+          },
+          "value": {
+            "ko": "Starch 1500: 벌크 0.61·탭 0.82 g/cm³; LYCATAB PGS: 벌크 0.47 g/mL",
+            "en": "Starch 1500: bulk 0.61/tapped 0.82 g/cm³; LYCATAB PGS: bulk 0.47 g/mL"
+          },
+          "conditions": {
+            "ko": "제조사 기술자료의 제품값; 진밀도와 구분합니다.",
+            "en": "Product values from manufacturer technical data; distinguish from true density."
+          },
+          "source_ids": [
+            "pg-colorcon-properties",
+            "pg-roquette-pgs"
+          ]
+        },
+        {
+          "property": {
+            "ko": "수분과 수분활성",
+            "en": "Moisture and water activity"
+          },
+          "value": {
+            "ko": "Starch 1500 자료는 총수분과 자유수의 가용성이 다름을 보여줍니다.",
+            "en": "Starch 1500 data distinguish total moisture from the availability of free water."
+          },
+          "conditions": {
+            "ko": "Colorcon의 LOD·수분활성 비교 시험; 다른 등급의 수치로 전용하지 않습니다.",
+            "en": "Colorcon LOD/water-activity comparison; not transferred to other grades."
+          },
+          "source_ids": [
+            "pg-colorcon-water"
+          ]
+        },
+        {
+          "property": {
+            "ko": "기능·압축성",
+            "en": "Function and compactability"
+          },
+          "value": {
+            "ko": "Starch 1500은 천연전분 대비 유동·압축성 변화가 보고되고, LYCATAB PGS는 습식과립 결합제로 소개됩니다.",
+            "en": "Starch 1500 shows flow/compaction differences from native starch; LYCATAB PGS is presented as a wet-granulation binder."
+          },
+          "conditions": {
+            "ko": "제품별 제조사 설명; 처방 간 우열 판정은 아닙니다.",
+            "en": "Product-specific manufacturer descriptions, not a ranking across formulations."
+          },
+          "source_ids": [
+            "pg-colorcon-properties",
+            "pg-roquette-pgs"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "conditional",
+          "effect": {
+            "ko": "총수분이 높다는 이유만으로 API에 더 불리하다고 단정할 수 없습니다.",
+            "en": "Higher total moisture alone does not establish a worse effect on an API."
+          },
+          "conditions": {
+            "ko": "Starch 1500의 결합수·자유수 및 수분활성 비교",
+            "en": "Starch 1500 bound/free-water and water-activity comparison"
+          },
+          "handling": {
+            "ko": "LOD와 수분활성, 실제 API 자료를 구분해 검토합니다.",
+            "en": "Review LOD, water activity and actual API evidence separately."
+          },
+          "source_ids": [
+            "pg-colorcon-water"
+          ]
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "온도·습도를 함께 바꾼 제조사 시험이 있지만 보편적인 내열 한계는 아닙니다.",
+            "en": "Manufacturer combined temperature/humidity testing does not establish a universal heat-resistance limit."
+          },
+          "conditions": {
+            "ko": "Starch 1500의 40°C/75% RH 수분규격 관찰; 모든 호화전분으로 전용하지 않습니다.",
+            "en": "Starch 1500 moisture-specification observation at 40°C/75% RH; not generalized to all pregelatinized starches."
+          },
+          "handling": {
+            "ko": "노출 시간·포장·측정 항목을 원자료와 함께 확인합니다.",
+            "en": "Check duration, packaging and measured endpoint in the source study."
+          },
+          "source_ids": [
+            "pg-colorcon-water"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "not_established",
+          "effect": {
+            "ko": "선정 자료에서 빛에 대한 보편적인 분해·성능 변화 한계를 확정하지 않았습니다.",
+            "en": "The selected sources do not establish a universal degradation or performance limit for light."
+          },
+          "conditions": {
+            "ko": "특정 등급·처방·노출 조건의 정량적 스트레스 시험은 미확인입니다.",
+            "en": "Quantitative stress evidence for the exact grade, formulation and exposure is not established."
+          },
+          "handling": {
+            "ko": "미확인을 안정성 증거로 해석하지 말고 해당 조건의 자료를 확인합니다.",
+            "en": "Do not interpret this evidence gap as proof of stability; check condition-specific evidence."
+          },
+          "source_ids": [
+            "pg-colorcon-properties",
+            "pg-roquette-pgs"
+          ]
+        },
+        {
+          "factor": "oxidation",
+          "status": "not_established",
+          "effect": {
+            "ko": "선정 자료에서 산화에 대한 보편적인 분해·성능 변화 한계를 확정하지 않았습니다.",
+            "en": "The selected sources do not establish a universal degradation or performance limit for oxidative exposure."
+          },
+          "conditions": {
+            "ko": "특정 등급·처방·노출 조건의 정량적 스트레스 시험은 미확인입니다.",
+            "en": "Quantitative stress evidence for the exact grade, formulation and exposure is not established."
+          },
+          "handling": {
+            "ko": "미확인을 안정성 증거로 해석하지 말고 해당 조건의 자료를 확인합니다.",
+            "en": "Do not interpret this evidence gap as proof of stability; check condition-specific evidence."
+          },
+          "source_ids": [
+            "pg-colorcon-properties",
+            "pg-roquette-pgs"
+          ]
+        },
+        {
+          "factor": "ph",
+          "status": "not_established",
+          "effect": {
+            "ko": "선정 자료에서 pH에 대한 보편적인 분해·성능 변화 한계를 확정하지 않았습니다.",
+            "en": "The selected sources do not establish a universal degradation or performance limit for pH."
+          },
+          "conditions": {
+            "ko": "특정 등급·처방·노출 조건의 정량적 스트레스 시험은 미확인입니다.",
+            "en": "Quantitative stress evidence for the exact grade, formulation and exposure is not established."
+          },
+          "handling": {
+            "ko": "미확인을 안정성 증거로 해석하지 말고 해당 조건의 자료를 확인합니다.",
+            "en": "Do not interpret this evidence gap as proof of stability; check condition-specific evidence."
+          },
+          "source_ids": [
+            "pg-colorcon-properties",
+            "pg-roquette-pgs"
+          ]
+        },
+        {
+          "factor": "mechanical",
+          "status": "conditional",
+          "effect": {
+            "ko": "가공 상태에 따른 입자·유동·압축 거동 차이가 있습니다.",
+            "en": "Processing state is associated with particle, flow and compaction differences."
+          },
+          "conditions": {
+            "ko": "Starch 1500과 천연전분 비교; 가공 전후 기능 비교이며 분해 임계값은 아닙니다.",
+            "en": "Starch 1500/native-starch comparison; a functional comparison, not a degradation threshold."
+          },
+          "handling": {
+            "ko": "부분·완전호화 제품의 공정 적합성을 따로 확인합니다.",
+            "en": "Review process suitability separately for partially and fully pregelatinized products."
+          },
+          "source_ids": [
+            "pg-colorcon-properties",
+            "pg-roquette-pgs"
+          ]
+        }
+      ],
+      "incompatibilities": [],
+      "storage": {
+        "ko": "선정한 Starch 1500·LYCATAB PGS 공개자료만으로 호화전분군의 공통 보관 온도·유효기간은 정하지 않았습니다. 해당 제품의 포장·보관 문서를 확인하며 가속 수분 시험을 보관 권장조건으로 사용하지 않습니다.",
+        "en": "The selected public Starch 1500/LYCATAB PGS sources do not establish a common storage temperature or shelf life for this family. Check product-specific packaging/storage documents; accelerated moisture tests are not storage recommendations.",
+        "source_ids": [
+          "pg-colorcon-water",
+          "pg-roquette-pgs"
+        ]
+      },
+      "sources": [
+        {
+          "id": "pg-chebi-starch",
+          "title": "ChEBI CHEBI:28017: starch constituents",
+          "url": "https://www.ebi.ac.uk/chebi/CHEBI:28017",
+          "accessed": "2026-12-11",
+          "source_type": "database"
+        },
+        {
+          "id": "pg-chebi-amylose",
+          "title": "ChEBI CHEBI:28102: amylose linkage",
+          "url": "https://www.ebi.ac.uk/chebi/CHEBI:28102",
+          "accessed": "2026-12-11",
+          "source_type": "database"
+        },
+        {
+          "id": "pg-chebi-amylopectin",
+          "title": "ChEBI CHEBI:28057: amylopectin linkage",
+          "url": "https://www.ebi.ac.uk/chebi/CHEBI:28057",
+          "accessed": "2026-12-11",
+          "source_type": "database"
+        },
+        {
+          "id": "pg-colorcon-properties",
+          "title": "Colorcon: Starch 1500 technical bulletin, typical properties (2020)",
+          "url": "https://20823278.fs1.hubspotusercontent-na1.net/hubfs/20823278/PDFs%20Pharma%20downloads/Colorcon_Starch1500_TechnicalDataSheet_Properties.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "pg-colorcon-water",
+          "title": "Colorcon: Free and bound water in Starch 1500; water activity vs LOD",
+          "url": "https://20823278.fs1.hubspotusercontent-na1.net/hubfs/20823278/PDFs%20Pharma%20downloads/Colorcon_Starch1500_TechnicalDataSheet_WaterActivity.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "pg-roquette-pgs",
+          "title": "Roquette: LYCATAB PGS technical data, fully pregelatinized maize starch",
+          "url": "https://www.roquette.com/jp/view/content/8643/full/1/8378",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        }
+      ]
+    },
+    "croscarmellose-sodium": {
+      "material_type": {
+        "ko": "가교·부분 카르복시메틸화 셀룰로오스의 나트륨염 고분자",
+        "en": "Cross-linked, partly carboxymethylated cellulose sodium-salt polymer"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "크로스카르멜로오스나트륨·치환·가교 분포",
+            "en": "Croscarmellose sodium; substitution/cross-link distribution"
+          },
+          "formula": "[C6H7O2(OR1)(OR2)(OR3)]n; R = H, CH2COONa or CH2COOH",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "치환도·가교·사슬 분포가 있으므로 단일 분자량은 미정입니다.",
+              "en": "Substitution, cross-link and chain distributions prevent assignment of one molecular weight."
+            }
+          },
+          "source_ids": [
+            "cc-jecfa"
+          ]
+        }
+      ],
+      "structure": {
+        "kind": "polymer",
+        "description": {
+          "ko": "β(1→4) 셀룰로오스 유래 골격에 가변 카르복시메틸 치환과 가교를 표시하는 모식도입니다.",
+          "en": "Schematic of a cellulose-derived beta-(1→4) backbone with variable carboxymethyl substitution and cross-linking."
+        },
+        "repeat_unit": "[C6H7O2(OR1)(OR2)(OR3)]n; cellulose-derived beta-(1->4) backbone",
+        "substituent_note": {
+          "ko": "R은 H·CH2COONa·CH2COOH가 가변 비율로 존재합니다. 가교 위치와 치환 분포를 한 SMILES로 고정하지 않습니다.",
+          "en": "R groups include H, CH2COONa and CH2COOH in variable proportions. Cross-link sites and substitution distributions are not fixed in one SMILES."
+        },
+        "source_ids": [
+          "cc-jecfa",
+          "cc-chebi-cellulose"
+        ]
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "외관·흡습성",
+            "en": "Appearance and hygroscopicity"
+          },
+          "value": {
+            "ko": "백색~회백색 무취 분말; 약간 흡습성",
+            "en": "White to greyish-white odorless powder; slightly hygroscopic"
+          },
+          "conditions": {
+            "ko": "JECFA E468 규격의 설명",
+            "en": "Description in the JECFA E468 specification"
+          },
+          "source_ids": [
+            "cc-jecfa"
+          ]
+        },
+        {
+          "property": {
+            "ko": "유기용매 용해성",
+            "en": "Organic-solvent solubility"
+          },
+          "value": {
+            "ko": "아세톤·에탄올·톨루엔에 사실상 불용성",
+            "en": "Practically insoluble in acetone, ethanol and toluene"
+          },
+          "conditions": {
+            "ko": "JECFA 식별 항목; 물에서의 팽윤과 구분합니다.",
+            "en": "JECFA identification entry; distinguish from water swelling."
+          },
+          "source_ids": [
+            "cc-jecfa"
+          ]
+        },
+        {
+          "property": {
+            "ko": "수분 이동·형태",
+            "en": "Water transport and morphology"
+          },
+          "value": {
+            "ko": "VIVASOL의 섬유상 형태가 모세관 수분 이동에 기여",
+            "en": "VIVASOL fibrous morphology supports capillary water transport"
+          },
+          "conditions": {
+            "ko": "JRS 제품의 wicking 설명",
+            "en": "JRS product description of wicking"
+          },
+          "source_ids": [
+            "cc-jrs-vivasol"
+          ]
+        },
+        {
+          "property": {
+            "ko": "현탁액 pH",
+            "en": "Suspension pH"
+          },
+          "value": {
+            "ko": "5.0–7.0",
+            "en": "5.0–7.0"
+          },
+          "conditions": {
+            "ko": "JECFA: 물 1 in 100 현탁액; 안정성 pH 범위가 아닙니다.",
+            "en": "JECFA: 1-in-100 aqueous suspension; not a pH-stability window."
+          },
+          "source_ids": [
+            "cc-jecfa"
+          ]
+        },
+        {
+          "property": {
+            "ko": "건조감량·등급",
+            "en": "Loss on drying and grade"
+          },
+          "value": {
+            "ko": "VIVASOL·GF: 최대 10%; GF LM: 최대 6%",
+            "en": "VIVASOL/GF: maximum 10%; GF LM: maximum 6%"
+          },
+          "conditions": {
+            "ko": "JRS 등급 표; 다른 약전·식품규격의 한계와 혼합하지 않습니다.",
+            "en": "JRS grade table; do not merge with limits from other compendial or food specifications."
+          },
+          "source_ids": [
+            "cc-jrs-vivasol"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "conditional",
+          "effect": {
+            "ko": "흡습성과 섬유상 수분 이동이 있어 수화 상태를 기능과 함께 검토해야 합니다.",
+            "en": "Hygroscopicity and fibrous water transport make hydration state relevant to function."
+          },
+          "conditions": {
+            "ko": "건조 원료와 수분 접촉 조건은 서로 다릅니다.",
+            "en": "Dry-material and water-contact conditions are distinct."
+          },
+          "handling": {
+            "ko": "등급별 수분·포장 자료를 확인합니다.",
+            "en": "Check grade-specific moisture and packaging documents."
+          },
+          "source_ids": [
+            "cc-jecfa",
+            "cc-jrs-vivasol"
+          ]
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "NF 제품 SDS는 과열·공기 중 가열을 피하도록 기재합니다.",
+            "en": "The NF product SDS lists excess heat and heating in air as conditions to avoid."
+          },
+          "conditions": {
+            "ko": "Spectrum C1366 SDS 취급 맥락; 공정온도의 분해 한계는 미설정",
+            "en": "Spectrum C1366 SDS handling context; no processing-temperature degradation limit established"
+          },
+          "handling": {
+            "ko": "열 노출과 분진 취급을 제품별 문서로 검토합니다.",
+            "en": "Review heat exposure and dust handling against product-specific documents."
+          },
+          "source_ids": [
+            "cc-spectrum-sds"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "not_established",
+          "effect": {
+            "ko": "선정 자료에서 빛에 대한 보편적인 분해·성능 변화 한계를 확정하지 않았습니다.",
+            "en": "The selected sources do not establish a universal degradation or performance limit for light."
+          },
+          "conditions": {
+            "ko": "특정 등급·처방·노출 조건의 정량적 스트레스 시험은 미확인입니다.",
+            "en": "Quantitative stress evidence for the exact grade, formulation and exposure is not established."
+          },
+          "handling": {
+            "ko": "미확인을 안정성 증거로 해석하지 말고 해당 조건의 자료를 확인합니다.",
+            "en": "Do not interpret this evidence gap as proof of stability; check condition-specific evidence."
+          },
+          "source_ids": [
+            "cc-jecfa",
+            "cc-jrs-vivasol"
+          ]
+        },
+        {
+          "factor": "oxidation",
+          "status": "conditional",
+          "effect": {
+            "ko": "SDS §7은 강산화제를 비상용 물질로 기재합니다.",
+            "en": "SDS section 7 lists strong oxidizers as incompatible."
+          },
+          "conditions": {
+            "ko": "C1366 취급 경고; 산소 중 저장 수명 또는 API 반응 기전의 증거는 아닙니다.",
+            "en": "C1366 handling warning; not evidence of shelf life in oxygen or an API-reaction mechanism."
+          },
+          "handling": {
+            "ko": "특정 산화제·농도·노출 조건을 확인합니다.",
+            "en": "Check the specific oxidizer, concentration and exposure."
+          },
+          "source_ids": [
+            "cc-spectrum-sds"
+          ]
+        },
+        {
+          "factor": "ph",
+          "status": "not_established",
+          "effect": {
+            "ko": "선정 자료에서 pH에 대한 보편적인 분해·성능 변화 한계를 확정하지 않았습니다.",
+            "en": "The selected sources do not establish a universal degradation or performance limit for pH."
+          },
+          "conditions": {
+            "ko": "특정 등급·처방·노출 조건의 정량적 스트레스 시험은 미확인입니다.",
+            "en": "Quantitative stress evidence for the exact grade, formulation and exposure is not established."
+          },
+          "handling": {
+            "ko": "미확인을 안정성 증거로 해석하지 말고 해당 조건의 자료를 확인합니다.",
+            "en": "Do not interpret this evidence gap as proof of stability; check condition-specific evidence."
+          },
+          "source_ids": [
+            "cc-jecfa",
+            "cc-jrs-vivasol"
+          ]
+        },
+        {
+          "factor": "mechanical",
+          "status": "not_established",
+          "effect": {
+            "ko": "선정 자료에서 기계적 응력에 대한 보편적인 분해·성능 변화 한계를 확정하지 않았습니다.",
+            "en": "The selected sources do not establish a universal degradation or performance limit for mechanical stress."
+          },
+          "conditions": {
+            "ko": "특정 등급·처방·노출 조건의 정량적 스트레스 시험은 미확인입니다.",
+            "en": "Quantitative stress evidence for the exact grade, formulation and exposure is not established."
+          },
+          "handling": {
+            "ko": "미확인을 안정성 증거로 해석하지 말고 해당 조건의 자료를 확인합니다.",
+            "en": "Do not interpret this evidence gap as proof of stability; check condition-specific evidence."
+          },
+          "source_ids": [
+            "cc-jrs-vivasol"
+          ]
+        }
+      ],
+      "incompatibilities": [
+        {
+          "partner": {
+            "ko": "강산화제",
+            "en": "Strong oxidizing agents"
+          },
+          "effect": {
+            "ko": "SDS §7의 분리 취급 대상으로 기재됩니다.",
+            "en": "Listed for segregation in SDS section 7."
+          },
+          "conditions": {
+            "ko": "Spectrum C1366 원료 취급 정보; §10은 비상용 물질 정보가 없다고도 기재하므로 정량 반응성으로 해석하지 않습니다.",
+            "en": "Spectrum C1366 handling information; section 10 also states none known, so this is not interpreted as quantified reactivity."
+          },
+          "source_ids": [
+            "cc-spectrum-sds"
+          ]
+        }
+      ],
+      "storage": {
+        "ko": "C1366 NF SDS는 용기를 닫아 서늘하고 건조하며 환기되는 곳에 보관하도록 합니다. 특정 VIVASOL 등급의 재평가기간으로 전용하지 않습니다.",
+        "en": "The C1366 NF SDS specifies a closed container in a cool, dry, ventilated place. It does not establish a re-evaluation period for a particular VIVASOL grade.",
+        "source_ids": [
+          "cc-spectrum-sds"
+        ]
+      },
+      "sources": [
+        {
+          "id": "cc-jecfa",
+          "title": "FAO/JECFA: Cross-linked sodium carboxymethyl cellulose; Monograph 1 (2006)",
+          "url": "https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/Monograph1/Additive-138.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "official_monograph"
+        },
+        {
+          "id": "cc-chebi-cellulose",
+          "title": "ChEBI CHEBI:18246: cellulose beta-(1→4) backbone",
+          "url": "https://www.ebi.ac.uk/chebi/CHEBI:18246",
+          "accessed": "2026-12-11",
+          "source_type": "database"
+        },
+        {
+          "id": "cc-jrs-vivasol",
+          "title": "JRS PHARMA: VIVASOL grade and wicking information",
+          "url": "https://www.jrspharma.com/pharma_en/products/excipients/vivasol.php",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "cc-spectrum-sds",
+          "title": "Spectrum C1366: Croscarmellose sodium NF SDS, revision 23-Feb-2026",
+          "url": "https://www.spectrumchemical.com/media/sds/C1366_AGHS.PDF",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        }
+      ]
+    },
+    "sodium-starch-glycolate": {
+      "material_type": {
+        "ko": "가교·부분 O-카르복시메틸화 전분의 나트륨염 고분자",
+        "en": "Cross-linked, partly O-carboxymethylated starch sodium-salt polymer"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "전분글리콜산나트륨 Type A",
+            "en": "Sodium starch glycolate Type A"
+          },
+          "formula": "Variable substituted/cross-linked starch sodium salt; no fixed formula",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "치환·가교·전분 기원에 따른 분포가 있어 단일 분자량을 정하지 않습니다.",
+              "en": "A distribution dependent on substitution, cross-linking and starch origin; no single molecular weight is assigned."
+            }
+          },
+          "source_ids": [
+            "ssg-who-monograph",
+            "ssg-jrs-explotab"
+          ]
+        },
+        {
+          "name": {
+            "ko": "전분글리콜산나트륨 Type B",
+            "en": "Sodium starch glycolate Type B"
+          },
+          "formula": "Variable substituted/cross-linked starch sodium salt; no fixed formula",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "Type 구분은 규격 특성이며 정확한 사슬 길이·분자량을 뜻하지 않습니다.",
+              "en": "Type identifies specification characteristics, not an exact chain length or molecular weight."
+            }
+          },
+          "source_ids": [
+            "ssg-who-monograph"
+          ]
+        }
+      ],
+      "structure": {
+        "kind": "polymer",
+        "description": {
+          "ko": "전분의 α-글루칸 유래 골격에 가변 O-카르복시메틸 치환·나트륨염·가교를 나타낸 모식도입니다.",
+          "en": "Schematic of a starch-derived alpha-glucan backbone with variable O-carboxymethyl substitution, sodium salt and cross-links."
+        },
+        "repeat_unit": "Starch-derived (C6H10O5)n backbone + variable O-carboxymethyl groups and cross-links",
+        "substituent_note": {
+          "ko": "C6H10O5는 치환 전 골격 조성일 뿐 최종 반복단위의 고정 분자식·질량이 아닙니다. 가교도·치환도는 등급별로 확인합니다.",
+          "en": "C6H10O5 describes the unsubstituted backbone, not a fixed final repeat formula/mass. Check substitution and cross-linking for the actual grade."
+        },
+        "source_ids": [
+          "ssg-who-monograph",
+          "ssg-chebi-amylose",
+          "ssg-chebi-amylopectin",
+          "ssg-jrs-explotab"
+        ]
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "외관",
+            "en": "Appearance"
+          },
+          "value": {
+            "ko": "백색~유백색의 미세한 자유 유동 분말",
+            "en": "White to almost-white fine, free-flowing powder"
+          },
+          "conditions": {
+            "ko": "WHO Sodium starch glycolate monograph",
+            "en": "WHO sodium starch glycolate monograph"
+          },
+          "source_ids": [
+            "ssg-who-monograph"
+          ]
+        },
+        {
+          "property": {
+            "ko": "물에서의 거동",
+            "en": "Behavior in water"
+          },
+          "value": {
+            "ko": "반투명 현탁액 형성; 제조사 EXPLOTAB은 물 접촉 시 강한 팽윤을 기재",
+            "en": "Forms a translucent suspension; EXPLOTAB manufacturer describes strong swelling on water contact"
+          },
+          "conditions": {
+            "ko": "WHO 식별·용해성 설명과 JRS 제품 설명을 구분합니다.",
+            "en": "WHO identification/solubility description distinguished from JRS product behavior."
+          },
+          "source_ids": [
+            "ssg-who-monograph",
+            "ssg-jrs-explotab"
+          ]
+        },
+        {
+          "property": {
+            "ko": "흡습성",
+            "en": "Hygroscopicity"
+          },
+          "value": {
+            "ko": "매우 흡습성",
+            "en": "Very hygroscopic"
+          },
+          "conditions": {
+            "ko": "WHO 모노그래프의 추가 정보",
+            "en": "Additional information in the WHO monograph"
+          },
+          "source_ids": [
+            "ssg-who-monograph"
+          ]
+        },
+        {
+          "property": {
+            "ko": "현탁액 pH·유형",
+            "en": "Suspension pH and type"
+          },
+          "value": {
+            "ko": "Type A: 5.5–7.5; Type B: 3.0–5.0",
+            "en": "Type A: 5.5–7.5; Type B: 3.0–5.0"
+          },
+          "conditions": {
+            "ko": "WHO: 1.0 g을 CO2-free water 30 mL에 분산; 안정성 pH 한계가 아닙니다.",
+            "en": "WHO: disperse 1.0 g in 30 mL carbon-dioxide-free water; not a pH-stability limit."
+          },
+          "source_ids": [
+            "ssg-who-monograph"
+          ]
+        },
+        {
+          "property": {
+            "ko": "가교 등급 차이",
+            "en": "Cross-link grade difference"
+          },
+          "value": {
+            "ko": "EXPLOTAB CLV는 표준 EXPLOTAB보다 가교가 증가한 특수 등급",
+            "en": "EXPLOTAB CLV is a specialty grade with increased cross-linking compared with standard EXPLOTAB"
+          },
+          "conditions": {
+            "ko": "JRS의 특정 Type A 제품 비교; 수치 가교도는 제시하지 않습니다.",
+            "en": "JRS comparison of specific Type A products; no numeric cross-link degree is assigned."
+          },
+          "source_ids": [
+            "ssg-jrs-explotab"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "sensitive",
+          "effect": {
+            "ko": "매우 흡습성이며 물 접촉 시 수화·팽윤합니다.",
+            "en": "Very hygroscopic; hydrates and swells on water contact."
+          },
+          "conditions": {
+            "ko": "WHO 원료 설명 및 EXPLOTAB 제품 거동; API 안정성은 별도 평가",
+            "en": "WHO material description and EXPLOTAB behavior; API stability is a separate question"
+          },
+          "handling": {
+            "ko": "기밀 포장과 수분 노출 조건을 확인합니다.",
+            "en": "Check airtight packaging and moisture exposure."
+          },
+          "source_ids": [
+            "ssg-who-monograph",
+            "ssg-jrs-explotab"
+          ]
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "Type A SDS는 과도한 열·공기 중 가열을 피하도록 기재합니다.",
+            "en": "The Type A SDS lists excess heat/heating in air as conditions to avoid."
+          },
+          "conditions": {
+            "ko": "Spectrum S1962 취급 정보; 범용 열분해 임계값은 아닙니다.",
+            "en": "Spectrum S1962 handling information, not a universal decomposition threshold."
+          },
+          "handling": {
+            "ko": "가열 노출과 공정 내 기능 변화를 구분해 검토합니다.",
+            "en": "Distinguish heating exposure from functional change during processing."
+          },
+          "source_ids": [
+            "ssg-spectrum-sds"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "conditional",
+          "effect": {
+            "ko": "WHO는 차광 보관을 지정하지만 광분해 파장·속도는 제시하지 않습니다.",
+            "en": "WHO specifies protection from light but does not provide a photodegradation wavelength or rate."
+          },
+          "conditions": {
+            "ko": "원료 보관 지시; 정량 광안정성 시험 결과와 구분",
+            "en": "Material storage instruction, distinct from quantified photostability results"
+          },
+          "handling": {
+            "ko": "차광 포장 조건을 확인합니다.",
+            "en": "Check light-protective packaging conditions."
+          },
+          "source_ids": [
+            "ssg-who-monograph"
+          ]
+        },
+        {
+          "factor": "oxidation",
+          "status": "conditional",
+          "effect": {
+            "ko": "Type A SDS §7은 산화제를 비상용 물질로 기재합니다.",
+            "en": "Type A SDS section 7 lists oxidizers as incompatible."
+          },
+          "conditions": {
+            "ko": "S1962 취급 조건; 대기 산소의 영향이나 처방 반응을 단정하지 않습니다.",
+            "en": "S1962 handling conditions; no conclusion about ambient oxygen or formulation reactions."
+          },
+          "handling": {
+            "ko": "해당 산화제의 접촉 조건을 검토합니다.",
+            "en": "Review contact conditions for the specific oxidizer."
+          },
+          "source_ids": [
+            "ssg-spectrum-sds"
+          ]
+        },
+        {
+          "factor": "ph",
+          "status": "not_established",
+          "effect": {
+            "ko": "선정 자료에서 pH에 대한 보편적인 분해·성능 변화 한계를 확정하지 않았습니다.",
+            "en": "The selected sources do not establish a universal degradation or performance limit for pH."
+          },
+          "conditions": {
+            "ko": "특정 등급·처방·노출 조건의 정량적 스트레스 시험은 미확인입니다.",
+            "en": "Quantitative stress evidence for the exact grade, formulation and exposure is not established."
+          },
+          "handling": {
+            "ko": "미확인을 안정성 증거로 해석하지 말고 해당 조건의 자료를 확인합니다.",
+            "en": "Do not interpret this evidence gap as proof of stability; check condition-specific evidence."
+          },
+          "source_ids": [
+            "ssg-who-monograph",
+            "ssg-jrs-explotab"
+          ]
+        },
+        {
+          "factor": "mechanical",
+          "status": "not_established",
+          "effect": {
+            "ko": "선정 자료에서 기계적 응력에 대한 보편적인 분해·성능 변화 한계를 확정하지 않았습니다.",
+            "en": "The selected sources do not establish a universal degradation or performance limit for mechanical stress."
+          },
+          "conditions": {
+            "ko": "특정 등급·처방·노출 조건의 정량적 스트레스 시험은 미확인입니다.",
+            "en": "Quantitative stress evidence for the exact grade, formulation and exposure is not established."
+          },
+          "handling": {
+            "ko": "미확인을 안정성 증거로 해석하지 말고 해당 조건의 자료를 확인합니다.",
+            "en": "Do not interpret this evidence gap as proof of stability; check condition-specific evidence."
+          },
+          "source_ids": [
+            "ssg-jrs-explotab"
+          ]
+        }
+      ],
+      "incompatibilities": [
+        {
+          "partner": {
+            "ko": "산화제",
+            "en": "Oxidizing agents"
+          },
+          "effect": {
+            "ko": "SDS §7의 비상용 물질 목록에 있습니다.",
+            "en": "Listed as incompatible in SDS section 7."
+          },
+          "conditions": {
+            "ko": "Spectrum S1962 Type A 취급 경고; §10은 알려진 비상용 정보가 없다고도 기재하므로 배합 반응성으로 확정하지 않습니다.",
+            "en": "Spectrum S1962 Type A handling warning; section 10 also states none known, so it is not treated as confirmed formulation reactivity."
+          },
+          "source_ids": [
+            "ssg-spectrum-sds"
+          ]
+        }
+      ],
+      "storage": {
+        "ko": "WHO 모노그래프는 기밀 용기와 차광을 지정합니다. S1962 Type A SDS는 밀폐·서늘함·건조·환기를 기재하며 제품별 보관·재평가 자료와 함께 확인합니다.",
+        "en": "The WHO monograph specifies an airtight container protected from light. S1962 Type A SDS adds cool, dry, ventilated closed storage; check the exact product storage/re-evaluation documents.",
+        "source_ids": [
+          "ssg-who-monograph",
+          "ssg-spectrum-sds"
+        ]
+      },
+      "sources": [
+        {
+          "id": "ssg-who-monograph",
+          "title": "WHO International Pharmacopoeia: Sodium starch glycolate; 2022-01 harmonized text",
+          "url": "https://digicollections.net/phint/en/d/Jb/6.1.336.html",
+          "accessed": "2026-12-11",
+          "source_type": "official_monograph"
+        },
+        {
+          "id": "ssg-chebi-amylose",
+          "title": "ChEBI CHEBI:28102: starch amylose alpha backbone",
+          "url": "https://www.ebi.ac.uk/chebi/CHEBI:28102",
+          "accessed": "2026-12-11",
+          "source_type": "database"
+        },
+        {
+          "id": "ssg-chebi-amylopectin",
+          "title": "ChEBI CHEBI:28057: starch amylopectin branching",
+          "url": "https://www.ebi.ac.uk/chebi/CHEBI:28057",
+          "accessed": "2026-12-11",
+          "source_type": "database"
+        },
+        {
+          "id": "ssg-jrs-explotab",
+          "title": "JRS PHARMA: EXPLOTAB grade, pH and swelling information",
+          "url": "https://www.jrspharma.com/pharma_en/products/excipients/explotab.php",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "ssg-spectrum-sds",
+          "title": "Spectrum S1962: Sodium starch glycolate Type A NF SDS, revision 11-Dec-2025",
+          "url": "https://www.spectrumchemical.com/media/sds/S1962_AGHS.PDF",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        }
+      ]
+    }
+  }
+}

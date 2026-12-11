@@ -1,0 +1,40 @@
+{
+  "schema": "excipient-material-validation.v1",
+  "date": "2026-12-11",
+  "scope": "material-profile extension and selected application regressions",
+  "result": "pass",
+  "tests": {
+    "tests": 118,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "duration_seconds": 164.5,
+  "python": "3.14.4",
+  "streamlit": "1.68.0",
+  "rdkit": "2026.03.1",
+  "pytest_files": [
+    "tests/test_excipient_materials.py",
+    "tests/test_excipient_material_ui.py",
+    "tests/test_excipients.py",
+    "tests/test_excipient_ui.py",
+    "tests/test_workbench_ui.py",
+    "tests/test_language_ui.py",
+    "tests/test_i18n.py",
+    "tests/test_runtime_reload.py",
+    "tests/test_impurity_search_integration.py",
+    "tests/test_impurity_search_ui.py",
+    "tests/test_impurity_list_ui.py",
+    "tests/test_caffeine_runtime_ui.py"
+  ],
+  "warnings": [
+    "anyio pytest plugin uses deprecated CallSpec2 alias; no test failures"
+  ],
+  "other_checks": {
+    "python_compilation": "pass",
+    "git_diff_check": "pass",
+    "material_profile_schema_and_source_references": "15/15 pass",
+    "local_browser_smoke": "pass"
+  },
+  "limitations": "This run covers selected regressions; it is not a rerun of the historical full-suite report and is not scientific or formulation validation."
+}

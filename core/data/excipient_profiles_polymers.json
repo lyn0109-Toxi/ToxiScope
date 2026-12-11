@@ -1,0 +1,1707 @@
+{
+  "schema": "excipient-material-profiles.v1",
+  "profiles": {
+    "polyethylene-glycol-4000-6000": {
+      "material_type": {
+        "ko": "합성 선형 폴리에테르 · 사슬 길이 분포",
+        "en": "Synthetic linear polyether with a chain-length distribution"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "PEG · 등급 미지정",
+            "en": "PEG · unspecified grade"
+          },
+          "formula": "HO(C2H4O)nH",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "사슬 길이 n과 분포가 달라 단일 고정 분자량 없음.",
+              "en": "Chain length n and its distribution vary; no single fixed molecular mass."
+            }
+          },
+          "source_ids": [
+            "clariant-peg4000-pharma",
+            "clariant-peg6000-pharma"
+          ]
+        },
+        {
+          "name": {
+            "ko": "PEG 4000 · 명목 평균",
+            "en": "PEG 4000 · nominal average"
+          },
+          "formula": "HO(C2H4O)nH",
+          "molecular_weight": {
+            "value": 4000,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "Clariant Polyglykol 4000 P의 명목 평균 몰질량; 개별 사슬의 질량 또는 Mw/Mn 특정값 아님.",
+              "en": "Nominal average molar mass for Clariant Polyglykol 4000 P; not an individual chain mass or an explicitly identified Mw/Mn."
+            }
+          },
+          "source_ids": [
+            "clariant-peg4000-pharma"
+          ]
+        },
+        {
+          "name": {
+            "ko": "PEG 6000 · 명목 평균",
+            "en": "PEG 6000 · nominal average"
+          },
+          "formula": "HO(C2H4O)nH",
+          "molecular_weight": {
+            "value": 6000,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "Clariant Polyglykol 6000 S의 명목 평균 몰질량; 개별 사슬의 질량 또는 Mw/Mn 특정값 아님.",
+              "en": "Nominal average molar mass for Clariant Polyglykol 6000 S; not an individual chain mass or an explicitly identified Mw/Mn."
+            }
+          },
+          "source_ids": [
+            "clariant-peg6000-pharma"
+          ]
+        }
+      ],
+      "structure": {
+        "kind": "polymer",
+        "description": {
+          "ko": "말단 수산기를 갖는 에틸렌옥사이드 반복 사슬.",
+          "en": "Ethylene-oxide repeat chains with hydroxyl termini."
+        },
+        "repeat_unit": "[-CH2-CH2-O-]n; termini HO / H",
+        "substituent_note": {
+          "ko": "4000·6000은 등급별 평균을 나타냅니다. 단일 저분자 구조나 고정 n으로 취급하지 않습니다.",
+          "en": "4000 and 6000 describe grade averages. Do not treat either as a single small molecule or fixed n."
+        },
+        "source_ids": [
+          "clariant-peg4000-pharma",
+          "clariant-peg6000-pharma",
+          "merck-peg4000-817063",
+          "merck-peg6000-817007"
+        ]
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "평균 몰질량 규격",
+            "en": "Average molar-mass specifications"
+          },
+          "value": {
+            "ko": "PEG 4000: 3700–4400 g/mol; PEG 6000: 5600–6600 g/mol",
+            "en": "PEG 4000: 3700–4400 g/mol; PEG 6000: 5600–6600 g/mol"
+          },
+          "conditions": {
+            "ko": "각각 Merck 817063 Ph Eur, 817007 Ph Eur/NF. 제품 규격 범위이며 개별 사슬 분포 범위나 Mw/Mn로 명시되지 않음.",
+            "en": "Merck 817063 Ph Eur and 817007 Ph Eur/NF, respectively. Product specification ranges; not individual-chain distribution limits or explicitly identified Mw/Mn."
+          },
+          "source_ids": [
+            "merck-peg4000-817063",
+            "merck-peg6000-817007"
+          ]
+        },
+        {
+          "property": {
+            "ko": "수용성",
+            "en": "Water solubility"
+          },
+          "value": {
+            "ko": "PEG 4000: 500 g/L; PEG 6000: 550 g/L",
+            "en": "PEG 4000: 500 g/L; PEG 6000: 550 g/L"
+          },
+          "conditions": {
+            "ko": "Merck 817063/817007 물성 표. 해당 용해도 행의 온도는 명시되지 않음.",
+            "en": "Merck 817063/817007 property tables; temperature is not specified in the solubility rows."
+          },
+          "source_ids": [
+            "merck-peg4000-817063",
+            "merck-peg6000-817007"
+          ]
+        },
+        {
+          "property": {
+            "ko": "응고점",
+            "en": "Solidification point"
+          },
+          "value": {
+            "ko": "PEG 4000: 53–59 °C; PEG 6000: 55–61 °C",
+            "en": "PEG 4000: 53–59 °C; PEG 6000: 55–61 °C"
+          },
+          "conditions": {
+            "ko": "Merck 817063/817007 규격. 분해 온도 또는 공정 허용 온도가 아님.",
+            "en": "Specifications for Merck 817063/817007; not decomposition temperatures or processing limits."
+          },
+          "source_ids": [
+            "merck-peg4000-817063",
+            "merck-peg6000-817007"
+          ]
+        },
+        {
+          "property": {
+            "ko": "수용액 pH",
+            "en": "Aqueous pH"
+          },
+          "value": {
+            "ko": "PEG 6000: 4.5–7.5",
+            "en": "PEG 6000: 4.5–7.5"
+          },
+          "conditions": {
+            "ko": "Merck 817007; 물 중 5%, 25 °C. pH 안정성 범위를 뜻하지 않음.",
+            "en": "Merck 817007; 5% in water at 25 °C. This is not a pH stability window."
+          },
+          "source_ids": [
+            "merck-peg6000-817007"
+          ]
+        },
+        {
+          "property": {
+            "ko": "수분 규격",
+            "en": "Water specification"
+          },
+          "value": {
+            "ko": "≤1.0%",
+            "en": "≤1.0%"
+          },
+          "conditions": {
+            "ko": "Merck 817063/817007; Karl Fischer 수분. 흡습 속도나 보관 상대습도 한계가 아님.",
+            "en": "Merck 817063/817007; Karl Fischer water content. Not a moisture-uptake rate or storage-RH limit."
+          },
+          "source_ids": [
+            "merck-peg4000-817063",
+            "merck-peg6000-817007"
+          ]
+        },
+        {
+          "property": {
+            "ko": "밀도",
+            "en": "Density"
+          },
+          "value": {
+            "ko": "1.2 g/cm³",
+            "en": "1.2 g/cm³"
+          },
+          "conditions": {
+            "ko": "Merck 817063/817007; 20 °C의 물성값.",
+            "en": "Merck 817063/817007 property value at 20 °C."
+          },
+          "source_ids": [
+            "merck-peg4000-817063",
+            "merck-peg6000-817007"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 프로필에 등급·조건별 정량 취약성 근거가 적재되지 않았습니다.",
+            "en": "No grade- and condition-specific quantitative vulnerability evidence is loaded in this profile."
+          },
+          "conditions": {
+            "ko": "안정성 또는 배합 적합성이 입증되었다는 뜻이 아닙니다.",
+            "en": "This does not establish stability or formulation compatibility."
+          },
+          "handling": {
+            "ko": "실제 등급·처방·공정 조건에서 확인하세요.",
+            "en": "Verify the actual grade, formulation and processing conditions."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "가열·냉각 시 고체 상태가 바뀝니다.",
+            "en": "Heating/cooling changes the solid state."
+          },
+          "conditions": {
+            "ko": "Merck 규격 응고점: PEG 4000 53–59 °C, PEG 6000 55–61 °C.",
+            "en": "Merck solidification specifications: PEG 4000 53–59 °C; PEG 6000 55–61 °C."
+          },
+          "handling": {
+            "ko": "용융·냉각 공정을 별도 검증하고 보관 온도와 혼동하지 마세요.",
+            "en": "Validate melt/cooling processes separately from storage conditions."
+          },
+          "source_ids": [
+            "merck-peg4000-817063",
+            "merck-peg6000-817007"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 프로필에 등급·조건별 정량 취약성 근거가 적재되지 않았습니다.",
+            "en": "No grade- and condition-specific quantitative vulnerability evidence is loaded in this profile."
+          },
+          "conditions": {
+            "ko": "안정성 또는 배합 적합성이 입증되었다는 뜻이 아닙니다.",
+            "en": "This does not establish stability or formulation compatibility."
+          },
+          "handling": {
+            "ko": "실제 등급·처방·공정 조건에서 확인하세요.",
+            "en": "Verify the actual grade, formulation and processing conditions."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "oxidation",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 프로필에 등급·조건별 정량 취약성 근거가 적재되지 않았습니다.",
+            "en": "No grade- and condition-specific quantitative vulnerability evidence is loaded in this profile."
+          },
+          "conditions": {
+            "ko": "안정성 또는 배합 적합성이 입증되었다는 뜻이 아닙니다.",
+            "en": "This does not establish stability or formulation compatibility."
+          },
+          "handling": {
+            "ko": "실제 등급·처방·공정 조건에서 확인하세요.",
+            "en": "Verify the actual grade, formulation and processing conditions."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "ph",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 프로필에 등급·조건별 정량 취약성 근거가 적재되지 않았습니다.",
+            "en": "No grade- and condition-specific quantitative vulnerability evidence is loaded in this profile."
+          },
+          "conditions": {
+            "ko": "안정성 또는 배합 적합성이 입증되었다는 뜻이 아닙니다.",
+            "en": "This does not establish stability or formulation compatibility."
+          },
+          "handling": {
+            "ko": "실제 등급·처방·공정 조건에서 확인하세요.",
+            "en": "Verify the actual grade, formulation and processing conditions."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "mechanical",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 프로필에 등급·조건별 정량 취약성 근거가 적재되지 않았습니다.",
+            "en": "No grade- and condition-specific quantitative vulnerability evidence is loaded in this profile."
+          },
+          "conditions": {
+            "ko": "안정성 또는 배합 적합성이 입증되었다는 뜻이 아닙니다.",
+            "en": "This does not establish stability or formulation compatibility."
+          },
+          "handling": {
+            "ko": "실제 등급·처방·공정 조건에서 확인하세요.",
+            "en": "Verify the actual grade, formulation and processing conditions."
+          },
+          "source_ids": []
+        }
+      ],
+      "incompatibilities": [],
+      "storage": {
+        "ko": "제품별 지시를 따릅니다. Merck 817063은 15–25 °C, 817007은 2–25 °C로 표시되어 있습니다.",
+        "en": "Follow product-specific instructions: Merck 817063 lists 15–25 °C; 817007 lists 2–25 °C.",
+        "source_ids": [
+          "merck-peg4000-817063",
+          "merck-peg6000-817007"
+        ]
+      },
+      "sources": [
+        {
+          "id": "clariant-peg4000-pharma",
+          "title": "Clariant Polyglykol 4000 P — pharmaceutical grade",
+          "url": "https://www.clariant.com/en/Products/Polyglykol-4000-P-3",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "clariant-peg6000-pharma",
+          "title": "Clariant Polyglykol 6000 S — pharmaceutical excipient grade",
+          "url": "https://www.clariant.com/en/Products/Polyglykol-6000-S-4",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "merck-peg4000-817063",
+          "title": "Merck 817063 PEG 4000 scales — EMPROVE ESSENTIAL Ph Eur",
+          "url": "https://www.merckmillipore.com/INTL/en/product/Polyethylene-glycol-4000-scales,MDA_CHEM-817063",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "merck-peg6000-817007",
+          "title": "Merck 817007 PEG 6000 — EMPROVE ESSENTIAL Ph Eur,NF",
+          "url": "https://www.merckmillipore.com/INTL/en/product/Polyethylene-glycol-6000,MDA_CHEM-817007",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        }
+      ]
+    },
+    "polyvinylpyrrolidone": {
+      "material_type": {
+        "ko": "합성 선형 PVP · 수용성 고분자",
+        "en": "Synthetic linear PVP · water-soluble polymer"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "포비돈 · 등급 미지정",
+            "en": "Povidone · unspecified grade"
+          },
+          "formula": "(C6H9NO)n",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "분자량 분포가 있으며 K값은 점도 지표입니다. 단일 고정 분자량 없음.",
+              "en": "Has a molecular-weight distribution; K-value is a viscosity index. No fixed molecular mass."
+            }
+          },
+          "source_ids": [
+            "basf-pvp-medium-ti-2025"
+          ]
+        },
+        {
+          "name": {
+            "ko": "Kollidon 12 PF",
+            "en": "Kollidon 12 PF"
+          },
+          "formula": "(C6H9NO)n",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "BASF 2026-10: Mw 2000–4000 g/mol, SEC 광산란. K범위 10.2–13.8.",
+              "en": "BASF Oct 2026: Mw 2000–4000 g/mol by SEC/light scattering; K range 10.2–13.8."
+            },
+            "range_min": 2000,
+            "range_max": 4000,
+            "statistic": "Mw (SEC/light scattering)"
+          },
+          "source_ids": [
+            "basf-pvp-low-ti-2026"
+          ]
+        },
+        {
+          "name": {
+            "ko": "Kollidon 17 PF",
+            "en": "Kollidon 17 PF"
+          },
+          "formula": "(C6H9NO)n",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "BASF 2026-10: Mw 6000–7000 g/mol, SEC 광산란. K범위 15.3–18.4.",
+              "en": "BASF Oct 2026: Mw 6000–7000 g/mol by SEC/light scattering; K range 15.3–18.4."
+            },
+            "range_min": 6000,
+            "range_max": 7000,
+            "statistic": "Mw (SEC/light scattering)"
+          },
+          "source_ids": [
+            "basf-pvp-low-ti-2026"
+          ]
+        },
+        {
+          "name": {
+            "ko": "Kollidon 25",
+            "en": "Kollidon 25"
+          },
+          "formula": "(C6H9NO)n",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "BASF 2025-08: Mw 28000–35000 g/mol, SEC/MALLS. K범위 22.5–27.0.",
+              "en": "BASF Aug 2025: Mw 28000–35000 g/mol by SEC/MALLS; K range 22.5–27.0."
+            },
+            "range_min": 28000,
+            "range_max": 35000,
+            "statistic": "Mw (SEC/MALLS)"
+          },
+          "source_ids": [
+            "basf-pvp-medium-ti-2025"
+          ]
+        },
+        {
+          "name": {
+            "ko": "Kollidon 30",
+            "en": "Kollidon 30"
+          },
+          "formula": "(C6H9NO)n",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "BASF 2025-08: Mw 38000–56000 g/mol, SEC/MALLS. K범위 27.0–32.0.",
+              "en": "BASF Aug 2025: Mw 38000–56000 g/mol by SEC/MALLS; K range 27.0–32.0."
+            },
+            "range_min": 38000,
+            "range_max": 56000,
+            "statistic": "Mw (SEC/MALLS)"
+          },
+          "source_ids": [
+            "basf-pvp-medium-ti-2025"
+          ]
+        },
+        {
+          "name": {
+            "ko": "Kollidon 90 Evo",
+            "en": "Kollidon 90 Evo"
+          },
+          "formula": "(C6H9NO)n",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "BASF 2025-05: Mw 900000–1200000 g/mol, SEC/MALLS. K범위 81.0–97.2.",
+              "en": "BASF May 2025: Mw 900000–1200000 g/mol by SEC/MALLS; K range 81.0–97.2."
+            },
+            "range_min": 900000,
+            "range_max": 1200000,
+            "statistic": "Mw (SEC/MALLS)"
+          },
+          "source_ids": [
+            "basf-pvp-90evo-ti-2025"
+          ]
+        }
+      ],
+      "structure": {
+        "kind": "polymer",
+        "description": {
+          "ko": "탄소 주사슬에 2-피롤리돈 고리가 결합한 선형 고분자.",
+          "en": "Linear carbon-chain polymer bearing 2-pyrrolidone rings."
+        },
+        "repeat_unit": "[-CH2-CH(-N1-CH2-CH2-CH2-C(=O)-1)-]n",
+        "substituent_note": {
+          "ko": "C6H9NO는 반복조성입니다. 전체 사슬 질량은 등급·분포·측정법에 따라 달라집니다.",
+          "en": "C6H9NO is the repeat composition. Whole-chain mass depends on grade, distribution and measurement method."
+        },
+        "source_ids": [
+          "basf-pvp-medium-ti-2025"
+        ]
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "용해성",
+            "en": "Solubility"
+          },
+          "value": {
+            "ko": "물과 여러 극성 용매에 용해; 탄화수소 용매에는 제한적",
+            "en": "Soluble in water and several polar solvents; limited in hydrocarbons"
+          },
+          "conditions": {
+            "ko": "Kollidon 25/30 제조사 표; 용해 표시는 ≥10 g/L.",
+            "en": "Manufacturer table for Kollidon 25/30; the soluble category means ≥10 g/L."
+          },
+          "source_ids": [
+            "basf-pvp-medium-ti-2025"
+          ]
+        },
+        {
+          "property": {
+            "ko": "흡습성",
+            "en": "Hygroscopicity"
+          },
+          "value": {
+            "ko": "공기 습도에 따라 수분을 흡수",
+            "en": "Absorbs water depending on ambient humidity"
+          },
+          "conditions": {
+            "ko": "Kollidon 25/30; 제조사 흡착 등온선은 25 °C.",
+            "en": "Kollidon 25/30; manufacturer sorption isotherms at 25 °C."
+          },
+          "source_ids": [
+            "basf-pvp-medium-ti-2025"
+          ]
+        },
+        {
+          "property": {
+            "ko": "유리전이",
+            "en": "Glass transition"
+          },
+          "value": {
+            "ko": "Tg₂: K25 165 °C; K30 171 °C; 90 Evo 약176 °C",
+            "en": "Tg₂: K25 165 °C; K30 171 °C; 90 Evo approximately 176 °C"
+          },
+          "conditions": {
+            "ko": "DSC 두 번째 가열, 첫 번째 가열로 수분 제거. 분해·보관 한계가 아님.",
+            "en": "DSC second heating after water removal in the first cycle; not decomposition or storage limits."
+          },
+          "source_ids": [
+            "basf-pvp-medium-ti-2025",
+            "basf-pvp-90evo-ti-2025"
+          ]
+        },
+        {
+          "property": {
+            "ko": "저분자 등급 유리전이",
+            "en": "Low-MW grade glass transition"
+          },
+          "value": {
+            "ko": "Tg₂: 12 PF 약103 °C; 17 PF 약138 °C",
+            "en": "Tg₂: 12 PF approximately 103 °C; 17 PF approximately 138 °C"
+          },
+          "conditions": {
+            "ko": "BASF 2026-10; 수분 제거 후 DSC 두 번째 가열.",
+            "en": "BASF Oct 2026; second DSC heating after moisture removal."
+          },
+          "source_ids": [
+            "basf-pvp-low-ti-2026"
+          ]
+        },
+        {
+          "property": {
+            "ko": "용액 점도",
+            "en": "Solution viscosity"
+          },
+          "value": {
+            "ko": "등급과 고형분 농도에 의존",
+            "en": "Depends on grade and solids concentration"
+          },
+          "conditions": {
+            "ko": "K25/30 및 90 Evo; 제조사 회전 레오미터 자료 25 °C.",
+            "en": "K25/30 and 90 Evo manufacturer rotational-rheometer data at 25 °C."
+          },
+          "source_ids": [
+            "basf-pvp-medium-ti-2025",
+            "basf-pvp-90evo-ti-2025"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "sensitive",
+          "effect": {
+            "ko": "흡수된 수분이 고분자 상태에 영향을 줍니다.",
+            "en": "Absorbed water affects polymer behavior."
+          },
+          "conditions": {
+            "ko": "Kollidon 25/30 흡습·Tg 자료.",
+            "en": "Kollidon 25/30 hygroscopicity and Tg data."
+          },
+          "handling": {
+            "ko": "밀봉하고 수분을 관리하세요.",
+            "en": "Reclose and control moisture."
+          },
+          "source_ids": [
+            "basf-pvp-medium-ti-2025"
+          ]
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "Tg 부근에서 사슬 이동성이 증가합니다.",
+            "en": "Chain mobility increases near Tg."
+          },
+          "conditions": {
+            "ko": "등급별 건조 Tg₂이며 수분은 가소제로 작용할 수 있음.",
+            "en": "Dry, grade-specific Tg₂; water can act as a plasticizer."
+          },
+          "handling": {
+            "ko": "공정 온도·수분을 함께 검토하세요.",
+            "en": "Review process temperature together with moisture."
+          },
+          "source_ids": [
+            "basf-pvp-medium-ti-2025",
+            "basf-pvp-90evo-ti-2025"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 프로필에 등급·조건별 정량 취약성 근거가 적재되지 않았습니다.",
+            "en": "No grade- and condition-specific quantitative vulnerability evidence is loaded in this profile."
+          },
+          "conditions": {
+            "ko": "안정성 또는 배합 적합성이 입증되었다는 뜻이 아닙니다.",
+            "en": "This does not establish stability or formulation compatibility."
+          },
+          "handling": {
+            "ko": "실제 등급·처방·공정 조건에서 확인하세요.",
+            "en": "Verify the actual grade, formulation and processing conditions."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "oxidation",
+          "status": "sensitive",
+          "effect": {
+            "ko": "개봉 후 산소 노출에 따라 과산화물 관리가 필요합니다.",
+            "en": "Peroxide control is needed following oxygen exposure after opening."
+          },
+          "conditions": {
+            "ko": "BASF PeroXeal 보호는 최초 개봉 전까지 유지.",
+            "en": "BASF PeroXeal protection lasts until the first opening."
+          },
+          "handling": {
+            "ko": "재밀봉·신속한 사용·민감한 처방의 과산화물 모니터링을 검토하세요.",
+            "en": "Consider reclosure, prompt use and peroxide monitoring for sensitive formulations."
+          },
+          "source_ids": [
+            "basf-pvp-low-ti-2026",
+            "basf-pvp-90evo-ti-2025"
+          ]
+        },
+        {
+          "factor": "ph",
+          "status": "conditional",
+          "effect": {
+            "ko": "강알칼리와 배합하면 가교·불용화 또는 점도 증가 가능.",
+            "en": "Strong alkalis can cause crosslinking, insolubility or increased viscosity."
+          },
+          "conditions": {
+            "ko": "K25/30; 수산화나트륨·탄산리튬 예시.",
+            "en": "K25/30; sodium hydroxide and lithium carbonate examples."
+          },
+          "handling": {
+            "ko": "강알칼리 조합을 배합시험으로 확인하세요.",
+            "en": "Test strong-alkali combinations."
+          },
+          "source_ids": [
+            "basf-pvp-medium-ti-2025"
+          ]
+        },
+        {
+          "factor": "mechanical",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 프로필에 등급·조건별 정량 취약성 근거가 적재되지 않았습니다.",
+            "en": "No grade- and condition-specific quantitative vulnerability evidence is loaded in this profile."
+          },
+          "conditions": {
+            "ko": "안정성 또는 배합 적합성이 입증되었다는 뜻이 아닙니다.",
+            "en": "This does not establish stability or formulation compatibility."
+          },
+          "handling": {
+            "ko": "실제 등급·처방·공정 조건에서 확인하세요.",
+            "en": "Verify the actual grade, formulation and processing conditions."
+          },
+          "source_ids": []
+        }
+      ],
+      "incompatibilities": [
+        {
+          "partner": {
+            "ko": "강알칼리",
+            "en": "Strong alkalis"
+          },
+          "effect": {
+            "ko": "가교·불용화·점도 증가 가능",
+            "en": "May crosslink, become insoluble or increase viscosity"
+          },
+          "conditions": {
+            "ko": "K25/30 제조사 예시; 모든 처방의 결과를 뜻하지 않음.",
+            "en": "Manufacturer examples for K25/30; not a prediction for every formulation."
+          },
+          "source_ids": [
+            "basf-pvp-medium-ti-2025"
+          ]
+        },
+        {
+          "partner": {
+            "ko": "폴리페놀류",
+            "en": "Polyphenols"
+          },
+          "effect": {
+            "ko": "일부 복합체는 침전 가능",
+            "en": "Some complexes may precipitate"
+          },
+          "conditions": {
+            "ko": "중성·산성 매질에서 강한 복합체 형성 시.",
+            "en": "When strong complexes form in neutral or acidic media."
+          },
+          "source_ids": [
+            "basf-pvp-medium-ti-2025"
+          ]
+        }
+      ],
+      "storage": {
+        "ko": "제품별 보관·재시험 지시를 따르고 개봉 후 재밀봉합니다. 과산화물에 민감한 처방에서는 사용 속도와 모니터링을 검토합니다.",
+        "en": "Follow product-specific storage/retest instructions and reclose after opening. Consider use time and peroxide monitoring for sensitive formulations.",
+        "source_ids": [
+          "basf-pvp-low-ti-2026",
+          "basf-pvp-90evo-ti-2025"
+        ]
+      },
+      "sources": [
+        {
+          "id": "basf-pvp-low-ti-2026",
+          "title": "BASF Kollidon 12 PF/17 PF Technical Information, October 2026",
+          "url": "https://download.basf.com/p1/EN_StaticDocuments_19094/en/Technical_Information_Technical_Information_English.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "basf-pvp-medium-ti-2025",
+          "title": "BASF Kollidon 25/30/30 LP/30 NT Technical Information, August 2025",
+          "url": "https://download.basf.com/p1/EN_StaticDocuments_5916/en/Technical_Information_Technical_Information_English.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "basf-pvp-90evo-ti-2025",
+          "title": "BASF Kollidon 90 Evo Technical Information, May 2025",
+          "url": "https://download.basf.com/p1/EN_StaticDocuments_37319/en/Technical_Information",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        }
+      ]
+    },
+    "crospovidone": {
+      "material_type": {
+        "ko": "가교 PVP · 불용성 고분자 네트워크",
+        "en": "Crosslinked PVP · insoluble polymer network"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "크로스포비돈",
+            "en": "Crospovidone"
+          },
+          "formula": "(C6H9NO)n — nominal repeat composition",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "가교·얽힘 네트워크입니다. 단일 사슬 분자량이나 고정 분자량을 부여하지 않습니다.",
+              "en": "Crosslinked/entangled network; no single-chain or fixed molecular mass is assigned."
+            }
+          },
+          "source_ids": [
+            "basf-crospovidone-ti-2025"
+          ]
+        }
+      ],
+      "structure": {
+        "kind": "polymer",
+        "description": {
+          "ko": "N-비닐피롤리돈 유래의 화학적·물리적 가교 네트워크.",
+          "en": "N-vinylpyrrolidone-derived network with chemical and physical crosslinks."
+        },
+        "repeat_unit": "PVP-derived [-CH2-CH(-N1-CH2-CH2-CH2-C(=O)-1)-]; crosslinked network",
+        "substituent_note": {
+          "ko": "반복조성 표시는 가교 밀도·네트워크 전체 구조·분자량을 정의하지 않습니다.",
+          "en": "Repeat composition does not define crosslink density, the complete network or molecular mass."
+        },
+        "source_ids": [
+          "basf-crospovidone-ti-2025"
+        ]
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "용해성",
+            "en": "Solubility"
+          },
+          "value": {
+            "ko": "물 및 일반적인 유기용매에 불용",
+            "en": "Insoluble in water and common organic solvents"
+          },
+          "conditions": {
+            "ko": "Kollidon CL 계열; 선형 포비돈과 구분.",
+            "en": "Kollidon CL grades; distinguish from linear povidone."
+          },
+          "source_ids": [
+            "basf-crospovidone-sds-2026"
+          ]
+        },
+        {
+          "property": {
+            "ko": "수화",
+            "en": "Hydration"
+          },
+          "value": {
+            "ko": "물을 빠르게 흡수하며 겔을 형성하지 않음",
+            "en": "Rapid water uptake without gel formation"
+          },
+          "conditions": {
+            "ko": "Kollidon CL/CL-F/CL-SF 수화 특성.",
+            "en": "Hydration characteristics of Kollidon CL/CL-F/CL-SF."
+          },
+          "source_ids": [
+            "basf-crospovidone-ti-2025"
+          ]
+        },
+        {
+          "property": {
+            "ko": "수화 용량",
+            "en": "Hydration capacity"
+          },
+          "value": {
+            "ko": "CL 3.5–5.5; CL-F 5.6–6.6; CL-SF 5.9–8.5 g water/g polymer",
+            "en": "CL 3.5–5.5; CL-F 5.6–6.6; CL-SF 5.9–8.5 g water/g polymer"
+          },
+          "conditions": {
+            "ko": "제조사 표 5; Ph Eur 크로스포비돈 방법에 따른 특성값.",
+            "en": "Manufacturer Table 5; characteristic values using the Ph Eur crospovidone method."
+          },
+          "source_ids": [
+            "basf-crospovidone-ti-2025"
+          ]
+        },
+        {
+          "property": {
+            "ko": "입도",
+            "en": "Particle size"
+          },
+          "value": {
+            "ko": "d(0.5): CL 45–180; CL-F 35–95; CL-SF 20–50 µm",
+            "en": "d(0.5): CL 45–180; CL-F 35–95; CL-SF 20–50 µm"
+          },
+          "conditions": {
+            "ko": "물 분산·레이저 회절; 제조사 특성 범위.",
+            "en": "Laser diffraction after dispersion in water; manufacturer characteristic ranges."
+          },
+          "source_ids": [
+            "basf-crospovidone-ti-2025"
+          ]
+        },
+        {
+          "property": {
+            "ko": "현탁액 pH",
+            "en": "Suspension pH"
+          },
+          "value": {
+            "ko": "5–7",
+            "en": "5–7"
+          },
+          "conditions": {
+            "ko": "Kollidon CL SDS; 1% (m/m), 물 현탁액, 20 °C.",
+            "en": "Kollidon CL SDS; 1% (m/m) aqueous suspension at 20 °C."
+          },
+          "source_ids": [
+            "basf-crospovidone-sds-2026"
+          ]
+        },
+        {
+          "property": {
+            "ko": "열분해",
+            "en": "Thermal decomposition"
+          },
+          "value": {
+            "ko": "150 °C 같은 SDS의 용융 구간 항목에는 ≥130°C (분해)가 별도로 기재됩니다.",
+            "en": "150 °C The same SDS separately lists a melting range of ≥130°C with decomposition."
+          },
+          "conditions": {
+            "ko": "Kollidon CL SDS 물성 항목. 공정 허용 온도는 아님.",
+            "en": "Kollidon CL SDS property entry; not a validated processing limit."
+          },
+          "source_ids": [
+            "basf-crospovidone-sds-2026"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "sensitive",
+          "effect": {
+            "ko": "수분에 의한 팽윤이 정제 표면을 거칠게 할 수 있습니다.",
+            "en": "Moisture-driven swelling can roughen tablet surfaces."
+          },
+          "conditions": {
+            "ko": "특히 Type A CL/CL-F 함유 정제·캡슐의 제조사 시험.",
+            "en": "Manufacturer studies, particularly tablets/capsules containing Type A CL/CL-F."
+          },
+          "handling": {
+            "ko": "방습 포장과 수성 코팅 중 건조 효율을 검토하세요.",
+            "en": "Review moisture-barrier packaging and drying during aqueous coating."
+          },
+          "source_ids": [
+            "basf-crospovidone-ti-2025"
+          ]
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "SDS에 열분해가 보고되어 있습니다.",
+            "en": "Thermal decomposition is reported in the SDS."
+          },
+          "conditions": {
+            "ko": "Kollidon CL; 150 °C.",
+            "en": "Kollidon CL; 150 °C."
+          },
+          "handling": {
+            "ko": "이를 허용 공정 온도로 사용하지 말고 실제 공정을 검증하세요.",
+            "en": "Do not use this as an allowed process temperature; validate the actual process."
+          },
+          "source_ids": [
+            "basf-crospovidone-sds-2026"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 프로필에 등급·조건별 정량 취약성 근거가 적재되지 않았습니다.",
+            "en": "No grade- and condition-specific quantitative vulnerability evidence is loaded in this profile."
+          },
+          "conditions": {
+            "ko": "안정성 또는 배합 적합성이 입증되었다는 뜻이 아닙니다.",
+            "en": "This does not establish stability or formulation compatibility."
+          },
+          "handling": {
+            "ko": "실제 등급·처방·공정 조건에서 확인하세요.",
+            "en": "Verify the actual grade, formulation and processing conditions."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "oxidation",
+          "status": "sensitive",
+          "effect": {
+            "ko": "산소 노출 후 과산화물 생성 관리가 필요합니다.",
+            "en": "Peroxide formation requires control after oxygen exposure."
+          },
+          "conditions": {
+            "ko": "PeroXeal의 보호는 최초 개봉까지.",
+            "en": "PeroXeal protection lasts until first opening."
+          },
+          "handling": {
+            "ko": "재밀봉·신속한 사용·민감한 처방의 과산화물 모니터링을 검토하세요.",
+            "en": "Consider reclosure, prompt use and peroxide monitoring for sensitive formulations."
+          },
+          "source_ids": [
+            "basf-crospovidone-ti-2025"
+          ]
+        },
+        {
+          "factor": "ph",
+          "status": "conditional",
+          "effect": {
+            "ko": "알칼리 매질에서 API와의 가역적 복합체 형성이 가능합니다.",
+            "en": "Reversible association with APIs can occur in alkaline media."
+          },
+          "conditions": {
+            "ko": "API 구조에 의존; 방향족 물질 등 제조사 예시.",
+            "en": "Depends on API structure; manufacturer examples include aromatic substances."
+          },
+          "handling": {
+            "ko": "API별 흡착·용출 변화를 시험하세요.",
+            "en": "Test API-specific adsorption and dissolution effects."
+          },
+          "source_ids": [
+            "basf-crospovidone-ti-2025"
+          ]
+        },
+        {
+          "factor": "mechanical",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 프로필에 등급·조건별 정량 취약성 근거가 적재되지 않았습니다.",
+            "en": "No grade- and condition-specific quantitative vulnerability evidence is loaded in this profile."
+          },
+          "conditions": {
+            "ko": "안정성 또는 배합 적합성이 입증되었다는 뜻이 아닙니다.",
+            "en": "This does not establish stability or formulation compatibility."
+          },
+          "handling": {
+            "ko": "실제 등급·처방·공정 조건에서 확인하세요.",
+            "en": "Verify the actual grade, formulation and processing conditions."
+          },
+          "source_ids": []
+        }
+      ],
+      "incompatibilities": [
+        {
+          "partner": {
+            "ko": "강알칼리",
+            "en": "Strong alkalis"
+          },
+          "effect": {
+            "ko": "접촉 회피 대상으로 명시",
+            "en": "Listed as materials to avoid"
+          },
+          "conditions": {
+            "ko": "Kollidon CL 2026 SDS의 원료 취급 지침.",
+            "en": "Raw-material handling guidance in the 2026 Kollidon CL SDS."
+          },
+          "source_ids": [
+            "basf-crospovidone-sds-2026"
+          ]
+        }
+      ],
+      "storage": {
+        "ko": "용기를 밀봉하고 건조하게 유지합니다. 개봉 후 재밀봉하고 과산화물에 민감한 용도는 사용 속도·모니터링을 검토합니다.",
+        "en": "Keep containers tightly closed and dry. Reclose after opening; review use time and monitoring for peroxide-sensitive applications.",
+        "source_ids": [
+          "basf-crospovidone-sds-2026",
+          "basf-crospovidone-ti-2025"
+        ]
+      },
+      "sources": [
+        {
+          "id": "basf-crospovidone-ti-2025",
+          "title": "BASF insoluble Kollidon CL grades Technical Information, April 2025",
+          "url": "https://download.basf.com/p1/EN_StaticDocuments_5915/en/Technical_Information_Technical_Information_English.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "basf-crospovidone-sds-2026",
+          "title": "BASF Kollidon CL Safety Data Sheet, revised 5 August 2026",
+          "url": "https://download.basf.com/p1/000000000030034964_SDS_GEN_GB/en_GB/Kollidon_CL_30034964_SDS_GEN_GB_en_6-0.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        }
+      ]
+    },
+    "hydroxypropyl-methylcellulose": {
+      "material_type": {
+        "ko": "반합성 비이온성 셀룰로오스 에테르",
+        "en": "Semisynthetic nonionic cellulose ether"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "히프로멜로오스(HPMC) · 등급 미지정",
+            "en": "Hypromellose (HPMC) · unspecified grade"
+          },
+          "formula": "Cellulose ether; variable O-methyl/O-hydroxypropyl substitution",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "사슬 길이·치환도(DS)·몰 치환도(MS)와 점도 등급에 따라 달라 단일 고정 분자량 없음.",
+              "en": "No fixed molecular mass: chain length, degree of substitution (DS), molar substitution (MS) and viscosity grade vary."
+            }
+          },
+          "source_ids": [
+            "shinetsu-hpmc-metolose-grades",
+            "shinetsu-hpmc-sds-2019"
+          ]
+        }
+      ],
+      "structure": {
+        "kind": "polymer",
+        "description": {
+          "ko": "셀룰로오스 주사슬의 수산기가 메틸·히드록시프로필기로 일부 치환됨.",
+          "en": "Cellulose hydroxyl sites partly substituted with methyl and hydroxypropyl groups."
+        },
+        "repeat_unit": "Cellulose anhydroglucose repeat with OR sites; R = H, CH3, CH2CH(OH)CH3",
+        "substituent_note": {
+          "ko": "표시는 일반화한 반복 구조입니다. 치환 분포와 히드록시프로필 사슬의 추가 치환를 하나의 고정 구조·반복단위 질량으로 환산하지 않습니다.",
+          "en": "This is a generalized repeat. Substitution distributions and additional hydroxypropyl substitution are not converted into one fixed structure or repeat mass."
+        },
+        "source_ids": [
+          "shinetsu-hpmc-sds-2019",
+          "shinetsu-hpmc-metolose-grades"
+        ]
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "수용성",
+            "en": "Water solubility"
+          },
+          "value": {
+            "ko": "물에 용해하여 점성 용액 형성",
+            "en": "Forms a viscous solution in water"
+          },
+          "conditions": {
+            "ko": "PHARMACOAT 603/645/606/615; 제조사 SDS.",
+            "en": "Manufacturer SDS for PHARMACOAT 603/645/606/615."
+          },
+          "source_ids": [
+            "shinetsu-hpmc-sds-2019"
+          ]
+        },
+        {
+          "property": {
+            "ko": "수용액 pH",
+            "en": "Aqueous pH"
+          },
+          "value": {
+            "ko": "5–8",
+            "en": "5–8"
+          },
+          "conditions": {
+            "ko": "제조사 SDS; 2% 수용액, 온도 미명시. pH 안정성 범위가 아님.",
+            "en": "Manufacturer SDS; 2% aqueous solution, temperature unstated. Not a pH stability window."
+          },
+          "source_ids": [
+            "shinetsu-hpmc-sds-2019"
+          ]
+        },
+        {
+          "property": {
+            "ko": "메톡시 함량",
+            "en": "Methoxy content"
+          },
+          "value": {
+            "ko": "2910: 28.0–30.0%; 2906: 27.0–30.0%; 2208: 19.0–24.0%",
+            "en": "2910: 28.0–30.0%; 2906: 27.0–30.0%; 2208: 19.0–24.0%"
+          },
+          "conditions": {
+            "ko": "일반 METOLOSE 60SH/65SH/90SH; SR의 더 좁은 규격과 구분.",
+            "en": "Regular METOLOSE 60SH/65SH/90SH; distinguish from tighter SR specifications."
+          },
+          "source_ids": [
+            "shinetsu-hpmc-metolose-grades"
+          ]
+        },
+        {
+          "property": {
+            "ko": "히드록시프로폭시 함량",
+            "en": "Hydroxypropoxy content"
+          },
+          "value": {
+            "ko": "2910: 7.0–12.0%; 2906: 4.0–7.5%; 2208: 4.0–12.0%",
+            "en": "2910: 7.0–12.0%; 2906: 4.0–7.5%; 2208: 4.0–12.0%"
+          },
+          "conditions": {
+            "ko": "일반 METOLOSE 등급; SR 규격 및 MS와 구분.",
+            "en": "Regular METOLOSE grades; distinguish from SR specifications and from MS."
+          },
+          "source_ids": [
+            "shinetsu-hpmc-metolose-grades"
+          ]
+        },
+        {
+          "property": {
+            "ko": "점도 등급",
+            "en": "Viscosity grade"
+          },
+          "value": {
+            "ko": "PHARMACOAT 603/645/606/615: 각각 3/4.5/6/15 mPa·s",
+            "en": "PHARMACOAT 603/645/606/615: 3/4.5/6/15 mPa·s, respectively"
+          },
+          "conditions": {
+            "ko": "명목 점도; 2 wt.% 수용액, 20 °C, USP 방법. 분자량 수치가 아님.",
+            "en": "Labeled viscosity; 2 wt.% aqueous solution at 20 °C, USP method. These are not molecular masses."
+          },
+          "source_ids": [
+            "shinetsu-hpmc-pharmacoat-grades"
+          ]
+        },
+        {
+          "property": {
+            "ko": "열분해",
+            "en": "Thermal decomposition"
+          },
+          "value": {
+            "ko": "280–300 °C",
+            "en": "280–300 °C"
+          },
+          "conditions": {
+            "ko": "제조사 2019 SDS; 일반 물성값이며 공정·보관 허용 온도 아님.",
+            "en": "Manufacturer 2019 SDS; a general property, not an allowed processing/storage temperature."
+          },
+          "source_ids": [
+            "shinetsu-hpmc-sds-2019"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "conditional",
+          "effect": {
+            "ko": "수분량에 따라 필름의 기계적 성질이 달라집니다.",
+            "en": "Film mechanical properties depend on moisture content."
+          },
+          "conditions": {
+            "ko": "METOLOSE/PHARMACOAT 필름; 분말의 흡습 한계 수치는 별도 확인 필요.",
+            "en": "METOLOSE/PHARMACOAT films; quantitative powder moisture limits require separate evidence."
+          },
+          "handling": {
+            "ko": "방습 밀봉과 처방별 필름 수분을 관리하세요.",
+            "en": "Use moisture-protective closure and control formulation-specific film moisture."
+          },
+          "source_ids": [
+            "setylose-hpmc-film-properties",
+            "shinetsu-hpmc-sds-2019"
+          ]
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "SDS에 280–300 °C의 열분해가 기재됨.",
+            "en": "The SDS reports decomposition at 280–300 °C."
+          },
+          "conditions": {
+            "ko": "제조사 2019 SDS; 실제 공정조건의 안정성 시험을 대체하지 않음.",
+            "en": "Manufacturer 2019 SDS; does not replace stability testing under actual processing conditions."
+          },
+          "handling": {
+            "ko": "열·점화원을 피하고 공정 온도를 별도 검증하세요.",
+            "en": "Avoid heat/ignition sources and validate processing temperatures."
+          },
+          "source_ids": [
+            "shinetsu-hpmc-sds-2019"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "conditional",
+          "effect": {
+            "ko": "제조사는 직사광선을 피하도록 지시합니다.",
+            "en": "The manufacturer instructs storage away from sunlight."
+          },
+          "conditions": {
+            "ko": "SDS 보관 지침; 광분해 속도·광안정성 시험 결과는 미제공.",
+            "en": "SDS storage instruction; no photodegradation rate or photostability study is provided."
+          },
+          "handling": {
+            "ko": "직사광선을 피하세요.",
+            "en": "Protect from sunlight."
+          },
+          "source_ids": [
+            "shinetsu-hpmc-sds-2019"
+          ]
+        },
+        {
+          "factor": "oxidation",
+          "status": "conditional",
+          "effect": {
+            "ko": "과산화물·강산화제와 반응 가능.",
+            "en": "May react with peroxides and strong oxidants."
+          },
+          "conditions": {
+            "ko": "원료 SDS의 반응성·접촉 회피 지침.",
+            "en": "Raw-material SDS reactivity and avoidance instructions."
+          },
+          "handling": {
+            "ko": "강산화제와 분리 보관하고 배합 조건을 확인하세요.",
+            "en": "Store separately from strong oxidants and review formulation conditions."
+          },
+          "source_ids": [
+            "shinetsu-hpmc-sds-2019"
+          ]
+        },
+        {
+          "factor": "ph",
+          "status": "conditional",
+          "effect": {
+            "ko": "강산·강염기와 반응 가능.",
+            "en": "May react with strong acids or bases."
+          },
+          "conditions": {
+            "ko": "SDS는 반응성을 제시하며 정량 pH 안정성 범위는 제시하지 않음.",
+            "en": "The SDS identifies reactivity, not a quantitative pH stability window."
+          },
+          "handling": {
+            "ko": "극단 pH 조건의 점도·안정성을 검토하세요.",
+            "en": "Review viscosity and stability at extreme pH."
+          },
+          "source_ids": [
+            "shinetsu-hpmc-sds-2019"
+          ]
+        },
+        {
+          "factor": "mechanical",
+          "status": "conditional",
+          "effect": {
+            "ko": "필름 성질이 가소제와 수분에 따라 달라집니다.",
+            "en": "Film properties vary with plasticizers and moisture."
+          },
+          "conditions": {
+            "ko": "제조사의 셀룰로오스 필름 자료; 분말 압축·분쇄 한계는 미확립.",
+            "en": "Manufacturer cellulose-film information; powder compression/milling limits are not established."
+          },
+          "handling": {
+            "ko": "목표 필름과 공정에서 기계적 특성을 시험하세요.",
+            "en": "Test mechanical performance in the intended film and process."
+          },
+          "source_ids": [
+            "setylose-hpmc-film-properties"
+          ]
+        }
+      ],
+      "incompatibilities": [
+        {
+          "partner": {
+            "ko": "강산·강염기",
+            "en": "Strong acids/bases"
+          },
+          "effect": {
+            "ko": "반응 가능",
+            "en": "May react"
+          },
+          "conditions": {
+            "ko": "제조사 SDS 원료 취급 지침.",
+            "en": "Manufacturer SDS raw-material handling guidance."
+          },
+          "source_ids": [
+            "shinetsu-hpmc-sds-2019"
+          ]
+        },
+        {
+          "partner": {
+            "ko": "과산화물·강산화제",
+            "en": "Peroxides/strong oxidants"
+          },
+          "effect": {
+            "ko": "반응·화재 주의",
+            "en": "Reactivity/fire precaution"
+          },
+          "conditions": {
+            "ko": "제조사 SDS 원료 취급 지침.",
+            "en": "Manufacturer SDS raw-material handling guidance."
+          },
+          "source_ids": [
+            "shinetsu-hpmc-sds-2019"
+          ]
+        }
+      ],
+      "storage": {
+        "ko": "건조하고 밀폐된 방습 용기에 보관하고 열·직사광선·점화원과 강산화제를 피합니다. 제품별 최신 SDS를 확인하세요.",
+        "en": "Store dry in closed moisture-protective containers, away from heat, sunlight, ignition sources and strong oxidants. Check the current product-specific SDS.",
+        "source_ids": [
+          "shinetsu-hpmc-sds-2019"
+        ]
+      },
+      "sources": [
+        {
+          "id": "shinetsu-hpmc-sds-2019",
+          "title": "Shin-Etsu PHARMACOAT SDS C-E301-8, January 2019",
+          "url": "https://www.setylose.com/fileadmin/download_pfmd/53.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "shinetsu-hpmc-metolose-grades",
+          "title": "Shin-Etsu METOLOSE pharmaceutical grade specifications",
+          "url": "https://www.metolose.jp/en/pharmaceutical/metolose.html",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "setylose-hpmc-film-properties",
+          "title": "SE Tylose liquid formulations and oral films",
+          "url": "https://www.setylose.com/en/applications/healthcare/pharma-excipients/liquid-and-others",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "shinetsu-hpmc-pharmacoat-grades",
+          "title": "Shin-Etsu PHARMACOAT viscosity grades",
+          "url": "https://www.metolose.jp/en/pharmaceutical/tc-5.html",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        }
+      ]
+    },
+    "methylcellulose": {
+      "material_type": {
+        "ko": "반합성 비이온성 셀룰로오스 에테르",
+        "en": "Semisynthetic nonionic cellulose ether"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "메틸셀룰로오스(MC) · 등급 미지정",
+            "en": "Methylcellulose (MC) · unspecified grade"
+          },
+          "formula": "Cellulose methyl ether; variable O-methyl substitution",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "사슬 길이·치환도(DS)와 점도 등급에 따라 달라 단일 고정 분자량 없음.",
+              "en": "No fixed molecular mass: chain length, degree of substitution (DS) and viscosity grade vary."
+            }
+          },
+          "source_ids": [
+            "shinetsu-mc-metolose-grades",
+            "shinetsu-mc-sds-2019"
+          ]
+        }
+      ],
+      "structure": {
+        "kind": "polymer",
+        "description": {
+          "ko": "셀룰로오스 주사슬의 수산기가 메틸기로 일부 치환됨.",
+          "en": "Cellulose hydroxyl sites partly substituted with methyl groups."
+        },
+        "repeat_unit": "Cellulose anhydroglucose repeat with OR sites; R = H, CH3",
+        "substituent_note": {
+          "ko": "표시는 일반화한 반복 구조입니다. 치환 분포를 하나의 고정 구조·반복단위 질량으로 환산하지 않습니다.",
+          "en": "This is a generalized repeat. Substitution distributions are not converted into one fixed structure or repeat mass."
+        },
+        "source_ids": [
+          "shinetsu-mc-sds-2019",
+          "shinetsu-mc-metolose-grades"
+        ]
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "수용성",
+            "en": "Water solubility"
+          },
+          "value": {
+            "ko": "물에 용해하여 점성 용액 형성",
+            "en": "Forms a viscous solution in water"
+          },
+          "conditions": {
+            "ko": "METOLOSE SM 등급; 제조사 SDS.",
+            "en": "Manufacturer SDS for METOLOSE SM grades."
+          },
+          "source_ids": [
+            "shinetsu-mc-sds-2019"
+          ]
+        },
+        {
+          "property": {
+            "ko": "수용액 pH",
+            "en": "Aqueous pH"
+          },
+          "value": {
+            "ko": "5–8",
+            "en": "5–8"
+          },
+          "conditions": {
+            "ko": "제조사 SDS; 2% 수용액, 온도 미명시. pH 안정성 범위가 아님.",
+            "en": "Manufacturer SDS; 2% aqueous solution, temperature unstated. Not a pH stability window."
+          },
+          "source_ids": [
+            "shinetsu-mc-sds-2019"
+          ]
+        },
+        {
+          "property": {
+            "ko": "메톡시 함량",
+            "en": "Methoxy content"
+          },
+          "value": {
+            "ko": "26.0–33.0%",
+            "en": "26.0–33.0%"
+          },
+          "conditions": {
+            "ko": "일반 METOLOSE SM; 치환기 함량과 DS는 동일 단위가 아님.",
+            "en": "Regular METOLOSE SM; substituent content and DS are different measures."
+          },
+          "source_ids": [
+            "shinetsu-mc-metolose-grades"
+          ]
+        },
+        {
+          "property": {
+            "ko": "점도 등급",
+            "en": "Viscosity grade"
+          },
+          "value": {
+            "ko": "METOLOSE SM: 4, 15, 25, 100, 400, 1500, 4000 mPa·s",
+            "en": "METOLOSE SM: 4, 15, 25, 100, 400, 1500, 4000 mPa·s"
+          },
+          "conditions": {
+            "ko": "명목 점도; 2 wt.% 수용액, 20 °C, USP 방법. 분자량 수치가 아님.",
+            "en": "Labeled viscosity; 2 wt.% aqueous solution at 20 °C, USP method. These are not molecular masses."
+          },
+          "source_ids": [
+            "shinetsu-mc-metolose-grades"
+          ]
+        },
+        {
+          "property": {
+            "ko": "열분해",
+            "en": "Thermal decomposition"
+          },
+          "value": {
+            "ko": "280–300 °C",
+            "en": "280–300 °C"
+          },
+          "conditions": {
+            "ko": "제조사 2019 SDS; 일반 물성값이며 공정·보관 허용 온도 아님.",
+            "en": "Manufacturer 2019 SDS; a general property, not an allowed processing/storage temperature."
+          },
+          "source_ids": [
+            "shinetsu-mc-sds-2019"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "conditional",
+          "effect": {
+            "ko": "수분량에 따라 필름의 기계적 성질이 달라집니다.",
+            "en": "Film mechanical properties depend on moisture content."
+          },
+          "conditions": {
+            "ko": "METOLOSE/PHARMACOAT 필름; 분말의 흡습 한계 수치는 별도 확인 필요.",
+            "en": "METOLOSE/PHARMACOAT films; quantitative powder moisture limits require separate evidence."
+          },
+          "handling": {
+            "ko": "방습 밀봉과 처방별 필름 수분을 관리하세요.",
+            "en": "Use moisture-protective closure and control formulation-specific film moisture."
+          },
+          "source_ids": [
+            "setylose-mc-film-properties",
+            "shinetsu-mc-sds-2019"
+          ]
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "SDS에 280–300 °C의 열분해가 기재됨.",
+            "en": "The SDS reports decomposition at 280–300 °C."
+          },
+          "conditions": {
+            "ko": "제조사 2019 SDS; 실제 공정조건의 안정성 시험을 대체하지 않음.",
+            "en": "Manufacturer 2019 SDS; does not replace stability testing under actual processing conditions."
+          },
+          "handling": {
+            "ko": "열·점화원을 피하고 공정 온도를 별도 검증하세요.",
+            "en": "Avoid heat/ignition sources and validate processing temperatures."
+          },
+          "source_ids": [
+            "shinetsu-mc-sds-2019"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "conditional",
+          "effect": {
+            "ko": "제조사는 직사광선을 피하도록 지시합니다.",
+            "en": "The manufacturer instructs storage away from sunlight."
+          },
+          "conditions": {
+            "ko": "SDS 보관 지침; 광분해 속도·광안정성 시험 결과는 미제공.",
+            "en": "SDS storage instruction; no photodegradation rate or photostability study is provided."
+          },
+          "handling": {
+            "ko": "직사광선을 피하세요.",
+            "en": "Protect from sunlight."
+          },
+          "source_ids": [
+            "shinetsu-mc-sds-2019"
+          ]
+        },
+        {
+          "factor": "oxidation",
+          "status": "conditional",
+          "effect": {
+            "ko": "과산화물·강산화제와 반응 가능.",
+            "en": "May react with peroxides and strong oxidants."
+          },
+          "conditions": {
+            "ko": "원료 SDS의 반응성·접촉 회피 지침.",
+            "en": "Raw-material SDS reactivity and avoidance instructions."
+          },
+          "handling": {
+            "ko": "강산화제와 분리 보관하고 배합 조건을 확인하세요.",
+            "en": "Store separately from strong oxidants and review formulation conditions."
+          },
+          "source_ids": [
+            "shinetsu-mc-sds-2019"
+          ]
+        },
+        {
+          "factor": "ph",
+          "status": "conditional",
+          "effect": {
+            "ko": "강산·강염기와 반응 가능.",
+            "en": "May react with strong acids or bases."
+          },
+          "conditions": {
+            "ko": "SDS는 반응성을 제시하며 정량 pH 안정성 범위는 제시하지 않음.",
+            "en": "The SDS identifies reactivity, not a quantitative pH stability window."
+          },
+          "handling": {
+            "ko": "극단 pH 조건의 점도·안정성을 검토하세요.",
+            "en": "Review viscosity and stability at extreme pH."
+          },
+          "source_ids": [
+            "shinetsu-mc-sds-2019"
+          ]
+        },
+        {
+          "factor": "mechanical",
+          "status": "conditional",
+          "effect": {
+            "ko": "필름 성질이 가소제와 수분에 따라 달라집니다.",
+            "en": "Film properties vary with plasticizers and moisture."
+          },
+          "conditions": {
+            "ko": "제조사의 셀룰로오스 필름 자료; 분말 압축·분쇄 한계는 미확립.",
+            "en": "Manufacturer cellulose-film information; powder compression/milling limits are not established."
+          },
+          "handling": {
+            "ko": "목표 필름과 공정에서 기계적 특성을 시험하세요.",
+            "en": "Test mechanical performance in the intended film and process."
+          },
+          "source_ids": [
+            "setylose-mc-film-properties"
+          ]
+        }
+      ],
+      "incompatibilities": [
+        {
+          "partner": {
+            "ko": "강산·강염기",
+            "en": "Strong acids/bases"
+          },
+          "effect": {
+            "ko": "반응 가능",
+            "en": "May react"
+          },
+          "conditions": {
+            "ko": "제조사 SDS 원료 취급 지침.",
+            "en": "Manufacturer SDS raw-material handling guidance."
+          },
+          "source_ids": [
+            "shinetsu-mc-sds-2019"
+          ]
+        },
+        {
+          "partner": {
+            "ko": "과산화물·강산화제",
+            "en": "Peroxides/strong oxidants"
+          },
+          "effect": {
+            "ko": "반응·화재 주의",
+            "en": "Reactivity/fire precaution"
+          },
+          "conditions": {
+            "ko": "제조사 SDS 원료 취급 지침.",
+            "en": "Manufacturer SDS raw-material handling guidance."
+          },
+          "source_ids": [
+            "shinetsu-mc-sds-2019"
+          ]
+        }
+      ],
+      "storage": {
+        "ko": "건조하고 밀폐된 방습 용기에 보관하고 열·직사광선·점화원과 강산화제를 피합니다. 제품별 최신 SDS를 확인하세요.",
+        "en": "Store dry in closed moisture-protective containers, away from heat, sunlight, ignition sources and strong oxidants. Check the current product-specific SDS.",
+        "source_ids": [
+          "shinetsu-mc-sds-2019"
+        ]
+      },
+      "sources": [
+        {
+          "id": "shinetsu-mc-sds-2019",
+          "title": "Shin-Etsu METOLOSE SM SDS C-E305-5, January 2019",
+          "url": "https://www.setylose.com/fileadmin/download_pfmd/54.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "shinetsu-mc-metolose-grades",
+          "title": "Shin-Etsu METOLOSE pharmaceutical grade specifications",
+          "url": "https://www.metolose.jp/en/pharmaceutical/metolose.html",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "setylose-mc-film-properties",
+          "title": "SE Tylose liquid formulations and oral films",
+          "url": "https://www.setylose.com/en/applications/healthcare/pharma-excipients/liquid-and-others",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        }
+      ]
+    }
+  }
+}

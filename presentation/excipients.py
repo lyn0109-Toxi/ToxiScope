@@ -20,6 +20,7 @@ from core.excipients import (
     source_matches_reference,
 )
 from .i18n import language, selectbox as localized_selectbox, t
+from .excipient_materials import render_material_profile, render_material_comparison
 
 
 def _local(value):
@@ -208,6 +209,7 @@ def _comparison(records, workspace, prefix):
             t("출처", "Sources"): " / ".join(_reference(ref) for ref in record["references"]),
         })
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    render_material_comparison([by_id[identifier] for identifier in chosen], prefix)
     st.caption(t("동일 기능의 부형제도 등급·제조사·공정에 따라 성능이 달라질 수 있습니다. 이 표는 대체 가능성이나 우열을 판정하지 않습니다.",
                  "Performance can differ by grade, supplier and process even for the same function. This table does not establish interchangeability or rank materials."))
 
@@ -254,6 +256,8 @@ def _review(record, workspace, project_id, source_info, prefix):
     export = build_review_export(project_id=project_id, excipient_ids=[record["id"]],
         context=deepcopy(review["context"]), notes=review["notes"], checks=deepcopy(review["checks"]),
         source_info=source_info)
+    if workspace.get("reference_view", {}).get("record_id") == record["id"]:
+        export["reference_view"] = deepcopy(workspace["reference_view"])
     if review.get("context_change_notice"):
         export["review"]["context_change_notice"] = deepcopy(review["context_change_notice"])
         export["review"]["context_change_history"] = deepcopy(review["context_change_history"])
@@ -280,8 +284,8 @@ def render_excipient_review(*, project_id=""):
     st.markdown(t("## 부형제 검토", "## Excipient review"))
     st.write(t("부형제의 기능, 제형 맥락과 배합 시 확인할 사항을 원문 출처와 함께 검토하세요.",
                "Review excipient functions, dosage-form context and formulation considerations alongside their sources."))
-    st.info(t("2009년 제형 개발서의 선별 요약 {count}개입니다. 최신 규격·안전성·허용농도는 별도 자료와 실제 사용 조건으로 확인하세요.",
-              "This is a curated set of {count} summaries from a 2009 formulation text. Check current specifications, safety and acceptable use levels against separate evidence and actual use conditions.", count=len(records)))
+    st.caption(t("{count}종의 물성·분자량·구조와 환경 영향을 공식 자료·제조사 문서에 연결했습니다. 수치의 화학종·등급·측정 조건을 함께 확인하세요.",
+                 "Material properties, molecular weights, structures and environmental effects for {count} excipients are linked to official and manufacturer sources. Read the form, grade and measurement conditions with each value.", count=len(records)))
     query_key, function_key = prefix + "query", prefix + "function"
     _restore(query_key, workspace.get("query", ""))
     _restore(function_key, workspace.get("function", ""))
@@ -327,6 +331,7 @@ def render_excipient_review(*, project_id=""):
         st.write(_local(record["summary"]))
         st.caption(t("기능: {values}", "Functions: {values}", values=" / ".join(_local(item) for item in record["functions"])))
         st.caption(t("제형 맥락: {values}", "Dosage-form context: {values}", values=" / ".join(_local(item) for item in record["dosage_forms"])))
+        render_material_profile(record, workspace, prefix)
         st.markdown(t("**등급·물성에서 확인할 점**", "**Grade and property considerations**"))
         st.write(_local(record["grade_note"]))
         st.markdown(t("**배합·공정 검토사항**", "**Formulation and process review points**"))
