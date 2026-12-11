@@ -36,6 +36,8 @@ def _name(record):
 
 
 def _reference(ref):
+    if ref.get("kind") == "external":
+        return f"[{ref['title']}]({ref['url']})"
     parts = [t("인쇄 p. {page}", "Print p. {page}", page=ref["printed_page"]),
              t("PDF p. {page}", "PDF p. {page}", page=ref["pdf_page"])]
     if ref.get("chapter"):
@@ -102,8 +104,12 @@ def _pdf_error(code):
 
 
 def _source_panel(workspace, source, references, prefix):
+    book_references = [ref for ref in references if "pdf_page" in ref]
     with st.expander(t("원문 PDF 연결·페이지 검색", "Connect source PDF and search pages")):
         st.write(source["title"])
+        if references and not book_references:
+            st.caption(t("선택한 부형제는 외부 물성 자료에 근거합니다. 이 도서의 페이지 출처를 연결하지 않습니다. PDF 연결·검색은 별도로 사용할 수 있습니다.",
+                         "This excipient is based on external material sources. No book-page citations are assigned to it. PDF connection and search remain available separately."))
         st.caption(t("{year}년판 · 원문 파일은 앱에 포함되지 않습니다. 권한이 있는 PDF를 연결하면 서버에서 텍스트를 읽습니다. OCR은 지원하지 않습니다.",
                      "{year} edition · the original file is not bundled. Connect an authorized PDF to read its text on the app server. OCR is not supported.", year=source["year"]))
         upload = st.file_uploader(t("검토할 PDF · 최대 10 MB", "PDF to review · maximum 10 MB"),
@@ -134,7 +140,7 @@ def _source_panel(workspace, source, references, prefix):
         if parsed["matches_reference"]:
             st.success(t("기준 도서의 파일 해시와 일치합니다. 아래 원문 페이지와 요약의 출처를 대조하세요.",
                          "The file hash matches the reference book. Compare the source pages below with the summaries."))
-            page_options = sorted({int(ref["pdf_page"]) for ref in references})
+            page_options = sorted({int(ref["pdf_page"]) for ref in book_references})
             if page_options:
                 page_key = prefix + "source_page"
                 if st.session_state.get(page_key) not in page_options:
@@ -223,6 +229,24 @@ def _review(record, workspace, project_id, source_info, prefix):
     review = reviews.setdefault(record["id"], {"context": {}, "checks": {}, "notes": ""})
     project_key = hashlib.sha256(project_id.encode()).hexdigest()[:16]
     record_prefix = prefix + "review:" + record["id"] + ":"
+    current_fingerprint = record["material_profile_fingerprint"]
+    previous_fingerprint = review.get("material_profile_fingerprint")
+    if (previous_fingerprint != current_fingerprint
+            and (previous_fingerprint is not None or any(review["checks"].values()))):
+        event = {
+            "code": "material_sources_changed_checklist_cleared",
+            "changed_at": datetime.now(timezone.utc).isoformat(),
+            "previous_material_profile_fingerprint": previous_fingerprint,
+            "current_material_profile_fingerprint": current_fingerprint,
+            "previous_checklist": deepcopy(review["checks"]),
+            "meaning": "Material reference data changed or the prior reference version was unknown; previous marks were cleared. Current marks are subsequent user review actions.",
+        }
+        review["source_change_notice"] = event
+        review.setdefault("source_change_history", []).append(deepcopy(event))
+        review["checks"] = {identifier: False for identifier in CHECKLIST}
+        for identifier in CHECKLIST:
+            st.session_state[record_prefix + "check:" + identifier] = False
+    review["material_profile_fingerprint"] = current_fingerprint
     fields = (
         ("api_name", t("함께 검토할 API", "API under review")),
         ("route", t("예정 투여경로", "Intended route")),
@@ -239,6 +263,9 @@ def _review(record, workspace, project_id, source_info, prefix):
     if review.get("context_change_notice"):
         st.warning(t("검토 맥락이 변경되어 이전 확인 표시를 해제했습니다. 변경된 조건에서 다시 검토하세요. 현재 확인 표시는 변경 후 사용자가 기록한 값이며, 맥락 변경 이력은 내보내기에 보존됩니다.",
                      "The review context changed and previous checklist marks were cleared. Review the changed conditions. Current marks are user actions recorded after the change; context-change history is retained in the export."))
+    if review.get("source_change_notice"):
+        st.warning(t("물성·출처 자료가 변경되었거나 이전 자료 버전을 확인할 수 없어 이전 확인 표시를 해제했습니다. 메모는 보존했습니다. 현재 자료를 다시 검토하세요. 변경 이력은 내보내기에 보존됩니다.",
+                     "Material/source data changed or the previous reference version could not be established, so previous checklist marks were cleared. Notes are preserved. Review the current data; change history is retained in the export."))
     st.caption(t("확인 표시 = 사용자의 검토 기록 · 자동 검증이나 최종 적합 판정이 아닙니다.",
                  "A check records the user's review; it does not establish automatic validation or final suitability."))
     for identifier, label in CHECKLIST.items():
@@ -261,6 +288,10 @@ def _review(record, workspace, project_id, source_info, prefix):
     if review.get("context_change_notice"):
         export["review"]["context_change_notice"] = deepcopy(review["context_change_notice"])
         export["review"]["context_change_history"] = deepcopy(review["context_change_history"])
+    export["review"]["material_profile_fingerprint"] = current_fingerprint
+    if review.get("source_change_notice"):
+        export["review"]["source_change_notice"] = deepcopy(review["source_change_notice"])
+        export["review"]["source_change_history"] = deepcopy(review["source_change_history"])
     workspace["export"] = deepcopy(export)
     st.download_button(t("선택 부형제 검토·출처 JSON", "Selected excipient review and sources JSON"),
         json.dumps(export, ensure_ascii=False, indent=2), f"excipient-review-{record['id']}.json",
@@ -328,6 +359,8 @@ def render_excipient_review(*, project_id=""):
     record = by_id[selected]
     with st.container(border=True):
         st.markdown("### " + _name(record))
+        if record["reference_basis"] == "external_material_sources":
+            st.caption(t("제조사·공식 자료 기반 항목 · 근거는 아래 링크에서 확인", "External-source entry · consult the supporting links below"))
         st.write(_local(record["summary"]))
         st.caption(t("기능: {values}", "Functions: {values}", values=" / ".join(_local(item) for item in record["functions"])))
         st.caption(t("제형 맥락: {values}", "Dosage-form context: {values}", values=" / ".join(_local(item) for item in record["dosage_forms"])))

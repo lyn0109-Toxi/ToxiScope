@@ -1,6 +1,7 @@
 """Source-linked excipient references and user-authored review records.
 
-The catalogue summarizes a historical textbook. Neither a reference hit nor a
+The catalogue combines historical book summaries and sourced material profiles.
+Neither a reference hit nor a
 completed checklist establishes compatibility, a permitted dose or safety.
 Uploaded source files are parsed on the app server without external requests.
 """
@@ -36,6 +37,24 @@ def load_catalogue() -> dict:
     """Read fresh source data so deployments cannot retain an older snapshot."""
     catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
     profiles = load_material_profiles()
+    for record in catalogue["records"]:
+        record["reference_basis"] = "historical_book"
+    historical_ids = {record["id"] for record in catalogue["records"]}
+    for identifier, profile in profiles.items():
+        if identifier in historical_ids:
+            continue
+        metadata = deepcopy(profile.get("catalogue"))
+        if not metadata:
+            raise ValueError(f"Missing catalogue metadata: {identifier}")
+        metadata["id"] = identifier
+        metadata["reference_basis"] = "external_material_sources"
+        metadata["review_points"] = metadata.pop("formulation_notes")
+        metadata["references"] = [
+            {"kind": "external", "source_id": source["id"], "title": source["title"],
+             "url": source["url"], "accessed": source["accessed"]}
+            for source in profile["sources"]
+        ]
+        catalogue["records"].append(metadata)
     identifiers = {record["id"] for record in catalogue["records"]}
     if set(profiles) != identifiers:
         raise ValueError("Material-profile coverage does not match the excipient catalogue")
@@ -61,25 +80,29 @@ def _normalise(value: str) -> str:
     return " ".join(unicodedata.normalize("NFKC", value).casefold().split())
 
 
+def _translations(value: dict) -> list[str]:
+    return [value[locale] for locale in ("ko", "en") if isinstance(value.get(locale), str)]
+
+
 def search_excipients(query: str = "", function: str = "") -> list[dict]:
     """Search authored names, aliases and descriptive reference fields locally."""
     terms = _normalise(query).split()
     selected_function = _normalise(function)
     matches = []
     for record in load_catalogue()["records"]:
-        functions = [value for item in record["functions"] for value in item.values()]
+        functions = [value for item in record["functions"] for value in _translations(item)]
         if selected_function and selected_function not in {_normalise(value) for value in functions}:
             continue
         searchable = [record["name_ko"], record["name_en"], *record["aliases"], *functions]
-        searchable += list(record["summary"].values())
-        searchable += [value for item in record["dosage_forms"] for value in item.values()]
+        searchable += _translations(record["summary"])
+        searchable += [value for item in record["dosage_forms"] for value in _translations(item)]
         profile = record["material_profile"]
         for variant in profile["identity_variants"]:
-            searchable += list(variant["name"].values()) + [variant["formula"]]
+            searchable += _translations(variant["name"]) + [variant["formula"]]
         for item in profile["physicochemical"]:
-            searchable += list(item["property"].values()) + list(item["value"].values())
+            searchable += _translations(item["property"]) + _translations(item["value"])
         for item in profile["vulnerabilities"]:
-            searchable += list(item["effect"].values())
+            searchable += _translations(item["effect"])
         haystack = _normalise(" ".join(searchable))
         if all(term in haystack for term in terms):
             matches.append(record)
@@ -169,6 +192,11 @@ def build_review_export(project_id: str, excipient_ids: list[str], context: dict
         "created_at": datetime.now(timezone.utc).isoformat(),
         "project_id": str(project_id),
         "source": deepcopy(catalogue["source"]),
+        "source_scope": {
+            "meaning": "The source field and uploaded PDF match identify the historical book only; external material records retain their own sources.",
+            "book_reference_record_ids": [identifier for identifier in requested
+                                          if by_id[identifier]["reference_basis"] == "historical_book"],
+        },
         "material_profile_schema": catalogue["material_profile_schema"],
         "reference_records": [deepcopy(by_id[identifier]) for identifier in requested],
         "review": {

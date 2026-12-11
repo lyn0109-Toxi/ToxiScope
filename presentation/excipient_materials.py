@@ -35,10 +35,21 @@ def local(value) -> str:
 def mass_text(variant: dict) -> str:
     mass = variant["molecular_weight"]
     if mass.get("range_min") is not None and mass.get("range_max") is not None:
-        return f"{mass['range_min']:,.0f}–{mass['range_max']:,.0f} {mass['unit']}"
+        low, high = (format(mass[key], ",.10f").rstrip("0").rstrip(".")
+                     for key in ("range_min", "range_max"))
+        return f"{low}–{high} {mass['unit']}"
     if mass.get("value") is None:
         return t("고정값 없음", "No single fixed value")
     return f"{mass['value']:,.2f} {mass['unit']}"
+
+
+def mass_basis(variant: dict) -> str:
+    mass = variant["molecular_weight"]
+    basis = local(mass["basis"])
+    statistic = mass.get("statistic")
+    if statistic and statistic not in basis:
+        basis += " [" + statistic + "]"
+    return basis
 
 
 def _citations(ids, registry):
@@ -102,7 +113,7 @@ def render_material_profile(record, workspace, prefix):
         st.write("**" + local(variant["name"]) + "**")
         st.metric(t("선택 형태의 분자량", "Molecular weight for the selected form"), mass_text(variant))
         st.code(str(variant["formula"]), language=None)
-        st.write(local(variant["molecular_weight"]["basis"]))
+        st.write(mass_basis(variant))
         st.caption(t("근거: ", "Sources: ") + _citations(variant.get("source_ids", []), sources))
         if profile["structure"]["kind"] == "polymer":
             st.caption(t("고분자의 반복단위 질량과 전체 사슬의 평균분자량은 다릅니다.",
@@ -128,6 +139,7 @@ def render_material_profile(record, workspace, prefix):
         "record_id": record["id"], "identity_variant_index": index,
         "identity_variant_name": deepcopy(variant["name"]),
         "structure_scope": view["scope"], "material_identity_verified": False,
+        "graph_formula_units": variant.get("graph_formula_units", 1),
     }
 
     active = [t(*_FACTOR_LABELS[item["factor"]]) for item in profile["vulnerabilities"]
@@ -148,7 +160,7 @@ def render_material_profile(record, workspace, prefix):
     with forms:
         _table([t("화학종·등급", "Form or grade"), t("분자식·조성식", "Formula"), t("분자량", "Molecular weight"),
                 t("값의 의미·범위", "Basis and scope"), t("근거", "Sources")],
-               [[local(item["name"]), item["formula"], mass_text(item), local(item["molecular_weight"]["basis"]),
+               [[local(item["name"]), item["formula"], mass_text(item), mass_basis(item),
                  _citations(item.get("source_ids", []), sources)] for item in variants])
     with environment:
         st.caption(t("취약성 보고·조건 영향·자료 미확인을 구분합니다. 자료 미확인은 그 환경에서 안정하다는 뜻이 아닙니다.",
@@ -173,6 +185,7 @@ def render_material_profile(record, workspace, prefix):
         st.caption(t("근거: ", "Sources: ") + _citations(profile["storage"].get("source_ids", []), sources))
     with references:
         types = {"database": t("공개 데이터베이스", "Public database"),
+                 "official_database": t("공식 데이터베이스", "Official database"),
                  "manufacturer": t("제조사 자료", "Manufacturer document"),
                  "official_monograph": t("공식 모노그래프", "Official monograph")}
         for number, source in sources.values():
@@ -202,7 +215,7 @@ def render_material_comparison(records, prefix):
         if field == "molecular_weight":
             for variant in profile["identity_variants"]:
                 rows.append([name + " · " + local(variant["name"]), mass_text(variant),
-                             local(variant["molecular_weight"]["basis"]),
+                             mass_basis(variant),
                              _citations(variant.get("source_ids", []), sources)])
         else:
             item = next(item for item in profile["vulnerabilities"] if item["factor"] == field)
@@ -211,5 +224,5 @@ def render_material_comparison(records, prefix):
                          _citations(item.get("source_ids", []), sources) or t("자료 미확인", "Not established")])
     _table([t("부형제·범위", "Excipient and scope"), labels[field],
             t("조건·값의 의미", "Conditions and basis"), t("해당 자료", "Supporting sources")], rows)
-    st.caption(t("물성 비교의 링크는 각 조건의 근거입니다. 위 도서 요약의 출처와 구분해 확인하세요.",
-                 "Links in this material comparison support each stated condition and are separate from the book-summary references above."))
+    st.caption(t("물성 비교의 링크는 각 조건의 근거입니다. 요약의 출처와 함께 항목별 근거를 확인하세요.",
+                 "Links in this material comparison support each stated condition. Review claim-level evidence alongside the summary references."))

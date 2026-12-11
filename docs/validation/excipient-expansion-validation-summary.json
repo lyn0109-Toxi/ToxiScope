@@ -1,0 +1,946 @@
+{
+  "schema": "excipient-catalogue-expansion-validation.v1",
+  "date": "2026-12-11",
+  "result": "pass",
+  "result_basis": "Latest outcome per unique test across the selected regression and final targeted data rerun; the first run did not pass unchanged.",
+  "final_unique_tests": {
+    "tests": 176,
+    "passed": 176,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runs": [
+    {
+      "id": "selected_regression",
+      "tests": 175,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 469.86
+    },
+    {
+      "id": "final_data_rerun",
+      "tests": 123,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 25.24
+    }
+  ],
+  "resolved_test_failure": {
+    "test": "test_every_material_has_sourced_properties_and_six_condition_specific_factors[hydroxypropyl-beta-cyclodextrin]",
+    "reason": "The test incorrectly compared an unsubstituted parent fragment to a substituted-grade average. Mass consistency now applies only to exact reference-species graphs; a dedicated substituted-cyclodextrin scope regression was added. All data tests were rerun on the frozen dataset.",
+    "application_data_error": false
+  },
+  "environment": {
+    "python": "3.14.4",
+    "streamlit": "1.68.0",
+    "rdkit": "2026.03.1"
+  },
+  "materials": 100,
+  "added_materials": 85,
+  "new_record_ui_sweep": {
+    "records": 85,
+    "result": "pass"
+  },
+  "other_checks": {
+    "profile_schema_source_references": "100/100 pass",
+    "python_compilation": "pass",
+    "git_diff_check": "pass",
+    "independent_source_and_code_review": "pass after documented corrections",
+    "local_browser": "BAC reference-species switching and copovidone grade range/diagram confirmed"
+  },
+  "warnings": [
+    "anyio pytest plugin uses deprecated CallSpec2 alias"
+  ],
+  "expansion_file_sha256": {
+    "excipient_profiles_expansion_a.json": "dcdf5371c0c0a3352881946dad445ca3f8236994eedb1d6b0ecdd314ee06be7f",
+    "excipient_profiles_expansion_b.json": "f040bb16ce5f2be0762c3642707b4322971801fec88a3abdb6623499b0f582fb",
+    "excipient_profiles_expansion_c.json": "8101c6a60e42f31a81472345fc4945ce50f7a02dd29abd8e68121caab1ecb426",
+    "excipient_profiles_expansion_d.json": "32a940548ce0e7ee1a7837d9ceb5fae3e0acfb9a572c7ed225ce2628cf7c3ee0"
+  },
+  "limits": "Selected application/data-integrity validation; not the historical full suite or scientific/clinical validation.",
+  "test_cases": [
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[lactose]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[dibasic-calcium-phosphate-dihydrate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[magnesium-stearate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[sodium-stearyl-fumarate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[sodium-lauryl-sulfate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[microcrystalline-cellulose]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[starch]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[pregelatinized-starch]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[croscarmellose-sodium]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[sodium-starch-glycolate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[polyethylene-glycol-4000-6000]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[polyvinylpyrrolidone]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[crospovidone]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[hydroxypropyl-methylcellulose]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[methylcellulose]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[mannitol]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[sorbitol]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[xylitol]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[erythritol]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[maltitol]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[sucrose]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[trehalose-dihydrate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[dextrose-monohydrate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[fructose]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[isomalt]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[maltodextrin]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[dextrates]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[calcium-carbonate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[calcium-sulfate-dihydrate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[tricalcium-phosphate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[sodium-chloride]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[potassium-chloride]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[sodium-bicarbonate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[sodium-carbonate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[citric-acid]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[sodium-citrate-dihydrate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[sodium-phosphate-monobasic-monohydrate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[potassium-phosphate-monobasic]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[disodium-phosphate-dihydrate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[fumaric-acid]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[glycerol]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[propylene-glycol]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[ethanol]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[benzyl-alcohol]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[phenoxyethanol]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[chlorobutanol]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[methylparaben]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[ethylparaben]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[propylparaben]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[butylparaben]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[benzoic-acid]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[sodium-benzoate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[sorbic-acid]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[potassium-sorbate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[benzalkonium-chloride]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[disodium-edetate-dihydrate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[ascorbic-acid]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[sodium-ascorbate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[sodium-metabisulfite]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[sodium-sulfite]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[butylated-hydroxytoluene]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[butylated-hydroxyanisole]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[alpha-tocopherol]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[glycine]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[l-arginine]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[hydroxypropyl-cellulose]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[low-substituted-hydroxypropyl-cellulose]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[ethylcellulose]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[sodium-carboxymethylcellulose]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[cellulose-acetate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[cellulose-acetate-phthalate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[hypromellose-acetate-succinate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[hypromellose-phthalate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[polyvinyl-alcohol]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[copovidone]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[carbomer]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[poloxamer-188]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[poloxamer-407]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[polysorbate-20]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[polysorbate-80]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[sorbitan-monostearate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[sodium-alginate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[xanthan-gum]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[guar-gum]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[acacia]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[gelatin]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[beta-cyclodextrin]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[hydroxypropyl-beta-cyclodextrin]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[colloidal-silicon-dioxide]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[talc]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[stearic-acid]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[palmitic-acid]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[cetyl-alcohol]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[stearyl-alcohol]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[cetostearyl-alcohol]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[glyceryl-monostearate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[glyceryl-behenate]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[hydrogenated-castor-oil]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[light-mineral-oil]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_every_material_has_sourced_properties_and_six_condition_specific_factors[polyethylene-glycol-400]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_polymer_mass_does_not_use_repeat_or_backbone_fragment_mass",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_hydration_and_polymer_grade_masses_remain_distinct",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_reference_fingerprints_and_export_include_material_sources_without_rebinding_book",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_catalogue_and_material_profile_identifiers_have_exact_coverage",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_material_ui::test_hydrate_form_selection_updates_mass_structure_and_reference_export",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_excipient_material_ui::test_pvp_general_polymer_and_grade_specific_mw_range_are_not_repeat_mass",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_excipient_material_ui::test_comparison_preserves_special_formulation_conditions_and_primary_sources",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_excipient_expansion::test_external_catalogue_metadata_and_sources_are_complete_and_separate",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_expansion::test_matching_book_pdf_is_not_a_source_binding_for_external_material_records",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_expansion::test_new_polymers_and_mixtures_do_not_receive_the_legacy_peg_fallback_graph",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_expansion::test_fractional_hydrate_graph_discloses_formula_units_without_doubling_mass",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_expansion_ui::test_every_expanded_material_opens_and_exports_its_own_profile",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_excipient_expansion_ui::test_new_reference_uses_external_links_and_never_inherits_book_page_picker",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_excipient_expansion_ui::test_reference_revision_clears_previous_marks_and_retains_notes_and_history",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_excipients::test_catalogue_has_traceable_bilingual_records_and_unique_identifiers",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipients::test_local_search_handles_korean_unicode_english_alias_and_function",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipients::test_export_retains_notes_but_omits_pdf_text_and_rechecks_binding",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipients::test_pdf_extraction_requires_exact_hash_to_bind_catalogue_pages",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipients::test_pdf_invalid_input_is_not_treated_as_missing_evidence[-empty_pdf]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipients::test_pdf_invalid_input_is_not_treated_as_missing_evidence[not a PDF-invalid_pdf]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipients::test_pdf_size_limit_applies_before_parsing",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipients::test_pdf_page_search_preserves_original_text_and_bounds_results",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipients::test_citation_binding_follows_current_catalogue_instead_of_cached_match_flag",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipients::test_cross_referenced_grade_statements_include_their_actual_source_pages",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipients::test_pdf_failure_modes_remain_explicit_and_do_not_bind_source[%PDF-1.7\\ntruncated-pdf_parse_failed]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipients::test_pdf_failure_modes_remain_explicit_and_do_not_bind_source[data1-pdf_page_limit]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipients::test_pdf_failure_modes_remain_explicit_and_do_not_bind_source[data2-encrypted_pdf]",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipients::test_pdf_page_and_text_limits_and_no_ocr_are_enforced",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    },
+    {
+      "test": "tests.test_excipient_ui::test_catalogue_search_comparison_and_empty_results_need_no_structure_assessment",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_excipient_ui::test_notes_checks_and_context_survive_navigation_but_stay_with_record_and_project",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_excipient_ui::test_unrelated_source_stays_separate_and_late_pdf_search_pages_are_reachable",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_excipient_ui::test_review_values_are_sent_to_browser_after_filtered_and_empty_search_roundtrip",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_excipient_ui::test_changed_context_clears_review_marks_and_preserves_notes_and_audit_notice",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_excipient_ui::test_cached_pdf_binding_is_rechecked_against_the_current_source",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_workbench_ui::test_dissolution_visuals_show_supplied_data_and_sd_toggle_preserves_calculation",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_workbench_ui::test_dissolution_visuals_do_not_invent_simulation_when_no_result_exists",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_workbench_ui::test_ntr_charts_count_recorded_claims_and_sources_without_upgrading_evidence",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_workbench_ui::test_exact_product_brand_is_used_in_page_configuration_sidebar_and_each_workspace_header",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_workbench_ui::test_default_workbench_separates_analysis_views_and_retains_the_review_flow",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_workbench_ui::test_analysis_view_navigation_preserves_sar_be_inputs_settings_and_exports",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_workbench_ui::test_summary_does_not_relabel_a_cached_sar_snapshot_for_another_compound",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_workbench_ui::test_project_switch_excludes_old_structural_context_and_retains_labeled_snapshot",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_workbench_ui::test_local_name_lookup_requires_explicit_application_without_external_requests",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_workbench_ui::test_molecule_renderer_uses_canonical_atom_indices_and_preserves_edited_input_snapshot",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_workbench_ui::test_noncanonical_degradant_drawing_binds_highlights_without_rewriting_raw_provenance",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_language_ui::test_keyed_widgets_and_editor_deltas_survive_translated_labels_and_option_display_names",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_language_ui::test_real_structure_impurity_source_and_exact_exports_survive_korean_english_cycles",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_language_ui::test_real_dissolution_editor_numeric_result_and_download_are_locale_invariant",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_language_ui::test_real_approved_source_assertions_evaluation_quotes_and_download_survive_locale_cycles",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_language_ui::test_language_is_per_session_and_invalid_locale_does_not_discard_project_or_source_text",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_language_ui::test_native_structure_and_result_tabs_keep_nondefault_canonical_indices_across_locale_cycles",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_language_ui::test_pending_dissolution_editor_change_is_applied_when_language_changes_in_the_same_event[ko-en]",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_language_ui::test_pending_dissolution_editor_change_is_applied_when_language_changes_in_the_same_event[en-ko]",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_language_ui::test_pending_source_assertion_edit_survives_language_event_and_still_requires_reapproval[ko-en]",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_language_ui::test_pending_source_assertion_edit_survives_language_event_and_still_requires_reapproval[en-ko]",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_i18n::test_default_and_live_session_switch_are_independent_of_process_locale",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_i18n::test_unknown_locale_falls_back_to_korean_without_rewriting_other_state[None]",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_i18n::test_unknown_locale_falls_back_to_korean_without_rewriting_other_state[]",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_i18n::test_unknown_locale_falls_back_to_korean_without_rewriting_other_state[fr]",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_i18n::test_unknown_locale_falls_back_to_korean_without_rewriting_other_state[en-US]",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_i18n::test_unknown_locale_falls_back_to_korean_without_rewriting_other_state[True]",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_i18n::test_unknown_locale_falls_back_to_korean_without_rewriting_other_state[unsupported5]",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_i18n::test_unknown_locale_falls_back_to_korean_without_rewriting_other_state[unsupported6]",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_i18n::test_missing_translation_keeps_authored_text_and_unmapped_codes",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_i18n::test_template_values_keep_customer_quotes_and_braces_exactly",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_i18n::test_missing_authored_placeholder_is_not_silently_discarded",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_i18n::test_no_streamlit_context_uses_korean_without_leaking_a_previous_session",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_i18n::test_curated_study_translations_require_exact_id_field_and_original_wording",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_i18n::test_source_translations_preserve_scope_urls_ids_unknown_records_and_customer_edits",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_i18n::test_tab_callback_captures_old_locale_labels_and_carries_canonical_index_to_new_widget",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_runtime_reload::test_latest_entry_replaces_stale_builder_and_source_rows_without_replacing_saved_models",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_runtime_reload::test_internal_type_error_from_current_builder_is_not_retried_or_stripped_of_context",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_runtime_reload::test_changed_leaf_refreshes_from_import_consumers_despite_stale_bytecode_and_keeps_stable_reruns",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_runtime_reload::test_failed_dependency_import_rolls_back_module_and_package_bindings_before_app_execution",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_runtime_reload::test_changed_session_model_sources_require_restart_without_replacing_persisted_classes",
+      "result": "passed",
+      "last_run": "selected_regression"
+    },
+    {
+      "test": "tests.test_excipient_materials::test_substituted_cyclodextrin_average_is_not_the_parent_fragment_mass",
+      "result": "passed",
+      "last_run": "final_data_rerun"
+    }
+  ]
+}

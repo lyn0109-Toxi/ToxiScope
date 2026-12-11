@@ -24,9 +24,15 @@ def test_catalogue_has_traceable_bilingual_records_and_unique_identifiers():
         assert record["grade_note"]["ko"] and record["grade_note"]["en"]
         assert record["functions"] and record["references"]
         for reference in record["references"]:
-            assert 1 <= reference["pdf_page"] <= catalogue["source"]["pages"]
-            assert reference["printed_page"] > 0
-            assert reference["chapter"]
+            if record["reference_basis"] == "historical_book":
+                assert 1 <= reference["pdf_page"] <= catalogue["source"]["pages"]
+                assert reference["printed_page"] > 0
+                assert reference["chapter"]
+            else:
+                assert reference["kind"] == "external"
+                assert reference["url"].startswith("https://")
+                assert reference["source_id"]
+                assert "pdf_page" not in reference
 
 
 def test_local_search_handles_korean_unicode_english_alias_and_function():

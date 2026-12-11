@@ -10,12 +10,13 @@ from core.excipient_materials import FACTORS, load_material_profiles, profile_fi
 from core.excipients import build_review_export, load_catalogue, search_excipients
 from presentation.excipient_materials import mass_text, structure_svg
 
-IDS = (
+BASE_IDS = (
     "lactose", "microcrystalline-cellulose", "dibasic-calcium-phosphate-dihydrate", "starch",
     "magnesium-stearate", "sodium-stearyl-fumarate", "polyethylene-glycol-4000-6000",
     "sodium-lauryl-sulfate", "sodium-starch-glycolate", "croscarmellose-sodium", "crospovidone",
     "polyvinylpyrrolidone", "hydroxypropyl-methylcellulose", "methylcellulose", "pregelatinized-starch",
 )
+IDS = tuple(load_material_profiles())
 
 
 @pytest.mark.parametrize("identifier", IDS)
@@ -30,6 +31,12 @@ def test_every_material_has_sourced_properties_and_six_condition_specific_factor
             assert item["source_ids"]
     for index, variant in enumerate(profile["identity_variants"]):
         view = structure_view(profile, index)
+        assert view["caption"]["ko"] and view["caption"]["en"]
+        assert view["source_ids"]
+        if not view.get("smiles"):
+            assert profile["structure"]["kind"] != "discrete"
+            assert view["scope"] != "reference_chemical_species"
+            continue
         svg = structure_svg(view)
         assert svg is not None
         assert ET.fromstring(svg).get("role") == "img"
@@ -37,10 +44,10 @@ def test_every_material_has_sourced_properties_and_six_condition_specific_factor
         assert mol is not None
         if profile["structure"]["kind"] == "polymer":
             assert view["scope"] != "reference_chemical_species"
-            assert "omitted" in view["caption"]["en"]
-        else:
+        elif view["scope"] == "reference_chemical_species" and variant["molecular_weight"]["value"] is not None:
             # Source formula weights are rounded using different atomic weights.
-            assert abs(Descriptors.MolWt(mol) - variant["molecular_weight"]["value"]) < 0.2
+            assert abs(Descriptors.MolWt(mol) / variant.get("graph_formula_units", 1)
+                       - variant["molecular_weight"]["value"]) < 0.2
 
 
 def test_polymer_mass_does_not_use_repeat_or_backbone_fragment_mass():
@@ -68,6 +75,15 @@ def test_hydration_and_polymer_grade_masses_remain_distinct():
     assert [item["molecular_weight"]["value"] for item in peg] == [None, 4000, 6000]
 
 
+def test_substituted_cyclodextrin_average_is_not_the_parent_fragment_mass():
+    profile = load_material_profiles()["hydroxypropyl-beta-cyclodextrin"]
+    for index, variant in enumerate(profile["identity_variants"]):
+        view = structure_view(profile, index)
+        assert view["scope"] == "parent_backbone_fragment"
+        assert "omitted" in view["caption"]["en"] or "not" in view["caption"]["en"]
+    assert [variant["molecular_weight"]["value"] for variant in profile["identity_variants"]] == [None, 1390, 1500]
+
+
 def test_reference_fingerprints_and_export_include_material_sources_without_rebinding_book():
     catalogue = load_catalogue()
     record = next(item for item in catalogue["records"] if item["id"] == "methylcellulose")
@@ -85,5 +101,6 @@ def test_reference_fingerprints_and_export_include_material_sources_without_rebi
 
 
 def test_catalogue_and_material_profile_identifiers_have_exact_coverage():
-    assert set(load_material_profiles()) == set(IDS)
-    assert {record["id"] for record in load_catalogue()["records"]} == set(IDS)
+    profiles = set(load_material_profiles())
+    assert set(BASE_IDS) <= profiles
+    assert {record["id"] for record in load_catalogue()["records"]} == profiles

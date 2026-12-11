@@ -4,6 +4,7 @@ from __future__ import annotations
 from copy import deepcopy
 import hashlib
 import json
+import math
 from pathlib import Path
 
 SCHEMA = "excipient-material-profiles.v1"
@@ -26,6 +27,8 @@ _STARCH_IDS = {"starch", "pregelatinized-starch", "sodium-starch-glycolate"}
 
 def _add_illustration(identifier: str, profile: dict) -> None:
     structure = profile["structure"]
+    if structure.get("illustration"):
+        return
     if structure["kind"] != "polymer":
         return
     if identifier in _CELLULOSE_IDS | _STARCH_IDS:
@@ -51,7 +54,7 @@ def _add_illustration(identifier: str, profile: dict) -> None:
                       "Actual chain length, branching, substituents and crosslinks are omitted; read the substitution notes below.",
             }, "source_ids": [source_id, *structure.get("source_ids", [])],
         }
-    else:
+    elif identifier in {"polyvinylpyrrolidone", "crospovidone", "polyethylene-glycol-4000-6000"}:
         pvp = identifier in {"polyvinylpyrrolidone", "crospovidone"}
         crosslinked = identifier == "crospovidone"
         structure["illustration"] = {
@@ -70,10 +73,13 @@ def _add_illustration(identifier: str, profile: dict) -> None:
 
 def load_material_profiles() -> dict[str, dict]:
     profiles = {}
-    for filename in PROFILE_FILES:
-        payload = json.loads((Path(__file__).parent / "data" / filename).read_text(encoding="utf-8"))
+    data_dir = Path(__file__).parent / "data"
+    files = [data_dir / filename for filename in PROFILE_FILES]
+    files.extend(sorted(data_dir.glob("excipient_profiles_expansion_*.json")))
+    for path in files:
+        payload = json.loads(path.read_text(encoding="utf-8"))
         if payload.get("schema") != SCHEMA:
-            raise ValueError(f"Unsupported material-profile schema: {filename}")
+            raise ValueError(f"Unsupported material-profile schema: {path.name}")
         for identifier, data in payload["profiles"].items():
             if identifier in profiles:
                 raise ValueError(f"Duplicate material profile: {identifier}")
@@ -93,14 +99,27 @@ def structure_view(profile: dict, variant_index: int = 0) -> dict:
     variants = profile["identity_variants"]
     if not 0 <= variant_index < len(variants):
         raise ValueError("unknown_material_variant")
-    if profile["structure"]["kind"] == "polymer":
-        return deepcopy(profile["structure"]["illustration"])
     variant = variants[variant_index]
+    illustration = variant.get("illustration") or profile["structure"].get("illustration")
+    if illustration and (profile["structure"]["kind"] == "polymer" or not variant.get("smiles")):
+        return deepcopy(illustration)
+    if profile["structure"]["kind"] == "polymer" or not variant.get("smiles"):
+        return {
+            "smiles": None, "scope": "composition_description",
+            "title": {"ko": "조성·구조 설명", "en": "Composition and structure"},
+            "caption": deepcopy(profile["structure"]["description"]),
+            "source_ids": list(profile["structure"].get("source_ids", [])),
+        }
+    caption = {"ko": "선택한 참고 화학종의 2D 구조입니다. 상용 등급의 조성·수화 상태는 별도로 확인하세요.",
+               "en": "2D structure of the selected reference species. Verify commercial-grade composition and hydration separately."}
+    units = variant.get("graph_formula_units", 1)
+    if units != 1:
+        caption["ko"] += f" 그림은 화학식 단위 {units}개를 표시하며, 분자량 수치는 화학식 단위 1개 기준입니다."
+        caption["en"] += f" The graph shows {units} formula units; the displayed molar mass is per formula unit."
     return {
         "smiles": variant.get("smiles"), "scope": "reference_chemical_species",
         "title": deepcopy(variant["name"]),
-        "caption": {"ko": "선택한 참고 화학종의 2D 구조입니다. 상용 등급의 조성·수화 상태는 별도로 확인하세요.",
-                    "en": "2D structure of the selected reference species. Verify commercial-grade composition and hydration separately."},
+        "caption": caption,
         "source_ids": list(variant.get("source_ids", [])),
     }
 
@@ -113,7 +132,8 @@ def validate_material_profile(profile: dict) -> list[str]:
     if len(source_ids) != len(sources) or None in source_ids:
         errors.append("duplicate_or_missing_source_id")
     for source in sources:
-        if not source.get("url", "").startswith("https://") or not source.get("title"):
+        if (not source.get("url", "").startswith("https://") or not source.get("title")
+                or not source.get("accessed") or not source.get("source_type")):
             errors.append("invalid_source")
 
     def claim_sources(claim, required=True):
@@ -125,15 +145,20 @@ def validate_material_profile(profile: dict) -> list[str]:
 
     for variant in profile.get("identity_variants", []):
         claim_sources(variant)
+        units = variant.get("graph_formula_units", 1)
+        if not isinstance(units, int) or isinstance(units, bool) or units < 1:
+            errors.append("invalid_graph_formula_units")
+        if not variant.get("formula") or not all(variant.get("name", {}).get(locale) for locale in ("ko", "en")):
+            errors.append("missing_bilingual_identity")
         mass = variant.get("molecular_weight", {})
         value = mass.get("value")
-        if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0):
+        if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0):
             errors.append("invalid_molecular_weight")
-        if not mass.get("basis", {}).get("ko") or mass.get("unit") != "g/mol":
+        if not all(mass.get("basis", {}).get(locale) for locale in ("ko", "en")) or mass.get("unit") != "g/mol":
             errors.append("missing_molecular_weight_basis")
         if "range_min" in mass or "range_max" in mass:
             low, high = mass.get("range_min"), mass.get("range_max")
-            if not all(isinstance(item, (int, float)) and not isinstance(item, bool) for item in (low, high)) or not 0 < low <= high:
+            if not all(isinstance(item, (int, float)) and not isinstance(item, bool) and math.isfinite(item) for item in (low, high)) or not 0 < low <= high:
                 errors.append("invalid_molecular_weight_range")
             if not mass.get("statistic"):
                 errors.append("missing_molecular_weight_statistic")
@@ -159,5 +184,18 @@ def validate_material_profile(profile: dict) -> list[str]:
     for item in profile.get("incompatibilities", []):
         claim_sources(item)
     claim_sources(profile.get("structure", {}))
+    structure = profile.get("structure", {})
+    if structure.get("kind") not in {"discrete", "polymer", "mixture"}:
+        errors.append("invalid_material_structure_kind")
+    if not all(structure.get("description", {}).get(locale) for locale in ("ko", "en")):
+        errors.append("missing_bilingual_structure")
+    if structure.get("illustration"):
+        illustration = structure["illustration"]
+        claim_sources(illustration)
+        if not illustration.get("scope") or not all(illustration.get(field, {}).get(locale)
+                                                    for field in ("title", "caption") for locale in ("ko", "en")):
+            errors.append("unlabelled_structure_illustration")
     claim_sources(profile.get("storage", {}))
+    if not all(profile.get("storage", {}).get(locale) for locale in ("ko", "en")):
+        errors.append("missing_bilingual_storage")
     return sorted(set(errors))

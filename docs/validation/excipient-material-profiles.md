@@ -4,6 +4,10 @@ Date: 2026-12-11. Scope: the material-profile extension to the deployed excipien
 review feature. This record is separate from the earlier textbook-summary
 validation in `excipient-review.md`.
 
+The subsequent [catalogue expansion](excipient-catalogue-expansion.md) has a
+separate report. The counts and test results below describe the original
+15-material profile extension.
+
 ## Content and provenance checks
 
 - All 15 catalogue IDs have a matching material profile; no extra IDs exist.

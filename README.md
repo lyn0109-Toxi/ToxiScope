@@ -356,7 +356,15 @@ Each entry retains its chapter/table, printed page and PDF page. It is a limited
 historical reference set, not a current monograph or safety database. Numerical
 use-level limits and automatic compatibility/safety decisions are not provided.
 
-All 15 entries also have a separate, source-linked material profile covering
+The catalogue now contains **100 materials**: 15 historical book entries and
+85 additional externally sourced entries. The expansion covers fillers,
+sugars, buffers, solvents, preservatives, antioxidants, coating polymers,
+surfactants, stabilizers and lipid vehicles. New entries cite their actual
+manufacturer, official-monograph or database documents; they do not inherit
+Gibson book-page references. The uploaded-book match applies only to the
+historical subset, and this scope is retained in review exports.
+
+Every entry has a separate, source-linked material profile covering
 physicochemical properties, molecular formulas and form/grade-specific molecular
 weights, 2D chemical representations, environmental effects, incompatibilities
 and storage. Each value retains its measurement conditions and manufacturer or
@@ -372,6 +380,8 @@ crosslinks disclosed. Selecting a reference form does not verify the identity
 of the actual material. The JSON export includes profile fingerprints, sources
 and the selected reference view. See
 [material-profile validation](docs/validation/excipient-material-profiles.md).
+The subsequent [catalogue expansion](docs/validation/excipient-catalogue-expansion.md)
+has its own data audit and regression record.
 
 The original book is not distributed with the app. An authorized user may
 connect a PDF up to 10 MB for server-side text extraction and page search. An
@@ -386,6 +396,9 @@ record changes within the session. Download the selected review and source
 metadata as JSON before ending the session. Exported checks are user-authored
 review records, not validation or approval; comparison candidates do not inherit
 the selected material's review. Full uploaded PDF text is excluded from exports.
+If a material profile changes, earlier checklist marks are cleared while notes
+and source-version change history are retained. Existing marks with an unknown
+reference version also require renewed review.
 
 FDA IID and its FAQ are available as explicit external links. Current IID data
 are not automatically loaded. Review route and dosage form together, and keep

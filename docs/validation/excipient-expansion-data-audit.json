@@ -1,0 +1,936 @@
+{
+  "schema": "excipient-catalogue-expansion-audit.v1",
+  "date": "2026-12-11",
+  "materials": 100,
+  "historical_book_records": 15,
+  "added_external_records": 85,
+  "physical_property_rows": 480,
+  "environment_entries": 600,
+  "reference_forms_or_grades": 127,
+  "available_variant_graphs": 117,
+  "structure_scopes": {
+    "reference_chemical_species": 64,
+    "parent_backbone_fragment": 27,
+    "repeat_unit_schematic": 17,
+    "composition_description": 10,
+    "major_component_reference": 1,
+    "representative_mixture_component": 2,
+    "representative_fragment": 1,
+    "representative_components": 1,
+    "structural_class_schematic": 4
+  },
+  "unique_source_urls": 254,
+  "environment_status_counts": {
+    "conditional": 233,
+    "not_established": 333,
+    "sensitive": 34
+  },
+  "records": [
+    {
+      "id": "lactose",
+      "name_ko": "유당",
+      "name_en": "Lactose",
+      "reference_basis": "historical_book",
+      "fingerprint": "7b7c6636015ec28189eb75151c955c7660f3ae1b23968e2a08e5605f7c4a52b2",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "microcrystalline-cellulose",
+      "name_ko": "미결정셀룰로오스",
+      "name_en": "Microcrystalline cellulose",
+      "reference_basis": "historical_book",
+      "fingerprint": "c5764082291a3bfc29b9f4709644a8dbc9867a3b98d3bc30023c0619cd9a6fac",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "dibasic-calcium-phosphate-dihydrate",
+      "name_ko": "인산수소칼슘 이수화물",
+      "name_en": "Dibasic calcium phosphate dihydrate",
+      "reference_basis": "historical_book",
+      "fingerprint": "19e830bf67b64337f77341ed8b3fc65ff25280e20e4f17810279833f57d3deb2",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "starch",
+      "name_ko": "전분",
+      "name_en": "Starch",
+      "reference_basis": "historical_book",
+      "fingerprint": "2ac56ad41b8bbe0bd4ac0f3c947b2172437982e9103f259bab0f64023e3d8519",
+      "physical_property_rows": 6,
+      "validation_errors": []
+    },
+    {
+      "id": "magnesium-stearate",
+      "name_ko": "스테아르산마그네슘",
+      "name_en": "Magnesium stearate",
+      "reference_basis": "historical_book",
+      "fingerprint": "8316f7923b2a182dcd18e88218ce4b8dda209d7f19f862da61c0c245d7e2b40a",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "sodium-stearyl-fumarate",
+      "name_ko": "푸마르산스테아릴나트륨",
+      "name_en": "Sodium stearyl fumarate",
+      "reference_basis": "historical_book",
+      "fingerprint": "698b2ec20693ec306504e696e8ac0e5823dcf8cb7a0159f89fc18573d62a3850",
+      "physical_property_rows": 6,
+      "validation_errors": []
+    },
+    {
+      "id": "polyethylene-glycol-4000-6000",
+      "name_ko": "폴리에틸렌글리콜 4000·6000",
+      "name_en": "Polyethylene glycol 4000 and 6000",
+      "reference_basis": "historical_book",
+      "fingerprint": "b93fb0d33361715a49db93916af61dbe06509ceff119b0aa7cdcbc26604aab76",
+      "physical_property_rows": 6,
+      "validation_errors": []
+    },
+    {
+      "id": "sodium-lauryl-sulfate",
+      "name_ko": "라우릴황산나트륨",
+      "name_en": "Sodium lauryl sulfate",
+      "reference_basis": "historical_book",
+      "fingerprint": "1bf35edccd75108c8caa5c91f901d147a3dd5f2fd25937bf18cef6260434e29d",
+      "physical_property_rows": 6,
+      "validation_errors": []
+    },
+    {
+      "id": "sodium-starch-glycolate",
+      "name_ko": "전분글리콜산나트륨",
+      "name_en": "Sodium starch glycolate",
+      "reference_basis": "historical_book",
+      "fingerprint": "3d5286b19c9bd6395c65db997b5744ed7e115fe0e75e1ff00163527414cb9e6a",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "croscarmellose-sodium",
+      "name_ko": "크로스카르멜로오스나트륨",
+      "name_en": "Croscarmellose sodium",
+      "reference_basis": "historical_book",
+      "fingerprint": "75dd7690ce6d21bd5a333cb8a3de2f8cf4909d31838b20ec344195f8642f173f",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "crospovidone",
+      "name_ko": "크로스포비돈",
+      "name_en": "Crospovidone",
+      "reference_basis": "historical_book",
+      "fingerprint": "f0c1d38ead87c9c31ed7d9c1365bae551859db5c603670d423cf1bc11215870d",
+      "physical_property_rows": 6,
+      "validation_errors": []
+    },
+    {
+      "id": "polyvinylpyrrolidone",
+      "name_ko": "폴리비닐피롤리돈",
+      "name_en": "Polyvinylpyrrolidone",
+      "reference_basis": "historical_book",
+      "fingerprint": "468ee7e9717c6538432751cfd910327e16d03d9d977e39d851a62c0a50f215af",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "hydroxypropyl-methylcellulose",
+      "name_ko": "히드록시프로필메틸셀룰로오스",
+      "name_en": "Hydroxypropyl methylcellulose",
+      "reference_basis": "historical_book",
+      "fingerprint": "bd5540eef4433745c8744e5c948bae92bf77ecace0a2b1d309e02259ca2c2c1c",
+      "physical_property_rows": 6,
+      "validation_errors": []
+    },
+    {
+      "id": "methylcellulose",
+      "name_ko": "메틸셀룰로오스",
+      "name_en": "Methylcellulose",
+      "reference_basis": "historical_book",
+      "fingerprint": "7217e8257c8c3082f7a5f41f66b4df2dcb1dd0e110bb77479053b2b3fc7688c7",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "pregelatinized-starch",
+      "name_ko": "호화전분",
+      "name_en": "Pregelatinized starch",
+      "reference_basis": "historical_book",
+      "fingerprint": "e0dee154183beb70e5ca43a93588a1f5a8f13769011027ed08ca4dc2f588df8a",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "mannitol",
+      "name_ko": "만니톨",
+      "name_en": "Mannitol",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "317e9070fc172486f91d3b453e8ce8bc076ac5789859b511f63bd1650a904685",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "sorbitol",
+      "name_ko": "소르비톨",
+      "name_en": "Sorbitol",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "ee16f71f8169b60f9607a161e868c3cb722cc1a78aa94252777365ffa8b72e22",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "xylitol",
+      "name_ko": "자일리톨",
+      "name_en": "Xylitol",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "fa9c5e139ce24afbb92d6c701658d4835c09384ad9da10b998a348443d77cae3",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "erythritol",
+      "name_ko": "에리트리톨",
+      "name_en": "Erythritol",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "be79c941008e4910e5e7558a5df9d4df9840ff0d71cd49c659e8d0be069c7a50",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "maltitol",
+      "name_ko": "말티톨",
+      "name_en": "Maltitol",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "c1a071b84b06e456191ce137a45b1f9dfa0d3b8543d83c18a341847d5da36b68",
+      "physical_property_rows": 6,
+      "validation_errors": []
+    },
+    {
+      "id": "sucrose",
+      "name_ko": "자당",
+      "name_en": "Sucrose",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "61eca42f7db02e0cb4f57e73389ee3014e615a2dee2353db61b63a625d381cd5",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "trehalose-dihydrate",
+      "name_ko": "트레할로스 이수화물",
+      "name_en": "Trehalose dihydrate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "f713f0e5005a75160a8786fa690e98e3e6cb960011f55ec6a9310e4e3d53d94d",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "dextrose-monohydrate",
+      "name_ko": "포도당 일수화물",
+      "name_en": "Dextrose monohydrate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "80a7b8b3da193bcc58c3e9afd4d73cc64c60d19ab4e00afc2af635f2faf8661a",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "fructose",
+      "name_ko": "과당",
+      "name_en": "Fructose",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "5d99285b6588a11e1115122d10eed15c90ddae6a229db3a68dc6a75cb2791969",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "isomalt",
+      "name_ko": "이소말트",
+      "name_en": "Isomalt",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "674512ab463ce41f213941020ab86ca1d0c0c176fc5ca732b6d0a36275af78bc",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "maltodextrin",
+      "name_ko": "말토덱스트린",
+      "name_en": "Maltodextrin",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "d193c53fdd53a242734c0927f47ef8279c99a3e2befebc63d6ee492e52bc3424",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "dextrates",
+      "name_ko": "덱스트레이트",
+      "name_en": "Dextrates",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "649fc43751cceb1b54160db108f0705edbabc1e5e57dfd383febf85bee98bb62",
+      "physical_property_rows": 6,
+      "validation_errors": []
+    },
+    {
+      "id": "calcium-carbonate",
+      "name_ko": "탄산칼슘",
+      "name_en": "Calcium carbonate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "ab9ca098e86e1867e422f635a05b48679016dbe2034e18ea18b39cacae426731",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "calcium-sulfate-dihydrate",
+      "name_ko": "황산칼슘 이수화물",
+      "name_en": "Calcium sulfate dihydrate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "017c465593045102e9f988f5a041bf251d619c77e42bcf02806e784cc5984c01",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "tricalcium-phosphate",
+      "name_ko": "인산삼칼슘",
+      "name_en": "Tricalcium phosphate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "6c0364dbcf8c66c94b1ba3d907b712c76c05e5bc561bdc76d5f70846fce44310",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "sodium-chloride",
+      "name_ko": "염화나트륨",
+      "name_en": "Sodium chloride",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "b0bc720e1393eb1a69057f0fdb00c0d53e6921b7947efac4be368f1ab5cf68ff",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "potassium-chloride",
+      "name_ko": "염화칼륨",
+      "name_en": "Potassium chloride",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "629b79910dc5810a48706b6a4b18e625aadd43b7deebf721e0648b7910ca0c32",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "sodium-bicarbonate",
+      "name_ko": "탄산수소나트륨",
+      "name_en": "Sodium bicarbonate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "05c0daab59b00cf6eb26809c3cf197ce78f93b0f52ecb846494d85b6026aa5f3",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "sodium-carbonate",
+      "name_ko": "탄산나트륨",
+      "name_en": "Sodium carbonate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "307340ca269ffcda487745336c011f265f1638023e33abbd21d228db7d25d143",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "citric-acid",
+      "name_ko": "구연산",
+      "name_en": "Citric acid",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "69a1d341eb1c096f1490a07b34ada571d008fd708559351c1dedec7b55fbcbe1",
+      "physical_property_rows": 6,
+      "validation_errors": []
+    },
+    {
+      "id": "sodium-citrate-dihydrate",
+      "name_ko": "구연산나트륨 이수화물",
+      "name_en": "Sodium citrate dihydrate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "e79c816d25488cd0005f1ca00f43f58ec6b7442f12019b943a0693a32eacc9e4",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "sodium-phosphate-monobasic-monohydrate",
+      "name_ko": "인산이수소나트륨 일수화물",
+      "name_en": "Sodium phosphate monobasic monohydrate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "a7b21f4a136eb4556e6ccb5b99f1280a6f01df7ea8388914ae685b7c42395da5",
+      "physical_property_rows": 6,
+      "validation_errors": []
+    },
+    {
+      "id": "potassium-phosphate-monobasic",
+      "name_ko": "인산이수소칼륨",
+      "name_en": "Potassium phosphate monobasic",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "1ef1dea4e3fe9f8a485ad6f08b644169b702e6d2ba44fd7a2bed43d7512d4819",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "disodium-phosphate-dihydrate",
+      "name_ko": "인산수소이나트륨 이수화물",
+      "name_en": "Disodium phosphate dihydrate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "215af581d057f41a459dc9c8548934e029def1c982a7ffac6fa15854d0c32a8b",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "fumaric-acid",
+      "name_ko": "푸마르산",
+      "name_en": "Fumaric acid",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "c271bc1c3b656dcb864155c40dd3f175b180aa19d5256af806938c4d6beb766f",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "glycerol",
+      "name_ko": "글리세롤",
+      "name_en": "Glycerol",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "98968c91d315c42caadcbfd2e40646c27060d90a0877c08c5bb60aedf005a308",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "propylene-glycol",
+      "name_ko": "프로필렌글리콜",
+      "name_en": "Propylene glycol",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "0dc01a22c770ffae979dfae6419699c0f920d402f7a03896999d01bfd9e5f62b",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "ethanol",
+      "name_ko": "에탄올",
+      "name_en": "Ethanol",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "d5e200a2bf9f95a6aeea1022f4ef5ed2fdadc8387f3ee55aaac10947558513a6",
+      "physical_property_rows": 6,
+      "validation_errors": []
+    },
+    {
+      "id": "benzyl-alcohol",
+      "name_ko": "벤질알코올",
+      "name_en": "Benzyl alcohol",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "ac67ddc1ba8e5ba80b8b6d867942eeddee92b6845e4fd260f7750eed68adf40d",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "phenoxyethanol",
+      "name_ko": "페녹시에탄올",
+      "name_en": "Phenoxyethanol",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "d5637a6cd3375c8f6afa3ed4d41116d14c85b0638a594f1de35fc5864acf3249",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "chlorobutanol",
+      "name_ko": "클로로부탄올",
+      "name_en": "Chlorobutanol",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "b60b17613dfc3109d45b376191c0ae2d21ea8f84a050f117f03f4f103a0f675b",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "methylparaben",
+      "name_ko": "메틸파라벤",
+      "name_en": "Methylparaben",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "d766131b0ace5affc13d1ea518e78f88128c392087af9a4e0bed3a0f370b7762",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "ethylparaben",
+      "name_ko": "에틸파라벤",
+      "name_en": "Ethylparaben",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "b3ba72957c3dc3f83eaf66f5471dcf6a76ff8f73586143d87fdbc77f0e1117d3",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "propylparaben",
+      "name_ko": "프로필파라벤",
+      "name_en": "Propylparaben",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "6131eb673a2bff8f99f57db906356e1ebe70bdf9d28bc68545b4aef8cd4f15b3",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "butylparaben",
+      "name_ko": "부틸파라벤",
+      "name_en": "Butylparaben",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "22128b96a8fb1694cee09e132a15767de3bcaae525f38f1c8c785f400b790196",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "benzoic-acid",
+      "name_ko": "벤조산",
+      "name_en": "Benzoic acid",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "53cf5888ccd55a1a5b649e7fafd30cf414992764ac1745819d3d33ce1eea20e1",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "sodium-benzoate",
+      "name_ko": "벤조산나트륨",
+      "name_en": "Sodium benzoate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "6fbf7082d7ce1117a107d6716b465931371a3161ee195ae2bfbcd15add6d452f",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "sorbic-acid",
+      "name_ko": "소르빈산",
+      "name_en": "Sorbic acid",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "4cb0138d472892b51bd6b2c50a4b0d8a41e95738353a4adfe4ee515bc600257e",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "potassium-sorbate",
+      "name_ko": "소르빈산칼륨",
+      "name_en": "Potassium sorbate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "e87aae6071611cb85efdf9b68140b036dd07dd7bdcb234241c70b54d3c38c414",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "benzalkonium-chloride",
+      "name_ko": "벤잘코늄염화물",
+      "name_en": "Benzalkonium chloride",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "74ef360e51981549558c7da27c7fcea452b18a58b3263e5d3b7afee30c8ce20d",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "disodium-edetate-dihydrate",
+      "name_ko": "에데트산이나트륨 이수화물",
+      "name_en": "Disodium edetate dihydrate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "14871f189c567c18fe8664a408733f0280a56bdac85778e025643be638da6313",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "ascorbic-acid",
+      "name_ko": "아스코르브산",
+      "name_en": "Ascorbic acid",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "f27c9e85befbad51fa430e489ccdc9079e70a67254c227b72860c2155241316a",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "sodium-ascorbate",
+      "name_ko": "아스코르브산나트륨",
+      "name_en": "Sodium ascorbate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "e712400f2427b6ac65551fb5fa247092ceff6534849a50e9322b4672af229eb7",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "sodium-metabisulfite",
+      "name_ko": "메타중아황산나트륨",
+      "name_en": "Sodium metabisulfite",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "1b65a1ad89292d9652a1b9b5d1b3adc7ae77cd219896129cd8a81829d6f3e8ed",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "sodium-sulfite",
+      "name_ko": "아황산나트륨",
+      "name_en": "Sodium sulfite",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "3c909777fafcdc5e55f452970fbab2b61dc228ab3d60a29b32c0cab25a8b00ef",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "butylated-hydroxytoluene",
+      "name_ko": "부틸히드록시톨루엔",
+      "name_en": "Butylated hydroxytoluene",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "a82a2597f6fb704894baa95f54acf4732b83ade9c24c91985e379a71d98347ff",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "butylated-hydroxyanisole",
+      "name_ko": "부틸히드록시아니솔",
+      "name_en": "Butylated hydroxyanisole",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "57315e2be6d7dc6cb2a384ee4990a4e1b46f7b8a0c5243b656eaa4197f51095c",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "alpha-tocopherol",
+      "name_ko": "알파토코페롤",
+      "name_en": "Alpha-tocopherol",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "0e8cbc8ba9626a1fd5b3b27046b69303d2856f1d4f22a585cb1e7ec913dc5ae2",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "glycine",
+      "name_ko": "글리신",
+      "name_en": "Glycine",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "38753882b7d8beb0e3883c7272a51f6dd56dc181f51ed7520e1d6e989a6828ad",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "l-arginine",
+      "name_ko": "L-아르기닌",
+      "name_en": "L-Arginine",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "b274e2eb89dc872b257fb18e9ee811f916c7b7e75d8f41f541fe0b9f4177f6d5",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "hydroxypropyl-cellulose",
+      "name_ko": "히드록시프로필셀룰로오스",
+      "name_en": "Hydroxypropyl cellulose",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "9b5041274cffdf009b99012805c8551c5a7a19e9849f1f7800fca34744402d4b",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "low-substituted-hydroxypropyl-cellulose",
+      "name_ko": "저치환도히드록시프로필셀룰로오스",
+      "name_en": "Low-substituted hydroxypropyl cellulose",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "a6f8120581f056578a6701eab0b81c971e1090909663ba56c8285ced6604ef91",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "ethylcellulose",
+      "name_ko": "에틸셀룰로오스",
+      "name_en": "Ethylcellulose",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "10cd776fe3817a1b8fdb84112929c97b29612a30b105a47bf436f7fd43952665",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "sodium-carboxymethylcellulose",
+      "name_ko": "카르복시메틸셀룰로오스나트륨",
+      "name_en": "Sodium carboxymethylcellulose",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "67c094cce67b4ec703a8ea09e62e37ff5fe1a6cfd4e8d75a709e9a625d18ec28",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "cellulose-acetate",
+      "name_ko": "셀룰로오스아세테이트",
+      "name_en": "Cellulose acetate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "07edacff6fa30f7ad0d9be3a9e715756a209a1a05300ead839cfe19dca014cfa",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "cellulose-acetate-phthalate",
+      "name_ko": "셀룰로오스아세테이트프탈레이트",
+      "name_en": "Cellulose acetate phthalate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "b191764e0b27084a451653eaacd9ed34e74afc75e7142093ede110fe1b2b0768",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "hypromellose-acetate-succinate",
+      "name_ko": "히프로멜로오스아세테이트숙시네이트",
+      "name_en": "Hypromellose acetate succinate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "dc427d79c84d25a22e5c5b00ad445037a5ac88852d75afb43c883a9d6edcc816",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "hypromellose-phthalate",
+      "name_ko": "히프로멜로오스프탈레이트",
+      "name_en": "Hypromellose phthalate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "e04c2f8100ddf00dcc92d082bc28d0afd26b312dc8eec2127b7fba585f5bbafb",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "polyvinyl-alcohol",
+      "name_ko": "폴리비닐알코올",
+      "name_en": "Polyvinyl alcohol",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "e243b53dfffc0cd2b34e68ec15fa1d29b90dc8c8491e47c7ae7e0c412229ad2c",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "copovidone",
+      "name_ko": "코포비돈",
+      "name_en": "Copovidone",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "9db76736142d134ca2552872be19e099a4ee25bd36a5fda78c351ef6d0c0c5fe",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "carbomer",
+      "name_ko": "카르보머",
+      "name_en": "Carbomer",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "6b2bc21a1cf29f8f849130ebce32cfe54efcb5721c2ea865ff542830d08bafa7",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "poloxamer-188",
+      "name_ko": "폴록사머 188",
+      "name_en": "Poloxamer 188",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "6f65bb0d0f3638591db8527391a5498db993f17f610e82841ef61c9a64793483",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "poloxamer-407",
+      "name_ko": "폴록사머 407",
+      "name_en": "Poloxamer 407",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "f8dbd83d6e9f6bb75e8cd8ba265a066b6c4e476a8c3ad06e3ed78d9add45fed0",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "polysorbate-20",
+      "name_ko": "폴리소르베이트 20",
+      "name_en": "Polysorbate 20",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "133b3b92989f37e4ec63e1b348b91dcadaa6dba826c6e59297bf3c198bfd71f8",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "polysorbate-80",
+      "name_ko": "폴리소르베이트 80",
+      "name_en": "Polysorbate 80",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "7de38ac13b22170c13733a39520698552de834da202b9f298e77722af142ebff",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "sorbitan-monostearate",
+      "name_ko": "소르비탄모노스테아레이트",
+      "name_en": "Sorbitan monostearate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "67e5dc6712e99104def56e8c12b70957fa92811cf3492c1efb0a31c53ff554ed",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "sodium-alginate",
+      "name_ko": "알긴산나트륨",
+      "name_en": "Sodium alginate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "4f3e133cd3fc63357b21c4b5277cdd17626cd89ed5ed9862885583e6cb0b78f7",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "xanthan-gum",
+      "name_ko": "잔탄검",
+      "name_en": "Xanthan gum",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "2c8c83b7fae715ba69d9f964a7c0a4ce1df3831cccfe584c3e37585eacc55277",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "guar-gum",
+      "name_ko": "구아검",
+      "name_en": "Guar gum",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "0127c29f56e2f20dfeecb03e9a98a09e18b967d2ecbcf62430bf42cd9d59516e",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "acacia",
+      "name_ko": "아라비아고무",
+      "name_en": "Acacia",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "542c00a4ee94b1a1bff8b3b40435946d39ce79d13b747b87c091e1f189cf5ece",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "gelatin",
+      "name_ko": "젤라틴",
+      "name_en": "Gelatin",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "a075d065dc09af478cbed626d3327eaa1ca5549e509193487430ccc150372547",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "beta-cyclodextrin",
+      "name_ko": "베타시클로덱스트린",
+      "name_en": "Beta-cyclodextrin",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "76e99ce70043b5bb255b81c2be20b9e2a6cc62df502ff1c1866f99ed0ec81f40",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "hydroxypropyl-beta-cyclodextrin",
+      "name_ko": "히드록시프로필베타시클로덱스트린",
+      "name_en": "Hydroxypropyl-beta-cyclodextrin",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "f4036dc675883b7ae8b550e8dcba70de4575a606ef10e7a0ed35b6a08db5e1e9",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "colloidal-silicon-dioxide",
+      "name_ko": "콜로이드성이산화규소",
+      "name_en": "Colloidal silicon dioxide",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "53845dc02952e41f5964be2dcdc42106eaca398aec1a6251d64427916c316b22",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "talc",
+      "name_ko": "탈크",
+      "name_en": "Talc",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "563c882e940f1be2c78271600b0cb61f6afdc9b7c0b065e0924f428acbc9b1e8",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "stearic-acid",
+      "name_ko": "스테아르산",
+      "name_en": "Stearic acid",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "91736f4c481acefea654302a0f97adcb11b30c2c232af839d577675a0a7acf39",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "palmitic-acid",
+      "name_ko": "팔미트산",
+      "name_en": "Palmitic acid",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "b70481fea57249b10b160bf471554a871228cba69dde324b4d269b844634863b",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "cetyl-alcohol",
+      "name_ko": "세틸알코올",
+      "name_en": "Cetyl alcohol",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "f5676d84b8ad19db3fd0b0e24ba07bf574ee551305046db158bdb76632d1c442",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "stearyl-alcohol",
+      "name_ko": "스테아릴알코올",
+      "name_en": "Stearyl alcohol",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "e2d0848662f9be9145024303f59f5109ca1c5dc1d5a058154890c3f4e0766f00",
+      "physical_property_rows": 4,
+      "validation_errors": []
+    },
+    {
+      "id": "cetostearyl-alcohol",
+      "name_ko": "세토스테아릴알코올",
+      "name_en": "Cetostearyl alcohol",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "86e6bec62d063ffc8d61b24a82ce25c73e03a47570e43ba32c13e36f9a0be5a2",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "glyceryl-monostearate",
+      "name_ko": "글리세릴모노스테아레이트",
+      "name_en": "Glyceryl monostearate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "14a0f4a0841e6dbf2de9449a52ed19c3cbd2ab4b835cf089c126b011d0eb9ef5",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "glyceryl-behenate",
+      "name_ko": "글리세릴베헤네이트",
+      "name_en": "Glyceryl behenate",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "d8f5e82370b12df1c7895e0aade806ef9d3a6d747080549ad32be621dea5e6d4",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "hydrogenated-castor-oil",
+      "name_ko": "수소첨가피마자유",
+      "name_en": "Hydrogenated castor oil",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "2aa4571c37e26b0e119124e794b844cc7798bd6f96701954f35d46241091f81e",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "light-mineral-oil",
+      "name_ko": "경질유동파라핀",
+      "name_en": "Light mineral oil",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "a588f79d8c824fc4f059c7a5891a1bdc739b0c745507e119c8ab2a12782fa80d",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    },
+    {
+      "id": "polyethylene-glycol-400",
+      "name_ko": "폴리에틸렌글리콜 400",
+      "name_en": "Polyethylene glycol 400",
+      "reference_basis": "external_material_sources",
+      "fingerprint": "e4794ef9b0d053c792c1b14601a59be7c7c7404c29adf07f16faf92e7d587649",
+      "physical_property_rows": 5,
+      "validation_errors": []
+    }
+  ],
+  "expansion_file_sha256": {
+    "excipient_profiles_expansion_a.json": "dcdf5371c0c0a3352881946dad445ca3f8236994eedb1d6b0ecdd314ee06be7f",
+    "excipient_profiles_expansion_b.json": "f040bb16ce5f2be0762c3642707b4322971801fec88a3abdb6623499b0f582fb",
+    "excipient_profiles_expansion_c.json": "8101c6a60e42f31a81472345fc4945ce50f7a02dd29abd8e68121caab1ecb426",
+    "excipient_profiles_expansion_d.json": "32a940548ce0e7ee1a7837d9ceb5fae3e0acfb9a572c7ed225ce2628cf7c3ee0"
+  }
+}

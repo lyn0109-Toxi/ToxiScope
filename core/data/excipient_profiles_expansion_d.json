@@ -1,0 +1,3212 @@
+{
+  "schema": "excipient-material-profiles.v1",
+  "profiles": {
+    "stearic-acid": {
+      "material_type": {
+        "ko": "지질·지방산계 부형제",
+        "en": "Lipid or fatty-material excipient"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "스테아르산",
+            "en": "Stearic acid"
+          },
+          "formula": "C18H36O2",
+          "molecular_weight": {
+            "value": 284.48,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "명시된 순수 참고 화학종의 몰질량; 상용 원료의 조성은 별도 확인.",
+              "en": "Molar mass of the stated pure reference species; verify commercial material composition separately."
+            }
+          },
+          "smiles": "CCCCCCCCCCCCCCCCCC(O)=O",
+          "source_ids": [
+            "stearic-sial",
+            "stearic-noaa"
+          ]
+        }
+      ],
+      "structure": {
+        "kind": "discrete",
+        "description": {
+          "ko": "C18 포화 지방산입니다. 순수 참고종과 지방산 조성이 다른 상용 등급을 구분합니다.",
+          "en": "A C18 saturated fatty acid; distinguish the pure reference species from commercial grades with different fatty-acid compositions."
+        },
+        "source_ids": [
+          "stearic-sial",
+          "stearic-noaa"
+        ]
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "융점",
+            "en": "Melting point"
+          },
+          "value": {
+            "ko": "67–72 °C",
+            "en": "67–72 °C"
+          },
+          "conditions": {
+            "ko": "Sigma 175366, 문헌값; 약용 등급 공통 규격이 아님.",
+            "en": "Sigma 175366 literature value; not a universal pharmaceutical specification."
+          },
+          "source_ids": [
+            "stearic-sial"
+          ]
+        },
+        {
+          "property": {
+            "ko": "끓는점",
+            "en": "Boiling point"
+          },
+          "value": {
+            "ko": "361 °C",
+            "en": "361 °C"
+          },
+          "conditions": {
+            "ko": "Sigma 175366 문헌값; 압력은 해당 행에 명시되지 않음.",
+            "en": "Sigma 175366 literature value; pressure not stated in that row."
+          },
+          "source_ids": [
+            "stearic-sial"
+          ]
+        },
+        {
+          "property": {
+            "ko": "증기압",
+            "en": "Vapour pressure"
+          },
+          "value": {
+            "ko": "1 mmHg",
+            "en": "1 mmHg"
+          },
+          "conditions": {
+            "ko": "173.7 °C; Sigma 175366.",
+            "en": "173.7 °C; Sigma 175366."
+          },
+          "source_ids": [
+            "stearic-sial"
+          ]
+        },
+        {
+          "property": {
+            "ko": "작용기·상태",
+            "en": "Functional group and form"
+          },
+          "value": {
+            "ko": "카르복실산; 분말·박편",
+            "en": "Carboxylic acid; powder or flakes"
+          },
+          "conditions": {
+            "ko": "Sigma 175366의 참고 원료.",
+            "en": "Reference material described for Sigma 175366."
+          },
+          "source_ids": [
+            "stearic-sial"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "융점 부근에서 고체 상태가 바뀝니다.",
+            "en": "The solid state changes around the melting range."
+          },
+          "conditions": {
+            "ko": "67–72 °C 참고 융점; 분해·보관 한계가 아님.",
+            "en": "Reference melting range 67–72 °C; not a decomposition or storage limit."
+          },
+          "handling": {
+            "ko": "용융과 냉각 이력을 검토합니다.",
+            "en": "Review melting and cooling history."
+          },
+          "source_ids": [
+            "stearic-sial"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "oxidation",
+          "status": "conditional",
+          "effect": {
+            "ko": "강산화제와 혼촉 위험이 보고되어 있습니다.",
+            "en": "Incompatibility with strong oxidizers is reported."
+          },
+          "conditions": {
+            "ko": "NOAA CAMEO의 벌크 물질 반응성 정보.",
+            "en": "NOAA CAMEO bulk-material reactivity information."
+          },
+          "handling": {
+            "ko": "산화성 원료와 분리하고 처방 안정성을 별도로 확인합니다.",
+            "en": "Separate from oxidizing materials and assess formulation stability separately."
+          },
+          "source_ids": [
+            "stearic-noaa"
+          ]
+        },
+        {
+          "factor": "ph",
+          "status": "conditional",
+          "effect": {
+            "ko": "강염기와 반응성이 보고되어 있습니다.",
+            "en": "Reactivity with strong bases is reported."
+          },
+          "conditions": {
+            "ko": "NOAA CAMEO; 특정 pH 임계값이 아님.",
+            "en": "NOAA CAMEO; no specific pH threshold."
+          },
+          "handling": {
+            "ko": "강염기성 배합과 염 형성 가능성을 검토합니다.",
+            "en": "Review strongly basic combinations and possible salt formation."
+          },
+          "source_ids": [
+            "stearic-noaa"
+          ]
+        },
+        {
+          "factor": "mechanical",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        }
+      ],
+      "incompatibilities": [],
+      "storage": {
+        "ko": "NOAA는 상온에서 산화성 물질을 피해 보관하도록 안내합니다. 실제 공급사 지시를 우선 확인합니다.",
+        "en": "NOAA advises ambient storage away from oxidizing materials; verify the actual supplier instructions.",
+        "source_ids": [
+          "stearic-sial",
+          "stearic-noaa"
+        ]
+      },
+      "sources": [
+        {
+          "id": "stearic-sial",
+          "title": "Sigma-Aldrich 175366 stearic acid, reagent grade 95%",
+          "url": "https://www.sigmaaldrich.com/US/en/product/sial/175366",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "stearic-noaa",
+          "title": "NOAA CAMEO Chemicals: stearic acid reactivity",
+          "url": "https://cameochemicals.noaa.gov/chemical/9089",
+          "accessed": "2026-12-11",
+          "source_type": "official_database"
+        }
+      ],
+      "catalogue": {
+        "name_ko": "스테아르산",
+        "name_en": "Stearic acid",
+        "aliases": [
+          "stearic acid",
+          "옥타데칸산",
+          "57-11-4"
+        ],
+        "functions": [
+          {
+            "ko": "지질성 제형 보조제",
+            "en": "Lipid formulation aid"
+          }
+        ],
+        "dosage_forms": [
+          {
+            "ko": "고형·반고형 제형 검토",
+            "en": "Solid and semisolid formulation review"
+          }
+        ],
+        "summary": {
+          "ko": "C18 포화 지방산입니다. 순수 참고종과 지방산 조성이 다른 상용 등급을 구분합니다.",
+          "en": "A C18 saturated fatty acid; distinguish the pure reference species from commercial grades with different fatty-acid compositions.",
+          "source_ids": [
+            "stearic-sial",
+            "stearic-noaa"
+          ]
+        },
+        "grade_note": {
+          "ko": "시약 등급 수치는 물성 참고용이며 약용 원료 적합성을 뜻하지 않습니다.",
+          "en": "Reagent-grade values are property references and do not establish suitability as a pharmaceutical raw material.",
+          "source_ids": [
+            "stearic-sial",
+            "stearic-noaa"
+          ]
+        },
+        "formulation_notes": [
+          {
+            "ko": "물성 참고값의 원료 등급과 실제 사용 원료의 규격을 대조합니다.",
+            "en": "Compare the grade underlying each property with the specification of the actual material.",
+            "source_ids": [
+              "stearic-sial",
+              "stearic-noaa"
+            ]
+          }
+        ],
+        "source_ids": [
+          "stearic-sial",
+          "stearic-noaa"
+        ]
+      }
+    },
+    "palmitic-acid": {
+      "material_type": {
+        "ko": "지질·지방산계 부형제",
+        "en": "Lipid or fatty-material excipient"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "팔미트산",
+            "en": "Palmitic acid"
+          },
+          "formula": "C16H32O2",
+          "molecular_weight": {
+            "value": 256.42,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "명시된 순수 참고 화학종의 몰질량; 상용 원료의 조성은 별도 확인.",
+              "en": "Molar mass of the stated pure reference species; verify commercial material composition separately."
+            }
+          },
+          "smiles": "CCCCCCCCCCCCCCCC(O)=O",
+          "source_ids": [
+            "palmitic-sigma",
+            "palmitic-cayman"
+          ]
+        }
+      ],
+      "structure": {
+        "kind": "discrete",
+        "description": {
+          "ko": "C16 포화 지방산의 참고 물성과 지질 배합 조건을 검토합니다.",
+          "en": "Reference properties of a C16 saturated fatty acid for lipid-formulation review."
+        },
+        "source_ids": [
+          "palmitic-sigma",
+          "palmitic-cayman"
+        ]
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "융점",
+            "en": "Melting point"
+          },
+          "value": {
+            "ko": "61–62.5 °C",
+            "en": "61–62.5 °C"
+          },
+          "conditions": {
+            "ko": "Sigma P0500, 문헌값.",
+            "en": "Sigma P0500 literature value."
+          },
+          "source_ids": [
+            "palmitic-sigma"
+          ]
+        },
+        {
+          "property": {
+            "ko": "밀도",
+            "en": "Density"
+          },
+          "value": {
+            "ko": "0.852 g/mL",
+            "en": "0.852 g/mL"
+          },
+          "conditions": {
+            "ko": "25 °C; Sigma P0500 문헌값.",
+            "en": "25 °C; Sigma P0500 literature value."
+          },
+          "source_ids": [
+            "palmitic-sigma"
+          ]
+        },
+        {
+          "property": {
+            "ko": "수용해도",
+            "en": "Water solubility"
+          },
+          "value": {
+            "ko": "0.00005 g/L",
+            "en": "0.00005 g/L"
+          },
+          "conditions": {
+            "ko": "20 °C; Sigma P0500에 표시된 참고값.",
+            "en": "20 °C; reference value listed for Sigma P0500."
+          },
+          "source_ids": [
+            "palmitic-sigma"
+          ]
+        },
+        {
+          "property": {
+            "ko": "끓는점",
+            "en": "Boiling point"
+          },
+          "value": {
+            "ko": "271.5 °C",
+            "en": "271.5 °C"
+          },
+          "conditions": {
+            "ko": "100 mmHg; 압력 조건을 대기압과 구분.",
+            "en": "100 mmHg; distinguish this pressure from atmospheric pressure."
+          },
+          "source_ids": [
+            "palmitic-sigma"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "융점에서 액상으로 전이합니다.",
+            "en": "Transitions to liquid around its melting range."
+          },
+          "conditions": {
+            "ko": "61–62.5 °C 참고값.",
+            "en": "Reference range 61–62.5 °C."
+          },
+          "handling": {
+            "ko": "열이력에 따른 원료 성상 변화를 확인합니다.",
+            "en": "Check physical changes after thermal processing."
+          },
+          "source_ids": [
+            "palmitic-sigma"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "oxidation",
+          "status": "conditional",
+          "effect": {
+            "ko": "강산화제·강환원제와 혼촉 부적합이 기재되어 있습니다.",
+            "en": "Strong oxidizers and strong reducers are listed as incompatible."
+          },
+          "conditions": {
+            "ko": "Cayman SDS section 10; 공기 중 산화속도 자료가 아님.",
+            "en": "Cayman SDS section 10; not an air-oxidation rate study."
+          },
+          "handling": {
+            "ko": "해당 반응성 원료와 분리해 검토합니다.",
+            "en": "Review separately from those reactive materials."
+          },
+          "source_ids": [
+            "palmitic-cayman"
+          ]
+        },
+        {
+          "factor": "ph",
+          "status": "conditional",
+          "effect": {
+            "ko": "염기와의 혼촉 부적합이 기재되어 있습니다.",
+            "en": "Bases are listed as incompatible."
+          },
+          "conditions": {
+            "ko": "Cayman SDS; 보편적 안정 pH 범위는 제시하지 않음.",
+            "en": "Cayman SDS; no universal stable pH range is given."
+          },
+          "handling": {
+            "ko": "염기성 처방과 염 형성을 검토합니다.",
+            "en": "Review basic formulations and salt formation."
+          },
+          "source_ids": [
+            "palmitic-cayman"
+          ]
+        },
+        {
+          "factor": "mechanical",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        }
+      ],
+      "incompatibilities": [],
+      "storage": {
+        "ko": "P0500은 실온 보관을 표시합니다. 산화제·환원제·염기와 분리하고 실제 제품 지시를 확인합니다.",
+        "en": "P0500 lists room-temperature storage; separate from oxidizers, reducers and bases and verify the actual product instructions.",
+        "source_ids": [
+          "palmitic-sigma",
+          "palmitic-cayman"
+        ]
+      },
+      "sources": [
+        {
+          "id": "palmitic-sigma",
+          "title": "Sigma-Aldrich P0500 palmitic acid ≥99%",
+          "url": "https://www.sigmaaldrich.com/US/en/product/sigma/p0500",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "palmitic-cayman",
+          "title": "Cayman Chemical palmitic acid SDS, 2025-06-11",
+          "url": "https://cdn.caymanchem.com/cdn/msds/10006627m.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        }
+      ],
+      "catalogue": {
+        "name_ko": "팔미트산",
+        "name_en": "Palmitic acid",
+        "aliases": [
+          "hexadecanoic acid",
+          "헥사데칸산",
+          "57-10-3"
+        ],
+        "functions": [
+          {
+            "ko": "지질성 제형 보조제",
+            "en": "Lipid formulation aid"
+          }
+        ],
+        "dosage_forms": [
+          {
+            "ko": "지질·반고형 제형 검토",
+            "en": "Lipid and semisolid formulation review"
+          }
+        ],
+        "summary": {
+          "ko": "C16 포화 지방산의 참고 물성과 지질 배합 조건을 검토합니다.",
+          "en": "Reference properties of a C16 saturated fatty acid for lipid-formulation review.",
+          "source_ids": [
+            "palmitic-sigma",
+            "palmitic-cayman"
+          ]
+        },
+        "grade_note": {
+          "ko": "P0500 ≥99% 참고값을 실제 약용 등급 규격으로 일반화하지 않습니다.",
+          "en": "Do not generalize the P0500 ≥99% reference values to pharmaceutical-grade specifications.",
+          "source_ids": [
+            "palmitic-sigma",
+            "palmitic-cayman"
+          ]
+        },
+        "formulation_notes": [
+          {
+            "ko": "물성 참고값의 원료 등급과 실제 사용 원료의 규격을 대조합니다.",
+            "en": "Compare the grade underlying each property with the specification of the actual material.",
+            "source_ids": [
+              "palmitic-sigma",
+              "palmitic-cayman"
+            ]
+          }
+        ],
+        "source_ids": [
+          "palmitic-sigma",
+          "palmitic-cayman"
+        ]
+      }
+    },
+    "cetyl-alcohol": {
+      "material_type": {
+        "ko": "지질·지방산계 부형제",
+        "en": "Lipid or fatty-material excipient"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "세틸알코올",
+            "en": "Cetyl alcohol"
+          },
+          "formula": "C16H34O",
+          "molecular_weight": {
+            "value": 242.44,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "명시된 순수 참고 화학종의 몰질량; 상용 원료의 조성은 별도 확인.",
+              "en": "Molar mass of the stated pure reference species; verify commercial material composition separately."
+            }
+          },
+          "smiles": "OCCCCCCCCCCCCCCCC",
+          "source_ids": [
+            "cetyl-alcohol-reference",
+            "cetyl-alcohol-sds"
+          ]
+        }
+      ],
+      "structure": {
+        "kind": "discrete",
+        "description": {
+          "ko": "C16 고급 지방알코올입니다. 크림·연고의 물리적 구조 형성 맥락에서 검토합니다.",
+          "en": "A C16 fatty alcohol, reviewed for physical structuring of creams and ointments."
+        },
+        "source_ids": [
+          "cetyl-alcohol-reference",
+          "cetyl-alcohol-sds"
+        ]
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "융점",
+            "en": "Melting point"
+          },
+          "value": {
+            "ko": "46–52 °C",
+            "en": "46–52 °C"
+          },
+          "conditions": {
+            "ko": "해당 공급사 참고 원료의 값.",
+            "en": "Value for the cited supplier reference material."
+          },
+          "source_ids": [
+            "cetyl-alcohol-reference"
+          ]
+        },
+        {
+          "property": {
+            "ko": "밀도",
+            "en": "Density"
+          },
+          "value": {
+            "ko": "0.82 g/cm³",
+            "en": "0.82 g/cm³"
+          },
+          "conditions": {
+            "ko": "50 °C; 해당 공급사 자료.",
+            "en": "50 °C; cited supplier reference."
+          },
+          "source_ids": [
+            "cetyl-alcohol-reference"
+          ]
+        },
+        {
+          "property": {
+            "ko": "증기압",
+            "en": "Vapour pressure"
+          },
+          "value": {
+            "ko": "<1 hPa",
+            "en": "<1 hPa"
+          },
+          "conditions": {
+            "ko": "20 °C; 해당 공급사 자료.",
+            "en": "20 °C; cited supplier reference."
+          },
+          "source_ids": [
+            "cetyl-alcohol-reference"
+          ]
+        },
+        {
+          "property": {
+            "ko": "수용해도",
+            "en": "Water solubility"
+          },
+          "value": {
+            "ko": "<0.0001 g/L",
+            "en": "<0.0001 g/L"
+          },
+          "conditions": {
+            "ko": "Merck 818704; 해당 용해도 행의 온도는 명시되지 않음.",
+            "en": "Merck 818704; temperature not specified in the solubility row."
+          },
+          "source_ids": [
+            "cetyl-alcohol-reference"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "열에 의해 용융되며 공급사는 열원을 피하도록 안내합니다.",
+            "en": "Melts on heating; the supplier advises protection from heat."
+          },
+          "conditions": {
+            "ko": "46–52 °C; 융점은 보관 허용온도가 아님.",
+            "en": "46–52 °C; melting range is not a permitted storage temperature."
+          },
+          "handling": {
+            "ko": "용융·냉각과 유화 공정 후 점도·결정을 확인합니다.",
+            "en": "Review viscosity and crystallization after melting, cooling and emulsification."
+          },
+          "source_ids": [
+            "cetyl-alcohol-reference",
+            "cetyl-alcohol-sds"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "conditional",
+          "effect": {
+            "ko": "공급사 SDS는 직사광선 차단을 요구합니다.",
+            "en": "The supplier SDS calls for protection from direct sunlight."
+          },
+          "conditions": {
+            "ko": "Mars C16-98/C18-98 취급·보관 정보; 광분해 반감기 자료 아님.",
+            "en": "Mars C16-98/C18-98 handling/storage guidance; not photolysis half-life data."
+          },
+          "handling": {
+            "ko": "원용기에 밀폐하고 직사광선을 피합니다.",
+            "en": "Keep tightly sealed in the original container away from direct sunlight."
+          },
+          "source_ids": [
+            "cetyl-alcohol-sds"
+          ]
+        },
+        {
+          "factor": "oxidation",
+          "status": "conditional",
+          "effect": {
+            "ko": "산화제와 분리 보관하도록 안내합니다.",
+            "en": "Storage separate from oxidizing agents is advised."
+          },
+          "conditions": {
+            "ko": "공급사 SDS section 7; 공기 노출 시험과 구분.",
+            "en": "Supplier SDS section 7; distinguish from air-exposure testing."
+          },
+          "handling": {
+            "ko": "산화성 원료와의 혼합을 별도 검토합니다.",
+            "en": "Assess combinations with oxidizing materials separately."
+          },
+          "source_ids": [
+            "cetyl-alcohol-sds"
+          ]
+        },
+        {
+          "factor": "ph",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "mechanical",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        }
+      ],
+      "incompatibilities": [],
+      "storage": {
+        "ko": "Mars SDS: 원용기에 밀폐하고 열·직사광선·산화제를 피합니다.",
+        "en": "Mars SDS: keep tightly sealed in the original container away from heat, direct sunlight and oxidizing agents.",
+        "source_ids": [
+          "cetyl-alcohol-reference",
+          "cetyl-alcohol-sds"
+        ]
+      },
+      "sources": [
+        {
+          "id": "cetyl-alcohol-reference",
+          "title": "Cetyl alcohol supplier reference properties",
+          "url": "https://www.sigmaaldrich.com/US/en/product/mm/818704",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "cetyl-alcohol-sds",
+          "title": "Mars Cetyl alcohol SDS",
+          "url": "https://www.marsoleo.com/cetyl-alcohol-c16-98-safety-data-sheet-sds.html",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        }
+      ],
+      "catalogue": {
+        "name_ko": "세틸알코올",
+        "name_en": "Cetyl alcohol",
+        "aliases": [
+          "Cetyl alcohol",
+          "1-hexadecanol"
+        ],
+        "functions": [
+          {
+            "ko": "점도·경도 조절제",
+            "en": "Consistency agent"
+          }
+        ],
+        "dosage_forms": [
+          {
+            "ko": "크림·연고",
+            "en": "Creams and ointments"
+          }
+        ],
+        "summary": {
+          "ko": "C16 고급 지방알코올입니다. 크림·연고의 물리적 구조 형성 맥락에서 검토합니다.",
+          "en": "A C16 fatty alcohol, reviewed for physical structuring of creams and ointments.",
+          "source_ids": [
+            "cetyl-alcohol-reference",
+            "cetyl-alcohol-sds"
+          ]
+        },
+        "grade_note": {
+          "ko": "세토스테아릴알코올 혼합물과 순수 참고종을 구분합니다.",
+          "en": "Distinguish the pure reference species from cetostearyl-alcohol mixtures.",
+          "source_ids": [
+            "cetyl-alcohol-reference",
+            "cetyl-alcohol-sds"
+          ]
+        },
+        "formulation_notes": [
+          {
+            "ko": "물성 참고값의 원료 등급과 실제 사용 원료의 규격을 대조합니다.",
+            "en": "Compare the grade underlying each property with the specification of the actual material.",
+            "source_ids": [
+              "cetyl-alcohol-reference",
+              "cetyl-alcohol-sds"
+            ]
+          }
+        ],
+        "source_ids": [
+          "cetyl-alcohol-reference",
+          "cetyl-alcohol-sds"
+        ]
+      }
+    },
+    "stearyl-alcohol": {
+      "material_type": {
+        "ko": "지질·지방산계 부형제",
+        "en": "Lipid or fatty-material excipient"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "스테아릴알코올",
+            "en": "Stearyl alcohol"
+          },
+          "formula": "C18H38O",
+          "molecular_weight": {
+            "value": 270.49,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "명시된 순수 참고 화학종의 몰질량; 상용 원료의 조성은 별도 확인.",
+              "en": "Molar mass of the stated pure reference species; verify commercial material composition separately."
+            }
+          },
+          "smiles": "CCCCCCCCCCCCCCCCCCO",
+          "source_ids": [
+            "stearyl-alcohol-reference",
+            "stearyl-alcohol-sds"
+          ]
+        }
+      ],
+      "structure": {
+        "kind": "discrete",
+        "description": {
+          "ko": "C18 고급 지방알코올입니다. 크림·연고의 물리적 구조 형성 맥락에서 검토합니다.",
+          "en": "A C18 fatty alcohol, reviewed for physical structuring of creams and ointments."
+        },
+        "source_ids": [
+          "stearyl-alcohol-reference",
+          "stearyl-alcohol-sds"
+        ]
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "융점",
+            "en": "Melting point"
+          },
+          "value": {
+            "ko": "56–59 °C",
+            "en": "56–59 °C"
+          },
+          "conditions": {
+            "ko": "해당 공급사 참고 원료의 값.",
+            "en": "Value for the cited supplier reference material."
+          },
+          "source_ids": [
+            "stearyl-alcohol-reference"
+          ]
+        },
+        {
+          "property": {
+            "ko": "밀도",
+            "en": "Density"
+          },
+          "value": {
+            "ko": "0.812 g/mL",
+            "en": "0.812 g/mL"
+          },
+          "conditions": {
+            "ko": "25 °C; 해당 공급사 자료.",
+            "en": "25 °C; cited supplier reference."
+          },
+          "source_ids": [
+            "stearyl-alcohol-reference"
+          ]
+        },
+        {
+          "property": {
+            "ko": "증기압",
+            "en": "Vapour pressure"
+          },
+          "value": {
+            "ko": "<0.01 mmHg",
+            "en": "<0.01 mmHg"
+          },
+          "conditions": {
+            "ko": "38 °C; 해당 공급사 자료.",
+            "en": "38 °C; cited supplier reference."
+          },
+          "source_ids": [
+            "stearyl-alcohol-reference"
+          ]
+        },
+        {
+          "property": {
+            "ko": "수용해도",
+            "en": "Water solubility"
+          },
+          "value": {
+            "ko": "<1 mg/L",
+            "en": "<1 mg/L"
+          },
+          "conditions": {
+            "ko": "Mars C18-98, 23 °C, ASTM E1148.",
+            "en": "Mars C18-98, 23 °C, ASTM E1148."
+          },
+          "source_ids": [
+            "stearyl-alcohol-sds"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "열에 의해 용융되며 공급사는 열원을 피하도록 안내합니다.",
+            "en": "Melts on heating; the supplier advises protection from heat."
+          },
+          "conditions": {
+            "ko": "56–59 °C; 융점은 보관 허용온도가 아님.",
+            "en": "56–59 °C; melting range is not a permitted storage temperature."
+          },
+          "handling": {
+            "ko": "용융·냉각과 유화 공정 후 점도·결정을 확인합니다.",
+            "en": "Review viscosity and crystallization after melting, cooling and emulsification."
+          },
+          "source_ids": [
+            "stearyl-alcohol-reference",
+            "stearyl-alcohol-sds"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "conditional",
+          "effect": {
+            "ko": "공급사 SDS는 직사광선 차단을 요구합니다.",
+            "en": "The supplier SDS calls for protection from direct sunlight."
+          },
+          "conditions": {
+            "ko": "Mars C16-98/C18-98 취급·보관 정보; 광분해 반감기 자료 아님.",
+            "en": "Mars C16-98/C18-98 handling/storage guidance; not photolysis half-life data."
+          },
+          "handling": {
+            "ko": "원용기에 밀폐하고 직사광선을 피합니다.",
+            "en": "Keep tightly sealed in the original container away from direct sunlight."
+          },
+          "source_ids": [
+            "stearyl-alcohol-sds"
+          ]
+        },
+        {
+          "factor": "oxidation",
+          "status": "conditional",
+          "effect": {
+            "ko": "산화제와 분리 보관하도록 안내합니다.",
+            "en": "Storage separate from oxidizing agents is advised."
+          },
+          "conditions": {
+            "ko": "공급사 SDS section 7; 공기 노출 시험과 구분.",
+            "en": "Supplier SDS section 7; distinguish from air-exposure testing."
+          },
+          "handling": {
+            "ko": "산화성 원료와의 혼합을 별도 검토합니다.",
+            "en": "Assess combinations with oxidizing materials separately."
+          },
+          "source_ids": [
+            "stearyl-alcohol-sds"
+          ]
+        },
+        {
+          "factor": "ph",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "mechanical",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        }
+      ],
+      "incompatibilities": [],
+      "storage": {
+        "ko": "Mars SDS: 원용기에 밀폐하고 열·직사광선·산화제를 피합니다.",
+        "en": "Mars SDS: keep tightly sealed in the original container away from heat, direct sunlight and oxidizing agents.",
+        "source_ids": [
+          "stearyl-alcohol-reference",
+          "stearyl-alcohol-sds"
+        ]
+      },
+      "sources": [
+        {
+          "id": "stearyl-alcohol-reference",
+          "title": "Stearyl alcohol supplier reference properties",
+          "url": "https://www.sigmaaldrich.com/US/en/product/usp/1622000",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "stearyl-alcohol-sds",
+          "title": "Mars Stearyl alcohol SDS",
+          "url": "https://www.marsoleo.com/stearyl-alcohol-c18-98-safety-data-sheet-sds.html",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        }
+      ],
+      "catalogue": {
+        "name_ko": "스테아릴알코올",
+        "name_en": "Stearyl alcohol",
+        "aliases": [
+          "Stearyl alcohol",
+          "1-octadecanol"
+        ],
+        "functions": [
+          {
+            "ko": "점도·경도 조절제",
+            "en": "Consistency agent"
+          }
+        ],
+        "dosage_forms": [
+          {
+            "ko": "크림·연고",
+            "en": "Creams and ointments"
+          }
+        ],
+        "summary": {
+          "ko": "C18 고급 지방알코올입니다. 크림·연고의 물리적 구조 형성 맥락에서 검토합니다.",
+          "en": "A C18 fatty alcohol, reviewed for physical structuring of creams and ointments.",
+          "source_ids": [
+            "stearyl-alcohol-reference",
+            "stearyl-alcohol-sds"
+          ]
+        },
+        "grade_note": {
+          "ko": "세토스테아릴알코올 혼합물과 순수 참고종을 구분합니다.",
+          "en": "Distinguish the pure reference species from cetostearyl-alcohol mixtures.",
+          "source_ids": [
+            "stearyl-alcohol-reference",
+            "stearyl-alcohol-sds"
+          ]
+        },
+        "formulation_notes": [
+          {
+            "ko": "물성 참고값의 원료 등급과 실제 사용 원료의 규격을 대조합니다.",
+            "en": "Compare the grade underlying each property with the specification of the actual material.",
+            "source_ids": [
+              "stearyl-alcohol-reference",
+              "stearyl-alcohol-sds"
+            ]
+          }
+        ],
+        "source_ids": [
+          "stearyl-alcohol-reference",
+          "stearyl-alcohol-sds"
+        ]
+      }
+    },
+    "cetostearyl-alcohol": {
+      "material_type": {
+        "ko": "지질·지방산계 부형제",
+        "en": "Lipid or fatty-material excipient"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "세토스테아릴알코올",
+            "en": "Cetostearyl alcohol"
+          },
+          "formula": "C16H34O + C18H38O (variable composition)",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "조성·등급에 따라 달라 단일 고정 분자량을 부여하지 않습니다.",
+              "en": "Composition and grade vary; no single fixed molecular weight is assigned."
+            }
+          },
+          "smiles": null,
+          "source_ids": [
+            "cetearyl-who"
+          ]
+        }
+      ],
+      "structure": {
+        "kind": "mixture",
+        "description": {
+          "ko": "세틸·스테아릴알코올이 주성분인 지방알코올 혼합물이며 단일 분자량이 없습니다.",
+          "en": "A fatty-alcohol mixture mainly comprising cetyl and stearyl alcohol; it has no single molecular weight."
+        },
+        "source_ids": [
+          "cetearyl-who"
+        ],
+        "illustration": {
+          "smiles": "CCCCCCCCCCCCCCCCO.CCCCCCCCCCCCCCCCCCO",
+          "scope": "representative_components",
+          "title": {
+            "ko": "C16·C18 성분 참고 구조",
+            "en": "C16 and C18 component reference structures"
+          },
+          "caption": {
+            "ko": "주성분을 각각 한 분자씩 그린 예시이며 혼합비·전체 조성을 뜻하지 않습니다.",
+            "en": "One molecule of each main component is shown; actual ratios and other constituents are omitted."
+          },
+          "source_ids": [
+            "cetearyl-who"
+          ]
+        }
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "수용해도",
+            "en": "Water solubility"
+          },
+          "value": {
+            "ko": "거의 불용",
+            "en": "Practically insoluble"
+          },
+          "conditions": {
+            "ko": "WHO 12판 모노그래프의 정성 분류.",
+            "en": "Qualitative class in the WHO 12th-edition monograph."
+          },
+          "source_ids": [
+            "cetearyl-who"
+          ]
+        },
+        {
+          "property": {
+            "ko": "유기용매 용해성",
+            "en": "Organic-solvent solubility"
+          },
+          "value": {
+            "ko": "에탄올(~750 g/L) 시액·에테르에 용해",
+            "en": "Soluble in ethanol (~750 g/L) TS and ether"
+          },
+          "conditions": {
+            "ko": "750 g/L은 에탄올 시액의 농도이며 부형제 용해도 수치가 아님.",
+            "en": "750 g/L describes the ethanol reagent concentration, not excipient solubility."
+          },
+          "source_ids": [
+            "cetearyl-who"
+          ]
+        },
+        {
+          "property": {
+            "ko": "융점 범위",
+            "en": "Melting range"
+          },
+          "value": {
+            "ko": "43–53 °C",
+            "en": "43–53 °C"
+          },
+          "conditions": {
+            "ko": "WHO 12판 규격; 다른 약전·제품 규격과 구분.",
+            "en": "WHO 12th-edition specification; distinguish from other compendia/product grades."
+          },
+          "source_ids": [
+            "cetearyl-who"
+          ]
+        },
+        {
+          "property": {
+            "ko": "히드록실가",
+            "en": "Hydroxyl value"
+          },
+          "value": {
+            "ko": "208–228",
+            "en": "208–228"
+          },
+          "conditions": {
+            "ko": "WHO 모노그래프의 아세틸화·적정법.",
+            "en": "Acetylation/titration method in the WHO monograph."
+          },
+          "source_ids": [
+            "cetearyl-who"
+          ]
+        },
+        {
+          "property": {
+            "ko": "산가·비누화가·요오드가",
+            "en": "Acid, saponification and iodine values"
+          },
+          "value": {
+            "ko": "산가 ≤2; 비누화가 ≤2; 요오드가 ≤4",
+            "en": "Acid value ≤2; saponification value ≤2; iodine value ≤4"
+          },
+          "conditions": {
+            "ko": "WHO 12판의 원료 시험 규격; 처방 안정성 시험이 아님.",
+            "en": "WHO 12th-edition material tests, not formulation-stability tests."
+          },
+          "source_ids": [
+            "cetearyl-who"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "고체 혼합물은 해당 융점 범위에서 연화·용융됩니다.",
+            "en": "The solid mixture softens/melts across the stated range."
+          },
+          "conditions": {
+            "ko": "43–53 °C, WHO 규격.",
+            "en": "43–53 °C, WHO specification."
+          },
+          "handling": {
+            "ko": "원료의 혼합비와 냉각 이력을 확인합니다.",
+            "en": "Review composition ratio and cooling history."
+          },
+          "source_ids": [
+            "cetearyl-who"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "conditional",
+          "effect": {
+            "ko": "WHO는 차광 보관을 요구합니다.",
+            "en": "WHO requires light-protected storage."
+          },
+          "conditions": {
+            "ko": "차광 보관 지침이며 정량 광분해 시험 결과가 아님.",
+            "en": "A storage instruction, not a quantitative photodegradation result."
+          },
+          "handling": {
+            "ko": "잘 닫힌 용기에 차광 보관합니다.",
+            "en": "Store protected from light in a well-closed container."
+          },
+          "source_ids": [
+            "cetearyl-who"
+          ]
+        },
+        {
+          "factor": "oxidation",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "ph",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "mechanical",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        }
+      ],
+      "incompatibilities": [],
+      "storage": {
+        "ko": "WHO: 잘 닫힌 용기에 차광 보관합니다.",
+        "en": "WHO: store in a well-closed container protected from light.",
+        "source_ids": [
+          "cetearyl-who"
+        ]
+      },
+      "sources": [
+        {
+          "id": "cetearyl-who",
+          "title": "WHO International Pharmacopoeia, 12th ed: cetostearyl alcohol",
+          "url": "https://digicollections.net/phint/en/d/Jb/6.1.71.html",
+          "accessed": "2026-12-11",
+          "source_type": "official_monograph"
+        }
+      ],
+      "catalogue": {
+        "name_ko": "세토스테아릴알코올",
+        "name_en": "Cetostearyl alcohol",
+        "aliases": [
+          "cetearyl alcohol",
+          "세테아릴알코올",
+          "cetylstearyl alcohol",
+          "67762-27-0"
+        ],
+        "functions": [
+          {
+            "ko": "점도·경도 조절제",
+            "en": "Consistency agent"
+          },
+          {
+            "ko": "방출 지연 보조제",
+            "en": "Retarding agent"
+          }
+        ],
+        "dosage_forms": [
+          {
+            "ko": "크림·연고",
+            "en": "Creams and ointments"
+          }
+        ],
+        "summary": {
+          "ko": "세틸·스테아릴알코올이 주성분인 지방알코올 혼합물이며 단일 분자량이 없습니다.",
+          "en": "A fatty-alcohol mixture mainly comprising cetyl and stearyl alcohol; it has no single molecular weight.",
+          "source_ids": [
+            "cetearyl-who"
+          ]
+        },
+        "grade_note": {
+          "ko": "혼합비·약전 규격·공급사 등급을 확인합니다.",
+          "en": "Check composition ratio, compendial specification and supplier grade.",
+          "source_ids": [
+            "cetearyl-who"
+          ]
+        },
+        "formulation_notes": [
+          {
+            "ko": "물성 참고값의 원료 등급과 실제 사용 원료의 규격을 대조합니다.",
+            "en": "Compare the grade underlying each property with the specification of the actual material.",
+            "source_ids": [
+              "cetearyl-who"
+            ]
+          }
+        ],
+        "source_ids": [
+          "cetearyl-who"
+        ]
+      }
+    },
+    "glyceryl-monostearate": {
+      "material_type": {
+        "ko": "지질·지방산계 부형제",
+        "en": "Lipid or fatty-material excipient"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "글리세릴모노스테아레이트",
+            "en": "Glyceryl monostearate"
+          },
+          "formula": "Stearic/palmitic mono-, di- and triglycerides",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "조성·등급에 따라 달라 단일 고정 분자량을 부여하지 않습니다.",
+              "en": "Composition and grade vary; no single fixed molecular weight is assigned."
+            }
+          },
+          "smiles": null,
+          "source_ids": [
+            "gms-who",
+            "gms-gattefosse",
+            "gattefosse-oral-lipids"
+          ]
+        }
+      ],
+      "structure": {
+        "kind": "mixture",
+        "description": {
+          "ko": "스테아르산·팔미트산의 모노·디·트리글리세라이드 혼합물입니다. 자가유화형은 추가 유화제를 포함합니다.",
+          "en": "A mixture of stearic/palmitic mono-, di- and triglycerides; self-emulsifying grades contain additional emulsifiers."
+        },
+        "source_ids": [
+          "gms-who",
+          "gms-gattefosse",
+          "gattefosse-oral-lipids"
+        ],
+        "illustration": {
+          "smiles": "*C(=O)OCC(O)CO",
+          "scope": "structural_class_schematic",
+          "title": {
+            "ko": "글리세롤 모노에스테르 부위 모식도",
+            "en": "Glycerol monoester motif"
+          },
+          "caption": {
+            "ko": "별표는 생략한 지방사슬입니다. 디·트리에스테르와 혼합비를 생략한 부분 모식도이며 전체 구조가 아닙니다.",
+            "en": "The star marks an omitted fatty chain. Di-/triesters and mixture ratios are omitted; this motif is not the whole material."
+          },
+          "source_ids": [
+            "gms-who"
+          ]
+        }
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "물 용해성",
+            "en": "Water solubility"
+          },
+          "value": {
+            "ko": "거의 불용",
+            "en": "Practically insoluble"
+          },
+          "conditions": {
+            "ko": "WHO의 혼합 글리세라이드 원료.",
+            "en": "Mixed glycerides described by WHO."
+          },
+          "source_ids": [
+            "gms-who"
+          ]
+        },
+        {
+          "property": {
+            "ko": "에탄올 용해성",
+            "en": "Ethanol solubility"
+          },
+          "value": {
+            "ko": "60 °C 에탄올(~750 g/L) 시액에 용해",
+            "en": "Soluble in ethanol (~750 g/L) TS at 60 °C"
+          },
+          "conditions": {
+            "ko": "750 g/L은 에탄올 시액 농도이며 용해도 수치가 아님.",
+            "en": "750 g/L is reagent concentration, not an excipient-solubility value."
+          },
+          "source_ids": [
+            "gms-who"
+          ]
+        },
+        {
+          "property": {
+            "ko": "융점 범위",
+            "en": "Melting range"
+          },
+          "value": {
+            "ko": "54–64 °C",
+            "en": "54–64 °C"
+          },
+          "conditions": {
+            "ko": "Geleol Mono and Diglycerides NF; 다른 고순도 모노에스테르와 구분.",
+            "en": "Geleol Mono and Diglycerides NF; distinguish from high-purity monoester grades."
+          },
+          "source_ids": [
+            "gms-gattefosse"
+          ]
+        },
+        {
+          "property": {
+            "ko": "HLB·적점",
+            "en": "HLB and drop point"
+          },
+          "value": {
+            "ko": "HLB 3; 적점 54.5–64.5 °C",
+            "en": "HLB 3; drop point 54.5–64.5 °C"
+          },
+          "conditions": {
+            "ko": "Geleol, Gattefossé 표 1/4; 적점은 Mettler법.",
+            "en": "Geleol, Gattefossé tables 1/4; Mettler drop point."
+          },
+          "source_ids": [
+            "gattefosse-oral-lipids"
+          ]
+        },
+        {
+          "property": {
+            "ko": "성상",
+            "en": "Physical form"
+          },
+          "value": {
+            "ko": "Geleol 펠릿; WHO 일반 원료는 왁스상·분말·박편",
+            "en": "Geleol pellets; WHO generic material may be waxy mass, powder or flakes"
+          },
+          "conditions": {
+            "ko": "특정 가공 등급과 일반 원료 성상 구분.",
+            "en": "Distinguish a processed grade from generic material appearance."
+          },
+          "source_ids": [
+            "gms-gattefosse",
+            "gms-who"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "가열·냉각이 제형의 지질 구조를 바꿉니다.",
+            "en": "Heating/cooling changes the lipid structure in a formulation."
+          },
+          "conditions": {
+            "ko": "Geleol 융점 54–64 °C와 용융 공정 예시.",
+            "en": "Geleol melting range 54–64 °C and melt-processing examples."
+          },
+          "handling": {
+            "ko": "용융·냉각 이력과 최종 점도를 검토합니다.",
+            "en": "Review melting/cooling history and final consistency."
+          },
+          "source_ids": [
+            "gms-gattefosse"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "conditional",
+          "effect": {
+            "ko": "WHO는 차광 보관을 요구합니다.",
+            "en": "WHO requires light-protected storage."
+          },
+          "conditions": {
+            "ko": "원료 보관 지침; 정량 광분해 속도 자료 아님.",
+            "en": "Material storage guidance, not a quantitative photolysis rate."
+          },
+          "handling": {
+            "ko": "밀폐·차광 조건을 유지합니다.",
+            "en": "Maintain tight closure and light protection."
+          },
+          "source_ids": [
+            "gms-who"
+          ]
+        },
+        {
+          "factor": "oxidation",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "ph",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "mechanical",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        }
+      ],
+      "incompatibilities": [],
+      "storage": {
+        "ko": "WHO: 밀폐용기에 차광 보관합니다.",
+        "en": "WHO: store in a tightly closed container protected from light.",
+        "source_ids": [
+          "gms-who",
+          "gms-gattefosse",
+          "gattefosse-oral-lipids"
+        ]
+      },
+      "sources": [
+        {
+          "id": "gms-who",
+          "title": "WHO International Pharmacopoeia, 12th ed: glyceryl monostearate",
+          "url": "https://digicollections.net/phint/en/d/Jb/6.1.170.html",
+          "accessed": "2026-12-11",
+          "source_type": "official_monograph"
+        },
+        {
+          "id": "gms-gattefosse",
+          "title": "Gattefossé Geleol mono and diglycerides NF",
+          "url": "https://www.gattefosse.com/pharmaceuticals/product-finder/geleol-mono-and-diglycerides-nf",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "gattefosse-oral-lipids",
+          "title": "Gattefossé oral lipid-excipient brochure, tables 1 and 4",
+          "url": "https://www.gattefosse.com/files/1002/gattefosse-brochure-oral-drug-delivery-602cf291578a8620959799.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        }
+      ],
+      "catalogue": {
+        "name_ko": "글리세릴모노스테아레이트",
+        "name_en": "Glyceryl monostearate",
+        "aliases": [
+          "GMS",
+          "glycerol monostearate",
+          "Geleol",
+          "모노스테아린"
+        ],
+        "functions": [
+          {
+            "ko": "유화제",
+            "en": "Emulsifier"
+          },
+          {
+            "ko": "점도·경도 조절제",
+            "en": "Consistency agent"
+          },
+          {
+            "ko": "방출 조절제",
+            "en": "Modified-release agent"
+          }
+        ],
+        "dosage_forms": [
+          {
+            "ko": "크림·연고",
+            "en": "Creams and ointments"
+          },
+          {
+            "ko": "캡슐·지질 제형",
+            "en": "Capsules and lipid formulations"
+          }
+        ],
+        "summary": {
+          "ko": "스테아르산·팔미트산의 모노·디·트리글리세라이드 혼합물입니다. 자가유화형은 추가 유화제를 포함합니다.",
+          "en": "A mixture of stearic/palmitic mono-, di- and triglycerides; self-emulsifying grades contain additional emulsifiers.",
+          "source_ids": [
+            "gms-who",
+            "gms-gattefosse",
+            "gattefosse-oral-lipids"
+          ]
+        },
+        "grade_note": {
+          "ko": "모노에스테르 함량·자가유화형 여부를 확인하고 Geleol 수치를 다른 등급에 일반화하지 않습니다.",
+          "en": "Check monoester content and self-emulsifying status; do not generalize Geleol values to other grades.",
+          "source_ids": [
+            "gms-who",
+            "gms-gattefosse",
+            "gattefosse-oral-lipids"
+          ]
+        },
+        "formulation_notes": [
+          {
+            "ko": "물성 참고값의 원료 등급과 실제 사용 원료의 규격을 대조합니다.",
+            "en": "Compare the grade underlying each property with the specification of the actual material.",
+            "source_ids": [
+              "gms-who",
+              "gms-gattefosse",
+              "gattefosse-oral-lipids"
+            ]
+          }
+        ],
+        "source_ids": [
+          "gms-who",
+          "gms-gattefosse",
+          "gattefosse-oral-lipids"
+        ]
+      }
+    },
+    "glyceryl-behenate": {
+      "material_type": {
+        "ko": "지질·지방산계 부형제",
+        "en": "Lipid or fatty-material excipient"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "글리세릴베헤네이트",
+            "en": "Glyceryl behenate"
+          },
+          "formula": "Behenic acid mono-, di- and triglycerides (variable composition)",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "조성·등급에 따라 달라 단일 고정 분자량을 부여하지 않습니다.",
+              "en": "Composition and grade vary; no single fixed molecular weight is assigned."
+            }
+          },
+          "smiles": null,
+          "source_ids": [
+            "behenate-gattefosse",
+            "behenate-brochure-2025",
+            "gattefosse-oral-lipids"
+          ]
+        }
+      ],
+      "structure": {
+        "kind": "mixture",
+        "description": {
+          "ko": "베헨산의 모노·디·트리글리세라이드 혼합물로 디에스테르가 우세합니다.",
+          "en": "A mixture of behenic-acid mono-, di- and triglycerides with predominantly diesters."
+        },
+        "source_ids": [
+          "behenate-gattefosse",
+          "behenate-brochure-2025",
+          "gattefosse-oral-lipids"
+        ],
+        "illustration": {
+          "smiles": "*C(=O)OCC(CO)OC(=O)*",
+          "scope": "structural_class_schematic",
+          "title": {
+            "ko": "글리세롤 디에스테르 부위 모식도",
+            "en": "Glycerol diester motif"
+          },
+          "caption": {
+            "ko": "별표는 생략한 지방사슬입니다. 모노·트리에스테르와 혼합비는 생략했으며 전체 상용 원료 구조가 아닙니다.",
+            "en": "Stars mark omitted fatty chains. Mono-/triesters and mixture ratios are omitted; this is not the full commercial material."
+          },
+          "source_ids": [
+            "behenate-gattefosse"
+          ]
+        }
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "물 용해성",
+            "en": "Water solubility"
+          },
+          "value": {
+            "ko": "불용성 지질 매트릭스",
+            "en": "Water-insoluble lipid matrix"
+          },
+          "conditions": {
+            "ko": "Compritol 888 ATO, 2025 제조사 자료.",
+            "en": "Compritol 888 ATO, manufacturer brochure 2025."
+          },
+          "source_ids": [
+            "behenate-brochure-2025"
+          ]
+        },
+        {
+          "property": {
+            "ko": "융점 범위",
+            "en": "Melting range"
+          },
+          "value": {
+            "ko": "65–77 °C",
+            "en": "65–77 °C"
+          },
+          "conditions": {
+            "ko": "Compritol 888 ATO 제품 자료; 분해 온도 아님.",
+            "en": "Compritol 888 ATO product page; not a decomposition temperature."
+          },
+          "source_ids": [
+            "behenate-gattefosse"
+          ]
+        },
+        {
+          "property": {
+            "ko": "입도·성상",
+            "en": "Particle size and form"
+          },
+          "value": {
+            "ko": "평균 입경 약 50 µm의 백색 분말",
+            "en": "White powder, mean particle diameter about 50 µm"
+          },
+          "conditions": {
+            "ko": "2025 브로슈어; 분포 폭·허용 규격을 뜻하지 않음.",
+            "en": "2025 brochure; not a distribution width or release specification."
+          },
+          "source_ids": [
+            "behenate-brochure-2025"
+          ]
+        },
+        {
+          "property": {
+            "ko": "HLB·적점",
+            "en": "HLB and drop point"
+          },
+          "value": {
+            "ko": "HLB 2; 적점 69–74 °C",
+            "en": "HLB 2; drop point 69–74 °C"
+          },
+          "conditions": {
+            "ko": "Gattefossé 표 1/4, 적점 Mettler법.",
+            "en": "Gattefossé tables 1/4; Mettler drop point."
+          },
+          "source_ids": [
+            "gattefosse-oral-lipids"
+          ]
+        },
+        {
+          "property": {
+            "ko": "글리세라이드 조성",
+            "en": "Glyceride composition"
+          },
+          "value": {
+            "ko": "디에스테르가 주성분, 40–60%",
+            "en": "Predominantly diesters, 40–60%"
+          },
+          "conditions": {
+            "ko": "Compritol 888 ATO 2025 자료; 단일 분자 종이 아님.",
+            "en": "Compritol 888 ATO 2025 brochure; not a single molecular species."
+          },
+          "source_ids": [
+            "behenate-brochure-2025"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "고융점 지질의 용융·재결정화가 공정에 영향을 줍니다.",
+            "en": "Melting/recrystallization of the high-melting lipid affects processing."
+          },
+          "conditions": {
+            "ko": "65–77 °C 융점; 제조사는 빠른 재결정화를 기술.",
+            "en": "Melting range 65–77 °C; manufacturer describes rapid recrystallization."
+          },
+          "handling": {
+            "ko": "열이력과 방출 프로파일을 함께 확인합니다.",
+            "en": "Review thermal history together with release profiles."
+          },
+          "source_ids": [
+            "behenate-gattefosse",
+            "behenate-brochure-2025"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "oxidation",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "ph",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "mechanical",
+          "status": "conditional",
+          "effect": {
+            "ko": "냉간 공정에서 용융 공정으로 변경하면 예시 제형의 방출이 느려집니다.",
+            "en": "Changing from cold to hot processing slows release in the illustrated formulations."
+          },
+          "conditions": {
+            "ko": "2025 제조사 예시; 열·기계 조건이 함께 바뀐 복합 공정 비교이며 독립 기계응력 시험이 아님. API·처방에 따라 달라짐.",
+            "en": "Manufacturer examples, 2025: coupled thermal/mechanical process changes, not an isolated mechanical-stress test. API- and formulation-dependent."
+          },
+          "handling": {
+            "ko": "직타·습식과립·용융압출을 동일한 공정으로 취급하지 않습니다.",
+            "en": "Do not treat direct compression, wet granulation and melt extrusion as equivalent processes."
+          },
+          "source_ids": [
+            "behenate-brochure-2025"
+          ]
+        }
+      ],
+      "incompatibilities": [],
+      "storage": {
+        "ko": "실제 공급사 SDS의 보관 조건을 확인합니다. 이 브로슈어에는 보편적 수치 보관 한계가 제시되지 않습니다.",
+        "en": "Follow the actual supplier SDS storage instructions; these brochures do not establish a universal numerical storage limit.",
+        "source_ids": [
+          "behenate-gattefosse",
+          "behenate-brochure-2025",
+          "gattefosse-oral-lipids"
+        ]
+      },
+      "sources": [
+        {
+          "id": "behenate-gattefosse",
+          "title": "Gattefossé Compritol 888 ATO",
+          "url": "https://www.gattefosse.com/pharmaceuticals/product-finder/compritol-888-ato",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "behenate-brochure-2025",
+          "title": "Gattefossé sustained drug release with Compritol 888 ATO, 2025",
+          "url": "https://www.gattefosse.com/files/1087/gattefosse_brochure_sustained_drug_release_with_compritol_888_ato_2025_5o.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "gattefosse-oral-lipids",
+          "title": "Gattefossé oral lipid-excipient brochure, tables 1 and 4",
+          "url": "https://www.gattefosse.com/files/1002/gattefosse-brochure-oral-drug-delivery-602cf291578a8620959799.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        }
+      ],
+      "catalogue": {
+        "name_ko": "글리세릴베헤네이트",
+        "name_en": "Glyceryl behenate",
+        "aliases": [
+          "glyceryl dibehenate",
+          "glycerol dibehenate",
+          "Compritol 888 ATO"
+        ],
+        "functions": [
+          {
+            "ko": "윤활제",
+            "en": "Lubricant"
+          },
+          {
+            "ko": "방출 조절제",
+            "en": "Modified-release agent"
+          }
+        ],
+        "dosage_forms": [
+          {
+            "ko": "정제·캡슐",
+            "en": "Tablets and capsules"
+          },
+          {
+            "ko": "지질 매트릭스",
+            "en": "Lipid matrices"
+          }
+        ],
+        "summary": {
+          "ko": "베헨산의 모노·디·트리글리세라이드 혼합물로 디에스테르가 우세합니다.",
+          "en": "A mixture of behenic-acid mono-, di- and triglycerides with predominantly diesters.",
+          "source_ids": [
+            "behenate-gattefosse",
+            "behenate-brochure-2025",
+            "gattefosse-oral-lipids"
+          ]
+        },
+        "grade_note": {
+          "ko": "상용 혼합물에 단일 mono/di/triester의 분자량을 부여하지 않습니다.",
+          "en": "Do not assign the molecular weight of one mono-/di-/triester to the commercial mixture.",
+          "source_ids": [
+            "behenate-gattefosse",
+            "behenate-brochure-2025",
+            "gattefosse-oral-lipids"
+          ]
+        },
+        "formulation_notes": [
+          {
+            "ko": "물성 참고값의 원료 등급과 실제 사용 원료의 규격을 대조합니다.",
+            "en": "Compare the grade underlying each property with the specification of the actual material.",
+            "source_ids": [
+              "behenate-gattefosse",
+              "behenate-brochure-2025",
+              "gattefosse-oral-lipids"
+            ]
+          }
+        ],
+        "source_ids": [
+          "behenate-gattefosse",
+          "behenate-brochure-2025",
+          "gattefosse-oral-lipids"
+        ]
+      }
+    },
+    "hydrogenated-castor-oil": {
+      "material_type": {
+        "ko": "지질·지방산계 부형제",
+        "en": "Lipid or fatty-material excipient"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "수소첨가피마자유",
+            "en": "Hydrogenated castor oil"
+          },
+          "formula": "Hydrogenated castor-oil triglycerides (variable composition)",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "조성·등급에 따라 달라 단일 고정 분자량을 부여하지 않습니다.",
+              "en": "Composition and grade vary; no single fixed molecular weight is assigned."
+            }
+          },
+          "smiles": null,
+          "source_ids": [
+            "hco-everchem",
+            "hco-kft"
+          ]
+        }
+      ],
+      "structure": {
+        "kind": "mixture",
+        "description": {
+          "ko": "피마자유를 수소첨가한 복합 트리글리세라이드 왁스입니다. 비수소첨가 피마자유나 PEG-40 유도체와 구분합니다.",
+          "en": "A complex triglyceride wax made by hydrogenating castor oil; distinguish it from unhydrogenated castor oil and PEG-40 derivatives."
+        },
+        "source_ids": [
+          "hco-everchem",
+          "hco-kft"
+        ],
+        "illustration": {
+          "smiles": "*C(=O)OCC(COC(=O)*)OC(=O)*",
+          "scope": "structural_class_schematic",
+          "title": {
+            "ko": "트리글리세라이드 부위 모식도",
+            "en": "Triglyceride motif"
+          },
+          "caption": {
+            "ko": "별표는 생략한 지방사슬이며 사슬의 12-히드록실기·조성 분포를 생략했습니다. 원료 전체 구조가 아닙니다.",
+            "en": "Stars mark omitted fatty chains; their 12-hydroxyl groups and composition distribution are omitted. This is not the full material structure."
+          },
+          "source_ids": [
+            "hco-everchem",
+            "hco-kft"
+          ]
+        }
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "융점 범위",
+            "en": "Melting range"
+          },
+          "value": {
+            "ko": "82–87 °C (Everchem); 85–87 °C (KF premium/commercial)",
+            "en": "82–87 °C (Everchem); 85–87 °C (KF premium/commercial)"
+          },
+          "conditions": {
+            "ko": "공급사·등급 차이를 보존한 참고값; 약용 등급 공통 규격 아님.",
+            "en": "Supplier/grade-specific references, not a universal pharmaceutical specification."
+          },
+          "source_ids": [
+            "hco-everchem",
+            "hco-kft"
+          ]
+        },
+        {
+          "property": {
+            "ko": "물 용해성",
+            "en": "Water solubility"
+          },
+          "value": {
+            "ko": "불용",
+            "en": "Insoluble"
+          },
+          "conditions": {
+            "ko": "Everchem SDS 정성 분류.",
+            "en": "Qualitative class in Everchem SDS."
+          },
+          "source_ids": [
+            "hco-everchem"
+          ]
+        },
+        {
+          "property": {
+            "ko": "상대밀도",
+            "en": "Relative density"
+          },
+          "value": {
+            "ko": "약 0.99",
+            "en": "About 0.99"
+          },
+          "conditions": {
+            "ko": "25 °C; Everchem SDS.",
+            "en": "25 °C; Everchem SDS."
+          },
+          "source_ids": [
+            "hco-everchem"
+          ]
+        },
+        {
+          "property": {
+            "ko": "비누화가·히드록실가",
+            "en": "Saponification and hydroxyl values"
+          },
+          "value": {
+            "ko": "175–185; 히드록실가 ≥150",
+            "en": "175–185; hydroxyl value ≥150"
+          },
+          "conditions": {
+            "ko": "KF premium grade 시험 규격; 다른 등급은 별도 확인.",
+            "en": "KF premium-grade specifications; verify other grades separately."
+          },
+          "source_ids": [
+            "hco-kft"
+          ]
+        },
+        {
+          "property": {
+            "ko": "산가·요오드가",
+            "en": "Acid and iodine values"
+          },
+          "value": {
+            "ko": "산가 ≤2.0; 요오드가 ≤2.5",
+            "en": "Acid value ≤2.0; iodine value ≤2.5"
+          },
+          "conditions": {
+            "ko": "KF premium grade; 산화 안정성 속도 상수 아님.",
+            "en": "KF premium grade; not oxidation-stability rate constants."
+          },
+          "source_ids": [
+            "hco-kft"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "해당 SDS는 82 °C 초과 시 용융을 기술합니다.",
+            "en": "The SDS describes melting above 82 °C."
+          },
+          "conditions": {
+            "ko": "Everchem 해당 원료; 약용 공정 허용한계 아님.",
+            "en": "Everchem material; not an allowable pharmaceutical processing limit."
+          },
+          "handling": {
+            "ko": "가열·냉각 후 성상과 분산 상태를 확인합니다.",
+            "en": "Check physical form and dispersion after heating/cooling."
+          },
+          "source_ids": [
+            "hco-everchem"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "conditional",
+          "effect": {
+            "ko": "보관 시 빛을 피하도록 안내합니다.",
+            "en": "Protection from light is advised for storage."
+          },
+          "conditions": {
+            "ko": "Everchem SDS 보관 지침.",
+            "en": "Everchem SDS storage guidance."
+          },
+          "handling": {
+            "ko": "밀폐·건조·차광 보관 조건을 확인합니다.",
+            "en": "Verify closed, dry and light-protected storage."
+          },
+          "source_ids": [
+            "hco-everchem"
+          ]
+        },
+        {
+          "factor": "oxidation",
+          "status": "conditional",
+          "effect": {
+            "ko": "산화성 물질을 피하도록 안내합니다.",
+            "en": "Oxidizing materials are listed among materials to avoid."
+          },
+          "conditions": {
+            "ko": "Everchem SDS section 10.",
+            "en": "Everchem SDS section 10."
+          },
+          "handling": {
+            "ko": "강산화성 원료와 분리해 검토합니다.",
+            "en": "Review separately from strongly oxidizing materials."
+          },
+          "source_ids": [
+            "hco-everchem"
+          ]
+        },
+        {
+          "factor": "ph",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "mechanical",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        }
+      ],
+      "incompatibilities": [],
+      "storage": {
+        "ko": "Everchem: 용기를 닫아 건조하고 열·빛을 피합니다. 산화제와 분리합니다.",
+        "en": "Everchem: keep containers closed in a dry area away from heat/light and oxidizing materials.",
+        "source_ids": [
+          "hco-everchem",
+          "hco-kft"
+        ]
+      },
+      "sources": [
+        {
+          "id": "hco-everchem",
+          "title": "Everchem hydrogenated castor oil SDS, distributed document",
+          "url": "https://mpfs.io/assets/everchem/2018/10/Everchem-Hydrogenated-Castor-Oil-SDS-5-17.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "hco-kft",
+          "title": "KF Trading hydrogenated castor oil product specifications",
+          "url": "https://www.kft.co.jp/English/product/index.html",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        }
+      ],
+      "catalogue": {
+        "name_ko": "수소첨가피마자유",
+        "name_en": "Hydrogenated castor oil",
+        "aliases": [
+          "HCO",
+          "castor wax",
+          "피마자경화유",
+          "8001-78-3"
+        ],
+        "functions": [
+          {
+            "ko": "지질성 구조 형성제",
+            "en": "Lipid structuring agent"
+          }
+        ],
+        "dosage_forms": [
+          {
+            "ko": "지질·반고형 제형 검토",
+            "en": "Lipid and semisolid formulation review"
+          }
+        ],
+        "summary": {
+          "ko": "피마자유를 수소첨가한 복합 트리글리세라이드 왁스입니다. 비수소첨가 피마자유나 PEG-40 유도체와 구분합니다.",
+          "en": "A complex triglyceride wax made by hydrogenating castor oil; distinguish it from unhydrogenated castor oil and PEG-40 derivatives.",
+          "source_ids": [
+            "hco-everchem",
+            "hco-kft"
+          ]
+        },
+        "grade_note": {
+          "ko": "공업용 참고 규격과 실제 약전 원료 규격은 별개입니다.",
+          "en": "Industrial reference specifications and actual compendial raw-material requirements are distinct.",
+          "source_ids": [
+            "hco-everchem",
+            "hco-kft"
+          ]
+        },
+        "formulation_notes": [
+          {
+            "ko": "물성 참고값의 원료 등급과 실제 사용 원료의 규격을 대조합니다.",
+            "en": "Compare the grade underlying each property with the specification of the actual material.",
+            "source_ids": [
+              "hco-everchem",
+              "hco-kft"
+            ]
+          }
+        ],
+        "source_ids": [
+          "hco-everchem",
+          "hco-kft"
+        ]
+      }
+    },
+    "light-mineral-oil": {
+      "material_type": {
+        "ko": "지질·지방산계 부형제",
+        "en": "Lipid or fatty-material excipient"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "경질유동파라핀",
+            "en": "Light mineral oil"
+          },
+          "formula": "Petroleum-derived hydrocarbon mixture; no single molecular formula",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "조성·등급에 따라 달라 단일 고정 분자량을 부여하지 않습니다.",
+              "en": "Composition and grade vary; no single fixed molecular weight is assigned."
+            }
+          },
+          "smiles": null,
+          "source_ids": [
+            "mineral-laballey-sds",
+            "mineral-laballey-spec"
+          ]
+        }
+      ],
+      "structure": {
+        "kind": "mixture",
+        "description": {
+          "ko": "정제 석유계 탄화수소 혼합물입니다. 단일 분자식·분자량 또는 한 화학구조로 표현할 수 없습니다.",
+          "en": "A refined petroleum hydrocarbon mixture without one molecular formula, molecular weight or complete chemical structure."
+        },
+        "source_ids": [
+          "mineral-laballey-sds",
+          "mineral-laballey-spec"
+        ],
+        "illustration": {
+          "smiles": "*CCCCC*",
+          "scope": "structural_class_schematic",
+          "title": {
+            "ko": "포화 탄화수소 사슬 부위 예시",
+            "en": "Saturated-hydrocarbon chain fragment"
+          },
+          "caption": {
+            "ko": "직쇄 사슬 일부의 모식도입니다. 실제 원료의 분지·환형 성분·사슬 분포는 생략하며 분자량을 계산하지 않습니다.",
+            "en": "Only a linear-chain fragment is illustrated; branching, cyclic components and chain-length distributions are omitted. No material molecular weight is calculated."
+          },
+          "source_ids": [
+            "mineral-laballey-sds"
+          ]
+        }
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "동점도 규격",
+            "en": "Kinematic-viscosity specification"
+          },
+          "value": {
+            "ko": "10.80–13.60 cSt",
+            "en": "10.80–13.60 cSt"
+          },
+          "conditions": {
+            "ko": "40 °C; Lab Alley 제품 규격.",
+            "en": "40 °C; Lab Alley product specification."
+          },
+          "source_ids": [
+            "mineral-laballey-spec"
+          ]
+        },
+        {
+          "property": {
+            "ko": "비중 규격",
+            "en": "Specific-gravity specification"
+          },
+          "value": {
+            "ko": "0.8330–0.8610",
+            "en": "0.8330–0.8610"
+          },
+          "conditions": {
+            "ko": "25/25 °C; Lab Alley 규격; 단위 없는 비중.",
+            "en": "25/25 °C; Lab Alley specification; dimensionless specific gravity."
+          },
+          "source_ids": [
+            "mineral-laballey-spec"
+          ]
+        },
+        {
+          "property": {
+            "ko": "물 용해성",
+            "en": "Water solubility"
+          },
+          "value": {
+            "ko": "찬물·더운물에 불용",
+            "en": "Insoluble in cold and hot water"
+          },
+          "conditions": {
+            "ko": "해당 Lab Alley SDS의 정성 분류.",
+            "en": "Qualitative class in the cited Lab Alley SDS."
+          },
+          "source_ids": [
+            "mineral-laballey-sds"
+          ]
+        },
+        {
+          "property": {
+            "ko": "수분 규격",
+            "en": "Water-content specification"
+          },
+          "value": {
+            "ko": "≤35 ppm",
+            "en": "≤35 ppm"
+          },
+          "conditions": {
+            "ko": "Lab Alley 제품 규격; 물을 흡수하는 속도나 RH 한계가 아님.",
+            "en": "Lab Alley specification; not a moisture-uptake rate or RH limit."
+          },
+          "source_ids": [
+            "mineral-laballey-spec"
+          ]
+        },
+        {
+          "property": {
+            "ko": "증기압",
+            "en": "Vapour pressure"
+          },
+          "value": {
+            "ko": "0.011 kPa (0.08 mmHg)",
+            "en": "0.011 kPa (0.08 mmHg)"
+          },
+          "conditions": {
+            "ko": "실온, 해당 SDS; 혼합물의 특정 등급 참고값.",
+            "en": "Room temperature, cited SDS; reference value for that mixture grade."
+          },
+          "source_ids": [
+            "mineral-laballey-sds"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "SDS는 서늘한 보관 장소를 요구합니다.",
+            "en": "The SDS calls for a cool storage area."
+          },
+          "conditions": {
+            "ko": "수치 보관 상한은 제시되지 않음.",
+            "en": "No numerical upper storage temperature is stated."
+          },
+          "handling": {
+            "ko": "실제 공급사의 온도 지시를 확인합니다.",
+            "en": "Verify the actual supplier temperature instructions."
+          },
+          "source_ids": [
+            "mineral-laballey-sds"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "conditional",
+          "effect": {
+            "ko": "SDS는 직사광선 차단 보관을 요구합니다.",
+            "en": "The SDS calls for storage protected from direct sunlight."
+          },
+          "conditions": {
+            "ko": "Lab Alley 해당 제품 보관 지침; 광분해 반감기는 미제시.",
+            "en": "Lab Alley product storage instructions; no photolysis half-life given."
+          },
+          "handling": {
+            "ko": "밀폐한 원용기에 직사광선을 피해 보관합니다.",
+            "en": "Store in the sealed original container away from direct sunlight."
+          },
+          "source_ids": [
+            "mineral-laballey-sds"
+          ]
+        },
+        {
+          "factor": "oxidation",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "ph",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "mechanical",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        }
+      ],
+      "incompatibilities": [],
+      "storage": {
+        "ko": "Lab Alley: 원용기에 밀폐해 서늘·건조·환기되는 장소에서 직사광선을 피합니다.",
+        "en": "Lab Alley: keep tightly sealed in the original container in a cool, dry, ventilated area away from direct sunlight.",
+        "source_ids": [
+          "mineral-laballey-sds",
+          "mineral-laballey-spec"
+        ]
+      },
+      "sources": [
+        {
+          "id": "mineral-laballey-sds",
+          "title": "Lab Alley light mineral oil USP SDS, revised 2026-06-22",
+          "url": "https://www.laballey.com/products/oil-mineral-light-usp/documents/safety-data-sheet-sds",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "mineral-laballey-spec",
+          "title": "Lab Alley light mineral oil USP specification sheet",
+          "url": "https://media.laballey.com/docbuilder/light-mineral-oil-usp-grade-specification-sheet-6537a0f5e81d4.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        }
+      ],
+      "catalogue": {
+        "name_ko": "경질유동파라핀",
+        "name_en": "Light mineral oil",
+        "aliases": [
+          "light liquid paraffin",
+          "white mineral oil",
+          "경질광유",
+          "8042-47-5"
+        ],
+        "functions": [
+          {
+            "ko": "유성 기제",
+            "en": "Oily vehicle"
+          }
+        ],
+        "dosage_forms": [
+          {
+            "ko": "비수성·반고형 제형 검토",
+            "en": "Nonaqueous and semisolid formulation review"
+          }
+        ],
+        "summary": {
+          "ko": "정제 석유계 탄화수소 혼합물입니다. 단일 분자식·분자량 또는 한 화학구조로 표현할 수 없습니다.",
+          "en": "A refined petroleum hydrocarbon mixture without one molecular formula, molecular weight or complete chemical structure.",
+          "source_ids": [
+            "mineral-laballey-sds",
+            "mineral-laballey-spec"
+          ]
+        },
+        "grade_note": {
+          "ko": "경질·중질 등급은 점도와 조성 분포가 다릅니다. 사용 경로에 맞는 원료 규격을 확인합니다.",
+          "en": "Light/heavy grades differ in viscosity and composition distributions; check specifications for the intended route.",
+          "source_ids": [
+            "mineral-laballey-sds",
+            "mineral-laballey-spec"
+          ]
+        },
+        "formulation_notes": [
+          {
+            "ko": "물성 참고값의 원료 등급과 실제 사용 원료의 규격을 대조합니다.",
+            "en": "Compare the grade underlying each property with the specification of the actual material.",
+            "source_ids": [
+              "mineral-laballey-sds",
+              "mineral-laballey-spec"
+            ]
+          }
+        ],
+        "source_ids": [
+          "mineral-laballey-sds",
+          "mineral-laballey-spec"
+        ]
+      }
+    },
+    "polyethylene-glycol-400": {
+      "material_type": {
+        "ko": "액상 폴리에틸렌글리콜 등급",
+        "en": "Liquid polyethylene-glycol grade"
+      },
+      "identity_variants": [
+        {
+          "name": {
+            "ko": "PEG 400 등급군",
+            "en": "PEG 400 grade family"
+          },
+          "formula": "HO(C2H4O)nH",
+          "molecular_weight": {
+            "value": null,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "사슬 분포를 가진 등급군으로 단일 고정 분자량이 없습니다.",
+              "en": "A grade family with a chain-length distribution and no single fixed molecular weight."
+            }
+          },
+          "smiles": null,
+          "source_ids": [
+            "peg400-basf-2019"
+          ]
+        },
+        {
+          "name": {
+            "ko": "PEG 400 명목 평균",
+            "en": "PEG 400 nominal average"
+          },
+          "formula": "HO(C2H4O)nH",
+          "molecular_weight": {
+            "value": 400,
+            "unit": "g/mol",
+            "basis": {
+              "ko": "명목 평균 400 g/mol; 개별 사슬 질량이나 명시된 Mw/Mn은 아닙니다.",
+              "en": "Nominal average 400 g/mol; not each chain mass or an explicitly identified Mw/Mn."
+            }
+          },
+          "smiles": null,
+          "source_ids": [
+            "peg400-basf-2019"
+          ]
+        }
+      ],
+      "structure": {
+        "kind": "polymer",
+        "description": {
+          "ko": "에틸렌옥사이드 반복사슬의 액상 등급입니다. 400은 명목 평균이며 각 사슬의 분자량이 아닙니다.",
+          "en": "A liquid grade of ethylene-oxide repeat chains; 400 is a nominal average, not the mass of every chain."
+        },
+        "source_ids": [
+          "peg400-basf-2019",
+          "peg400-basf-range"
+        ],
+        "illustration": {
+          "smiles": "*CCO*",
+          "scope": "repeat_unit_schematic",
+          "title": {
+            "ko": "PEG 반복단위 모식도",
+            "en": "PEG repeat-unit schematic"
+          },
+          "caption": {
+            "ko": "별표는 인접 반복단위와의 연결점입니다. 사슬 길이·말단기를 생략하며 전체 고분자 분자량을 뜻하지 않습니다.",
+            "en": "Stars mark adjacent-repeat connections. Chain length and end groups are omitted; this is not the entire polymer molecular mass."
+          },
+          "source_ids": [
+            "peg400-basf-2019"
+          ]
+        }
+      },
+      "physicochemical": [
+        {
+          "property": {
+            "ko": "평균 분자량 범위",
+            "en": "Average molecular-weight range"
+          },
+          "value": {
+            "ko": "380–420 g/mol",
+            "en": "380–420 g/mol"
+          },
+          "conditions": {
+            "ko": "Kollisolv PEG 400 G/LA 전형값; 개별 사슬 분포 경계나 Mw/Mn으로 명시되지 않음.",
+            "en": "Typical values for Kollisolv PEG 400 G/LA; not individual-chain distribution limits or explicitly identified Mw/Mn."
+          },
+          "source_ids": [
+            "peg400-basf-range"
+          ]
+        },
+        {
+          "property": {
+            "ko": "용해성",
+            "en": "Solubility"
+          },
+          "value": {
+            "ko": "물·에탄올·아세톤에 잘 용해; 오일·지방에 불용",
+            "en": "Readily soluble in water/ethanol/acetone; insoluble in oils/fats"
+          },
+          "conditions": {
+            "ko": "BASF 2019 해당 PEG400 등급 정성 분류.",
+            "en": "Qualitative classes for the PEG400 grade in BASF 2019."
+          },
+          "source_ids": [
+            "peg400-basf-2019"
+          ]
+        },
+        {
+          "property": {
+            "ko": "밀도",
+            "en": "Density"
+          },
+          "value": {
+            "ko": "약 1.13 g/cm³",
+            "en": "About 1.13 g/cm³"
+          },
+          "conditions": {
+            "ko": "20 °C; BASF 2019.",
+            "en": "20 °C; BASF 2019."
+          },
+          "source_ids": [
+            "peg400-basf-2019"
+          ]
+        },
+        {
+          "property": {
+            "ko": "동적 점도",
+            "en": "Dynamic viscosity"
+          },
+          "value": {
+            "ko": "105–130 mPa·s",
+            "en": "105–130 mPa·s"
+          },
+          "conditions": {
+            "ko": "25 °C; Kollisolv PEG 400 G/LA 전형값, 출하 규격 아님.",
+            "en": "25 °C; typical Kollisolv PEG 400 G/LA values, not release specifications."
+          },
+          "source_ids": [
+            "peg400-basf-range"
+          ]
+        },
+        {
+          "property": {
+            "ko": "융점 범위",
+            "en": "Melting range"
+          },
+          "value": {
+            "ko": "4–8 °C",
+            "en": "4–8 °C"
+          },
+          "conditions": {
+            "ko": "Kollisolv PEG 400 G/LA 전형값; 보관 허용 한계가 아님.",
+            "en": "Typical Kollisolv PEG 400 G/LA values; not permitted storage limits."
+          },
+          "source_ids": [
+            "peg400-basf-range"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "factor": "moisture",
+          "status": "conditional",
+          "effect": {
+            "ko": "고습도에서 상당한 흡습이 보고되었습니다.",
+            "en": "Substantial moisture uptake is reported at high humidity."
+          },
+          "conditions": {
+            "ko": "BASF 2019: 실온·80% RH·42일에 약 50% 질량 증가.",
+            "en": "BASF 2019: about 50% mass increase after 42 days at room temperature/80% RH."
+          },
+          "handling": {
+            "ko": "개봉·이송 시 수분 유입과 용매 조성을 관리합니다.",
+            "en": "Control water ingress and solvent composition during opening/transfer."
+          },
+          "source_ids": [
+            "peg400-basf-2019"
+          ]
+        },
+        {
+          "factor": "heat",
+          "status": "conditional",
+          "effect": {
+            "ko": "저온에서 상전이와 점도 변화가 생길 수 있습니다.",
+            "en": "Phase and viscosity changes can occur on cooling."
+          },
+          "conditions": {
+            "ko": "전형 융점 4–8 °C; 보편적인 동결 허용 지침 아님.",
+            "en": "Typical melting range 4–8 °C; not a universal freeze-tolerance instruction."
+          },
+          "handling": {
+            "ko": "저온 이력 후 균질성과 취급성을 확인합니다.",
+            "en": "Check homogeneity and handling after low-temperature exposure."
+          },
+          "source_ids": [
+            "peg400-basf-range"
+          ]
+        },
+        {
+          "factor": "light",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "oxidation",
+          "status": "conditional",
+          "effect": {
+            "ko": "산화와 알데히드 증가는 젤라틴 가교와 관련해 관리됩니다.",
+            "en": "Oxidation and increasing aldehydes are controlled in relation to gelatin crosslinking."
+          },
+          "conditions": {
+            "ko": "BASF PEG400 LA 연질캡슐 예시; 질소 치환 포장 설명.",
+            "en": "BASF PEG400 LA softgel example and nitrogen-purged packaging."
+          },
+          "handling": {
+            "ko": "알데히드 규격·산소 노출·캡슐 적합성을 확인합니다.",
+            "en": "Review aldehyde specifications, oxygen exposure and capsule compatibility."
+          },
+          "source_ids": [
+            "peg400-basf-2019"
+          ]
+        },
+        {
+          "factor": "ph",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        },
+        {
+          "factor": "mechanical",
+          "status": "not_established",
+          "effect": {
+            "ko": "이 자료에 조건별 안정성 시험 결과가 적재되지 않았습니다.",
+            "en": "Condition-specific stability test results are not loaded in this profile."
+          },
+          "conditions": {
+            "ko": "자료 미확인이며 안정성 입증을 뜻하지 않습니다.",
+            "en": "Missing evidence does not establish stability."
+          },
+          "handling": {
+            "ko": "실제 원료 등급과 처방·공정 조건에서 확인합니다.",
+            "en": "Review the actual material grade, formulation and process."
+          },
+          "source_ids": []
+        }
+      ],
+      "incompatibilities": [],
+      "storage": {
+        "ko": "BASF는 실제 SDS 지침을 따르도록 안내합니다. PEG400 LA의 질소 치환 포장은 산화·알데히드 증가 제어 예시입니다.",
+        "en": "BASF refers handling/storage to the actual SDS; nitrogen-purged PEG400 LA packaging illustrates oxidation/aldehyde control.",
+        "source_ids": [
+          "peg400-basf-2019",
+          "peg400-basf-range"
+        ]
+      },
+      "sources": [
+        {
+          "id": "peg400-basf-2019",
+          "title": "BASF Kollisolv PEG 400 technical information, February 2019",
+          "url": "https://download.basf.com/p1/EN_StaticDocuments_8855/en/Technical_Information_Technical_Information_English.pdf",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        },
+        {
+          "id": "peg400-basf-range",
+          "title": "BASF Kollisolv technical information: typical properties",
+          "url": "https://download.basf.com/p1/EN_StaticDocuments_31799/en/Technical_Information",
+          "accessed": "2026-12-11",
+          "source_type": "manufacturer"
+        }
+      ],
+      "catalogue": {
+        "name_ko": "폴리에틸렌글리콜 400",
+        "name_en": "Polyethylene glycol 400",
+        "aliases": [
+          "PEG 400",
+          "macrogol 400",
+          "Kollisolv PEG 400",
+          "마크로골400"
+        ],
+        "functions": [
+          {
+            "ko": "용매·공용매",
+            "en": "Solvent / cosolvent"
+          },
+          {
+            "ko": "가소제",
+            "en": "Plasticizer"
+          }
+        ],
+        "dosage_forms": [
+          {
+            "ko": "액상·연질캡슐 충전물",
+            "en": "Liquids and softgel fills"
+          },
+          {
+            "ko": "연고·겔",
+            "en": "Ointments and gels"
+          }
+        ],
+        "summary": {
+          "ko": "에틸렌옥사이드 반복사슬의 액상 등급입니다. 400은 명목 평균이며 각 사슬의 분자량이 아닙니다.",
+          "en": "A liquid grade of ethylene-oxide repeat chains; 400 is a nominal average, not the mass of every chain.",
+          "source_ids": [
+            "peg400-basf-2019",
+            "peg400-basf-range"
+          ]
+        },
+        "grade_note": {
+          "ko": "표준 등급과 저알데히드 LA 등급을 구분합니다. 젤라틴·API별 적합성을 확인합니다.",
+          "en": "Distinguish standard and low-aldehyde LA grades; review gelatin/API-specific compatibility.",
+          "source_ids": [
+            "peg400-basf-2019",
+            "peg400-basf-range"
+          ]
+        },
+        "formulation_notes": [
+          {
+            "ko": "물성 참고값의 원료 등급과 실제 사용 원료의 규격을 대조합니다.",
+            "en": "Compare the grade underlying each property with the specification of the actual material.",
+            "source_ids": [
+              "peg400-basf-2019",
+              "peg400-basf-range"
+            ]
+          }
+        ],
+        "source_ids": [
+          "peg400-basf-2019",
+          "peg400-basf-range"
+        ]
+      }
+    }
+  }
+}
