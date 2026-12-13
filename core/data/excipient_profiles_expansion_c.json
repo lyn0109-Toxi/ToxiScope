@@ -24,7 +24,11 @@
           "source_ids": [
             "expc-hpc-ashland",
             "expc-hpc-grades"
-          ]
+          ],
+          "formula_display": {
+            "ko": "[C6H7O2(OR)3]n; R = H 또는 히드록시프로필/연장된 히드록시프로필기",
+            "en": "[C6H7O2(OR)3]n; R = H or hydroxypropyl/extended hydroxypropyl"
+          }
         },
         {
           "name": {
@@ -43,7 +47,11 @@
           },
           "source_ids": [
             "expc-hpc-grades"
-          ]
+          ],
+          "formula_display": {
+            "ko": "[C6H7O2(OR)3]n; R = H 또는 히드록시프로필/연장된 히드록시프로필기",
+            "en": "[C6H7O2(OR)3]n; R = H or hydroxypropyl/extended hydroxypropyl"
+          }
         }
       ],
       "structure": {
@@ -77,6 +85,10 @@
             "expc-hpc-ashland",
             "expc-hpc-grades"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "치환된 β(1→4) 무수글루코스 골격",
+          "en": "Substituted beta(1→4) anhydroglucose backbone"
         }
       },
       "physicochemical": [
@@ -419,7 +431,11 @@
           "source_ids": [
             "expc-lhpc-shin",
             "expc-lhpc-shin-products"
-          ]
+          ],
+          "formula_display": {
+            "ko": "[C6H7O2(OR)3]n; R = H 또는 히드록시프로필기(가변적)",
+            "en": "[C6H7O2(OR)3]n; R = H or hydroxypropyl (variable)"
+          }
         }
       ],
       "structure": {
@@ -453,6 +469,10 @@
             "expc-lhpc-shin",
             "expc-lhpc-shin-products"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "저치환 β(1→4) 셀룰로오스 골격",
+          "en": "Low-substituted beta(1→4) cellulose backbone"
         }
       },
       "physicochemical": [
@@ -517,7 +537,7 @@
             "en": "LH-21 11%; LH-22 8%"
           },
           "conditions": {
-            "ko": "제조사 웹 표의 hydroxypropoxy 대표 함량.",
+            "ko": "제조사 웹 표의 히드록시프로폭시기 대표 함량.",
             "en": "Representative hydroxypropoxy content in manufacturer web table."
           },
           "source_ids": [
@@ -638,7 +658,7 @@
             "en": "Particle design and micronized grades differ in binding and anti-capping behavior."
           },
           "conditions": {
-            "ko": "LH-11 anti-capping, LH-31/32 high binding; NBD 물리적 형상 설계.",
+            "ko": "LH-11의 캡핑 억제, LH-31/32의 높은 결합력; NBD의 물리적 형상 설계.",
             "en": "LH-11 anti-capping; LH-31/32 high binding; physically designed NBD particles."
           },
           "handling": {
@@ -837,6 +857,10 @@
             "expc-ec-ethocel",
             "expc-ec-ashland-grades"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "에틸기로 치환된 β(1→4) 셀룰로오스 골격",
+          "en": "Ethyl-substituted beta(1→4) cellulose backbone"
         }
       },
       "physicochemical": [
@@ -850,7 +874,7 @@
             "en": "Practically insoluble in water, glycerol and propylene glycol"
           },
           "conditions": {
-            "ko": "JECFA 2012의 ethyl cellulose; 유기 용매 거동은 에톡실 함량 의존.",
+            "ko": "JECFA 2012의 에틸셀룰로오스; 유기 용매 거동은 에톡실 함량 의존.",
             "en": "JECFA 2012 ethyl cellulose; organic-solvent behavior depends on ethoxyl content."
           },
           "source_ids": [
@@ -1227,6 +1251,10 @@
             "expc-cmc-ashland",
             "expc-cmc-hercules"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "카르복시메틸기로 치환된 β(1→4) 셀룰로오스 골격",
+          "en": "Carboxymethyl-substituted beta(1→4) cellulose backbone"
         }
       },
       "physicochemical": [
@@ -1308,7 +1336,7 @@
             "en": "Hygroscopic granules, powder or fibers"
           },
           "conditions": {
-            "ko": "JECFA 2011 description; 정량 RH 한계 아님.",
+            "ko": "JECFA 2011의 성상 설명; 정량 RH 한계 아님.",
             "en": "JECFA 2011 description, not a quantitative RH limit."
           },
           "source_ids": [
@@ -1649,6 +1677,10 @@
             "expc-ca-product",
             "expc-ca-handling"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "아세틸기로 치환된 β(1→4) 셀룰로오스 골격",
+          "en": "Acetyl-substituted beta(1→4) cellulose backbone"
         }
       },
       "physicochemical": [
@@ -1836,7 +1868,7 @@
             "en": "Free-falling powder and charging can generate static electricity."
           },
           "conditions": {
-            "ko": "Eastman cellulose ester 분말을 가연성 용매에 투입하는 조건.",
+            "ko": "Eastman 셀룰로오스 에스테르 분말을 가연성 용매에 투입하는 조건.",
             "en": "Eastman precautions for charging cellulose-ester powders into flammable solvents."
           },
           "handling": {
@@ -1990,7 +2022,11 @@
           },
           "source_ids": [
             "expc-cap-who"
-          ]
+          ],
+          "formula_display": {
+            "ko": "[C6H7O2(OR)3]n; R = H, COCH3 또는 COC6H4COOH",
+            "en": "[C6H7O2(OR)3]n; R = H, COCH3 or COC6H4COOH"
+          }
         }
       ],
       "structure": {
@@ -2022,6 +2058,10 @@
             "expc-cap-cellobiose",
             "expc-cap-who"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "아세틸/프탈로일기로 치환된 β(1→4) 셀룰로오스 골격",
+          "en": "Acetyl/phthaloyl-substituted beta(1→4) cellulose backbone"
         }
       },
       "physicochemical": [
@@ -2321,7 +2361,11 @@
             "expc-hpmcas-shin",
             "expc-hpmcas-brochure",
             "expc-hpmcas-jp"
-          ]
+          ],
+          "formula_display": {
+            "ko": "[C6H7O2(OR)3]n; 메틸/히드록시프로필/아세틸/숙시노일 치환기가 가변적",
+            "en": "[C6H7O2(OR)3]n; variable methyl/hydroxypropyl/acetyl/succinoyl groups"
+          }
         }
       ],
       "structure": {
@@ -2357,6 +2401,10 @@
             "expc-hpmcas-brochure",
             "expc-hpmcas-jp"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "치환된 β(1→4) 셀룰로오스 골격",
+          "en": "Substituted beta(1→4) cellulose backbone"
         }
       },
       "physicochemical": [
@@ -2387,7 +2435,7 @@
             "en": "Practically insoluble in water and ethanol (99.5); dissolves in sodium hydroxide TS"
           },
           "conditions": {
-            "ko": "JP XVIII monograph; 알칼리 시험액의 거동.",
+            "ko": "JP XVIII 모노그래프; 알칼리 시험액의 거동.",
             "en": "JP XVIII monograph; behavior in the specified alkaline reagent."
           },
           "source_ids": [
@@ -2694,7 +2742,11 @@
           "source_ids": [
             "expc-hpmcp-shin",
             "expc-hpmcp-sds"
-          ]
+          ],
+          "formula_display": {
+            "ko": "[C6H7O2(OR)3]n; R = H, CH3, 히드록시프로필 또는 COC6H4COOH",
+            "en": "[C6H7O2(OR)3]n; R = H, CH3, hydroxypropyl or COC6H4COOH"
+          }
         }
       ],
       "structure": {
@@ -2728,6 +2780,10 @@
             "expc-hpmcp-shin",
             "expc-hpmcp-sds"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "치환된 β(1→4) 셀룰로오스 골격",
+          "en": "Substituted beta(1→4) cellulose backbone"
         }
       },
       "physicochemical": [
@@ -3043,7 +3099,11 @@
             "expc-pva-jrs",
             "expc-pva-kuraray",
             "expc-pva-merck"
-          ]
+          ],
+          "formula_display": {
+            "ko": "(C2H4O)m(C4H6O2)n; 잔류 아세테이트 함량이 가변적",
+            "en": "(C2H4O)m(C4H6O2)n; residual acetate varies"
+          }
         }
       ],
       "structure": {
@@ -3077,6 +3137,10 @@
             "expc-pva-jrs",
             "expc-pva-kuraray"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "[-CH2-CH(OH)-]m 및 잔류 [-CH2-CH(OCOCH3)-]n",
+          "en": "[-CH2-CH(OH)-]m and residual [-CH2-CH(OCOCH3)-]n"
         }
       },
       "physicochemical": [
@@ -3486,7 +3550,7 @@
             "en": "Mw 28,000–40,000 g/mol"
           },
           "conditions": {
-            "ko": "2026판 BASF VA64/Fine, SEC-MALLS; 개별 사슬 질량·모든 copovidone 등급의 규격 아님.",
+            "ko": "2026판 BASF VA64/Fine, SEC-MALLS; 개별 사슬 질량·모든 코포비돈 등급의 규격 아님.",
             "en": "2026 BASF VA64/Fine SEC-MALLS; not individual-chain masses or a specification for every copovidone grade."
           },
           "source_ids": [
@@ -3533,7 +3597,7 @@
             "en": "Moisture uptake"
           },
           "value": {
-            "ko": "Povidone K30보다 적지만 수분 흡수함",
+            "ko": "포비돈 K30보다 적지만 수분 흡수함",
             "en": "Absorbs moisture, though less than povidone K30"
           },
           "conditions": {
@@ -3660,7 +3724,7 @@
             "en": "Compression force changes tablet hardness, porosity and disintegration."
           },
           "conditions": {
-            "ko": "BASF lactose/starch placebo 및 acetylsalicylic-acid 제제 예; 모든 처방으로 일반화하지 않음.",
+            "ko": "BASF의 유당/전분 위약 및 아세틸살리실산 제제 예; 모든 처방으로 일반화하지 않음.",
             "en": "BASF lactose/starch placebo and acetylsalicylic-acid examples; not universal to all formulations."
           },
           "handling": {
@@ -3787,7 +3851,11 @@
           "source_ids": [
             "expc-car-lubrizol-guide",
             "expc-car-lubrizol-products"
-          ]
+          ],
+          "formula_display": {
+            "ko": "(C3H4O2)n 및 등급별 가교제",
+            "en": "(C3H4O2)n with grade-dependent crosslinker"
+          }
         }
       ],
       "structure": {
@@ -3798,7 +3866,7 @@
         },
         "repeat_unit": "[-CH2-CH(COOH)-]n plus crosslinks",
         "substituent_note": {
-          "ko": "이 항목은 carbomer homopolymer 중심입니다. Pemulen 공중합체와 polycarbophil을 동일 물질로 보지 않습니다.",
+          "ko": "이 항목은 카보머 단일중합체 중심입니다. Pemulen 공중합체와 폴리카르보필을 동일 물질로 보지 않습니다.",
           "en": "This profile centers on carbomer homopolymers; Pemulen copolymers and polycarbophil are not treated as identical materials."
         },
         "source_ids": [
@@ -3820,6 +3888,10 @@
             "expc-car-lubrizol-guide",
             "expc-car-lubrizol-products"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "[-CH2-CH(COOH)-]n 및 가교",
+          "en": "[-CH2-CH(COOH)-]n plus crosslinks"
         }
       },
       "physicochemical": [
@@ -4811,7 +4883,7 @@
           ]
         },
         "grade_note": {
-          "ko": "수치와 겔화 설명은 BASF P407에 한정하며 P188 또는 다른 poloxamer로 전용하지 않습니다.",
+          "ko": "수치와 겔화 설명은 BASF P407에 한정하며 P188 또는 다른 폴록사머로 전용하지 않습니다.",
           "en": "Values and gelation descriptions refer to BASF P407 and are not transferred to P188 or other poloxamers.",
           "source_ids": [
             "expc-p407-basf"
@@ -4855,7 +4927,11 @@
             "expc-ps20-basf",
             "expc-ps20-croda",
             "expc-ps20-jecfa"
-          ]
+          ],
+          "formula_display": {
+            "ko": "가변 혼합물; 소르비탄 유래 폴리올당 명목상 약 20개의 옥시에틸렌 단위",
+            "en": "Variable mixture; nominal approximately 20 oxyethylene units per sorbitan-derived polyol"
+          }
         }
       ],
       "structure": {
@@ -4888,6 +4964,10 @@
           "source_ids": [
             "expc-ps20-basf"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "폴리옥시에틸렌-소르비탄 에스테르 혼합물; 옥시에틸렌 단위 합계 약 20",
+          "en": "Polyoxyethylene-sorbitan ester mixture; oxyethylene total approximately 20"
         }
       },
       "physicochemical": [
@@ -4918,7 +4998,7 @@
             "en": "67 mg/L"
           },
           "conditions": {
-            "ko": "BASF: Wilhelmy plate법; 해당 표의 온도 미기재.",
+            "ko": "BASF: Wilhelmy 평판법; 해당 표의 온도 미기재.",
             "en": "BASF Wilhelmy plate method; table does not state temperature."
           },
           "source_ids": [
@@ -5225,7 +5305,11 @@
           "source_ids": [
             "expc-ps80-basf",
             "expc-ps80-croda"
-          ]
+          ],
+          "formula_display": {
+            "ko": "가변 혼합물; 소르비탄 유래 폴리올당 명목상 약 20개의 옥시에틸렌 단위",
+            "en": "Variable mixture; nominal approximately 20 oxyethylene units per sorbitan-derived polyol"
+          }
         }
       ],
       "structure": {
@@ -5257,6 +5341,10 @@
           "source_ids": [
             "expc-ps80-basf"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "폴리옥시에틸렌-소르비탄 에스테르 혼합물; 옥시에틸렌 단위 합계 약 20",
+          "en": "Polyoxyethylene-sorbitan ester mixture; oxyethylene total approximately 20"
         }
       },
       "physicochemical": [
@@ -5270,7 +5358,7 @@
             "en": "Dispersible in water"
           },
           "conditions": {
-            "ko": "BASF PS80의 selected parameters 표.",
+            "ko": "BASF PS80의 주요 특성값 표.",
             "en": "BASF PS80 selected-parameters table."
           },
           "source_ids": [
@@ -5562,7 +5650,11 @@
           "source_ids": [
             "expc-sms-jecfa",
             "expc-sms-basf"
-          ]
+          ],
+          "formula_display": {
+            "ko": "가변적인 부분 에스테르 혼합물; 단일 화학식 없음",
+            "en": "Variable partial-ester mixture; no unique formula"
+          }
         }
       ],
       "structure": {
@@ -5573,7 +5665,7 @@
         },
         "repeat_unit": "Sorbitol/sorbitan/isosorbide partial fatty-acid esters",
         "substituent_note": {
-          "ko": "명칭의 mono는 상용품이 순수한 단일 monoester라는 뜻이 아닙니다. 팔미트산계 성분도 포함될 수 있습니다.",
+          "ko": "명칭의 모노는 상용품이 순수한 단일 모노에스테르라는 뜻이 아닙니다. 팔미트산계 성분도 포함될 수 있습니다.",
           "en": "The name mono does not make the commercial product a pure single monoester; palmitate-related components may also occur."
         },
         "source_ids": [
@@ -5594,6 +5686,10 @@
           "source_ids": [
             "expc-sms-jecfa"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "소르비톨/소르비탄/이소소르비드의 지방산 부분 에스테르",
+          "en": "Sorbitol/sorbitan/isosorbide partial fatty-acid esters"
         }
       },
       "physicochemical": [
@@ -5842,7 +5938,7 @@
           ]
         },
         "grade_note": {
-          "ko": "지방산·에스테르 분포와 congealing 값을 확인하고 단일 분자 구조의 MW를 상용 혼합물에 적용하지 않습니다.",
+          "ko": "지방산·에스테르 분포와 응고점 값을 확인하고 단일 분자 구조의 MW를 상용 혼합물에 적용하지 않습니다.",
           "en": "Check fatty-acid/ester distribution and congealing behavior; do not assign a single-structure MW to the commercial mixture.",
           "source_ids": [
             "expc-sms-jecfa",
@@ -5924,6 +6020,10 @@
           "source_ids": [
             "expc-alg-kimica"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "(C6H7NaO6)n; M/G 배열이 가변적",
+          "en": "(C6H7NaO6)n; M/G sequence varies"
         }
       },
       "physicochemical": [
@@ -5937,7 +6037,7 @@
             "en": "Dissolves slowly in water, forming a viscous solution"
           },
           "conditions": {
-            "ko": "JECFA sodium alginate.",
+            "ko": "JECFA 알긴산나트륨.",
             "en": "JECFA sodium alginate."
           },
           "source_ids": [
@@ -6006,7 +6106,7 @@
             "en": "Product grades with 98% through 100–630 µm"
           },
           "conditions": {
-            "ko": "JRS sodium alginate의 서로 다른 등급 범위.",
+            "ko": "JRS 알긴산나트륨의 서로 다른 등급 범위.",
             "en": "Range across different JRS sodium-alginate grades."
           },
           "source_ids": [
@@ -6093,7 +6193,7 @@
             "en": "Acidic conditions can produce gelation/precipitation."
           },
           "conditions": {
-            "ko": "KIMICA 일반 alginate 설명; pH 문턱값은 M/G·염 조건 의존. 용해·상태·기능 반응 설명이며 화학적 분해 안정성 범위가 아닙니다.",
+            "ko": "KIMICA의 일반 알긴산염 설명; pH 문턱값은 M/G·염 조건 의존. 용해·상태·기능 반응 설명이며 화학적 분해 안정성 범위가 아닙니다.",
             "en": "KIMICA general alginate description; onset depends on M/G and salt conditions. This describes a dissolution, phase or functional response, not a chemical-decomposition stability window."
           },
           "handling": {
@@ -6317,7 +6417,11 @@
             "expc-xan-jbl",
             "expc-xan-jbl-guide",
             "expc-xan-iubmb"
-          ]
+          ],
+          "formula_display": {
+            "ko": "아세틸화/피루빌화 정도가 가변적인 다당류 염; 단일 화학식 없음",
+            "en": "Variable acetylated/pyruvylated polysaccharide salt; no unique formula"
+          }
         }
       ],
       "structure": {
@@ -6355,6 +6459,10 @@
             "expc-xan-jbl-guide",
             "expc-xan-iubmb"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "오당류 반복단위; 아세틸/피루베이트 및 반대이온이 가변적",
+          "en": "Pentasaccharide repeat; variable acetyl/pyruvate and counterions"
         }
       },
       "physicochemical": [
@@ -6385,7 +6493,7 @@
             "en": "Shear-thinning: apparent viscosity decreases as shear rises"
           },
           "conditions": {
-            "ko": "Jungbunzlauer의 가역적 pseudoplastic 거동 설명.",
+            "ko": "Jungbunzlauer의 가역적 의가소성 거동 설명.",
             "en": "Jungbunzlauer description of reversible pseudoplastic behavior."
           },
           "source_ids": [
@@ -6721,7 +6829,11 @@
             "expc-guar-jecfa",
             "expc-guar-cta",
             "expc-guar-ashland"
-          ]
+          ],
+          "formula_display": {
+            "ko": "(C6H10O5)n; 만노스/갈락토스 배열이 가변적",
+            "en": "(C6H10O5)n; mannose/galactose sequence variable"
+          }
         }
       ],
       "structure": {
@@ -6732,7 +6844,7 @@
         },
         "repeat_unit": "Beta(1→4) mannan with alpha(1→6) galactose; M:Gal approximately 2:1",
         "substituent_note": {
-          "ko": "갈락토만난 함량·원료 잔사·정제법·사슬 길이가 가변적이며 clarified 제품과 구분합니다.",
+          "ko": "갈락토만난 함량·원료 잔사·정제법·사슬 길이가 가변적이며 청징형 제품과 구분합니다.",
           "en": "Galactomannan content, plant residues, purification and chain lengths vary; distinguish clarified grades."
         },
         "source_ids": [
@@ -6754,6 +6866,10 @@
           "source_ids": [
             "expc-guar-cta"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "β(1→4) 만난에 α(1→6) 갈락토스 결합; M:Gal 약 2:1",
+          "en": "Beta(1→4) mannan with alpha(1→6) galactose; M:Gal approximately 2:1"
         }
       },
       "physicochemical": [
@@ -7057,7 +7173,7 @@
           ]
         },
         "grade_note": {
-          "ko": "native/washed/clarified와 가수분해·히드록시프로필 치환 구아를 서로 동일시하지 않습니다.",
+          "ko": "비변성형·세척형·청징형과 가수분해·히드록시프로필 치환 구아를 서로 동일시하지 않습니다.",
           "en": "Do not conflate native/washed/clarified guar with hydrolyzed or hydroxypropyl-modified guar.",
           "source_ids": [
             "expc-guar-jecfa",
@@ -7107,7 +7223,11 @@
             "expc-aca-jecfa",
             "expc-aca-nexira",
             "expc-aca-tds"
-          ]
+          ],
+          "formula_display": {
+            "ko": "가변적인 다당류와 Ca/Mg/K 염; 단일 화학식 없음",
+            "en": "Variable polysaccharides and Ca/Mg/K salts; no unique formula"
+          }
         }
       ],
       "structure": {
@@ -7140,6 +7260,10 @@
           "source_ids": [
             "expc-aca-jecfa"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "분지된 이종 다당류; 단일 반복 배열 없음",
+          "en": "Branched heterogeneous polysaccharides; no unique repeat sequence"
         }
       },
       "physicochemical": [
@@ -7187,7 +7311,7 @@
             "en": "4.1–4.8"
           },
           "conditions": {
-            "ko": "Nexira A. senegal spray-dried, 25% 용액; 안정성 pH 범위 아님.",
+            "ko": "Nexira A. senegal 분무건조형, 25% 용액; 안정성 pH 범위 아님.",
             "en": "Nexira A. senegal spray-dried, 25% solution; not a stability window."
           },
           "source_ids": [
@@ -7204,7 +7328,7 @@
             "en": "60–130 mPa·s"
           },
           "conditions": {
-            "ko": "Nexira A. senegal spray-dried, 25% 용액, Brookfield LVF 60 rpm; TDS에 온도 미기재.",
+            "ko": "Nexira A. senegal 분무건조형, 25% 용액, Brookfield LVF 60 rpm; TDS에 온도 미기재.",
             "en": "Nexira A. senegal spray-dried, 25% solution, Brookfield LVF 60 rpm; TDS does not state temperature."
           },
           "source_ids": [
@@ -7238,7 +7362,7 @@
             "en": "Dissolves in liquid water; manufacturer specifies dry storage."
           },
           "conditions": {
-            "ko": "Nexira spray-dried 등급의 보관 조건; 정량 RH 한계는 아님.",
+            "ko": "Nexira 분무건조 등급의 보관 조건; 정량 RH 한계는 아님.",
             "en": "Nexira spray-dried storage guidance, not a quantitative RH limit."
           },
           "handling": {
@@ -7340,7 +7464,7 @@
       ],
       "incompatibilities": [],
       "storage": {
-        "ko": "Nexira A. senegal spray-dried TDS: 손상 없는 원포장을 닫아 서늘하고 건조하게 보관합니다. 다른 등급은 해당 지침을 확인합니다.",
+        "ko": "Nexira A. senegal 분무건조형 TDS: 손상 없는 원포장을 닫아 서늘하고 건조하게 보관합니다. 다른 등급은 해당 지침을 확인합니다.",
         "en": "Nexira A. senegal spray-dried TDS: keep closed in intact original packaging in a cool, dry place; check other grades separately.",
         "source_ids": [
           "expc-aca-tds"
@@ -7418,7 +7542,7 @@
           ]
         },
         "grade_note": {
-          "ko": "A. senegal과 A. seyal의 광회전·취성 차이를 확인하고 분무건조·instantized 등급을 구별합니다.",
+          "ko": "A. senegal과 A. seyal의 광회전·취성 차이를 확인하고 분무건조·인스턴트 가공 등급을 구별합니다.",
           "en": "Check species differences in optical rotation/brittleness and distinguish spray-dried/instantized grades.",
           "source_ids": [
             "expc-aca-jecfa",
@@ -7467,7 +7591,11 @@
           "source_ids": [
             "expc-gel-who",
             "expc-gel-jp"
-          ]
+          ],
+          "formula_display": {
+            "ko": "폴리펩티드 배열·사슬 길이가 가변적; 단일 화학식 없음",
+            "en": "Variable polypeptide sequences and chain lengths; no unique formula"
+          }
         }
       ],
       "structure": {
@@ -7500,6 +7628,10 @@
             "expc-gel-who",
             "expc-gel-jp"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "펩티드 골격 [-NH-CH(R)-CO-]; 배열/조성이 가변적",
+          "en": "Peptide backbone [-NH-CH(R)-CO-]; variable sequence/composition"
         }
       },
       "physicochemical": [
@@ -7531,7 +7663,7 @@
             "en": "Soluble in hot water after swelling"
           },
           "conditions": {
-            "ko": "WHO gelatin.",
+            "ko": "WHO 젤라틴.",
             "en": "WHO gelatin."
           },
           "source_ids": [
@@ -7870,6 +8002,10 @@
           "source_ids": [
             "expc-bcd-chebi"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "(C6H10O5)7 (고정된 고리형 칠당류)",
+          "en": "(C6H10O5)7 (fixed cyclic heptasaccharide)"
         }
       },
       "physicochemical": [
@@ -8161,7 +8297,7 @@
           ]
         },
         "grade_note": {
-          "ko": "native β-CD를 HPβCD와 구분합니다. 열·산화제 참고 SDS는 실험실 등급이며 의약 등급 적합성 근거가 아닙니다.",
+          "ko": "비치환 β-CD를 HPβCD와 구분합니다. 열·산화제 참고 SDS는 실험실 등급이며 의약 등급 적합성 근거가 아닙니다.",
           "en": "Distinguish native beta-CD from HPbetaCD; the laboratory-grade SDS is a handling reference, not pharmaceutical-grade qualification.",
           "source_ids": [
             "expc-bcd-chebi",
@@ -8216,7 +8352,11 @@
             "expc-hpb-roquette-stress",
             "expc-hpb-roquette-pss",
             "expc-hpb-parent-chebi"
-          ]
+          ],
+          "formula_display": {
+            "ko": "C42H70O35 + x(C3H6O); 히드록시프로필 치환도가 가변적",
+            "en": "C42H70O35 + x(C3H6O); variable hydroxypropyl substitution"
+          }
         },
         {
           "name": {
@@ -8235,7 +8375,11 @@
           },
           "source_ids": [
             "expc-hpb-roquette-data"
-          ]
+          ],
+          "formula_display": {
+            "ko": "C42H70O35 + x(C3H6O); 히드록시프로필 치환도가 가변적",
+            "en": "C42H70O35 + x(C3H6O); variable hydroxypropyl substitution"
+          }
         },
         {
           "name": {
@@ -8254,7 +8398,11 @@
           },
           "source_ids": [
             "expc-hpb-roquette-data"
-          ]
+          ],
+          "formula_display": {
+            "ko": "C42H70O35 + x(C3H6O); 히드록시프로필 치환도가 가변적",
+            "en": "C42H70O35 + x(C3H6O); variable hydroxypropyl substitution"
+          }
         }
       ],
       "structure": {
@@ -8290,6 +8438,10 @@
             "expc-hpb-parent-chebi",
             "expc-hpb-roquette-faq"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "부모 (C6H10O5)7 고리 및 가변적인 히드록시프로필기",
+          "en": "Parent (C6H10O5)7 ring plus variable hydroxypropyl groups"
         }
       },
       "physicochemical": [
@@ -8303,7 +8455,7 @@
             "en": "HPB 0.58–0.68; HP 0.81–0.99"
           },
           "conditions": {
-            "ko": "Roquette FAQ; 평균 hydroxypropyl 치환/포도당 단위.",
+            "ko": "Roquette FAQ; 포도당 단위당 평균 히드록시프로필 치환량.",
             "en": "Roquette FAQ; average hydroxypropyl substitution per glucose unit."
           },
           "source_ids": [
@@ -8606,7 +8758,7 @@
           ]
         },
         "grade_note": {
-          "ko": "HPB와 HP, oral/parenteral/biopharma를 구분합니다. 12시간 스트레스 결과를 장기 안정성 보장으로 확대하지 않습니다.",
+          "ko": "HPB와 HP, 경구용·비경구용·바이오의약품용 등급을 구분합니다. 12시간 스트레스 결과를 장기 안정성 보장으로 확대하지 않습니다.",
           "en": "Distinguish HPB/HP and oral/parenteral/biopharma grades; a 12-hour stress result does not establish long-term stability.",
           "source_ids": [
             "expc-hpb-roquette-faq",
@@ -8663,13 +8815,17 @@
             "expc-sil-evonik-processing",
             "expc-sil-evonik-types",
             "expc-sil-jecfa-formula"
-          ]
+          ],
+          "formula_display": {
+            "ko": "(SiO2)x; 표면 수산기/수분은 등급에 따라 다름",
+            "en": "(SiO2)x; surface hydroxyls/water depend on grade"
+          }
         }
       ],
       "structure": {
         "kind": "mixture",
         "description": {
-          "ko": "약전적 colloidal silicon dioxide는 비정질 fumed silica 입자·응집체이며 실리카 수성 졸과 구분합니다.",
+          "ko": "약전의 콜로이드성이산화규소는 비정질 흄드 실리카 입자·응집체이며 실리카 수성 졸과 구분합니다.",
           "en": "Pharmacopoeial colloidal silicon dioxide denotes amorphous fumed-silica particles/aggregates, distinct from aqueous silica sols."
         },
         "repeat_unit": "(SiO2)x; SiO2 composition unit",
@@ -8698,6 +8854,10 @@
             "expc-sil-evonik-types",
             "expc-sil-jecfa-formula"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "(SiO2)x; SiO2 조성단위",
+          "en": "(SiO2)x; SiO2 composition unit"
         }
       },
       "physicochemical": [
@@ -8728,7 +8888,7 @@
             "en": "Approximately 50 g/L"
           },
           "conditions": {
-            "ko": "AEROSIL 200 Pharma, ex-plant 대표값.",
+            "ko": "AEROSIL 200 Pharma, 공장 출하 시 대표값.",
             "en": "AEROSIL 200 Pharma, typical ex-plant value."
           },
           "source_ids": [
@@ -9079,7 +9239,11 @@
             "expc-talc-merck",
             "expc-talc-mondo",
             "expc-talc-haenseler"
-          ]
+          ],
+          "formula_display": {
+            "ko": "Mg3Si4O10(OH)2 (이상적 조성)",
+            "en": "Mg3Si4O10(OH)2 (ideal composition)"
+          }
         }
       ],
       "structure": {
@@ -9115,6 +9279,10 @@
             "expc-talc-merck",
             "expc-talc-mondo"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "Mg3Si4O10(OH)2 조성단위; 확장된 광물 격자",
+          "en": "Mg3Si4O10(OH)2 composition formula unit; extended mineral lattice"
         }
       },
       "physicochemical": [
@@ -9302,7 +9470,7 @@
             "en": "Handling can disperse dust; SDS instructs avoiding dust generation."
           },
           "conditions": {
-            "ko": "Haenseler talcum SDS의 취급 조건; 기계적 분해 또는 압축 성능 자료 아님.",
+            "ko": "Haenseler 탈크 SDS의 취급 조건; 기계적 분해 또는 압축 성능 자료 아님.",
             "en": "Haenseler talcum SDS handling condition, not a mechanical-degradation or compaction-performance result."
           },
           "handling": {

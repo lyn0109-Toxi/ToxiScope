@@ -372,6 +372,14 @@ reference scope. Environmental review distinguishes reported sensitivity,
 conditional effects and missing evidence for moisture, heat, light, oxidation,
 pH and processing. Comparisons preserve these qualifiers and primary links.
 
+The review opens with a structure/identity panel, six icon-based environmental
+tiles and property cards. Comparison uses a categorical matrix and cards for
+the selected factor or molecular-weight forms. Complete conditions, handling
+notes and primary links remain available in expandable details and full tables.
+Interface labels and material names follow the selected language; source titles,
+chemical notation and user-entered notes retain their original content. See the
+[visual and language validation](docs/validation/excipient-visual-review.md).
+
 Hydrates, anhydrous reference species, commercial mixtures and polymer grades
 remain distinct. Whole-polymer mass is not inferred from a repeat-unit or
 backbone-fragment mass. Polymer diagrams are explicitly labelled parent-backbone

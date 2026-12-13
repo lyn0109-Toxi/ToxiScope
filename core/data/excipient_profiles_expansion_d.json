@@ -466,7 +466,7 @@
             "en": "Strong oxidizers and strong reducers are listed as incompatible."
           },
           "conditions": {
-            "ko": "Cayman SDS section 10; 공기 중 산화속도 자료가 아님.",
+            "ko": "Cayman SDS 제10절; 공기 중 산화속도 자료가 아님.",
             "en": "Cayman SDS section 10; not an air-oxidation rate study."
           },
           "handling": {
@@ -764,7 +764,7 @@
             "en": "Storage separate from oxidizing agents is advised."
           },
           "conditions": {
-            "ko": "공급사 SDS section 7; 공기 노출 시험과 구분.",
+            "ko": "공급사 SDS 제7절; 공기 노출 시험과 구분.",
             "en": "Supplier SDS section 7; distinguish from air-exposure testing."
           },
           "handling": {
@@ -1059,7 +1059,7 @@
             "en": "Storage separate from oxidizing agents is advised."
           },
           "conditions": {
-            "ko": "공급사 SDS section 7; 공기 노출 시험과 구분.",
+            "ko": "공급사 SDS 제7절; 공기 노출 시험과 구분.",
             "en": "Supplier SDS section 7; distinguish from air-exposure testing."
           },
           "handling": {
@@ -1204,7 +1204,11 @@
           "smiles": null,
           "source_ids": [
             "cetearyl-who"
-          ]
+          ],
+          "formula_display": {
+            "ko": "C16H34O + C18H38O (가변적 조성)",
+            "en": "C16H34O + C18H38O (variable composition)"
+          }
         }
       ],
       "structure": {
@@ -1522,7 +1526,11 @@
             "gms-who",
             "gms-gattefosse",
             "gattefosse-oral-lipids"
-          ]
+          ],
+          "formula_display": {
+            "ko": "스테아르산/팔미트산의 모노·디·트리글리세리드",
+            "en": "Stearic/palmitic mono-, di- and triglycerides"
+          }
         }
       ],
       "structure": {
@@ -1875,7 +1883,11 @@
             "behenate-gattefosse",
             "behenate-brochure-2025",
             "gattefosse-oral-lipids"
-          ]
+          ],
+          "formula_display": {
+            "ko": "베헨산의 모노·디·트리글리세리드 (가변적 조성)",
+            "en": "Behenic acid mono-, di- and triglycerides (variable composition)"
+          }
         }
       ],
       "structure": {
@@ -2172,7 +2184,7 @@
           ]
         },
         "grade_note": {
-          "ko": "상용 혼합물에 단일 mono/di/triester의 분자량을 부여하지 않습니다.",
+          "ko": "상용 혼합물에 단일 모노·디·트리에스테르의 분자량을 부여하지 않습니다.",
           "en": "Do not assign the molecular weight of one mono-/di-/triester to the commercial mixture.",
           "source_ids": [
             "behenate-gattefosse",
@@ -2222,7 +2234,11 @@
           "source_ids": [
             "hco-everchem",
             "hco-kft"
-          ]
+          ],
+          "formula_display": {
+            "ko": "수소첨가 피마자유 트리글리세리드 (가변적 조성)",
+            "en": "Hydrogenated castor-oil triglycerides (variable composition)"
+          }
         }
       ],
       "structure": {
@@ -2404,7 +2420,7 @@
             "en": "Oxidizing materials are listed among materials to avoid."
           },
           "conditions": {
-            "ko": "Everchem SDS section 10.",
+            "ko": "Everchem SDS 제10절.",
             "en": "Everchem SDS section 10."
           },
           "handling": {
@@ -2552,7 +2568,11 @@
           "source_ids": [
             "mineral-laballey-sds",
             "mineral-laballey-spec"
-          ]
+          ],
+          "formula_display": {
+            "ko": "석유 유래 탄화수소 혼합물; 단일 분자식 없음",
+            "en": "Petroleum-derived hydrocarbon mixture; no single molecular formula"
+          }
         }
       ],
       "structure": {

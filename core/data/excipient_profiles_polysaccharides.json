@@ -41,7 +41,11 @@
         "source_ids": [
           "mc-chebi-cellulose",
           "mc-jecfa-mcc"
-        ]
+        ],
+        "repeat_unit_display": {
+          "ko": "(C6H10O5)n; β-(1->4)-D-글루칸 골격",
+          "en": "(C6H10O5)n; beta-(1->4)-D-glucan backbone"
+        }
       },
       "physicochemical": [
         {
@@ -353,7 +357,11 @@
           "st-chebi-amylose",
           "st-chebi-amylopectin",
           "st-sigma-corn"
-        ]
+        ],
+        "repeat_unit_display": {
+          "ko": "(C6H10O5)n; α-(1->4) 사슬 및 α-(1->6) 아밀로펙틴 분지",
+          "en": "(C6H10O5)n; alpha-(1->4) chains with alpha-(1->6) amylopectin branches"
+        }
       },
       "physicochemical": [
         {
@@ -673,7 +681,11 @@
           "source_ids": [
             "pg-colorcon-properties",
             "pg-chebi-starch"
-          ]
+          ],
+          "formula_display": {
+            "ko": "(C6H10O5)n; 고분자 조성 표기",
+            "en": "(C6H10O5)n; polymer composition notation"
+          }
         },
         {
           "name": {
@@ -692,7 +704,11 @@
           "source_ids": [
             "pg-roquette-pgs",
             "pg-chebi-starch"
-          ]
+          ],
+          "formula_display": {
+            "ko": "(C6H10O5)n; 고분자 조성 표기",
+            "en": "(C6H10O5)n; polymer composition notation"
+          }
         }
       ],
       "structure": {
@@ -711,7 +727,11 @@
           "pg-chebi-amylopectin",
           "pg-colorcon-properties",
           "pg-roquette-pgs"
-        ]
+        ],
+        "repeat_unit_display": {
+          "ko": "(C6H10O5)n; α-(1->4) 사슬 및 α-(1->6) 아밀로펙틴 분지",
+          "en": "(C6H10O5)n; alpha-(1->4) chains with alpha-(1->6) amylopectin branches"
+        }
       },
       "physicochemical": [
         {
@@ -1000,7 +1020,11 @@
           },
           "source_ids": [
             "cc-jecfa"
-          ]
+          ],
+          "formula_display": {
+            "ko": "[C6H7O2(OR1)(OR2)(OR3)]n; R = H, CH2COONa 또는 CH2COOH",
+            "en": "[C6H7O2(OR1)(OR2)(OR3)]n; R = H, CH2COONa or CH2COOH"
+          }
         }
       ],
       "structure": {
@@ -1017,7 +1041,11 @@
         "source_ids": [
           "cc-jecfa",
           "cc-chebi-cellulose"
-        ]
+        ],
+        "repeat_unit_display": {
+          "ko": "[C6H7O2(OR1)(OR2)(OR3)]n; 셀룰로오스 유래 β-(1->4) 골격",
+          "en": "[C6H7O2(OR1)(OR2)(OR3)]n; cellulose-derived beta-(1->4) backbone"
+        }
       },
       "physicochemical": [
         {
@@ -1064,7 +1092,7 @@
             "en": "VIVASOL fibrous morphology supports capillary water transport"
           },
           "conditions": {
-            "ko": "JRS 제품의 wicking 설명",
+            "ko": "JRS 제품의 모세관 수분 흡수 설명",
             "en": "JRS product description of wicking"
           },
           "source_ids": [
@@ -1305,7 +1333,11 @@
           "source_ids": [
             "ssg-who-monograph",
             "ssg-jrs-explotab"
-          ]
+          ],
+          "formula_display": {
+            "ko": "치환/가교 정도가 가변적인 전분 나트륨염; 고정 화학식 없음",
+            "en": "Variable substituted/cross-linked starch sodium salt; no fixed formula"
+          }
         },
         {
           "name": {
@@ -1323,7 +1355,11 @@
           },
           "source_ids": [
             "ssg-who-monograph"
-          ]
+          ],
+          "formula_display": {
+            "ko": "치환/가교 정도가 가변적인 전분 나트륨염; 고정 화학식 없음",
+            "en": "Variable substituted/cross-linked starch sodium salt; no fixed formula"
+          }
         }
       ],
       "structure": {
@@ -1342,7 +1378,11 @@
           "ssg-chebi-amylose",
           "ssg-chebi-amylopectin",
           "ssg-jrs-explotab"
-        ]
+        ],
+        "repeat_unit_display": {
+          "ko": "전분 유래 (C6H10O5)n 골격 + 가변적인 O-카르복시메틸기 및 가교",
+          "en": "Starch-derived (C6H10O5)n backbone + variable O-carboxymethyl groups and cross-links"
+        }
       },
       "physicochemical": [
         {
@@ -1355,7 +1395,7 @@
             "en": "White to almost-white fine, free-flowing powder"
           },
           "conditions": {
-            "ko": "WHO Sodium starch glycolate monograph",
+            "ko": "WHO 전분글리콜산나트륨 모노그래프",
             "en": "WHO sodium starch glycolate monograph"
           },
           "source_ids": [
@@ -1407,7 +1447,7 @@
             "en": "Type A: 5.5–7.5; Type B: 3.0–5.0"
           },
           "conditions": {
-            "ko": "WHO: 1.0 g을 CO2-free water 30 mL에 분산; 안정성 pH 한계가 아닙니다.",
+            "ko": "WHO: 1.0 g을 CO2가 없는 물 30 mL에 분산; 안정성 pH 한계가 아닙니다.",
             "en": "WHO: disperse 1.0 g in 30 mL carbon-dioxide-free water; not a pH-stability limit."
           },
           "source_ids": [

@@ -191,7 +191,7 @@
           "factor": "heat",
           "status": "conditional",
           "effect": {
-            "ko": "가열 분해로 acrolein을 발생시킬 수 있습니다.",
+            "ko": "가열 분해로 아크롤레인을 발생시킬 수 있습니다.",
             "en": "Heating decomposition can release acrolein."
           },
           "conditions": {
@@ -4769,7 +4769,7 @@
             "en": "100 g/L at 20°C"
           },
           "conditions": {
-            "ko": "Sigma 27285의 soluble 기재; 포화용해도 아님",
+            "ko": "Sigma 27285의 용해성 기재; 포화용해도 아님",
             "en": "Sigma 27285 soluble listing; not saturation solubility"
           },
           "source_ids": [
@@ -6539,7 +6539,11 @@
           },
           "source_ids": [
             "b-jecfa-bha"
-          ]
+          ],
+          "formula_display": {
+            "ko": "C11H16O2; 위치 이성질체에 공통인 조성",
+            "en": "C11H16O2; shared composition of the positional isomers"
+          }
         },
         {
           "name": {
@@ -6871,7 +6875,7 @@
           }
         ],
         "summary": {
-          "ko": "α-토코페롤을 acetate 등 다른 유도체 및 입체이성질체 혼합물과 구분합니다.",
+          "ko": "α-토코페롤을 아세테이트 등 다른 유도체 및 입체이성질체 혼합물과 구분합니다.",
           "en": "Distinguish alpha-tocopherol from acetate/other derivatives and stereoisomer mixtures."
         },
         "grade_note": {

@@ -733,8 +733,8 @@
             "en": "The manufacturer describes low hygroscopicity for this grade; this does not establish moisture protection of a complete formulation."
           },
           "conditions": {
-            "ko": "Roquette의 XYLISORB 정제용 제품 설명 / Roquette XYLISORB tablet-product description; 정량 흡습 임계 RH·온도는 이 자료에 미기재",
-            "en": "Roquette의 XYLISORB 정제용 제품 설명 / Roquette XYLISORB tablet-product description; no quantitative critical RH/temperature is specified here"
+            "ko": "Roquette의 XYLISORB 정제용 제품 설명; 정량 흡습 임계 RH·온도는 이 자료에 미기재",
+            "en": "Roquette XYLISORB tablet-product description; no quantitative critical RH/temperature is specified here"
           },
           "handling": {
             "ko": "혼합물의 수분 활성·보관 RH·포장 투습도를 별도로 확인하세요.",
@@ -2293,8 +2293,8 @@
           "factor": "heat",
           "status": "conditional",
           "effect": {
-            "ko": "약 83°C / approximately 83°C의 융해 범위가 보고되어 가열 시 고체 상태가 달라질 수 있습니다.",
-            "en": "A melting range of 약 83°C / approximately 83°C is reported; heating can change the solid state."
+            "ko": "약 83°C의 융해 범위가 보고되어 가열 시 고체 상태가 달라질 수 있습니다.",
+            "en": "A melting range of approximately 83°C is reported; heating can change the solid state."
           },
           "conditions": {
             "ko": "104074 일수화물; 승온 속도는 미기재이며 분해 개시 온도나 공정 허용 온도가 아닙니다.",
@@ -2579,7 +2579,7 @@
             "en": "Decomposition on heating is reported, with different thermal ranges across sources."
           },
           "conditions": {
-            "ko": "F0127: 119–122°C(dec); ICSC: 103–105°C 분해, 시험법 미기재",
+            "ko": "F0127: 119–122°C(분해); ICSC: 103–105°C 분해, 시험법 미기재",
             "en": "F0127: 119–122°C(dec); ICSC: decomposition at 103–105°C; methods unspecified"
           },
           "handling": {
@@ -2767,7 +2767,11 @@
           "source_ids": [
             "isomalt-beneo-products",
             "isomalt-beneo-brochure"
-          ]
+          ],
+          "formula_display": {
+            "ko": "조성 분포",
+            "en": "Composition distribution"
+          }
         }
       ],
       "structure": {
@@ -3075,7 +3079,11 @@
           "source_ids": [
             "maltodextrin-roquette-faq",
             "maltodextrin-roquette-tds"
-          ]
+          ],
+          "formula_display": {
+            "ko": "(C6H10O5)n + 말단기",
+            "en": "(C6H10O5)n + end groups"
+          }
         }
       ],
       "structure": {
@@ -3108,6 +3116,10 @@
             "maltodextrin-maltose-fragment",
             "maltodextrin-roquette-faq"
           ]
+        },
+        "repeat_unit_display": {
+          "ko": "(C6H10O5)n; 분포 및 말단기 존재",
+          "en": "(C6H10O5)n; distribution and end groups"
         }
       },
       "physicochemical": [
@@ -3156,7 +3168,7 @@
             "en": "GLUCIDEX 6: 0.45 kg/L; IT 6: 0.35 kg/L"
           },
           "conditions": {
-            "ko": "제조사 전형적 poured bulk density; 등급 구분",
+            "ko": "제조사의 전형적 비탭 벌크 밀도; 등급 구분",
             "en": "Manufacturer typical poured bulk density; grade-specific"
           },
           "source_ids": [
@@ -3404,7 +3416,11 @@
           },
           "source_ids": [
             "dextrates-jrs-emdex"
-          ]
+          ],
+          "formula_display": {
+            "ko": "가변 혼합물",
+            "en": "Variable mixture"
+          }
         }
       ],
       "structure": {
@@ -4325,7 +4341,11 @@
           },
           "source_ids": [
             "tricalciumphosphate-jecfa"
-          ]
+          ],
+          "formula_display": {
+            "ko": "약 10CaO·3P2O5·H2O",
+            "en": "Approximately 10CaO·3P2O5·H2O"
+          }
         },
         {
           "name": {

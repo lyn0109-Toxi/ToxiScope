@@ -21,6 +21,7 @@ from core.excipients import (
 )
 from .i18n import language, selectbox as localized_selectbox, t
 from .excipient_materials import render_material_profile, render_material_comparison
+from .excipient_graphics import chips_html
 
 
 def _local(value):
@@ -30,9 +31,7 @@ def _local(value):
 
 
 def _name(record):
-    primary = record["name_en"] if language() == "en" else record["name_ko"]
-    secondary = record["name_ko"] if language() == "en" else record["name_en"]
-    return primary if primary == secondary else f"{primary} · {secondary}"
+    return record["name_en"] if language() == "en" else record["name_ko"]
 
 
 def _reference(ref):
@@ -214,8 +213,9 @@ def _comparison(records, workspace, prefix):
             t("검토사항", "Review points"): " ".join(_local(item) for item in record["review_points"]),
             t("출처", "Sources"): " / ".join(_reference(ref) for ref in record["references"]),
         })
-    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     render_material_comparison([by_id[identifier] for identifier in chosen], prefix)
+    with st.expander(t("기능·제형·출처 비교표", "Function, form and source table")):
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     st.caption(t("동일 기능의 부형제도 등급·제조사·공정에 따라 성능이 달라질 수 있습니다. 이 표는 대체 가능성이나 우열을 판정하지 않습니다.",
                  "Performance can differ by grade, supplier and process even for the same function. This table does not establish interchangeability or rank materials."))
 
@@ -313,10 +313,8 @@ def render_excipient_review(*, project_id=""):
     source = catalogue["source"]
 
     st.markdown(t("## 부형제 검토", "## Excipient review"))
-    st.write(t("부형제의 기능, 제형 맥락과 배합 시 확인할 사항을 원문 출처와 함께 검토하세요.",
-               "Review excipient functions, dosage-form context and formulation considerations alongside their sources."))
-    st.caption(t("{count}종의 물성·분자량·구조와 환경 영향을 공식 자료·제조사 문서에 연결했습니다. 수치의 화학종·등급·측정 조건을 함께 확인하세요.",
-                 "Material properties, molecular weights, structures and environmental effects for {count} excipients are linked to official and manufacturer sources. Read the form, grade and measurement conditions with each value.", count=len(records)))
+    st.caption(t("{count}종 · 구조와 물성, 환경별 영향을 한눈에 확인하세요. 조건과 근거는 각 카드에서 펼쳐볼 수 있습니다.",
+                 "{count} materials · explore structures, properties and environmental effects. Expand each card for conditions and sources.", count=len(records)))
     query_key, function_key = prefix + "query", prefix + "function"
     _restore(query_key, workspace.get("query", ""))
     _restore(function_key, workspace.get("function", ""))
@@ -330,7 +328,7 @@ def render_excipient_review(*, project_id=""):
     with search_column:
         query = st.text_input(t("부형제 이름·별칭 검색", "Search excipient names and aliases"),
             key=query_key, max_chars=200,
-            placeholder=t("유당 · lactose · MCC · magnesium stearate", "lactose · MCC · magnesium stearate"))
+            placeholder=t("유당 · 만니톨 · 미결정셀룰로오스", "lactose · mannitol · microcrystalline cellulose"))
     with filter_column:
         function_labels = {value: _local(label) for value, label in functions.items()}
         function_labels[""] = t("모든 기능", "All functions")
@@ -361,18 +359,19 @@ def render_excipient_review(*, project_id=""):
         st.markdown("### " + _name(record))
         if record["reference_basis"] == "external_material_sources":
             st.caption(t("제조사·공식 자료 기반 항목 · 근거는 아래 링크에서 확인", "External-source entry · consult the supporting links below"))
-        st.write(_local(record["summary"]))
-        st.caption(t("기능: {values}", "Functions: {values}", values=" / ".join(_local(item) for item in record["functions"])))
-        st.caption(t("제형 맥락: {values}", "Dosage-form context: {values}", values=" / ".join(_local(item) for item in record["dosage_forms"])))
+        st.html(chips_html([_local(item) for item in record["functions"]]))
         render_material_profile(record, workspace, prefix)
-        st.markdown(t("**등급·물성에서 확인할 점**", "**Grade and property considerations**"))
-        st.write(_local(record["grade_note"]))
-        st.markdown(t("**배합·공정 검토사항**", "**Formulation and process review points**"))
-        for point in record["review_points"]:
-            st.write("• " + _local(point))
-        st.markdown(t("**원문 근거**", "**Source references**"))
-        for ref in record["references"]:
-            st.write(_reference(ref))
+        with st.expander(t("제형·등급 검토와 원문 근거", "Formulation, grade and source details")):
+            st.write(_local(record["summary"]))
+            st.caption(t("제형 맥락: {values}", "Dosage-form context: {values}", values=" / ".join(_local(item) for item in record["dosage_forms"])))
+            st.markdown(t("**등급·물성에서 확인할 점**", "**Grade and property considerations**"))
+            st.write(_local(record["grade_note"]))
+            st.markdown(t("**배합·공정 검토사항**", "**Formulation and process review points**"))
+            for point in record["review_points"]:
+                st.write("• " + _local(point))
+            st.markdown(t("**원문 근거**", "**Source references**"))
+            for ref in record["references"]:
+                st.write(_reference(ref))
     _comparison(records, workspace, prefix)
     source_info = _source_panel(workspace, source, record["references"], prefix)
     with st.expander(t("최신 규제·사용 이력 확인", "Check current regulatory and use-history sources")):
@@ -383,4 +382,5 @@ def render_excipient_review(*, project_id=""):
             "https://www.fda.gov/drugs/drug-approvals-and-databases/inactive-ingredients-approved-drug-products-search-frequently-asked-questions")
         st.caption(t("외부 자료는 자동 조회하지 않습니다. 이 화면에 최신 IID 수치나 규제 적합 판정이 적재되어 있지 않습니다.",
                      "External sources are not retrieved automatically. Current IID values and regulatory suitability decisions are not loaded in this view."))
-    _review(record, workspace, project_id, source_info, prefix)
+    with st.expander(t("프로젝트 검토 기록·내보내기", "Project review and export")):
+        _review(record, workspace, project_id, source_info, prefix)

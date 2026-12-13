@@ -1,0 +1,72 @@
+{
+  "schema": "excipient-visual-review-validation.v1",
+  "date": "2026-12-12",
+  "result": "pass",
+  "tests": {
+    "total": 254,
+    "passed": 254,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runs": [
+    {
+      "id": "data_i18n",
+      "tests": 138,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 6.54
+    },
+    {
+      "id": "existing_excipient_ui",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 68.69
+    },
+    {
+      "id": "visual_locale_graphics",
+      "tests": 104,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 8.9
+    }
+  ],
+  "environment": {
+    "python": "3.14.4",
+    "streamlit": "1.68.0",
+    "rdkit": "2026.03.1"
+  },
+  "coverage": {
+    "materials": 100,
+    "locales": [
+      "ko",
+      "en"
+    ],
+    "protected_original_fields_unchanged": 2151,
+    "original_book_identity_unchanged": true,
+    "chemical_identities_and_masses_unchanged": true
+  },
+  "checks": {
+    "compilation": "pass",
+    "git_diff_check": "pass",
+    "desktop_browser": "SVG icons/property grid/language switching/native expansion and source link confirmed"
+  },
+  "data_file_sha256": {
+    "excipient_profiles_expansion_a.json": "d3a18afa72f86d06c64c842a77130898615a0e3f219abd79d601893284b1c16e",
+    "excipient_profiles_expansion_b.json": "91fe7d0e2f7230aa323c7653a61c4d6ab7f51046850f4a29740c6a6214323cfd",
+    "excipient_profiles_expansion_c.json": "ba10c130d7373ee6d2cbd9d530c1d16b84d7dfc93a5aa8afc2df680d933f051e",
+    "excipient_profiles_expansion_d.json": "060ec7069055e713bd6211c04ebb3097418cce3479796a9df9a308ccf8d3c8eb",
+    "excipient_profiles_polymers.json": "eac6153bffe32afcac78f7002c0895d3308f3cd920746c772d0ef2a9e7be19bd",
+    "excipient_profiles_polysaccharides.json": "3f5d8e34c45a0936ec1b30c9dc3038da718b9a1318976db6ef3381b4ade92530",
+    "excipient_profiles_small.json": "2d402ecd0ae516bfdc1e7123069538e69873839801804cb2d8623799013fde76",
+    "excipients_gibson_2009.json": "502bfb8b59e892033c2e85857c3497c54391ef658f3e888dd3dc4ec706893c0f"
+  },
+  "warnings": [
+    "Existing anyio pytest plugin CallSpec2 deprecation warning"
+  ],
+  "limits": "Selected application/data-integrity tests, not the historical full suite or scientific/formulation validation."
+}

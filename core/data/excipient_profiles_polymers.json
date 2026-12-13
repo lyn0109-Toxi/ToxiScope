@@ -79,7 +79,11 @@
           "clariant-peg6000-pharma",
           "merck-peg4000-817063",
           "merck-peg6000-817007"
-        ]
+        ],
+        "repeat_unit_display": {
+          "ko": "[-CH2-CH2-O-]n; 말단기 HO / H",
+          "en": "[-CH2-CH2-O-]n; termini HO / H"
+        }
       },
       "physicochemical": [
         {
@@ -775,7 +779,11 @@
           },
           "source_ids": [
             "basf-crospovidone-ti-2025"
-          ]
+          ],
+          "formula_display": {
+            "ko": "(C6H9NO)n — 명목 반복 조성",
+            "en": "(C6H9NO)n — nominal repeat composition"
+          }
         }
       ],
       "structure": {
@@ -791,7 +799,11 @@
         },
         "source_ids": [
           "basf-crospovidone-ti-2025"
-        ]
+        ],
+        "repeat_unit_display": {
+          "ko": "PVP 유래 [-CH2-CH(-N1-CH2-CH2-CH2-C(=O)-1)-]; 가교 네트워크",
+          "en": "PVP-derived [-CH2-CH(-N1-CH2-CH2-CH2-C(=O)-1)-]; crosslinked network"
+        }
       },
       "physicochemical": [
         {
@@ -834,7 +846,7 @@
             "en": "Hydration capacity"
           },
           "value": {
-            "ko": "CL 3.5–5.5; CL-F 5.6–6.6; CL-SF 5.9–8.5 g water/g polymer",
+            "ko": "CL 3.5–5.5; CL-F 5.6–6.6; CL-SF 5.9–8.5 g(물)/g(고분자)",
             "en": "CL 3.5–5.5; CL-F 5.6–6.6; CL-SF 5.9–8.5 g water/g polymer"
           },
           "conditions": {
@@ -1076,7 +1088,11 @@
           "source_ids": [
             "shinetsu-hpmc-metolose-grades",
             "shinetsu-hpmc-sds-2019"
-          ]
+          ],
+          "formula_display": {
+            "ko": "셀룰로오스 에테르; O-메틸/O-히드록시프로필 치환도가 가변적",
+            "en": "Cellulose ether; variable O-methyl/O-hydroxypropyl substitution"
+          }
         }
       ],
       "structure": {
@@ -1093,7 +1109,11 @@
         "source_ids": [
           "shinetsu-hpmc-sds-2019",
           "shinetsu-hpmc-metolose-grades"
-        ]
+        ],
+        "repeat_unit_display": {
+          "ko": "OR 위치가 있는 셀룰로오스 무수글루코스 반복단위; R = H, CH3, CH2CH(OH)CH3",
+          "en": "Cellulose anhydroglucose repeat with OR sites; R = H, CH3, CH2CH(OH)CH3"
+        }
       },
       "physicochemical": [
         {
@@ -1413,7 +1433,11 @@
           "source_ids": [
             "shinetsu-mc-metolose-grades",
             "shinetsu-mc-sds-2019"
-          ]
+          ],
+          "formula_display": {
+            "ko": "셀룰로오스 메틸 에테르; O-메틸 치환도가 가변적",
+            "en": "Cellulose methyl ether; variable O-methyl substitution"
+          }
         }
       ],
       "structure": {
@@ -1430,7 +1454,11 @@
         "source_ids": [
           "shinetsu-mc-sds-2019",
           "shinetsu-mc-metolose-grades"
-        ]
+        ],
+        "repeat_unit_display": {
+          "ko": "OR 위치가 있는 셀룰로오스 무수글루코스 반복단위; R = H, CH3",
+          "en": "Cellulose anhydroglucose repeat with OR sites; R = H, CH3"
+        }
       },
       "physicochemical": [
         {
