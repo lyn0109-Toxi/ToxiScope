@@ -21,8 +21,9 @@ from core.excipients import (
 )
 from .i18n import language, selectbox as localized_selectbox, t
 from .excipient_materials import render_material_profile, render_material_comparison
-from .excipient_graphics import chips_html
 from .excipient_charts import render_excipient_charts
+from .excipient_roles import render_role_overview
+from .excipient_role_comparison import render_role_comparison
 
 
 def _local(value):
@@ -219,6 +220,7 @@ def _comparison(records, workspace, prefix):
             t("출처", "Sources"): " / ".join(_reference(ref) for ref in record["references"]),
         })
     selected_records = [by_id[identifier] for identifier in chosen]
+    render_role_comparison(selected_records, key_prefix=prefix + "roles:")
     render_excipient_charts(selected_records, prefix + "charts:",
                             initial_variant_indices=workspace.get("material_variants", {}))
     with st.expander(t("기존 조건별 카드·상세 비교", "Condition-specific cards and detailed comparison")):
@@ -323,8 +325,8 @@ def render_excipient_review(*, project_id="", show_intro=True):
 
     if show_intro:
         st.markdown(t("## 부형제 검토", "## Excipient review"))
-        st.caption(t("{count}종 · 구조와 물성, 환경별 영향을 한눈에 확인하세요. 조건과 근거는 각 카드에서 펼쳐볼 수 있습니다.",
-                     "{count} materials · explore structures, properties and environmental effects. Expand each card for conditions and sources.", count=len(records)))
+        st.caption(t("{count}종 · 제형에서 맡는 역할과 사용 목적을 먼저 보고 구조·물성·환경 조건을 비교하세요.",
+                     "{count} materials · start with formulation roles and purposes, then compare structures, properties and environmental conditions.", count=len(records)))
     query_key, function_key = prefix + "query", prefix + "function"
     _restore(query_key, workspace.get("query", ""))
     _restore(function_key, workspace.get("function", ""))
@@ -373,7 +375,7 @@ def render_excipient_review(*, project_id="", show_intro=True):
         st.markdown("### " + _name(record))
         if record["reference_basis"] == "external_material_sources":
             st.caption(t("제조사·공식 자료 기반 항목 · 근거는 아래 링크에서 확인", "External-source entry · consult the supporting links below"))
-        st.html(chips_html([_local(item) for item in record["functions"]]))
+        render_role_overview(record)
         render_material_profile(record, workspace, prefix)
         with st.expander(t("제형·등급 검토와 원문 근거", "Formulation, grade and source details")):
             st.write(_local(record["summary"]))

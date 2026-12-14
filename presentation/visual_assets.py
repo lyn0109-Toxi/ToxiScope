@@ -41,8 +41,8 @@ _SCENE_COPY = {
     },
     "excipient": {
         "title": ("부형제 검토", "Excipient review"),
-        "subtitle": ("구조·분자량·물성과 환경별 영향을 살펴보세요. 조건과 근거는 카드에서 펼칠 수 있습니다.",
-                     "Review structures, molecular weights, properties and environmental effects. Expand cards for conditions and sources."),
+        "subtitle": ("제형에서 맡는 역할과 사용 목적부터 살펴보세요. 구조·물성·환경 조건을 함께 비교할 수 있습니다.",
+                     "Start with formulation roles and purposes. Compare structures, properties and environmental conditions."),
     },
     "dissolution": {
         "title": ("용출 프로파일 비교", "Dissolution profile comparison"),

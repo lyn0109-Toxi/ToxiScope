@@ -686,6 +686,23 @@ the individual-observation/Expected-f2 bootstrap discussed in the
 [EMA comparative-dissolution Q&A](https://www.ema.europa.eu/en/scientific-guidelines/clinical-pharmacology-pharmacokinetics-questions-answers)
 (sections 3.11 and 3.13 on the reviewed page). No EMA compliance claim is made.
 
+## Excipient formulation roles
+
+Excipient detail starts with an illustrated role panel, the original purpose
+summary and separate dosage-form context cards, before molecular properties.
+Binder, disintegrant, filler, lubricant and other labels come from each material's
+record. Candidate wording, composite functions and grade restrictions remain
+visible. The drawings are conceptual role illustrations, not molecular
+structures or measured process results.
+
+Selecting two to five excipients adds a role matrix above the property charts.
+Each exact English source function retains its own row, even when Korean labels
+coincide. Recorded, not-recorded and unavailable entries have different symbols.
+Dosage forms remain independent material-level context; a role-to-form
+relationship is not inferred. Role-item references are presented as linked
+reference metadata, without upgrading the linked documents into verified
+functional evidence. See [role graphic validation](docs/validation/excipient-role-graphics.md).
+
 ## Property and impurity comparison charts
 
 The **Structure and properties** result tab compares the assessed parent graph

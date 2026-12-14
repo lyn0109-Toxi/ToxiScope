@@ -1,0 +1,107 @@
+{
+  "schema": "excipient-role-graphics-validation.v1",
+  "date": "2026-12-14",
+  "timezone": "America/Chicago",
+  "result": "pass",
+  "tests": {
+    "distinct": 279,
+    "passed": 279,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_cases": 108
+  },
+  "runs": [
+    {
+      "id": "new_role_graphics",
+      "tests": 108,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 5.902,
+      "files": {
+        "tests.test_excipient_roles": 108
+      }
+    },
+    {
+      "id": "existing_excipient_asset_motion_regressions",
+      "tests": 171,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 92.956,
+      "files": {
+        "tests.test_excipient_charts": 12,
+        "tests.test_excipient_expansion_ui": 3,
+        "tests.test_excipient_material_ui": 3,
+        "tests.test_excipient_ui": 6,
+        "tests.test_excipient_visual_ui": 104,
+        "tests.test_motion_ui": 11,
+        "tests.test_visual_assets_ui": 32
+      }
+    }
+  ],
+  "source_data": {
+    "materials": 100,
+    "unique_english_function_labels": 83,
+    "function_assignments": 162,
+    "unique_english_form_contexts": 64,
+    "catalogue_changed": false,
+    "role_form_pairs_inferred": false
+  },
+  "checks": {
+    "two_locale_exact_roles_and_forms": true,
+    "purpose_and_grade_original_wording": true,
+    "candidate_and_selected_grade_qualifiers": true,
+    "same_korean_different_english_rows_distinct": true,
+    "unknown_and_not_listed_distinguished": true,
+    "explicit_function_reference_metadata_only": true,
+    "scientific_content_of_linked_references_verified": false,
+    "review_state_and_export_contents": "Preserved; regenerated creation timestamp excluded from semantic equality check",
+    "html_source_text_escaped": true,
+    "svg_role_diagrams": "Fixed local conceptual drawings, not molecular structures or measured processes",
+    "compilation": "pass",
+    "git_diff_check": "pass"
+  },
+  "browser": {
+    "desktop": [
+      1280,
+      720
+    ],
+    "narrow_screen": [
+      390,
+      844
+    ],
+    "locales": [
+      "ko",
+      "en"
+    ],
+    "actual_role_svg_rendered": true,
+    "pvppurpose_font_px": 16,
+    "narrow_overview_width_px": 326,
+    "narrow_role_chart_width_px": 326,
+    "narrow_role_cell_height_px": 40,
+    "example_exact_functions": [
+      "Binder",
+      "Disintegrant"
+    ],
+    "example_materials": [
+      "polyvinylpyrrolidone",
+      "crospovidone"
+    ],
+    "page_horizontal_overflow": false,
+    "canonical_selection_preserved": true,
+    "viewport_override_reset": true
+  },
+  "defect_fixed": "Fixed total chart height let diagonal labels consume plot space; categorical row steps now reserve 40 pixels for each exact function.",
+  "production_sha256": {
+    "presentation/excipient_roles.py": "8f3ad117ff71fe5000dc7fb459f97e2b3cc862a375cc9a87f2551b8ac8b085b6",
+    "presentation/excipient_role_comparison.py": "e3f1209494599e81506e5413b38790b2b8444079c6f7502e1f8fffd25c5fa043",
+    "presentation/excipients.py": "df87c8b52e102ecb18b9e047d05e86bcde542cdacc689d0d7f4283a173b8b0cc",
+    "presentation/visual_assets.py": "19b6d948d08121a6af1372ad9d8e3e558e987c3b99ad87d0b63844f8751e084b"
+  },
+  "warnings": [
+    "Existing anyio pytest-plugin CallSpec2 deprecation warning"
+  ],
+  "limits": "Selected presentation/source-preservation checks, not the entire historical test suite, formal accessibility testing, independent functional-source verification or formulation/regulatory validation."
+}
