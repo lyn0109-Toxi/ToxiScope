@@ -82,7 +82,7 @@ def _research_links(query):
             st.link_button(label, url, icon=":material/open_in_new:")
 
 
-def render_impurity_search(*, project_id=""):
+def render_impurity_search(*, project_id="", show_intro=True):
     """Search without changing SAR, dissolution, NTR or selected structures."""
     project = str(project_id)
     project_key = _digest(project)
@@ -102,7 +102,8 @@ def render_impurity_search(*, project_id=""):
         if key_prefix + suffix not in st.session_state:
             st.session_state[key_prefix + suffix] = default
 
-    st.markdown(t("## 불순물 검색", "## Impurity search"))
+    if show_intro:
+        st.markdown(t("## 불순물 검색", "## Impurity search"))
     st.caption(t("모물질·불순물 이름·CAS·출처 표기 또는 저장된 참고 구조를 검색하세요. 구조 신호 분석을 먼저 실행할 필요가 없습니다.",
                  "Search parent or impurity names, CAS numbers, source designations or stored reference structures. No prior structural screening is required."))
     st.caption(t("로컬 카탈로그 검색 · 외부 자동 조회 없음 · 미적재는 불순물 부재나 유전독성 음성을 뜻하지 않음",

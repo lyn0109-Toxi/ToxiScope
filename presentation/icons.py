@@ -36,12 +36,54 @@ def svg_icon(name, size=22):
 
 def install_visual_styles():
     st.html("""<style>
-/* Keep native source notes readable in both work areas without changing
-   widget labels, disabled states, or unrelated paragraphs. */
+/* Typography and spacing stay separate from outcome colours and state. */
+[data-testid="stMainBlockContainer"]{max-width:1480px;margin-inline:auto;padding-top:4rem;padding-inline:clamp(1rem,3vw,3rem);padding-bottom:4rem;}
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] li{font-size:16px;line-height:1.75;max-width:78ch;overflow-wrap:anywhere;}
+[data-testid="stMain"] [data-testid="stMetricValue"] p{font-size:inherit;line-height:1.3;max-width:100%;}
+[data-testid="stMain"] [data-testid="stMetricLabel"] [data-testid="stMarkdownContainer"]{white-space:normal;overflow:visible;text-overflow:clip;}
+.st-key-excipient-profile [data-testid="stMetricValue"]{font-size:clamp(22px,2.4vw,30px);}
+.st-key-excipient-profile [data-testid="stMetricValue"] [data-testid="stMarkdownContainer"],
+.st-key-excipient-profile [data-testid="stMetricValue"] p{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] li{font-size:15px;line-height:1.7;overflow-wrap:anywhere;}
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] :is(h2,h3,h4),
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] :is(h2,h3,h4){line-height:1.4;overflow-wrap:anywhere;}
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] :is(ul,ol){padding-inline-start:1.4rem;}
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] li+li{margin-top:.35rem;}
+[data-testid="stMain"] [data-testid="stWidgetLabel"] p,
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p{font-size:15px;line-height:1.55;margin-bottom:.3rem;}
+[data-testid="stMain"] :is(input,textarea),
+[data-testid="stSidebar"] :is(input,textarea){font-size:16px;line-height:1.6;}
+[data-testid="stMain"] [data-baseweb="select"],
+[data-testid="stSidebar"] [data-baseweb="select"]{font-size:16px;line-height:1.6;}
+[data-testid="stMain"] :is([data-testid="stButton"],[data-testid="stDownloadButton"],[data-testid="stLinkButton"]) :is(button,a),
+[data-testid="stSidebar"] :is([data-testid="stButton"],[data-testid="stDownloadButton"],[data-testid="stLinkButton"]) :is(button,a){min-height:44px;font-size:15px;line-height:1.5;white-space:normal;overflow-wrap:anywhere;}
+[data-testid="stMain"] :is([data-testid="stCheckbox"],[data-testid="stToggle"]) label,
+[data-testid="stSidebar"] :is([data-testid="stCheckbox"],[data-testid="stToggle"]) label,
+[data-testid="stMain"] [data-testid="stRadio"] [data-baseweb="radio"],
+[data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"]{min-height:44px;}
+[data-testid="stMain"] [data-testid="stExpander"] summary,
+[data-testid="stSidebar"] [data-testid="stExpander"] summary{min-height:44px;padding-block:10px;line-height:1.55;}
+[data-testid="stMain"] [data-testid="stExpander"] summary p,
+[data-testid="stSidebar"] [data-testid="stExpander"] summary p{font-size:15px;line-height:1.55;}
+[data-testid="stMain"] [data-testid="stText"] pre,
+[data-testid="stMain"] [data-testid="stCodeBlock"] pre{font-size:14px;line-height:1.7;}
+/* Native selection remains native; do not replace focus or disabled styling. */
+[data-testid="stTabs"] [data-baseweb="tab-list"]{min-height:52px;height:auto;gap:5px;max-width:100%;overflow-x:auto;overflow-y:visible;padding:4px 2px 7px;scroll-padding-inline:6px;scrollbar-width:thin;}
+[data-testid="stTabs"] [role="tab"]{min-height:44px;height:auto;flex:0 0 auto;padding:10px 15px;font-size:15px;line-height:1.5;white-space:nowrap;}
+[data-testid="stTabs"] [role="tab"] p{font-size:15px;line-height:1.5;white-space:nowrap;}
+[data-testid="stTabs"] [role="tab"][aria-selected="true"]:not(:disabled):not([aria-disabled="true"]){color:#105E66;background-color:#EAF5F5;font-weight:650;border-radius:8px 8px 0 0;}
+[data-testid="stTabs"] [data-baseweb="tab-highlight"]{background-color:#168C94;}
+[data-testid="stButtonGroup"] :is([role="group"],[role="radiogroup"]):has(button[data-variant="segmented_control"]){max-width:100%;flex-wrap:nowrap;overflow-x:auto;overflow-y:visible;padding:4px 2px;margin-block:0;scroll-padding-inline:6px;scrollbar-width:thin;}
+[data-testid="stButtonGroup"] button[data-variant="segmented_control"]{min-height:44px;height:auto;min-width:fit-content;flex:0 0 auto;padding:9px 15px;font-size:15px;line-height:1.5;white-space:nowrap;}
+[data-testid="stButtonGroup"] button[data-variant="segmented_control"] p{font-size:15px;line-height:1.5;white-space:nowrap;}
+[data-testid="stButtonGroup"] button[data-variant="segmented_control"][data-selected]:not([data-disabled]):not(:disabled):not([aria-disabled="true"]):not(:focus-visible):not([data-focus-visible]){background-color:#E7F3F3;border-color:#168C94;color:#105E66;font-weight:650;}
+/* Keep native source notes readable in both work areas. */
 [data-testid="stMain"] [data-testid="stCaptionContainer"],
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"]{opacity:1;color:#3D5564;}
 [data-testid="stMain"] [data-testid="stCaptionContainer"] p,
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p{font-size:14px;line-height:1.65;color:#3D5564;}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p{font-size:15px;line-height:1.7;color:#3D5564;}
 .tg-icon{flex:none;vertical-align:middle}
 .tg-section-title{display:flex;align-items:center;gap:10px;margin:8px 0 16px;font-size:22px;font-weight:650;letter-spacing:-.4px;line-height:1.5;color:#172B3A}
 .tg-section-title .tg-icon{color:#11777F}
@@ -61,12 +103,13 @@ def install_visual_styles():
 .tg-feature{padding:12px 13px;background:#FFFFFF;border:1px solid #D7E2E8;border-radius:10px;color:#3D5564;font-size:14px;line-height:1.65;min-width:0;overflow-wrap:anywhere;}
 .tg-feature b{display:block;color:#172B3A;font-size:19px;font-weight:650}
 .tg-record{padding:19px 18px;border:1px solid #D0DDE5;border-radius:13px;background:#FFFFFF;min-width:0;overflow-wrap:anywhere;}
-.tg-record .tg-icon{color:#11777F;margin-bottom:10px}.tg-record p{font-size:14px;color:#3D5564;margin:0 0 9px;line-height:1.65}
+.tg-record .tg-icon{color:#11777F;margin-bottom:10px}.tg-record p{font-size:15px;color:#3D5564;margin:0 0 9px;line-height:1.7}
 .tg-record strong{font-size:27px;color:#172B3A;font-weight:600;line-height:1.2}
 .tg-next{display:flex;gap:15px;align-items:center;padding:19px 20px;background:#F0F6F7;border:1px solid #D4E3E8;border-radius:13px;margin:16px 0;color:#304E5D}
 .tg-next strong{display:block;font-size:16px;line-height:1.6;color:#172B3A;margin-bottom:6px}.tg-next p{font-size:15px;line-height:1.7;margin:0}
 .tg-next .tg-icon{color:#11777F}
 @media(max-width:640px){.tg-result{padding:18px 16px;align-items:flex-start;gap:12px;flex-wrap:wrap}.tg-result-symbol{width:40px;height:40px}.tg-result-copy{flex-basis:calc(100% - 55px)}.tg-result-meta{margin-left:0;gap:8px;}.tg-result h2{font-size:22px}.tg-section-title{font-size:20px}.tg-rule{padding:11px 12px;font-size:14px;flex-wrap:wrap;align-items:flex-start;}.tg-rule-state{white-space:normal;}.tg-feature-grid,.tg-record-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.tg-record{padding:15px 13px}.tg-record p{font-size:14px}.tg-record strong{font-size:24px}.tg-feature{padding:11px;font-size:14px}.tg-feature b{font-size:19px}.tg-note{padding:14px;font-size:14px;}.tg-next{padding:16px;}.tg-next p{font-size:14px;}}
+@media(max-width:640px){[data-testid="stMainBlockContainer"]{padding-top:4rem;padding-inline:1rem;}[data-testid="stTabs"] [role="tab"],[data-testid="stButtonGroup"] button[data-variant="segmented_control"]{padding-inline:12px;}.tg-record p{line-height:1.7;}}
 </style>""")
 
 

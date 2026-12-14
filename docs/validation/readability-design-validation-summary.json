@@ -1,0 +1,95 @@
+{
+  "schema": "readability-design-validation.v1",
+  "date": "2026-12-13",
+  "timezone": "America/Chicago",
+  "result": "pass",
+  "unique_selected_tests": 195,
+  "runs": [
+    {
+      "id": "selected_application_regressions",
+      "tests": 195,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 155.414,
+      "files": {
+        "tests.test_excipient_ui": 6,
+        "tests.test_excipient_material_ui": 3,
+        "tests.test_excipient_visual_ui": 104,
+        "tests.test_excipient_expansion_ui": 3,
+        "tests.test_visual_assets_ui": 32,
+        "tests.test_motion_ui": 11,
+        "tests.test_language_ui": 10,
+        "tests.test_workbench_ui": 11,
+        "tests.test_impurity_search_ui": 15
+      }
+    },
+    {
+      "id": "final_metric_css_recheck",
+      "tests": 54,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 78.304,
+      "files": {
+        "tests.test_motion_ui": 11,
+        "tests.test_visual_assets_ui": 32,
+        "tests.test_workbench_ui": 11
+      }
+    }
+  ],
+  "environment": {
+    "python": "3.14.4",
+    "streamlit": "1.68.0",
+    "rdkit": "2026.03.1"
+  },
+  "changes": {
+    "scope": "Presentation and layout only",
+    "catalogue_and_scientific_records_changed": false,
+    "png_assets_changed": false,
+    "widget_keys_and_canonical_values_changed": false,
+    "motion_behavior_changed": false
+  },
+  "browser": {
+    "desktop_viewport": [
+      1280,
+      720
+    ],
+    "responsive_viewport": [
+      390,
+      844
+    ],
+    "responsive_override_reset": true,
+    "locales": [
+      "ko",
+      "en"
+    ],
+    "excipient_scene_subtitle_px": {
+      "before": 12.8,
+      "after": 15
+    },
+    "property_heading_px": 16,
+    "property_details_px": 14,
+    "environment_label_px": 14,
+    "selected_mass_px": 30,
+    "navigation_minimum_height_px": 44,
+    "mobile_property_columns": 1,
+    "mobile_environment_columns": 2,
+    "mobile_document_horizontal_overflow": false,
+    "mobile_main_horizontal_overflow": false,
+    "navigation_overflow": "confined to the native horizontal scroller",
+    "excipient_heading_count": 1,
+    "impurity_heading_count": 1,
+    "sidebar_guide_steps": 5,
+    "notes": "Computed CSS and rendered layouts inspected. Empty alt/decorative PNGs remain local; source and scope wording remain accessible. Decorative border pseudo-elements extend 3px beyond cards; text stays within cards."
+  },
+  "checks": {
+    "compilation": "pass",
+    "git_diff_check": "pass",
+    "independent_diff_review": "pass after duplicate impurity heading correction"
+  },
+  "warnings": [
+    "Existing anyio pytest-plugin CallSpec2 deprecation warning"
+  ],
+  "limits": "Selected software/presentation regressions and targeted browser checks; not the historical full suite, a formal accessibility audit or scientific/formulation validation."
+}

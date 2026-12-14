@@ -147,11 +147,11 @@ def render_material_profile(record, workspace, prefix):
     workspace["material_variants"][record["id"]] = index
     variant = variants[index]
     view = structure_view(profile, index)
-    left, right = st.columns([1, 1.45])
+    left, right = st.columns([1, 1.45], gap="large")
     with left:
         st.caption(local(profile["material_type"]))
         st.markdown(t("#### 분자량·분자식", "#### Molecular weight and formula"))
-        st.metric(t("선택 형태의 분자량", "Molecular weight for the selected form"), mass_text(variant))
+        st.metric(t("선택 형태의 분자량", "Molecular weight for the selected form"), mass_text(variant), border=True)
         st.html('<div class="tx-exc-formula">' + escape(formula_text(variant)) + '</div>')
         st.caption(mass_basis(variant))
         st.caption(t("근거: ", "Sources: ") + _citations(variant.get("source_ids", []), sources))
@@ -189,6 +189,7 @@ def render_material_profile(record, workspace, prefix):
         "structure_scope": view["scope"], "material_identity_verified": False,
         "graph_formula_units": variant.get("graph_formula_units", 1),
     }
+    st.markdown(t("#### 환경별 영향", "#### Environmental effects"))
     st.markdown(environment_map_html(profile, locale), unsafe_allow_html=True)
     phys, forms, environment, compatibility, references = localized_tabs([
         t("물리화학적 특성", "Physicochemical properties"),

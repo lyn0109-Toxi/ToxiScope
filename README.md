@@ -37,6 +37,20 @@ so review approvals and calculation/review fingerprints remain language-free.
 
 ## Graphic design and motion
 
+The main workspace uses a compact brand header and one scene title per review
+view. The five-stage guide is available in the sidebar's collapsed **검토 흐름 /
+Review flow** section. Excipient search, function filtering and selection share
+one browsing card; the selected profile and comparison occupy separate cards.
+This reduces repeated introductions before the material information.
+
+Main body text is 16px, captions and input labels are 15px, and excipient
+conditions, sources and category labels are at least 14px. Molecular-weight
+values are larger and wrap rather than hiding long ranges or scope text.
+Property cards use two columns on desktop and one on narrow screens;
+environmental tiles use three or two columns. Long native tab and view labels
+remain accessible through horizontal scrolling with 44px minimum controls.
+Full scientific wording, units, conditions and sources remain available.
+
 The header uses the local decorative PNG in `assets/toxiscope-motion-hero.png`
 beside a quiet, opaque reading area. White information cards, clear borders and
 darker secondary text separate the evidence from the decorative background.

@@ -35,14 +35,14 @@ _SCENE_COPY = {
                      "Explore molecular structures, functional groups and their reference context."),
     },
     "impurity": {
-        "title": ("불순물 참고와 후보", "Impurity references and candidates"),
+        "title": ("불순물 검색", "Impurity search"),
         "subtitle": ("참고 기록과 후보의 구조 및 시험 자료를 나란히 살펴봅니다.",
                      "Explore reference and candidate structures alongside their study records."),
     },
     "excipient": {
-        "title": ("부형제와 제형 맥락", "Excipients in formulation context"),
-        "subtitle": ("형태와 등급에 따른 물성, 환경 조건과 원문 근거를 함께 살펴봅니다.",
-                     "Explore material forms, grades, properties and environmental conditions with their sources."),
+        "title": ("부형제 검토", "Excipient review"),
+        "subtitle": ("구조·분자량·물성과 환경별 영향을 살펴보세요. 조건과 근거는 카드에서 펼칠 수 있습니다.",
+                     "Review structures, molecular weights, properties and environmental effects. Expand cards for conditions and sources."),
     },
     "dissolution": {
         "title": ("용출 프로파일 비교", "Dissolution profile comparison"),
@@ -50,12 +50,12 @@ _SCENE_COPY = {
                      "Explore dissolution profiles and their comparison conditions together."),
     },
     "project": {
-        "title": ("프로젝트와 검토 기록", "Projects and review records"),
+        "title": ("프로젝트 요약", "Project overview"),
         "subtitle": ("프로젝트의 입력 자료와 검토 기록을 한곳에서 살펴봅니다.",
                      "Explore project inputs and review records in one place."),
     },
     "evidence": {
-        "title": ("근거와 출처", "Evidence and sources"),
+        "title": ("근거 검토", "Evidence review"),
         "subtitle": ("연결된 자료의 출처, 적용 범위와 검토 맥락을 함께 살펴봅니다.",
                      "Explore connected sources, their scope and the context of the review."),
     },
@@ -140,19 +140,19 @@ def scene_asset_uri(scene: str) -> str | None:
 _STYLE = """<style>
 .tg-scene{position:relative;isolation:isolate;overflow:hidden;min-height:144px;margin:6px 0 20px;padding:22px 25px;border:1px solid #dce9ed;border-radius:17px;background:#f2f8fa;color:#173e4e;box-sizing:border-box}
 .tg-scene::after{position:absolute;inset:0;z-index:1;content:"";pointer-events:none;background:linear-gradient(90deg,#f2f8fa 0%,#f2f8fa 48%,#f2f8fad9 59%,#f2f8fa00 76%)}
-.tg-scene .tg-scene-copy{position:relative;z-index:2;width:58%;max-width:650px;opacity:1;transform:none}
+.tg-scene .tg-scene-copy{position:relative;z-index:2;width:64%;max-width:650px;opacity:1;transform:none}
 .tg-scene .tg-scene-title{font-size:clamp(1.15rem,2.05vw,1.55rem);font-weight:650;line-height:1.35;letter-spacing:-.025em;margin:0 0 8px;padding:0;color:#173e4e;overflow-wrap:anywhere}
-.tg-scene .tg-scene-subtitle{font-size:.86rem;line-height:1.65;margin:0;padding:0;color:#496977;word-break:keep-all;overflow-wrap:anywhere}
+.tg-scene .tg-scene-subtitle{font-size:15px;line-height:1.65;margin:0;padding:0;color:#385866;word-break:keep-all;overflow-wrap:anywhere}
 .tg-scene .tg-scene-art{position:absolute;z-index:0;inset:0 0 0 56%;width:44%;pointer-events:none;user-select:none;overflow:hidden;background:radial-gradient(ellipse at 65% 40%,#b2dce5 0%,#d4eaf0 38%,#eaf4f7 75%)}
 .tg-scene .tg-scene-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none;user-select:none}
 .tg-scene .tg-scene-art[data-art-source="css-fallback"]::before,.tg-scene .tg-scene-art[data-art-source="css-fallback"]::after{position:absolute;content:"";width:105px;height:105px;border:1px solid #72acbd70;border-radius:31px;transform:rotate(24deg);right:19%;top:10%;background:#ffffff30}
 .tg-scene .tg-scene-art[data-art-source="css-fallback"]::after{width:68px;height:68px;border-radius:50%;right:45%;top:46%;background:#a4d4df35}
-.tg-scene[data-compact="true"]{min-height:148px;margin-bottom:16px;padding:17px 22px;border-radius:14px}
-.tg-scene[data-compact="true"] .tg-scene-title{font-size:1.13rem;margin-bottom:5px}
-.tg-scene[data-compact="true"] .tg-scene-subtitle{font-size:.8rem;line-height:1.55}
+.tg-scene[data-compact="true"]{min-height:132px;margin:0 0 8px;padding:18px 22px;border-radius:14px}
+.tg-scene[data-compact="true"] .tg-scene-title{font-size:24px;line-height:1.35;margin-bottom:7px}
+.tg-scene[data-compact="true"] .tg-scene-subtitle{font-size:15px;line-height:1.65}
 .tg-scene[data-motion-enabled="false"] .tg-scene-art,.tg-scene[data-motion-enabled="false"] .tg-scene-art *,.tg-scene[data-motion-enabled="false"] .tg-scene-art::before,.tg-scene[data-motion-enabled="false"] .tg-scene-art::after{animation:none!important;transition:none!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){.tg-scene .tg-scene-art,.tg-scene .tg-scene-art *,.tg-scene .tg-scene-art::before,.tg-scene .tg-scene-art::after{animation:none!important;transition:none!important;transform:none!important}}
-@media(max-width:640px){.tg-scene{min-height:142px;padding:19px 17px;margin-bottom:16px;border-radius:14px}.tg-scene .tg-scene-copy{width:62%}.tg-scene .tg-scene-art{left:59%;width:41%}.tg-scene .tg-scene-title{font-size:1.1rem}.tg-scene .tg-scene-subtitle{font-size:.77rem;line-height:1.55}.tg-scene::after{background:linear-gradient(90deg,#f2f8fa 0%,#f2f8fa 53%,#f2f8fab3 65%,#f2f8fa00 85%)}.tg-scene[data-compact="true"]{min-height:112px;padding:15px 16px}.tg-scene[data-compact="true"] .tg-scene-title{font-size:1rem}.tg-scene[data-compact="true"] .tg-scene-subtitle{font-size:.74rem}.tg-scene .tg-scene-art[data-art-source="css-fallback"]::before{right:8%;width:78px;height:78px}.tg-scene .tg-scene-art[data-art-source="css-fallback"]::after{right:36%;width:48px;height:48px}}
+@media(max-width:640px){.tg-scene{min-height:148px;padding:18px 16px;margin-bottom:12px;border-radius:14px}.tg-scene .tg-scene-copy{width:70%}.tg-scene .tg-scene-art{left:65%;width:35%}.tg-scene .tg-scene-title{font-size:22px}.tg-scene .tg-scene-subtitle{font-size:15px;line-height:1.65}.tg-scene::after{background:linear-gradient(90deg,#f2f8fa 0%,#f2f8fa 55%,#f2f8fab3 70%,#f2f8fa00 90%)}.tg-scene[data-compact="true"]{min-height:148px;padding:18px 16px}.tg-scene[data-compact="true"] .tg-scene-title{font-size:22px}.tg-scene[data-compact="true"] .tg-scene-subtitle{font-size:15px}.tg-scene .tg-scene-art[data-art-source="css-fallback"]::before{right:8%;width:78px;height:78px}.tg-scene .tg-scene-art[data-art-source="css-fallback"]::after{right:36%;width:48px;height:48px}}
 </style>"""
 
 
@@ -172,5 +172,5 @@ def render_scene_banner(scene: str, *, compact: bool = False) -> None:
     st.html(_STYLE + f'<section class="tg-scene" data-scene="{escape(scene, quote=True)}" '
             f'data-compact="{size}" data-motion-enabled="{motion}">'
             f'<div class="tg-scene-art" data-art-source="{art_source}" aria-hidden="true" data-decorative="true">{image}</div>'
-            f'<div class="tg-scene-copy"><p class="tg-scene-title">{title}</p>'
+            f'<div class="tg-scene-copy"><h2 class="tg-scene-title">{title}</h2>'
             f'<p class="tg-scene-subtitle">{subtitle}</p></div></section>')

@@ -300,7 +300,7 @@ def _review(record, workspace, project_id, source_info, prefix):
                  "Review entries and PDF text are retained in this session. Download the review JSON before closing. This review is not applied to other excipients in the comparison."))
 
 
-def render_excipient_review(*, project_id=""):
+def render_excipient_review(*, project_id="", show_intro=True):
     """Browse reference summaries without changing other analysis inputs."""
     project_id = str(project_id)
     project_key = hashlib.sha256(project_id.encode()).hexdigest()[:16]
@@ -312,9 +312,10 @@ def render_excipient_review(*, project_id=""):
     records = catalogue["records"]
     source = catalogue["source"]
 
-    st.markdown(t("## 부형제 검토", "## Excipient review"))
-    st.caption(t("{count}종 · 구조와 물성, 환경별 영향을 한눈에 확인하세요. 조건과 근거는 각 카드에서 펼쳐볼 수 있습니다.",
-                 "{count} materials · explore structures, properties and environmental effects. Expand each card for conditions and sources.", count=len(records)))
+    if show_intro:
+        st.markdown(t("## 부형제 검토", "## Excipient review"))
+        st.caption(t("{count}종 · 구조와 물성, 환경별 영향을 한눈에 확인하세요. 조건과 근거는 각 카드에서 펼쳐볼 수 있습니다.",
+                     "{count} materials · explore structures, properties and environmental effects. Expand each card for conditions and sources.", count=len(records)))
     query_key, function_key = prefix + "query", prefix + "function"
     _restore(query_key, workspace.get("query", ""))
     _restore(function_key, workspace.get("function", ""))
@@ -324,7 +325,9 @@ def render_excipient_review(*, project_id=""):
             functions.setdefault(function["en"], function)
     if st.session_state.get(function_key) not in ("", *functions):
         st.session_state[function_key] = ""
-    search_column, filter_column = st.columns([2, 1])
+    browse = st.container(border=True, key="excipient-browse")
+    with browse:
+        search_column, filter_column, selection_column = st.columns([1.35, 1, 1.45], gap="medium")
     with search_column:
         query = st.text_input(t("부형제 이름·별칭 검색", "Search excipient names and aliases"),
             key=query_key, max_chars=200,
@@ -336,9 +339,10 @@ def render_excipient_review(*, project_id=""):
             format_func=function_labels.__getitem__, key=function_key)
     workspace.update(query=query, function=function)
     matches = search_excipients(query=query, function=function)
-    st.caption(t("표시 {shown} / 카탈로그 {total} · 미등재는 부형제 부재나 부적합을 뜻하지 않습니다.",
-                 "Showing {shown} / {total} catalogue entries · absence from this catalogue does not establish absence or unsuitability.",
-                 shown=len(matches), total=len(records)))
+    with browse:
+        st.caption(t("표시 {shown} / 카탈로그 {total} · 미등재는 부형제 부재나 부적합을 뜻하지 않습니다.",
+                     "Showing {shown} / {total} catalogue entries · absence from this catalogue does not establish absence or unsuitability.",
+                     shown=len(matches), total=len(records)))
     if not matches:
         workspace["export"] = None
         st.info(t("현재 카탈로그에 일치 항목이 없습니다. 이름·별칭 또는 기능 필터를 바꾸세요.",
@@ -351,11 +355,12 @@ def render_excipient_review(*, project_id=""):
     if st.session_state[selected_key] not in by_id:
         st.session_state[selected_key] = next(iter(by_id))
     selected_labels = {identifier: _name(item) for identifier, item in by_id.items()}
-    selected = localized_selectbox(t("상세를 검토할 부형제", "Excipient to review"), list(by_id),
-                                  format_func=selected_labels.__getitem__, key=selected_key)
+    with selection_column:
+        selected = localized_selectbox(t("상세를 검토할 부형제", "Excipient to review"), list(by_id),
+                                      format_func=selected_labels.__getitem__, key=selected_key)
     workspace["selected"] = selected
     record = by_id[selected]
-    with st.container(border=True):
+    with st.container(border=True, key="excipient-profile"):
         st.markdown("### " + _name(record))
         if record["reference_basis"] == "external_material_sources":
             st.caption(t("제조사·공식 자료 기반 항목 · 근거는 아래 링크에서 확인", "External-source entry · consult the supporting links below"))
@@ -372,7 +377,8 @@ def render_excipient_review(*, project_id=""):
             st.markdown(t("**원문 근거**", "**Source references**"))
             for ref in record["references"]:
                 st.write(_reference(ref))
-    _comparison(records, workspace, prefix)
+    with st.container(border=True, key="excipient-comparison"):
+        _comparison(records, workspace, prefix)
     source_info = _source_panel(workspace, source, record["references"], prefix)
     with st.expander(t("최신 규제·사용 이력 확인", "Check current regulatory and use-history sources")):
         st.write(t("FDA IID에서 부형제명과 투여경로·제형을 함께 확인하세요. Maximum potency는 등재 제품의 단위제형당 사용량이며 허용량이 아닙니다. 일일 노출량(MDE)과도 구분하세요.",

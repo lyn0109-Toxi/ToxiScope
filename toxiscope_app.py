@@ -168,6 +168,11 @@ with st.sidebar:
         daily_dose_mg = st.number_input(tx("Daily Dose (mg/day)"), min_value=0.001, value=10.0, step=1.0, key="main_daily_dose",
                                       help=tx("계산에 사용할 약물 질량 기준의 입력값입니다. 임상 용량 권고가 아닙니다."))
     st.caption(tx("규칙·출처·시뮬레이션을 구분하는 검토 도구"))
+    with st.expander(t("검토 흐름", "Review flow")):
+        flow_step = 4 if workspace == "Toxicity Evidence Review" else {
+            "구조 신호": 2, "불순물 검색": 1, "부형제 검토": 1, "용출 비교": 3, "프로젝트 요약": 4,
+        }.get(st.session_state.get("analysis_view", "구조 신호"), 2)
+        analysis_flow(flow_step, compact=True)
 
 def run_assessment(compound_name, smiles_value, *, source_candidate=None):
     invalidate_nora_digest()
@@ -947,21 +952,20 @@ def render_structure_inputs(name):
 
 
 has_screening = bool(st.session_state.results and st.session_state.results.get("status") != "error")
-brand_header(compact=has_screening or st.session_state.get("analysis_view", "구조 신호") != "구조 신호")
+brand_header(compact=True)
 if legacy_screening_reset:
     st.info(tx("계산·출처·표시 기준이 갱신되어 이전 구조 결과를 현재 화면에서 제외했습니다. 다시 분석해 주세요."))
 analysis_view = localized_segmented_control(tx("분석 보기"), ["구조 신호", "불순물 검색", "부형제 검토", "용출 비교", "프로젝트 요약"], format_func=option_formatter(),
                                      default="구조 신호", key="analysis_view") or "구조 신호"
-analysis_flow({"구조 신호": 2, "불순물 검색": 1, "부형제 검토": 1, "용출 비교": 3, "프로젝트 요약": 4}[analysis_view], compact=has_screening)
 render_scene_banner({"구조 신호": "structure", "불순물 검색": "impurity", "부형제 검토": "excipient",
                      "용출 비교": "dissolution", "프로젝트 요약": "project"}[analysis_view], compact=True)
 
 if analysis_view == "부형제 검토":
-    render_excipient_review(project_id=project_id)
+    render_excipient_review(project_id=project_id, show_intro=False)
     st.stop()
 
 if analysis_view == "불순물 검색":
-    render_impurity_search(project_id=project_id)
+    render_impurity_search(project_id=project_id, show_intro=False)
     st.stop()
 
 if analysis_view != "구조 신호":
