@@ -686,6 +686,35 @@ the individual-observation/Expected-f2 bootstrap discussed in the
 [EMA comparative-dissolution Q&A](https://www.ema.europa.eu/en/scientific-guidelines/clinical-pharmacology-pharmacokinetics-questions-answers)
 (sections 3.11 and 3.13 on the reviewed page). No EMA compliance claim is made.
 
+## Property and impurity comparison charts
+
+The **Structure and properties** result tab compares the assessed parent graph
+with selected impurity reference or candidate graphs. Select one property to
+compare original values on a shared unit axis. Molecular weight, cLogP and TPSA
+have separate views; no normalized composite or toxicity score is calculated.
+The chart uses the last assessment snapshot, including when a pending input edit
+requires reassessment. Missing or technically misbound graphs have no calculated
+zero and remain outside the numeric comparison.
+
+The **Degradation and impurities** tab adds a matrix of the currently filtered
+records and a chart of individual source-linked assay reports. Each assay keeps
+its endpoint, conditions, reporter qualification and source; results are not
+pooled into an overall toxicity result. The original inventory and assay tables
+remain available for checking the displayed data.
+
+The **Excipient review** comparison includes an environmental-factor matrix and
+condition-specific numeric views. Environmental statuses are nominal categories.
+Molecular-weight definitions, measured-property units and stated conditions
+control which numeric values can share a view. Missing, qualitative or
+incomparable claims retain their explanation and sources rather than acquiring
+an estimated number. Comparison controls are separate from the selected
+excipient's project checklist, notes and review export.
+
+Native chart controls provide PNG download and source-data inspection. On narrow
+screens, long source-detail tooltips stay inside the viewport and can scroll.
+See [comparison validation](docs/validation/comparison-charts.md) for scope and
+recorded checks.
+
 ## NTR evidence workspace
 
 Select **근거 검토** (Toxicity Evidence Review) in the sidebar. Upload permitted documents,

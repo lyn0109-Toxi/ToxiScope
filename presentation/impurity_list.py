@@ -17,6 +17,7 @@ import pandas as pd
 import streamlit as st
 
 from presentation.impurity_graphics import assay_tiles_html, definition_list_html, impurity_cards_html
+from presentation.impurity_charts import render_linkage_chart, render_study_charts
 from presentation.i18n import language, t
 from presentation.impurity_translations import curated_text, source_text, study_text
 
@@ -357,6 +358,29 @@ def _card_facts(rows: list[Mapping[str, Any]], frame: pd.DataFrame) -> list[dict
     return cards
 
 
+def _linkage_facts(rows: list[Mapping[str, Any]], frame: pd.DataFrame) -> list[dict[str, Any]]:
+    """Adapt only already-displayed graphs and already-linked assay records."""
+    facts = []
+    for row, display in zip(rows, frame.to_dict("records")):
+        studies = _studies(row)
+        raw_sources = row.get("source_assertions")
+        source_count = len(raw_sources) if isinstance(raw_sources, list) and all(isinstance(item, Mapping) for item in raw_sources) else None
+        facts.append({
+            "row_id": row["row_id"], "name": _name(row),
+            "structure_available": _text(display["구조"]).startswith("data:image/svg+xml;base64,"),
+            "structure_label": _label(display["구조 범위"]), "identity_label": _label(display["동일성 범위"]),
+            "coverage_label": _coverage_display(row), "source_records": source_count,
+            # Withheld/unloaded study records are unknown, never a fabricated 0.
+            "study_records": len(studies) if studies else None,
+            "linkage_withheld": row.get("identity_status") == "identity_conflict" or
+                display["구조 범위"] in {"구조 표시 보류 · 저장 그래프 연결 미확인", "동일성 충돌로 구조 보류"},
+            "source_details": "\n".join(" · ".join(_display_value(source_text(item, "title") if field == "title" else item.get(field))
+                for field in ("title", "record_id", "designation", "url")) for item in _source_assertions(row)),
+            "study_ids": "\n".join(study["study_id"] + " · " + _display_value(study.get("source_group_id")) for study in studies),
+        })
+    return facts
+
+
 def _assay_context(study: Mapping[str, Any]) -> str:
     values = [study_text(study, field) for field in ("metabolic_activation", "species", "route", "dose_text", "exposure_time")]
     labels = _CONDITION_EN if language() == "en" else _CONDITION_DISPLAY
@@ -436,7 +460,7 @@ def _render_studies(row: Mapping[str, Any], *, key_prefix: str, context: Any):
     if not studies:
         st.info(_coverage_display(row) + t(' · 자료 공백을 음성 또는 안전으로 해석하지 않습니다.', ' · Missing evidence does not mean a negative result or safety.'))
     else:
-        st.html(assay_tiles_html([{
+        study_facts = [{
             "study_id": study["study_id"], "source_group_id": _display_value(study.get("source_group_id")),
             "reported_result": study["reported_result"], "result_label": _label(_RESULTS[study["reported_result"]]),
             "type_label": _label(_STUDY_TYPES[study["study_type"]]), "assay": study_text(study, "assay"),
@@ -446,7 +470,16 @@ def _render_studies(row: Mapping[str, Any], *, key_prefix: str, context: Any):
             "limitations": [study_text(study, "limitations", limit) for limit in _strings(study.get("limitations"))],
             "system": _display_value(study.get("test_system")),
             "context": _assay_context(study), "source_label": _display_value(study["source"].get("publisher")),
-        } for study in studies]))
+            "source_title": _display_value(study["source"].get("title")),
+            "source_locator": _display_value(study["source"].get("locator")), "source_url": study["source"]["url"],
+            "source_reference": _display_value(study.get("study_reference")),
+            "article": " · ".join(_display_value(study["test_article"].get(field)) for field in ("name", "cas", "form")),
+            "scope_limits": t("원시험 독립 검토 미수행", "Original study not independently reviewed") + " · " +
+                " · ".join(curated_text(item) for item in _strings(row.get("genotoxicity", {}).get("limitations"))),
+        } for study in studies]
+        with st.expander(t("개별 시험 보고 그래프 · 종말점별", "Individual assay graph · separated endpoints"), expanded=True):
+            render_study_charts(study_facts, language(), key="impurity-assays:" + _digest([key_prefix, context, row["row_id"]]))
+        st.html(assay_tiles_html(study_facts))
         with st.expander(t('시험 기록 전체 표 · 조건·원문 위치', 'Original study table · conditions and source locators'), expanded=False, icon=":material/table_view:"):
             st.dataframe(_study_frame(studies), hide_index=True, width="stretch",
                 alt=t('선택한 불순물의 개별 유전독성 시험 보고 결과, 조건, 출처와 보고자의 한정 사항. 종합 안전 판정이 아닙니다.', 'Individual reported genotoxicity results, conditions, sources and qualifications for the selected impurity. This is not an overall safety conclusion.'))
@@ -591,6 +624,9 @@ def render_impurity_inventory(report: Any, *, key_prefix: str = "impurities", fi
     if not visible:
         st.info(t('선택한 검색·자료 구분에 해당하는 항목이 없습니다.', 'No records match the selected search and source filter.'))
         return
+    frame = _list_frame(visible)
+    with st.expander(t("현재 필터의 구조·출처·시험 연결", "Structure, source and study links in this filter"), expanded=True):
+        render_linkage_chart(_linkage_facts(visible, frame), language(), key="impurity-links:" + _digest([key_prefix, report.get("inventory_fingerprint"), origin, query]))
     gallery = st.empty()
     context = {"parent": report.get("parent_context"), "inventory": report.get("inventory_fingerprint"),
         "origin": origin, "query": query, "options": [[row["row_id"], _raw_name(row)] for row in visible]}
@@ -604,7 +640,6 @@ def render_impurity_inventory(report: Any, *, key_prefix: str = "impurities", fi
     selected_id = _text(selected)
     if selected_id not in by_id:
         selected_id = _text(visible[preferred_index]["row_id"])
-    frame = _list_frame(visible)
     with gallery.container():
         st.html(impurity_cards_html(_card_facts(visible, frame), selected_id=selected_id))
     with st.expander(t('목록 전체 표 · 출처·구조 범위', 'Original inventory table · source and structure scope'), expanded=False, icon=":material/table_view:"):

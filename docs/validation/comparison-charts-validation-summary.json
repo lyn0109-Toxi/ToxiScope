@@ -1,0 +1,188 @@
+{
+  "schema": "comparison-charts-validation.v1",
+  "date": "2026-12-14",
+  "timezone": "America/Chicago",
+  "result": "pass",
+  "tests": {
+    "distinct": 466,
+    "passed": 466,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_chart_and_integration_cases": 45
+  },
+  "runs": [
+    {
+      "id": "source_data",
+      "tests": 180,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 7.122,
+      "files": {
+        "tests.test_excipient_expansion": 4,
+        "tests.test_excipient_materials": 105,
+        "tests.test_excipients": 14,
+        "tests.test_impurity_identity_candidates": 24,
+        "tests.test_impurity_inventory": 33
+      }
+    },
+    {
+      "id": "impurity_charts_and_existing_gallery",
+      "tests": 60,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 10.961,
+      "files": {
+        "tests.test_impurity_charts": 5,
+        "tests.test_impurity_list_visuals": 55
+      }
+    },
+    {
+      "id": "property_charts",
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 2.24,
+      "files": {
+        "tests.test_property_charts": 27
+      }
+    },
+    {
+      "id": "application_regressions",
+      "tests": 187,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 207.001,
+      "files": {
+        "tests.test_comparison_integration": 1,
+        "tests.test_excipient_expansion_ui": 3,
+        "tests.test_excipient_material_ui": 3,
+        "tests.test_excipient_ui": 6,
+        "tests.test_excipient_visual_ui": 104,
+        "tests.test_impurity_list_ui": 14,
+        "tests.test_language_ui": 10,
+        "tests.test_motion_ui": 11,
+        "tests.test_result_design_ui": 9,
+        "tests.test_sar_ui": 6,
+        "tests.test_structure_review_ui": 20
+      }
+    },
+    {
+      "id": "final_integration_and_excipient_charts",
+      "tests": 26,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 45.428,
+      "files": {
+        "tests.test_comparison_integration": 1,
+        "tests.test_excipient_charts": 11,
+        "tests.test_impurity_list_ui": 14
+      }
+    },
+    {
+      "id": "constant_axis_and_excipient_charts",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 1.731,
+      "files": {
+        "tests.test_excipient_charts": 12
+      }
+    }
+  ],
+  "environment": {
+    "python": "3.14.4",
+    "streamlit": "1.68.0",
+    "altair": "6.1.0",
+    "rdkit": "2026.03.1"
+  },
+  "checks": {
+    "descriptor_data": "Raw RDKit values and the existing depiction eligibility gates; count axes integer; negative cLogP retained",
+    "excipient_data": "100 source profiles retained; formula/nominal/Mw/Mn and explicit property conditions separated",
+    "impurity_data": "Displayed APAP graphs reconcile to 5 shown and 3 unknown; filtered cells use the same rows",
+    "assay_data": "Individual endpoint-qualified source records, including duplicates, not aggregated",
+    "state_and_exports": "Metric, selection and locale changes and pending input edits preserve scientific snapshots and exact exports",
+    "unknowns": "Missing, withheld and unavailable values remain separate from real numeric zero",
+    "motion": "Quantitative encodings remain static; existing optional PNG decoration retained",
+    "independent_review": "No deployment blocker found in the current 100 profiles and APAP flow"
+  },
+  "browser": {
+    "desktop": [
+      1280,
+      720
+    ],
+    "narrow_screen": [
+      390,
+      844
+    ],
+    "locales": [
+      "ko",
+      "en"
+    ],
+    "page_horizontal_overflow": false,
+    "sar_chart_width": 358,
+    "impurity_chart_width": 322,
+    "excipient_chart_width": 326,
+    "apap_comparison": {
+      "current_compound": 1,
+      "reference_graphs": 5,
+      "unavailable_graphs": 3
+    },
+    "assay_views": {
+      "reported_records": 5,
+      "endpoint_charts": 4
+    },
+    "excipient_example": {
+      "materials": [
+        "mannitol",
+        "sorbitol"
+      ],
+      "ph_ranges": [
+        [
+          5,
+          6.5
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "temperature_celsius": 25,
+      "concentration": "182 g/L"
+    },
+    "mobile_tooltip": {
+      "x": 12,
+      "width": 366,
+      "bottom": 828,
+      "overflow": "auto",
+      "source_fields_preserved": true
+    },
+    "native_chart_png_download": "Control present",
+    "viewport_override_reset": true
+  },
+  "defects_fixed": [
+    "Pandas missing string cells were truthy as NaN; actual SVG-string checks now agree with depiction output",
+    "Long row labels and padding left insufficient mobile plot width; compact labels and one-column legend preserve plot space",
+    "Long native tooltips extended beyond the phone viewport; bounded scrollable detail sheets retain all fields",
+    "Identical reported endpoints produced a degenerate numeric axis; constant-only views now include zero without modifying values"
+  ],
+  "production_sha256": {
+    "toxiscope_app.py": "55366a52553e81ea3acb2309f242ce161b1235b18393868231b43d998ef3c1bc",
+    "presentation/comparison_styles.py": "c9ccd92cf1c069c1f348cf916c306a3faf10b6c81665233c70db98d848a79e50",
+    "presentation/property_charts.py": "9b614fcb206c20b467cb522825b6d1fac0d4b9df01a036c1d2b2a60858b6a660",
+    "presentation/impurity_charts.py": "d8a5f6fb5781e9c3e7cf91b5f25e5c486c822759f4ce748932c40b04b096e417",
+    "presentation/impurity_list.py": "a5e865a3c36132028c2b06d2796738a24110953b19daea4859ee48299f660212",
+    "presentation/excipient_charts.py": "aa1bfc39ca10947b3baeee1181e8b78c3a00dabd6b9c9d275a30770daecb526b",
+    "presentation/excipients.py": "e7356ce2491b30ea2702016bbbb0f306ab5051741e0c5050f5790eefe9ab0778"
+  },
+  "warnings": [
+    "Existing anyio pytest-plugin CallSpec2 deprecation warning"
+  ],
+  "limits": "Selected software, source-data and presentation validation; not the entire historical suite, a formal accessibility audit, experimental property validation, chemical identity verification or regulatory acceptance."
+}

@@ -22,6 +22,7 @@ from core.excipients import (
 from .i18n import language, selectbox as localized_selectbox, t
 from .excipient_materials import render_material_profile, render_material_comparison
 from .excipient_graphics import chips_html
+from .excipient_charts import render_excipient_charts
 
 
 def _local(value):
@@ -194,13 +195,17 @@ def _comparison(records, workspace, prefix):
         st.session_state[compare_key] = st.session_state[compare_key]
     workspace["compare_locale"] = language()
     labels = {identifier: _name(record) for identifier, record in by_id.items()}
-    chosen = st.multiselect(t("비교할 부형제 · 최대 4개", "Excipients to compare · up to four"), list(by_id),
-                            format_func=labels.__getitem__, max_selections=4,
+    chosen = st.multiselect(t("비교할 부형제 · 최대 5개", "Excipients to compare · up to five"), list(by_id),
+                            format_func=labels.__getitem__, max_selections=5,
                             key=compare_key)
     workspace["compare"] = list(chosen)
     if len(chosen) < 2:
-        st.caption(t("두 개 이상 선택하면 기능·제형·검토사항을 나란히 볼 수 있습니다.",
-                     "Choose at least two to compare functions, dosage forms and review points."))
+        st.caption(t("현재 1종의 참고값·환경 상태입니다. 위에서 2–5종을 선택하면 호환 조건의 수치와 환경 상태를 나란히 비교합니다.",
+                     "Showing reference values and environmental states for one material. Choose 2–5 above to compare compatible values and environmental states."))
+        identifier = chosen[0] if chosen else workspace.get("selected")
+        if identifier in by_id:
+            render_excipient_charts([by_id[identifier]], prefix + "charts:",
+                                    initial_variant_indices=workspace.get("material_variants", {}))
         return
     rows = []
     for identifier in chosen:
@@ -213,7 +218,11 @@ def _comparison(records, workspace, prefix):
             t("검토사항", "Review points"): " ".join(_local(item) for item in record["review_points"]),
             t("출처", "Sources"): " / ".join(_reference(ref) for ref in record["references"]),
         })
-    render_material_comparison([by_id[identifier] for identifier in chosen], prefix)
+    selected_records = [by_id[identifier] for identifier in chosen]
+    render_excipient_charts(selected_records, prefix + "charts:",
+                            initial_variant_indices=workspace.get("material_variants", {}))
+    with st.expander(t("기존 조건별 카드·상세 비교", "Condition-specific cards and detailed comparison")):
+        render_material_comparison(selected_records, prefix)
     with st.expander(t("기능·제형·출처 비교표", "Function, form and source table")):
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     st.caption(t("동일 기능의 부형제도 등급·제조사·공정에 따라 성능이 달라질 수 있습니다. 이 표는 대체 가능성이나 우열을 판정하지 않습니다.",

@@ -38,6 +38,8 @@ from presentation.visual_assets import render_scene_banner
 from presentation.navigation import install_navigation_styles
 from presentation.result_guide import render_result_guide
 from presentation.result_design import install_result_styles, render_result_heading
+from presentation.property_charts import render_property_comparison
+from presentation.comparison_styles import install_comparison_styles
 from presentation.nora_digest import render_nora_digest, invalidate_nora_digest
 from presentation.app_translations import text as tx, option_text, option_formatter
 from presentation.structure_translations import display_text as structure_text
@@ -85,6 +87,7 @@ st.set_page_config(
 )
 render_language_selector(extra_control=render_motion_control)
 install_motion_styles(motion_enabled())
+install_comparison_styles()
 
 # --- State Management ---
 # Republish current edits before conditional views can unmount these widgets.
@@ -796,6 +799,12 @@ def render_sar_results(res):
             st.caption(tx("입력 구조를 계산한 기술값 · 측정 물성·임상 안전성·물질 동일성 검증 아님"))
             with st.expander(t("계산 기준 구조 · SMILES", "Calculation structure · SMILES")):
                 st.code(profile["canonical_smiles"], language="text")
+            render_property_comparison(
+                profile["canonical_smiles"],
+                st.session_state.get("assessment_compound_name", ""),
+                impurity_inventory["rows"],
+                key_prefix="sar-properties",
+            )
         st.dataframe(pd.DataFrame(genotoxic_alert_rows(res)), hide_index=True, width="stretch", alt=tx("규칙 일치 및 미검증 로컬 기록의 구분"))
     with tabs[2]:
         render_result_heading("impurities", tx("분해·불순물"),
