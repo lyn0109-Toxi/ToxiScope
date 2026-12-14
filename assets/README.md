@@ -26,3 +26,31 @@ The interface provides a simplified local shield vector when the PNG is absent.
 
 Preserved web PNG SHA-256:
 `aa4263e768c7b4a1cf9773004080605983d4ee2fb3c7aa9b6d6338093f4a0e19`.
+
+## Scene artwork v1
+
+Five transparent PNG illustrations provide decorative context for six views:
+
+| PNG | Views |
+| --- | --- |
+| `scene-structure-v1.png` | Structure |
+| `scene-impurity-v1.png` | Impurity and evidence |
+| `scene-excipient-v1.png` | Excipient |
+| `scene-dissolution-v1.png` | Dissolution |
+| `scene-project-v1.png` | Project |
+
+Each is a 1536 × 1024 RGBA PNG, 1,512,876–1,823,825 bytes. The original
+generated PNGs are preserved byte for byte, without resizing or re-encoding.
+[visual-scene-prompts.json](visual-scene-prompts.json) records the built-in
+`image_gen__imagegen` mode, exact common prefix, five motifs, common suffix and
+assembled prompts, generated source basenames, dimensions and matching source
+and repository SHA-256 hashes. Private absolute generation paths are omitted.
+Generation used `transparent_background: true`, with no reference images.
+
+Scene banners use `object-fit: contain` so the complete illustration remains
+visible. Text, molecular graphs, charts and scientific data occupy separate,
+stationary layers. Main-workspace decorative effects finish within 12 seconds;
+the motion toggle and `prefers-reduced-motion` stop them. Artwork is loaded from
+registered local files as data URIs, with no external image request. Missing or
+invalid files use an abstract CSS background. These illustrations do not encode
+chemical identity, measured outcomes, approval or analysis progress.

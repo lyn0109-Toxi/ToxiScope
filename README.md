@@ -47,10 +47,20 @@ Actual molecular graphs, reported outcomes, charts and numerical labels remain
 the underlying scientific display, with no animated risk or progress values.
 The generated background artwork contains no chemical structures or study data.
 
+Five transparent scene PNGs in `assets/scene-*-v1.png` decorate the structure,
+impurity, excipient, dissolution and project views; the evidence view reuses the
+impurity illustration. Scene banners use `contain` to display the complete art.
+The original PNGs are preserved without re-encoding. Exact generation prompts,
+source basenames, dimensions and SHA-256 hashes are recorded in
+[the scene asset manifest](assets/visual-scene-prompts.json). Images are embedded
+from local files, without external image requests, and remain separate from the
+stationary scientific graphs, text and data.
+
 Text, cards and navigation labels remain fully visible and stationary from the
 first frame. Short border highlights orient the reader without fading the
-content. The optional background and NORA greeting settle within 14 seconds;
-desktop hover shadows and keyboard focus outlines provide local feedback.
+content. Main-workspace scene effects, the background and NORA greeting settle
+within 12 seconds. Desktop hover shadows and keyboard focus outlines provide
+local feedback.
 
 Use **화면 움직임 / Interface motion** beside the language control to pause
 effects. The browser's `prefers-reduced-motion` setting also disables the owned

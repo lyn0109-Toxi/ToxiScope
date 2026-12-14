@@ -1,0 +1,131 @@
+{
+  "schema": "toxiscope-decorative-scenes.v1",
+  "generation": {
+    "tool": "built-in image_gen__imagegen",
+    "mode": "brand-new image generation",
+    "transparent_background": true,
+    "omitted_arguments": [
+      "referenced_image_paths",
+      "num_last_images_to_include"
+    ],
+    "prompt_assembly": "common_prefix + motif + common_suffix",
+    "common_prefix": "Use case: productivity-visual. Asset type: transparent PNG illustration for an existing pharmaceutical evidence-review web app. Create one cohesive premium 3D still-life asset, landscape composition, approximately 3:2 aspect ratio, centered object cluster with generous clear padding, genuinely transparent background. Color palette established by app: deep petrol #172B3A, teal #168C94, pale aqua, pearl white, restrained warm amber #B77824. Soft studio lighting, matte ceramic and frosted translucent glass, subtle ambient occlusion, crisp polished rendering, quiet technical aesthetic, readable as a small web illustration. ",
+    "common_suffix": " No text, no letters, no numbers, no logos, no watermark, no people, no mascot, no symbols suggesting approval, no dangerous chemicals, no recognizable chemical bonds or molecular formula, no scientific claim. Isolated illustration only, not a UI screenshot. Keep all shapes entirely inside image with transparent padding."
+  },
+  "preservation": {
+    "method": "Byte-for-byte copy of the generated PNG; no re-encoding, resizing or image editing.",
+    "verification": "Each repository PNG was compared byte for byte with its generated source; their SHA-256 hashes match.",
+    "source_path_policy": "Only generated source basenames are recorded; private absolute paths are omitted."
+  },
+  "usage": {
+    "decorative_only": true,
+    "scientific_graphs_and_data": "Rendered separately from the artwork; original molecular graphs and scientific values remain unchanged.",
+    "scene_to_asset": {
+      "structure": "assets/scene-structure-v1.png",
+      "impurity": "assets/scene-impurity-v1.png",
+      "excipient": "assets/scene-excipient-v1.png",
+      "dissolution": "assets/scene-dissolution-v1.png",
+      "project": "assets/scene-project-v1.png",
+      "evidence": "assets/scene-impurity-v1.png"
+    },
+    "display": "Scene-banner PNGs use CSS object-fit: contain to preserve the complete illustration.",
+    "image_requests": "Registered local PNGs are encoded as data URIs; no external image request is made."
+  },
+  "assets": [
+    {
+      "scene": "structure",
+      "path": "assets/scene-structure-v1.png",
+      "generated_source_basename": "exec-9daacfbd-5ea7-4955-a4b8-61b5949ac125.png",
+      "sha256": "d4f376e8f5276e795b45b553a52e50ccaf02935d438cf6f5d309c145669318d5",
+      "generated_source_sha256": "d4f376e8f5276e795b45b553a52e50ccaf02935d438cf6f5d309c145669318d5",
+      "bytes": 1652128,
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "preserved_byte_for_byte": true,
+      "motif": "A polished isometric sculptural cluster of translucent teal glass spheres joined by broad abstract curved glass bridges, with a pearl white slab and small amber bead. This is an abstract metaphor for exploring structure, NOT a real chemical diagram.",
+      "prompt": "Use case: productivity-visual. Asset type: transparent PNG illustration for an existing pharmaceutical evidence-review web app. Create one cohesive premium 3D still-life asset, landscape composition, approximately 3:2 aspect ratio, centered object cluster with generous clear padding, genuinely transparent background. Color palette established by app: deep petrol #172B3A, teal #168C94, pale aqua, pearl white, restrained warm amber #B77824. Soft studio lighting, matte ceramic and frosted translucent glass, subtle ambient occlusion, crisp polished rendering, quiet technical aesthetic, readable as a small web illustration. A polished isometric sculptural cluster of translucent teal glass spheres joined by broad abstract curved glass bridges, with a pearl white slab and small amber bead. This is an abstract metaphor for exploring structure, NOT a real chemical diagram. No text, no letters, no numbers, no logos, no watermark, no people, no mascot, no symbols suggesting approval, no dangerous chemicals, no recognizable chemical bonds or molecular formula, no scientific claim. Isolated illustration only, not a UI screenshot. Keep all shapes entirely inside image with transparent padding."
+    },
+    {
+      "scene": "impurity",
+      "path": "assets/scene-impurity-v1.png",
+      "generated_source_basename": "exec-96ae7837-46b6-4cc9-8da0-b44e316fcf12.png",
+      "sha256": "796979e2b418b8f5a18c930365cacf056a1d279f3997a5d8cdf121cf97d31850",
+      "generated_source_sha256": "796979e2b418b8f5a18c930365cacf056a1d279f3997a5d8cdf121cf97d31850",
+      "bytes": 1745572,
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "preserved_byte_for_byte": true,
+      "motif": "A polished isometric magnifying lens hovering above three overlapping frosted glass document tiles with tiny non-letter geometric marks and two separated teal and amber sample beads. An editorial metaphor for checking evidence and comparing source records, not a medical result.",
+      "prompt": "Use case: productivity-visual. Asset type: transparent PNG illustration for an existing pharmaceutical evidence-review web app. Create one cohesive premium 3D still-life asset, landscape composition, approximately 3:2 aspect ratio, centered object cluster with generous clear padding, genuinely transparent background. Color palette established by app: deep petrol #172B3A, teal #168C94, pale aqua, pearl white, restrained warm amber #B77824. Soft studio lighting, matte ceramic and frosted translucent glass, subtle ambient occlusion, crisp polished rendering, quiet technical aesthetic, readable as a small web illustration. A polished isometric magnifying lens hovering above three overlapping frosted glass document tiles with tiny non-letter geometric marks and two separated teal and amber sample beads. An editorial metaphor for checking evidence and comparing source records, not a medical result. No text, no letters, no numbers, no logos, no watermark, no people, no mascot, no symbols suggesting approval, no dangerous chemicals, no recognizable chemical bonds or molecular formula, no scientific claim. Isolated illustration only, not a UI screenshot. Keep all shapes entirely inside image with transparent padding."
+    },
+    {
+      "scene": "excipient",
+      "path": "assets/scene-excipient-v1.png",
+      "generated_source_basename": "exec-a0620bdd-ea76-4b1c-bc96-313821f653f0.png",
+      "sha256": "433c9370b3942046df847127180db34b6daa8b556371c00dbc33a7f63f9ab6df",
+      "generated_source_sha256": "433c9370b3942046df847127180db34b6daa8b556371c00dbc33a7f63f9ab6df",
+      "bytes": 1732222,
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "preserved_byte_for_byte": true,
+      "motif": "A polished isometric composition of a pearl-white unmarked tablet disk, a small mound of softly granular powder, one translucent teal glass droplet and a folded frosted glass sheet. A material/formulation illustration, not a specific drug, molecule or patient treatment.",
+      "prompt": "Use case: productivity-visual. Asset type: transparent PNG illustration for an existing pharmaceutical evidence-review web app. Create one cohesive premium 3D still-life asset, landscape composition, approximately 3:2 aspect ratio, centered object cluster with generous clear padding, genuinely transparent background. Color palette established by app: deep petrol #172B3A, teal #168C94, pale aqua, pearl white, restrained warm amber #B77824. Soft studio lighting, matte ceramic and frosted translucent glass, subtle ambient occlusion, crisp polished rendering, quiet technical aesthetic, readable as a small web illustration. A polished isometric composition of a pearl-white unmarked tablet disk, a small mound of softly granular powder, one translucent teal glass droplet and a folded frosted glass sheet. A material/formulation illustration, not a specific drug, molecule or patient treatment. No text, no letters, no numbers, no logos, no watermark, no people, no mascot, no symbols suggesting approval, no dangerous chemicals, no recognizable chemical bonds or molecular formula, no scientific claim. Isolated illustration only, not a UI screenshot. Keep all shapes entirely inside image with transparent padding."
+    },
+    {
+      "scene": "dissolution",
+      "path": "assets/scene-dissolution-v1.png",
+      "generated_source_basename": "exec-b2781685-3cc8-4bfb-ac84-22c06333dfbe.png",
+      "sha256": "6a166215137ecb70e542ece64d3e6ed12ba37123fa458fedda80322602bb5f4e",
+      "generated_source_sha256": "6a166215137ecb70e542ece64d3e6ed12ba37123fa458fedda80322602bb5f4e",
+      "bytes": 1512876,
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "preserved_byte_for_byte": true,
+      "motif": "A polished isometric pair of translucent teal and pale aqua flowing ribbons curving over a pearl-white circular platform with a small amber sphere. Abstract comparison of two flow shapes, with NO axes, numbers, labels, ticks or actual plotted measurements.",
+      "prompt": "Use case: productivity-visual. Asset type: transparent PNG illustration for an existing pharmaceutical evidence-review web app. Create one cohesive premium 3D still-life asset, landscape composition, approximately 3:2 aspect ratio, centered object cluster with generous clear padding, genuinely transparent background. Color palette established by app: deep petrol #172B3A, teal #168C94, pale aqua, pearl white, restrained warm amber #B77824. Soft studio lighting, matte ceramic and frosted translucent glass, subtle ambient occlusion, crisp polished rendering, quiet technical aesthetic, readable as a small web illustration. A polished isometric pair of translucent teal and pale aqua flowing ribbons curving over a pearl-white circular platform with a small amber sphere. Abstract comparison of two flow shapes, with NO axes, numbers, labels, ticks or actual plotted measurements. No text, no letters, no numbers, no logos, no watermark, no people, no mascot, no symbols suggesting approval, no dangerous chemicals, no recognizable chemical bonds or molecular formula, no scientific claim. Isolated illustration only, not a UI screenshot. Keep all shapes entirely inside image with transparent padding."
+    },
+    {
+      "scene": "project",
+      "path": "assets/scene-project-v1.png",
+      "generated_source_basename": "exec-0d105969-2313-4d13-9f0f-b431900cffff.png",
+      "sha256": "4f356918d3d822c3595b9c339ae4c80400056a67878696a3d873651fa760e912",
+      "generated_source_sha256": "4f356918d3d822c3595b9c339ae4c80400056a67878696a3d873651fa760e912",
+      "bytes": 1823825,
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "preserved_byte_for_byte": true,
+      "motif": "A polished isometric group of three frosted glass cards and neatly layered pearl-white geometric panels, with teal connector arcs and a small amber cube. A planning and review-workbench metaphor; no checkmarks or approval seals.",
+      "prompt": "Use case: productivity-visual. Asset type: transparent PNG illustration for an existing pharmaceutical evidence-review web app. Create one cohesive premium 3D still-life asset, landscape composition, approximately 3:2 aspect ratio, centered object cluster with generous clear padding, genuinely transparent background. Color palette established by app: deep petrol #172B3A, teal #168C94, pale aqua, pearl white, restrained warm amber #B77824. Soft studio lighting, matte ceramic and frosted translucent glass, subtle ambient occlusion, crisp polished rendering, quiet technical aesthetic, readable as a small web illustration. A polished isometric group of three frosted glass cards and neatly layered pearl-white geometric panels, with teal connector arcs and a small amber cube. A planning and review-workbench metaphor; no checkmarks or approval seals. No text, no letters, no numbers, no logos, no watermark, no people, no mascot, no symbols suggesting approval, no dangerous chemicals, no recognizable chemical bonds or molecular formula, no scientific claim. Isolated illustration only, not a UI screenshot. Keep all shapes entirely inside image with transparent padding."
+    }
+  ]
+}

@@ -34,6 +34,7 @@ from presentation.impurity_search import render_impurity_search
 from presentation.excipients import render_excipient_review
 from presentation.i18n import t, language, render_language_selector, tabs as localized_tabs
 from presentation.motion import install_motion_styles, motion_enabled, render_motion_control
+from presentation.visual_assets import render_scene_banner
 from presentation.nora_digest import render_nora_digest, invalidate_nora_digest
 from presentation.app_translations import text as tx, option_text, option_formatter
 from presentation.structure_translations import display_text as structure_text
@@ -884,7 +885,8 @@ if (st.session_state.get("nora_digest_active_context") is not None
     invalidate_nora_digest()
 if workspace == "Toxicity Evidence Review":
     from ntr_panel import render_ntr_panel
-    brand_header(t("근거의 빈틈을 찾다.", "Find the evidence gaps."), t("출처, 관찰, 예측을 구분하고 검토할 차이를 좁힙니다.", "Separate sources, observations and predictions to focus the review."))
+    brand_header(t("근거의 빈틈을 찾다.", "Find the evidence gaps."), t("출처, 관찰, 예측을 구분하고 검토할 차이를 좁힙니다.", "Separate sources, observations and predictions to focus the review."), compact=True)
+    render_scene_banner("evidence", compact=True)
     name = st.text_input(tx("Compound name / project label"), value=st.session_state.get("assessment_compound_name", ""), key="ntr_compound_name")
     context_package = st.session_state.evidence_package or {}
     if context_package and name != st.session_state.get("assessment_compound_name", ""):
@@ -945,12 +947,14 @@ def render_structure_inputs(name):
 
 
 has_screening = bool(st.session_state.results and st.session_state.results.get("status") != "error")
-brand_header(compact=has_screening)
+brand_header(compact=has_screening or st.session_state.get("analysis_view", "구조 신호") != "구조 신호")
 if legacy_screening_reset:
     st.info(tx("계산·출처·표시 기준이 갱신되어 이전 구조 결과를 현재 화면에서 제외했습니다. 다시 분석해 주세요."))
 analysis_view = localized_segmented_control(tx("분석 보기"), ["구조 신호", "불순물 검색", "부형제 검토", "용출 비교", "프로젝트 요약"], format_func=option_formatter(),
                                      default="구조 신호", key="analysis_view") or "구조 신호"
 analysis_flow({"구조 신호": 2, "불순물 검색": 1, "부형제 검토": 1, "용출 비교": 3, "프로젝트 요약": 4}[analysis_view], compact=has_screening)
+render_scene_banner({"구조 신호": "structure", "불순물 검색": "impurity", "부형제 검토": "excipient",
+                     "용출 비교": "dissolution", "프로젝트 요약": "project"}[analysis_view], compact=True)
 
 if analysis_view == "부형제 검토":
     render_excipient_review(project_id=project_id)

@@ -1,0 +1,47 @@
+{
+  "schema": "visual-assets-motion-validation.v1",
+  "date": "2026-12-13",
+  "timezone": "America/Chicago",
+  "result": "pass",
+  "tests": {
+    "total": 171,
+    "passed": 171,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 97.592,
+    "new_scene_tests": 32,
+    "existing_motion_tests": 11
+  },
+  "test_files": [
+    "tests/test_visual_assets_ui.py",
+    "tests/test_motion_ui.py",
+    "tests/test_excipient_visual_ui.py",
+    "tests/test_excipient_expansion_ui.py",
+    "tests/test_language_ui.py",
+    "tests/test_workbench_ui.py"
+  ],
+  "environment": {
+    "python": "3.14.4",
+    "streamlit": "1.68.0",
+    "rdkit": "2026.03.1"
+  },
+  "coverage": {
+    "new_png_files": 5,
+    "registered_scenes": 6,
+    "locales": ["ko", "en"],
+    "finite_motion_seconds_max": 12,
+    "motion_off": "tested in application and desktop browser",
+    "reduced_motion": "CSS contract tested; operating system preference not changed",
+    "excipient_review_and_current_export_preserved": true,
+    "existing_scientific_state_and_exports": "covered by existing motion regressions"
+  },
+  "checks": {
+    "compilation": "pass",
+    "git_diff_check": "pass",
+    "desktop_browser": "Local structure and excipient PNGs loaded; contain fit; no exceptions; OFF stops scene and card-edge effects; scientific card text opacity 1 and transform none",
+    "binary_asset_upload": "Git blob SHA checked against local PNG bytes"
+  },
+  "warnings": ["Existing anyio pytest-plugin CallSpec2 deprecation warning"],
+  "limits": "Selected presentation and application regressions, not the historical full suite or scientific/formulation validation."
+}

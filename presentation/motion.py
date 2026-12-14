@@ -50,25 +50,43 @@ def motion_asset_uri(path: str | Path | None = None) -> str | None:
 
 
 def install_motion_styles(enabled: bool) -> None:
-    """Install scoped effects and explicit off/reduced-motion overrides.
+    """Decorate local PNG scenes and card edges without moving evidence.
 
-    Brief effects move only decoration and then settle. Text, evidence cards,
-    navigation labels, molecular graphs and numerical values stay fully visible
-    and stationary, including the first animation frame.
+    Scene helpers opt in with ``data-motion-enabled`` on ``.tg-scene`` or
+    ``.tg-brand-hero``; their decorative PNG uses ``.tg-scene-art``. Excipient
+    cards have no preference attribute, so their rules are emitted only while
+    enabled. All animation is finite and settles within twelve seconds. The
+    scientific containers, labels, numbers and molecular graphs never animate.
+    Scene PNGs only shrink slightly inward, preserving uncropped contain-fit art.
     """
     enabled = enabled is True
     rules = """
 @keyframes tg-ambient-pan{
-  from{transform:scale(1.02) translate3d(0,0,0);}
-  to{transform:scale(1.04) translate3d(.6%,-.3%,0);}
+  0%,100%{transform:scale(1.02) translate3d(0,0,0);}
+  55%{transform:scale(1.04) translate3d(.6%,-.3%,0);}
 }
 @keyframes tg-card-enter{
   0%,100%{opacity:0;}
-  40%{opacity:.7;}
+  35%,60%{opacity:.7;}
 }
 @keyframes tg-step-enter{
   0%,100%{opacity:0;}
-  45%{opacity:.8;}
+  40%,65%{opacity:.8;}
+}
+@keyframes tg-scene-art-settle{
+  0%,100%{transform:translate3d(0,0,0) scale(1);}
+  45%{transform:translate3d(0,0,0) scale(.992);}
+  75%{transform:translate3d(0,0,0) scale(.997);}
+}
+@keyframes tg-scene-ambient{
+  0%,100%{opacity:.24;transform:translate3d(0,0,0) scale(1);}
+  45%{opacity:.5;transform:translate3d(5px,-4px,0) scale(1.025);}
+  75%{opacity:.32;transform:translate3d(2px,-1px,0) scale(1.01);}
+}
+@keyframes tg-light-sweep{
+  0%,12%{opacity:0;transform:translate3d(-75%,0,0) skewX(-16deg);}
+  40%{opacity:.32;}
+  78%,100%{opacity:0;transform:translate3d(90%,0,0) skewX(-16deg);}
 }
 @keyframes tg-nora-greet{
   0%,100%{transform:translate3d(0,0,0) rotate(0deg);}
@@ -84,37 +102,61 @@ def install_motion_styles(enabled: bool) -> None:
   50%{opacity:1;transform:translate3d(1px,-3px,0) rotate(55deg);}
 }
 .tg-brand-hero[data-motion-enabled="true"] .tg-hero-art{
-  animation:tg-ambient-pan 14s ease-in-out 1 forwards;
+  animation:tg-ambient-pan 10s ease-in-out 1 forwards;
+}
+.tg-scene[data-motion-enabled="true"] .tg-scene-art,
+.tg-brand-hero[data-motion-enabled="true"] .tg-scene-art{
+  animation:tg-scene-art-settle 8s ease-in-out 1 forwards;
+}
+.tg-scene[data-motion-enabled="true"] .tg-scene-art[data-art-source="local-png"]::before,
+.tg-brand-hero[data-motion-enabled="true"] .tg-hero-art::before{
+  animation:tg-scene-ambient 10s ease-in-out 1 forwards;
+}
+.tg-scene[data-motion-enabled="true"] .tg-scene-art[data-art-source="local-png"]::after,
+.tg-brand-hero[data-motion-enabled="true"] .tg-hero-art::after{
+  animation:tg-light-sweep 10s ease-in-out 1 forwards;
 }
 .tg-brand-hero[data-motion-enabled="true"] .tg-nora-body{
-  animation:tg-nora-greet 5s ease-in-out 2 forwards;
+  animation:tg-nora-greet 6s ease-in-out 2 forwards;
 }
 .tg-brand-hero[data-motion-enabled="true"] .tg-nora-orbit{
   animation:tg-nora-orbit-sway 10s ease-in-out 1 forwards;
 }
 .tg-brand-hero[data-motion-enabled="true"] .tg-nora-spark{
-  animation:tg-nora-spark-drift 4.5s ease-in-out 2 forwards;
+  animation:tg-nora-spark-drift 6s ease-in-out 1 forwards;
 }
 .tg-brand-hero[data-motion-enabled="true"] .tg-nora-spark-b{
   animation-delay:.5s;
 }
-[data-motion-enabled="true"] .tg-motion-card{
-  transition:box-shadow 180ms ease-out,border-color 180ms ease-out;
+[data-motion-enabled="true"] .tg-motion-card,
+.tx-exc-graphics .tx-exc-card,
+.tx-exc-graphics .tx-exc-env-tile{
+  transition:box-shadow 180ms ease-out,outline-color 180ms ease-out;
 }
-[data-motion-enabled="true"] .tg-motion-card::before{
-  animation:tg-card-enter 900ms ease-out 1 backwards;
+[data-motion-enabled="true"] .tg-motion-card::before,
+.tx-exc-graphics .tx-exc-card::before,
+.tx-exc-graphics .tx-exc-env-tile::before{
+  animation:tg-card-enter 8s ease-out 1 backwards;
   animation-delay:var(--tg-enter-delay,0ms);
 }
 [data-motion-enabled="true"].tg-flow .tg-step.active::after{
-  animation:tg-step-enter 800ms ease-out 1 backwards;
+  animation:tg-step-enter 8s ease-out 1 backwards;
 }
 [data-motion-enabled="true"] .tg-impurity-grid>li.tg-motion-card:nth-child(3n+2),
-[data-motion-enabled="true"] .tg-assay-grid>li.tg-motion-card:nth-child(3n+2){--tg-enter-delay:55ms;}
+[data-motion-enabled="true"] .tg-assay-grid>li.tg-motion-card:nth-child(3n+2),
+.tx-exc-graphics .tx-exc-card:nth-child(3n+2),
+.tx-exc-graphics .tx-exc-env-tile:nth-child(3n+2){--tg-enter-delay:55ms;}
 [data-motion-enabled="true"] .tg-impurity-grid>li.tg-motion-card:nth-child(3n),
-[data-motion-enabled="true"] .tg-assay-grid>li.tg-motion-card:nth-child(3n){--tg-enter-delay:110ms;}
+[data-motion-enabled="true"] .tg-assay-grid>li.tg-motion-card:nth-child(3n),
+.tx-exc-graphics .tx-exc-card:nth-child(3n),
+.tx-exc-graphics .tx-exc-env-tile:nth-child(3n){--tg-enter-delay:110ms;}
 @media(hover:hover) and (pointer:fine){
   [data-motion-enabled="true"] .tg-motion-card:hover{
     box-shadow:0 10px 28px #172B3A1A;
+  }
+  .tx-exc-graphics .tx-exc-card:hover:not(:focus-within),
+  .tx-exc-graphics .tx-exc-env-tile:hover:not(:focus-within){
+    box-shadow:0 7px 22px #172B3A12;outline-color:#ADC5CF;
   }
   .tg-record:hover,.tg-note:hover,.tg-next:hover,.tg-result:hover{
     box-shadow:0 8px 24px #172B3A0D;border-color:#9ABEC4;
@@ -123,29 +165,109 @@ def install_motion_styles(enabled: bool) -> None:
     border-color:#8AB8BE;background-color:#F0F7F7;
   }
 }
-""" if enabled else """
-.tg-brand-hero .tg-hero-art,.tg-motion-card,.tg-motion-card::before,
-.tg-flow .tg-step,.tg-flow .tg-step::after,
-.tg-nora-scene,.tg-nora-scene *{
-  animation:none!important;transition:none!important;transform:none!important;
-}
-"""
-    # These rules are unconditional: preference changes and operating-system
-    # settings both stop effects, including styles emitted by an earlier rerun.
-    overrides = """
-.tg-motion-card,.tg-flow .tg-step{
+""" if enabled else ""
+    # Base rules keep text-bearing containers visible from the first frame.
+    # Only empty pseudo-elements carry card highlights. Scene decoration sits
+    # behind content and does not capture clicks, focus or pointer movement.
+    base = """
+.tg-motion-card,.tg-flow .tg-step,
+.tx-exc-graphics .tx-exc-card,.tx-exc-graphics .tx-exc-env-tile{
   opacity:1;animation:none;transform:none;position:relative;isolation:isolate;
 }
-.tg-motion-card::before{
-  content:"";position:absolute;inset:-3px;z-index:-1;pointer-events:none;
-  border:1px solid #B2CAD8;border-radius:18px;box-shadow:0 0 0 3px #719CAF12;opacity:0;
+.tx-exc-graphics .tx-exc-card,.tx-exc-graphics .tx-exc-env-tile{
+  outline:1px solid transparent;outline-offset:2px;
 }
+.tg-motion-card::before,
+.tx-exc-graphics .tx-exc-card::before,
+.tx-exc-graphics .tx-exc-env-tile::before{
+  content:"";position:absolute;inset:-3px;z-index:-1;pointer-events:none;
+  border:1px solid #B2CAD8;border-radius:inherit;box-shadow:0 0 0 3px #719CAF12;opacity:0;
+}
+.tg-motion-card::before{border-radius:18px;}
 .tg-flow .tg-step::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   border:1px solid #8EADB9;border-radius:inherit;box-shadow:0 0 0 3px #719CAF12;opacity:0;
 }
+.tg-scene{position:relative;isolation:isolate;}
+.tg-scene .tg-scene-art,.tg-brand-hero .tg-scene-art{
+  transform-origin:50% 60%;
+}
+.tg-scene .tg-scene-art[data-art-source="local-png"]::before,
+.tg-brand-hero .tg-hero-art::before{
+  content:"";position:absolute;inset:2%;z-index:1;pointer-events:none;opacity:0;
+  border-radius:inherit;
+  background:radial-gradient(ellipse at 72% 46%,#56BFCB35 0%,#A9DCE01A 30%,transparent 64%),
+    radial-gradient(circle at 18% 24%,#A4CEDC 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 82% 18%,#C4D9E0 0 2px,transparent 3px),
+    radial-gradient(circle at 91% 72%,#9AC8D4 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 30% 85%,#B7D8DE 0 1px,transparent 2px);
+}
+.tg-brand-hero .tg-hero-art::before{z-index:0;}
+.tg-scene .tg-scene-art[data-art-source="local-png"]::after,
+.tg-brand-hero .tg-hero-art::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
+  border-radius:inherit;
+  background:linear-gradient(108deg,transparent 28%,#BADCE91A 42%,#FFFFFF38 48%,#BADCE91A 54%,transparent 68%);
+}
+.tg-brand-hero .tg-hero-art::after{z-index:0;}
+.tg-motion-card:focus-within,.tg-record:focus-within,.tg-note:focus-within,
+.tg-next:focus-within,.tg-result:focus-within,
+.tx-exc-graphics .tx-exc-card:focus-within,.tx-exc-graphics .tx-exc-env-tile:focus-within{
+  outline:2px solid #168C94;outline-offset:3px;box-shadow:0 0 0 5px #168C9414;
+}
+"""
+    # A disabled rerun must also stop effects from any previously emitted CSS.
+    # Both hover subjects and pseudo-elements are explicit, so disabling motion
+    # cannot leave an animated edge, glow or PNG active by selector specificity.
+    stop_selectors = """
+.tg-brand-hero .tg-hero-art,.tg-brand-hero .tg-hero-art::before,
+.tg-brand-hero .tg-hero-art::after,.tg-brand-hero .tg-scene-art,
+.tg-brand-hero .tg-scene-art:hover,
+.tg-scene,.tg-scene:hover,
+.tg-scene .tg-scene-art,.tg-scene .tg-scene-art:hover,
+.tg-scene .tg-scene-art::before,.tg-scene .tg-scene-art::after,
+.tg-scene .tg-scene-art:hover::before,.tg-scene .tg-scene-art:hover::after,
+.tg-motion-card,.tg-motion-card:hover,.tg-motion-card::before,
+.tg-flow .tg-step,.tg-flow .tg-step:hover,.tg-flow .tg-step::after,
+.tg-nora-scene,.tg-nora-scene *,
+.tx-exc-graphics .tx-exc-card,.tx-exc-graphics .tx-exc-card:hover,
+.tx-exc-graphics .tx-exc-card::before,.tx-exc-graphics .tx-exc-card:hover::before,
+.tx-exc-graphics .tx-exc-env-tile,.tx-exc-graphics .tx-exc-env-tile:hover,
+.tx-exc-graphics .tx-exc-env-tile::before,.tx-exc-graphics .tx-exc-env-tile:hover::before
+""".strip()
+    stop_declarations = "animation:none!important;transition:none!important;transform:none!important;"
+    decorations = """
+.tg-scene .tg-scene-art[data-art-source="local-png"]::before,
+.tg-scene .tg-scene-art[data-art-source="local-png"]::after,
+.tg-brand-hero .tg-hero-art::before,.tg-brand-hero .tg-hero-art::after,
+.tg-motion-card::before,.tg-flow .tg-step::after,
+.tx-exc-graphics .tx-exc-card::before,.tx-exc-graphics .tx-exc-env-tile::before
+""".strip()
+    hover_reset = """
+.tg-motion-card:hover{box-shadow:none!important;}
+.tx-exc-graphics .tx-exc-card:hover:not(:focus-within),
+.tx-exc-graphics .tx-exc-env-tile:hover:not(:focus-within){
+  box-shadow:0 3px 12px #1A445009!important;outline-color:transparent!important;
+}
+"""
+    stopped = (stop_selectors + "{" + stop_declarations + "}\n" +
+               decorations + "{opacity:0!important;}\n" + hover_reset)
+    if not enabled:
+        rules = stopped
+    # Per-scene false attributes take precedence even when global motion is on.
+    overrides = """
 .tg-brand-hero[data-motion-enabled="false"] .tg-hero-art,
+.tg-brand-hero[data-motion-enabled="false"] .tg-hero-art::before,
+.tg-brand-hero[data-motion-enabled="false"] .tg-hero-art::after,
+.tg-brand-hero[data-motion-enabled="false"] .tg-scene-art,
+.tg-brand-hero[data-motion-enabled="false"] .tg-scene-art:hover,
+.tg-scene[data-motion-enabled="false"],.tg-scene[data-motion-enabled="false"]:hover,
+.tg-scene[data-motion-enabled="false"] .tg-scene-art::before,
+.tg-scene[data-motion-enabled="false"] .tg-scene-art::after,
+.tg-scene[data-motion-enabled="false"] .tg-scene-art,
+.tg-scene[data-motion-enabled="false"] .tg-scene-art:hover,
 [data-motion-enabled="false"] .tg-motion-card,
+[data-motion-enabled="false"] .tg-motion-card:hover,
 [data-motion-enabled="false"] .tg-motion-card::before,
 .tg-flow[data-motion-enabled="false"] .tg-step,
 .tg-flow[data-motion-enabled="false"] .tg-step::after,
@@ -153,22 +275,21 @@ def install_motion_styles(enabled: bool) -> None:
 [data-motion-enabled="false"] .tg-nora-scene *{
   animation:none!important;transition:none!important;transform:none!important;
 }
-@media(prefers-reduced-motion:reduce){
-  .tg-brand-hero .tg-hero-art,.tg-motion-card,.tg-motion-card::before,
-  .tg-flow .tg-step,.tg-flow .tg-step::after,
-  .tg-nora-scene,.tg-nora-scene *{
-    animation:none!important;transition:none!important;transform:none!important;
-  }
+.tg-scene[data-motion-enabled="false"] .tg-scene-art[data-art-source="local-png"]::before,
+.tg-scene[data-motion-enabled="false"] .tg-scene-art[data-art-source="local-png"]::after,
+.tg-brand-hero[data-motion-enabled="false"] .tg-hero-art::before,
+.tg-brand-hero[data-motion-enabled="false"] .tg-hero-art::after{
+  opacity:0!important;
 }
-.tg-motion-card:focus-within,.tg-record:focus-within,.tg-note:focus-within,
-.tg-next:focus-within,.tg-result:focus-within{
-  outline:2px solid #168C94;outline-offset:3px;box-shadow:0 0 0 5px #168C9414;
-}
+"""
+    overrides += "\n@media(prefers-reduced-motion:reduce){\n" + stopped + "\n}\n"
+    overrides += """
 @media(hover:none),(pointer:coarse){
-  .tg-motion-card:hover,.tg-flow .tg-step:hover{
-    transform:none!important;
+  .tg-motion-card:hover,.tg-flow .tg-step:hover,
+  .tx-exc-graphics .tx-exc-card:hover,.tx-exc-graphics .tx-exc-env-tile:hover{
+    transition:none!important;transform:none!important;
   }
 }
 """
     policy = "enabled" if enabled else "disabled"
-    st.html(f'<style data-motion-policy="{policy}">{rules}{overrides}</style>')
+    st.html(f'<style data-motion-policy="{policy}">{rules}{base}{overrides}</style>')

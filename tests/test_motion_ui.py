@@ -348,14 +348,19 @@ def test_animation_targets_only_decorative_layer_and_card_containers_without_ani
                 if declarations.get("animation", "none") != "none" or declarations.get("transition", "none") != "none"]
     assert animated
     for selector, declarations in animated:
-        assert any(target in selector for target in (".tg-hero-art", ".tg-motion-card", ".tg-step",
-                   ".tg-nora-scene", ".tg-nora-body", ".tg-nora-orbit", ".tg-nora-spark"))
+        assert any(target in selector for target in (".tg-hero-art", ".tg-scene-art", ".tg-motion-card", ".tg-step",
+                   ".tg-nora-scene", ".tg-nora-body", ".tg-nora-orbit", ".tg-nora-spark",
+                   ".tx-exc-graphics .tx-exc-card", ".tx-exc-graphics .tx-exc-env-tile"))
         if declarations.get("animation", "none") != "none":
             for subject in selector.split(","):
                 if ".tg-motion-card" in subject:
                     assert subject.strip().endswith(".tg-motion-card::before")
                 if ".tg-step" in subject:
                     assert subject.strip().endswith(".tg-step.active::after")
+                if ".tx-exc-card" in subject:
+                    assert subject.strip().endswith(".tx-exc-card::before")
+                if ".tx-exc-env-tile" in subject:
+                    assert subject.strip().endswith(".tx-exc-env-tile::before")
         assert not re.search(r"(?:^|[\s,>])(?:svg|path|ellipse|canvas)\b", selector)
         assert all(token not in selector for token in ("tg-result-label", "tg-outcome-symbol", "stMetric", "vega"))
     frames = [declarations for block in _keyframe_blocks(css)
