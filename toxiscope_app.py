@@ -35,6 +35,8 @@ from presentation.excipients import render_excipient_review
 from presentation.i18n import t, language, render_language_selector, tabs as localized_tabs
 from presentation.motion import install_motion_styles, motion_enabled, render_motion_control
 from presentation.visual_assets import render_scene_banner
+from presentation.navigation import install_navigation_styles
+from presentation.result_guide import render_result_guide
 from presentation.nora_digest import render_nora_digest, invalidate_nora_digest
 from presentation.app_translations import text as tx, option_text, option_formatter
 from presentation.structure_translations import display_text as structure_text
@@ -156,7 +158,8 @@ if "pending_compound_name" in st.session_state:
 with st.sidebar:
     st.markdown("### TOxiScope")
     st.caption("VISUAL EVIDENCE WORKBENCH")
-    workspace = localized_radio(tx("Workspace"), ["Strategy Dashboard", "Toxicity Evidence Review"], key="workspace", format_func=option_formatter())
+    with st.container(key="workspace-navigation"):
+        workspace = localized_radio(tx("Workspace"), ["Strategy Dashboard", "Toxicity Evidence Review"], key="workspace", format_func=option_formatter())
     with st.expander(tx("프로젝트 설정"), expanded=False, icon=":material/tune:"):
         project_id = st.text_input(tx("Project ID"), value="TXS-2026-001", key="main_project_id")
         analyst = st.text_input(tx("Expert Analyst"), value="Lee Young-nam", key="main_analyst", help=tx("작성자·검토자 표시용 입력입니다. 검토 완료나 서명을 뜻하지 않습니다."))
@@ -524,6 +527,7 @@ def render_bioequivalence_module():
     if error and error.get("fingerprint") == fingerprint:
         st.error(t("용출 계산 중단: {error}", "Dissolution calculation blocked: {error}", error=error["message"]))
     if summary_df is not None:
+        render_result_guide("dissolution")
         if result:
             a, b = st.columns([1, 2])
             with a:
@@ -629,6 +633,7 @@ def render_sar_results(res):
     if res.get("status") == "error":
         st.error(res.get("message", "Screening could not be completed."))
         return
+    render_result_guide("structure")
     current = build_structure_profile(st.session_state.smiles)
     if (
         not current
@@ -885,6 +890,7 @@ def render_sar_results(res):
 
 
 install_brand()
+install_navigation_styles()
 if (st.session_state.get("nora_digest_active_context") is not None
         or st.session_state.get("nora_digest_export") is not None) and not _nora_snapshot_is_current(st.session_state.results):
     invalidate_nora_digest()
@@ -955,8 +961,9 @@ has_screening = bool(st.session_state.results and st.session_state.results.get("
 brand_header(compact=True)
 if legacy_screening_reset:
     st.info(tx("계산·출처·표시 기준이 갱신되어 이전 구조 결과를 현재 화면에서 제외했습니다. 다시 분석해 주세요."))
-analysis_view = localized_segmented_control(tx("분석 보기"), ["구조 신호", "불순물 검색", "부형제 검토", "용출 비교", "프로젝트 요약"], format_func=option_formatter(),
-                                     default="구조 신호", key="analysis_view") or "구조 신호"
+with st.container(key="analysis-navigation"):
+    analysis_view = localized_segmented_control(tx("분석 보기"), ["구조 신호", "불순물 검색", "부형제 검토", "용출 비교", "프로젝트 요약"], format_func=option_formatter(),
+                                         default="구조 신호", key="analysis_view") or "구조 신호"
 render_scene_banner({"구조 신호": "structure", "불순물 검색": "impurity", "부형제 검토": "excipient",
                      "용출 비교": "dissolution", "프로젝트 요약": "project"}[analysis_view], compact=True)
 
@@ -983,6 +990,7 @@ if analysis_view != "구조 신호":
                     or audit_rule_atoms(results).get("status") != "passed"):
         results = None
     scoped_products = st.session_state.degradants if results else []
+    render_result_guide("project")
     render_summary(results, scoped_products, current_be_result(), ntr, project_id)
     with st.expander(tx("분석 흐름·참고 자료")):
         st.dataframe(pd.DataFrame(build_submission_workflow(results, scoped_products, current_be_result())),

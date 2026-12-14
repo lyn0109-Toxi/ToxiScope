@@ -12,6 +12,7 @@ from core.impurity_literature import search_impurity_literature
 from core.impurity_search import matched_inventory, search_impurity_evidence
 from .i18n import selectbox as localized_selectbox, t
 from .impurity_list import render_impurity_inventory
+from .result_guide import render_result_guide
 
 
 def _digest(value):
@@ -182,4 +183,5 @@ def render_impurity_search(*, project_id="", show_intro=True):
     st.caption(t("모물질 일치 · 연결된 전체 참고 목록", "Parent match · full linked reference inventory") if match.get("match_basis") == "parent" else
                t("불순물 일치 · 검색에 연결된 항목만 표시 · 원본 출처는 다운로드에 보존", "Impurity match · showing linked entries only · original sources are preserved in the download"))
     view_prefix = key_prefix + "inventory:" + _digest([binding, selected])
+    render_result_guide("impurity")
     render_impurity_inventory(inventory, key_prefix=view_prefix, filter_key_prefix=view_prefix + ":filter:")

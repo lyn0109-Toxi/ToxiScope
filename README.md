@@ -47,9 +47,11 @@ Main body text is 16px, captions and input labels are 15px, and excipient
 conditions, sources and category labels are at least 14px. Molecular-weight
 values are larger and wrap rather than hiding long ranges or scope text.
 Property cards use two columns on desktop and one on narrow screens;
-environmental tiles use three or two columns. Long native tab and view labels
-remain accessible through horizontal scrolling with 44px minimum controls.
-Full scientific wording, units, conditions and sources remain available.
+environmental tiles use three or two columns. Long native tab labels remain
+accessible through horizontal scrolling with 44px minimum controls. Main view
+navigation instead uses five cards on desktop and two columns on mobile, with
+all five labels visible and wrapped without horizontal scrolling. Full scientific
+wording, units, conditions and sources remain available.
 
 The header uses the local decorative PNG in `assets/toxiscope-motion-hero.png`
 beside a quiet, opaque reading area. White information cards, clear borders and
@@ -69,6 +71,18 @@ source basenames, dimensions and SHA-256 hashes are recorded in
 [the scene asset manifest](assets/visual-scene-prompts.json). Images are embedded
 from local files, without external image requests, and remain separate from the
 stationary scientific graphs, text and data.
+
+Five transparent navigation PNGs in `assets/nav-*-v1.png` accompany the native
+menu cards. The sidebar's two workspace choices reuse the structure and impurity
+icons, with the native radio controls retained. The original 1254 × 1254 PNGs
+are preserved byte for byte. The built-in image-generation settings, exact
+prompts and hashes are recorded in
+[the navigation icon manifest](assets/navigation-prompts.json).
+
+The three-step result-reading guide displays all text from the first frame.
+An outline highlights steps 1 → 2 → 3 and settles within five seconds; menu PNGs
+pulse once over three seconds. These effects share the motion toggle and
+reduced-motion setting. Scientific values, statuses and source data do not change.
 
 Text, cards and navigation labels remain fully visible and stationary from the
 first frame. Short border highlights orient the reader without fading the

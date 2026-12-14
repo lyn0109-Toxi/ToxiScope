@@ -1,0 +1,101 @@
+{
+  "schema": "navigation-png-guides-validation.v1",
+  "date": "2026-12-13",
+  "timezone": "America/Chicago",
+  "result": "pass",
+  "latest_unique_tests": {
+    "total": 212,
+    "passed": 212,
+    "unresolved_failures": 0,
+    "unresolved_errors": 0,
+    "skipped": 0
+  },
+  "aggregation": "Latest result per (classname, test name); repeated tests counted once.",
+  "runs": [
+    {
+      "id": "application_regressions",
+      "tests": 195,
+      "failures": 8,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 211.128,
+      "files": {
+        "tests.test_excipient_ui": 6,
+        "tests.test_excipient_material_ui": 3,
+        "tests.test_excipient_visual_ui": 104,
+        "tests.test_excipient_expansion_ui": 3,
+        "tests.test_visual_assets_ui": 32,
+        "tests.test_motion_ui": 11,
+        "tests.test_language_ui": 10,
+        "tests.test_workbench_ui": 11,
+        "tests.test_impurity_search_ui": 15
+      }
+    },
+    {
+      "id": "frozen_navigation_motion",
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 30.902,
+      "files": {
+        "tests.test_motion_ui": 11,
+        "tests.test_navigation_ui": 17
+      }
+    }
+  ],
+  "resolved_test_capture_issue": "The first run started during edits to motion-test source. Eight AppTest.from_function fixtures captured shifted source lines and produced fixture NameErrors. After source freeze, the 11 motion tests and 17 new navigation tests all passed.",
+  "environment": {
+    "python": "3.14.4",
+    "streamlit": "1.68.0",
+    "rdkit": "2026.03.1"
+  },
+  "coverage": {
+    "new_png_files": 5,
+    "native_menu_options": 5,
+    "workspace_options": 2,
+    "localized_guide_scenes": 6,
+    "stages_per_guide": 3,
+    "menu_effect_seconds": 3,
+    "guide_effect_end_seconds": 5,
+    "scientific_records_changed": false,
+    "canonical_widget_values_changed": false,
+    "existing_state_and_exports": "Verified by application, language, motion and current-download regressions"
+  },
+  "browser": {
+    "desktop": [
+      1280,
+      720
+    ],
+    "narrow_screen": [
+      320,
+      844
+    ],
+    "locales": [
+      "ko",
+      "en"
+    ],
+    "all_menu_names_visible": true,
+    "navigation_horizontal_scroll": false,
+    "workspace_card_width_px": 260,
+    "main_menu_font_px": {
+      "desktop": 16,
+      "narrow_screen": 15
+    },
+    "narrow_screen_minimum_menu_height_px": 68,
+    "motion_off": "All seven PNG pseudo-elements and three guide borders have animation-name none; PNGs remain present; text opacity 1 and transform none.",
+    "keyboard": "Arrow keys move native focus; Enter activates the focused menu option.",
+    "responsive_override_reset": true,
+    "reduced_motion": "CSS contract tested without changing the operating system preference"
+  },
+  "checks": {
+    "compilation": "pass",
+    "git_diff_check": "pass",
+    "independent_source_review": "pass",
+    "png_upload_git_shas": "Match local binary content"
+  },
+  "warnings": [
+    "Existing anyio pytest-plugin CallSpec2 deprecation warning"
+  ],
+  "limits": "Selected software/presentation checks; not the historical full suite, a formal accessibility audit or scientific/formulation validation."
+}

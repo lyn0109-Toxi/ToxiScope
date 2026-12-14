@@ -10,6 +10,7 @@ import streamlit as st
 from core.excipient_materials import FACTORS, structure_view
 from .i18n import language, selectbox as localized_selectbox, tabs as localized_tabs, t
 from .molecule import render_molecule_svg
+from .result_guide import render_result_guide
 from .excipient_graphics import (
     install_styles, environment_map_html, property_cards_html, form_cards_html,
     comparison_matrix_html, environmental_detail_html, compatibility_html, selected_comparison_html,
@@ -147,6 +148,7 @@ def render_material_profile(record, workspace, prefix):
     workspace["material_variants"][record["id"]] = index
     variant = variants[index]
     view = structure_view(profile, index)
+    render_result_guide("excipient")
     left, right = st.columns([1, 1.45], gap="large")
     with left:
         st.caption(local(profile["material_type"]))

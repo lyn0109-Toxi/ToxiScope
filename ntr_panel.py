@@ -196,8 +196,11 @@ def _render_project_review(report, project_id, name, manual_input, assertions, d
 
 
 def render_ntr_panel(project_id, name, package):
+    from presentation.result_guide import render_result_guide
+
     st.subheader(t("NTR · 프로젝트 근거 검토", "NTR · project evidence review"))
     st.caption(t("검토 지원 · 독성/규제 판정 아님", "Review support · no toxicity or regulatory determination"))
+    render_result_guide("evidence")
     download_slot = st.empty()
     key = _activate_workspace(project_id, name, package)
     st.session_state.ntr_context_key = context_key(project_id, name, package)

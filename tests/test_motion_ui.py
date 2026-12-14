@@ -158,6 +158,29 @@ def _assert_motion_stopped(css):
                        for property in ("animation", "transition", "transform")) for rule in declarations)
 
 
+def _selector_parts(selectors):
+    """Split a selector list without splitting :is()/attribute arguments."""
+    start, depth, quote, escaped = 0, 0, None, False
+    for index, char in enumerate(selectors):
+        if quote is not None:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == quote:
+                quote = None
+        elif char in "\"'":
+            quote = char
+        elif char in "([":
+            depth += 1
+        elif char in ")]":
+            depth -= 1
+        elif char == "," and depth == 0:
+            yield selectors[start:index].strip()
+            start = index + 1
+    yield selectors[start:].strip()
+
+
 def _base_rules(css):
     """Read unconditional rules; media states are checked separately/browser-side."""
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
@@ -174,7 +197,7 @@ def _base_rules(css):
              for declaration in body.split(";") if ":" in declaration
              for key, value in [declaration.split(":", 1)]})
             for selectors, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css)
-            for selector in selectors.split(",")]
+            for selector in _selector_parts(selectors)]
 
 
 def _animation_state(rules, classes, pseudo=""):
@@ -348,11 +371,16 @@ def test_animation_targets_only_decorative_layer_and_card_containers_without_ani
                 if declarations.get("animation", "none") != "none" or declarations.get("transition", "none") != "none"]
     assert animated
     for selector, declarations in animated:
-        assert any(target in selector for target in (".tg-hero-art", ".tg-scene-art", ".tg-motion-card", ".tg-step",
+        new_decorative_subjects = all(re.fullmatch(pattern, subject.strip())
+            for subject in _selector_parts(selector)
+            for pattern in [r'(?:\.st-key-analysis-navigation button\[data-variant="segmented_control"\]::before|'
+                            r'\.st-key-workspace-navigation \[data-testid="stRadio"\] label:is\(\[data-testid="stRadioOption"\],\[data-baseweb="radio"\]\)::before|'
+                            r'\.tg-result-guide\[data-motion-enabled="true"\] \.tg-result-guide-step\[data-stage="[123]"\]::after)'])
+        assert new_decorative_subjects or any(target in selector for target in (".tg-hero-art", ".tg-scene-art", ".tg-motion-card", ".tg-step",
                    ".tg-nora-scene", ".tg-nora-body", ".tg-nora-orbit", ".tg-nora-spark",
                    ".tx-exc-graphics .tx-exc-card", ".tx-exc-graphics .tx-exc-env-tile"))
         if declarations.get("animation", "none") != "none":
-            for subject in selector.split(","):
+            for subject in _selector_parts(selector):
                 if ".tg-motion-card" in subject:
                     assert subject.strip().endswith(".tg-motion-card::before")
                 if ".tg-step" in subject:

@@ -54,3 +54,30 @@ the motion toggle and `prefers-reduced-motion` stop them. Artwork is loaded from
 registered local files as data URIs, with no external image request. Missing or
 invalid files use an abstract CSS background. These illustrations do not encode
 chemical identity, measured outcomes, approval or analysis progress.
+
+## Navigation icons v1
+
+Five transparent 1254 × 1254 RGBA PNGs decorate the existing native controls:
+
+| PNG | Menu and workspace use |
+| --- | --- |
+| `nav-structure-v1.png` | Structure menu and strategy workspace |
+| `nav-impurity-v1.png` | Impurity menu and evidence workspace |
+| `nav-excipient-v1.png` | Excipient menu |
+| `nav-dissolution-v1.png` | Dissolution menu |
+| `nav-project-v1.png` | Project menu |
+
+The generated originals are preserved byte for byte.
+[navigation-prompts.json](navigation-prompts.json) records the built-in
+`image_gen__imagegen` settings, exact prompts, source basenames, dimensions and
+SHA-256 hashes. The icons load from local files as data URIs; there is no image
+network request.
+
+The main menu shows five cards on desktop and two columns on mobile. Every
+label remains visible and wraps without horizontal scrolling. Both sidebar
+workspace choices have an icon and retain their native radio controls. PNG
+decoration pulses once over three seconds. The result-reading guide keeps all
+three text steps stationary while an outline highlights 1 → 2 → 3, finishing
+within five seconds. The motion toggle and `prefers-reduced-motion` stop these
+effects while preserving the icons and text. Scientific values, statuses and
+source data remain unchanged.

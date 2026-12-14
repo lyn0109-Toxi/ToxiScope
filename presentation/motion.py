@@ -58,6 +58,8 @@ def install_motion_styles(enabled: bool) -> None:
     enabled. All animation is finite and settles within twelve seconds. The
     scientific containers, labels, numbers and molecular graphs never animate.
     Scene PNGs only shrink slightly inward, preserving uncropped contain-fit art.
+    Menu PNGs greet once; result-reading guides highlight only an empty edge,
+    in reading order, without implying analysis progress or changing outcomes.
     """
     enabled = enabled is True
     rules = """
@@ -88,6 +90,15 @@ def install_motion_styles(enabled: bool) -> None:
   40%{opacity:.32;}
   78%,100%{opacity:0;transform:translate3d(90%,0,0) skewX(-16deg);}
 }
+@keyframes tg-menu-icon-greet{
+  0%,100%{transform:scale(1);}
+  35%{transform:scale(.92);}
+  68%{transform:scale(.98);}
+}
+@keyframes tg-result-guide-stage{
+  0%,100%{opacity:0;}
+  25%,65%{opacity:.86;}
+}
 @keyframes tg-nora-greet{
   0%,100%{transform:translate3d(0,0,0) rotate(0deg);}
   45%{transform:translate3d(0,-4px,0) rotate(.8deg);}
@@ -100,6 +111,24 @@ def install_motion_styles(enabled: bool) -> None:
 @keyframes tg-nora-spark-drift{
   0%,100%{opacity:.72;transform:translate3d(0,0,0) rotate(45deg);}
   50%{opacity:1;transform:translate3d(1px,-3px,0) rotate(55deg);}
+}
+.st-key-analysis-navigation button[data-variant="segmented_control"]::before,
+.st-key-workspace-navigation [data-testid="stRadio"] label:is([data-testid="stRadioOption"],[data-baseweb="radio"])::before{
+  animation:tg-menu-icon-greet 3s ease-in-out 1 both;transform-origin:center;
+}
+.tg-result-guide[data-motion-enabled="true"] .tg-result-guide-step[data-stage="1"]::after,
+.tg-result-guide[data-motion-enabled="true"] .tg-result-guide-step[data-stage="2"]::after,
+.tg-result-guide[data-motion-enabled="true"] .tg-result-guide-step[data-stage="3"]::after{
+  animation:tg-result-guide-stage 2s ease-in-out 1 both;
+}
+.tg-result-guide[data-motion-enabled="true"] .tg-result-guide-step[data-stage="1"]::after{
+  animation-delay:0s;
+}
+.tg-result-guide[data-motion-enabled="true"] .tg-result-guide-step[data-stage="2"]::after{
+  animation-delay:1.5s;
+}
+.tg-result-guide[data-motion-enabled="true"] .tg-result-guide-step[data-stage="3"]::after{
+  animation-delay:3s;
 }
 .tg-brand-hero[data-motion-enabled="true"] .tg-hero-art{
   animation:tg-ambient-pan 10s ease-in-out 1 forwards;
@@ -171,6 +200,7 @@ def install_motion_styles(enabled: bool) -> None:
     # behind content and does not capture clicks, focus or pointer movement.
     base = """
 .tg-motion-card,.tg-flow .tg-step,
+.tg-result-guide,.tg-result-guide .tg-result-guide-step,
 .tx-exc-graphics .tx-exc-card,.tx-exc-graphics .tx-exc-env-tile{
   opacity:1;animation:none;transform:none;position:relative;isolation:isolate;
 }
@@ -184,6 +214,12 @@ def install_motion_styles(enabled: bool) -> None:
   border:1px solid #B2CAD8;border-radius:inherit;box-shadow:0 0 0 3px #719CAF12;opacity:0;
 }
 .tg-motion-card::before{border-radius:18px;}
+.tg-result-guide .tg-result-guide-step::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  border:2px solid #93B3C0;border-radius:inherit;
+  box-shadow:0 0 0 3px #87A8B914;opacity:0;
+}
+
 .tg-flow .tg-step::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   border:1px solid #8EADB9;border-radius:inherit;box-shadow:0 0 0 3px #719CAF12;opacity:0;
@@ -220,6 +256,14 @@ def install_motion_styles(enabled: bool) -> None:
     # Both hover subjects and pseudo-elements are explicit, so disabling motion
     # cannot leave an animated edge, glow or PNG active by selector specificity.
     stop_selectors = """
+.st-key-analysis-navigation button[data-variant="segmented_control"]::before,
+.st-key-analysis-navigation button[data-variant="segmented_control"]:hover::before,
+.st-key-workspace-navigation [data-testid="stRadio"] label:is([data-testid="stRadioOption"],[data-baseweb="radio"])::before,
+.st-key-workspace-navigation [data-testid="stRadio"] label:is([data-testid="stRadioOption"],[data-baseweb="radio"]):hover::before,
+.tg-result-guide,.tg-result-guide:hover,
+.tg-result-guide .tg-result-guide-step,.tg-result-guide .tg-result-guide-step:hover,
+.tg-result-guide .tg-result-guide-step::before,.tg-result-guide .tg-result-guide-step::after,
+.tg-result-guide .tg-result-guide-step:hover::before,.tg-result-guide .tg-result-guide-step:hover::after,
 .tg-brand-hero .tg-hero-art,.tg-brand-hero .tg-hero-art::before,
 .tg-brand-hero .tg-hero-art::after,.tg-brand-hero .tg-scene-art,
 .tg-brand-hero .tg-scene-art:hover,
@@ -237,6 +281,7 @@ def install_motion_styles(enabled: bool) -> None:
 """.strip()
     stop_declarations = "animation:none!important;transition:none!important;transform:none!important;"
     decorations = """
+.tg-result-guide .tg-result-guide-step::after,
 .tg-scene .tg-scene-art[data-art-source="local-png"]::before,
 .tg-scene .tg-scene-art[data-art-source="local-png"]::after,
 .tg-brand-hero .tg-hero-art::before,.tg-brand-hero .tg-hero-art::after,
@@ -256,6 +301,18 @@ def install_motion_styles(enabled: bool) -> None:
         rules = stopped
     # Per-scene false attributes take precedence even when global motion is on.
     overrides = """
+.tg-result-guide[data-motion-enabled="false"],.tg-result-guide[data-motion-enabled="false"]:hover,
+.tg-result-guide[data-motion-enabled="false"] .tg-result-guide-step,
+.tg-result-guide[data-motion-enabled="false"] .tg-result-guide-step:hover,
+.tg-result-guide[data-motion-enabled="false"] .tg-result-guide-step::before,
+.tg-result-guide[data-motion-enabled="false"] .tg-result-guide-step::after,
+.tg-result-guide[data-motion-enabled="false"] .tg-result-guide-step:hover::before,
+.tg-result-guide[data-motion-enabled="false"] .tg-result-guide-step:hover::after{
+  animation:none!important;transition:none!important;transform:none!important;
+}
+.tg-result-guide[data-motion-enabled="false"] .tg-result-guide-step::after{
+  opacity:0!important;
+}
 .tg-brand-hero[data-motion-enabled="false"] .tg-hero-art,
 .tg-brand-hero[data-motion-enabled="false"] .tg-hero-art::before,
 .tg-brand-hero[data-motion-enabled="false"] .tg-hero-art::after,

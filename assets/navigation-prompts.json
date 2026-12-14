@@ -1,0 +1,79 @@
+{
+  "schema": "toxiscope-navigation-icons.v1",
+  "generation": {
+    "tool": "built-in image_gen__imagegen",
+    "mode": "brand-new image generation",
+    "transparent_background": true,
+    "reference_images": false,
+    "common_prefix": "Use case: productivity-visual. Create one square transparent PNG navigation icon for an existing pharmaceutical evidence review app. A simple, bold, premium soft 3D icon with a very clear silhouette at 32 pixels. Cohesive restrained palette: teal #168C94, deep petrol #172B3A, pearl white, one small warm amber #B77824 accent. Matte rounded solid forms with small frosted glass accents, even soft studio light, minimal shading, high contrast edges, no background plane, no cast shadow outside the object. The centered single subject fills 80 percent of the square with clear transparent padding. ",
+    "common_suffix": " Isolated icon, not a scene or screenshot. No text, letters, numbers, logos, watermark, people, mascot, checkmarks, approval symbols, charts, axes or scientific results. No recognizable real molecular formula. Preserve genuinely transparent background."
+  },
+  "decorative_only": true,
+  "assets": [
+    {
+      "scene": "structure",
+      "path": "assets/nav-structure-v1.png",
+      "generated_source_basename": "exec-e321aa1d-fb77-4449-af04-024e666b8eba.png",
+      "bytes": 779478,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "84cc7b11bc99c3491a7cbe6fa92e429f1225f6b01f8615ad100adb10670eb93f",
+      "preserved_byte_for_byte": true,
+      "motif": "Subject: three large teal spherical nodes connected by two broad rounded bridges, an abstract network exploration icon. Use only a few large simple forms, not a real chemical structure.",
+      "prompt": "Use case: productivity-visual. Create one square transparent PNG navigation icon for an existing pharmaceutical evidence review app. A simple, bold, premium soft 3D icon with a very clear silhouette at 32 pixels. Cohesive restrained palette: teal #168C94, deep petrol #172B3A, pearl white, one small warm amber #B77824 accent. Matte rounded solid forms with small frosted glass accents, even soft studio light, minimal shading, high contrast edges, no background plane, no cast shadow outside the object. The centered single subject fills 80 percent of the square with clear transparent padding. Subject: three large teal spherical nodes connected by two broad rounded bridges, an abstract network exploration icon. Use only a few large simple forms, not a real chemical structure. Isolated icon, not a scene or screenshot. No text, letters, numbers, logos, watermark, people, mascot, checkmarks, approval symbols, charts, axes or scientific results. No recognizable real molecular formula. Preserve genuinely transparent background."
+    },
+    {
+      "scene": "impurity",
+      "path": "assets/nav-impurity-v1.png",
+      "generated_source_basename": "exec-648d4260-9c3f-472a-a37e-2e992ce25ef3.png",
+      "bytes": 800563,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "0f524796fcc1c4ad12f97425f9ed994a847ff1bf0747799ae1982d957f6f587c",
+      "preserved_byte_for_byte": true,
+      "motif": "Subject: one large teal and pearl-white magnifying glass over two small separate circular sample beads. Simple evidence search icon.",
+      "prompt": "Use case: productivity-visual. Create one square transparent PNG navigation icon for an existing pharmaceutical evidence review app. A simple, bold, premium soft 3D icon with a very clear silhouette at 32 pixels. Cohesive restrained palette: teal #168C94, deep petrol #172B3A, pearl white, one small warm amber #B77824 accent. Matte rounded solid forms with small frosted glass accents, even soft studio light, minimal shading, high contrast edges, no background plane, no cast shadow outside the object. The centered single subject fills 80 percent of the square with clear transparent padding. Subject: one large teal and pearl-white magnifying glass over two small separate circular sample beads. Simple evidence search icon. Isolated icon, not a scene or screenshot. No text, letters, numbers, logos, watermark, people, mascot, checkmarks, approval symbols, charts, axes or scientific results. No recognizable real molecular formula. Preserve genuinely transparent background."
+    },
+    {
+      "scene": "excipient",
+      "path": "assets/nav-excipient-v1.png",
+      "generated_source_basename": "exec-aec93ed2-a6e0-40df-b158-813e831ac021.png",
+      "bytes": 845486,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "a47ec18ea050b039bbcadfcdc57742323a14ef5bb126fb7d82bb417b11e13bc3",
+      "preserved_byte_for_byte": true,
+      "motif": "Subject: one large pearl-white unmarked tablet disk beside a small teal material droplet and two powder granules. Simple formulation materials icon, not a specific medicine.",
+      "prompt": "Use case: productivity-visual. Create one square transparent PNG navigation icon for an existing pharmaceutical evidence review app. A simple, bold, premium soft 3D icon with a very clear silhouette at 32 pixels. Cohesive restrained palette: teal #168C94, deep petrol #172B3A, pearl white, one small warm amber #B77824 accent. Matte rounded solid forms with small frosted glass accents, even soft studio light, minimal shading, high contrast edges, no background plane, no cast shadow outside the object. The centered single subject fills 80 percent of the square with clear transparent padding. Subject: one large pearl-white unmarked tablet disk beside a small teal material droplet and two powder granules. Simple formulation materials icon, not a specific medicine. Isolated icon, not a scene or screenshot. No text, letters, numbers, logos, watermark, people, mascot, checkmarks, approval symbols, charts, axes or scientific results. No recognizable real molecular formula. Preserve genuinely transparent background."
+    },
+    {
+      "scene": "dissolution",
+      "path": "assets/nav-dissolution-v1.png",
+      "generated_source_basename": "exec-d35f4060-1422-4abe-b559-9ec594d2a614.png",
+      "bytes": 797636,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "55336cedc195762c1d77ac27f425427669f3ea9d5bb4624cd235f231063d87f5",
+      "preserved_byte_for_byte": true,
+      "motif": "Subject: one simple frosted glass laboratory beaker with a thick teal rim, a teal liquid shape and one small unmarked pearl-white disk. No measurement marks, scale or numerical results. Simple dissolution comparison icon.",
+      "prompt": "Use case: productivity-visual. Create one square transparent PNG navigation icon for an existing pharmaceutical evidence review app. A simple, bold, premium soft 3D icon with a very clear silhouette at 32 pixels. Cohesive restrained palette: teal #168C94, deep petrol #172B3A, pearl white, one small warm amber #B77824 accent. Matte rounded solid forms with small frosted glass accents, even soft studio light, minimal shading, high contrast edges, no background plane, no cast shadow outside the object. The centered single subject fills 80 percent of the square with clear transparent padding. Subject: one simple frosted glass laboratory beaker with a thick teal rim, a teal liquid shape and one small unmarked pearl-white disk. No measurement marks, scale or numerical results. Simple dissolution comparison icon. Isolated icon, not a scene or screenshot. No text, letters, numbers, logos, watermark, people, mascot, checkmarks, approval symbols, charts, axes or scientific results. No recognizable real molecular formula. Preserve genuinely transparent background."
+    },
+    {
+      "scene": "project",
+      "path": "assets/nav-project-v1.png",
+      "generated_source_basename": "exec-c58de638-f989-4c92-848b-77529e69e25e.png",
+      "bytes": 1058577,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "57e32c1e6edbfc3ede8e95c675ef7b0cdad11bf5da5fe35ea7c900d7871aff26",
+      "preserved_byte_for_byte": true,
+      "motif": "Subject: two overlapping rounded pearl-white and teal report cards with three large abstract horizontal bars and one small amber square. Simple project review icon, no letters or approval marks.",
+      "prompt": "Use case: productivity-visual. Create one square transparent PNG navigation icon for an existing pharmaceutical evidence review app. A simple, bold, premium soft 3D icon with a very clear silhouette at 32 pixels. Cohesive restrained palette: teal #168C94, deep petrol #172B3A, pearl white, one small warm amber #B77824 accent. Matte rounded solid forms with small frosted glass accents, even soft studio light, minimal shading, high contrast edges, no background plane, no cast shadow outside the object. The centered single subject fills 80 percent of the square with clear transparent padding. Subject: two overlapping rounded pearl-white and teal report cards with three large abstract horizontal bars and one small amber square. Simple project review icon, no letters or approval marks. Isolated icon, not a scene or screenshot. No text, letters, numbers, logos, watermark, people, mascot, checkmarks, approval symbols, charts, axes or scientific results. No recognizable real molecular formula. Preserve genuinely transparent background."
+    }
+  ]
+}
