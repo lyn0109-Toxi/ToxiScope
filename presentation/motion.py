@@ -14,6 +14,10 @@ MOTION_KEY = "ui_motion_enabled"
 _HERO_ASSET = Path(__file__).resolve().parents[1] / "assets" / "toxiscope-motion-hero.png"
 _PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 _MAX_ASSET_BYTES = 16 * 1024 * 1024
+_RESULT_ACTIVE = '.st-key-sar-results-graphics [role="tabpanel"]:not([hidden])'
+_RESULT_CARDS = '.st-key-sar-results-graphics :is([class*="st-key-sar-property-"],[class*="st-key-sar-export-"],.st-key-sar-reaction-detail,.tg-evidence-inventory .tg-record,.tg-evidence-composition)'
+_RESULT_ACTIVE_CARDS = _RESULT_ACTIVE + ' :is([class*="st-key-sar-property-"],[class*="st-key-sar-export-"],.st-key-sar-reaction-detail,.tg-evidence-inventory .tg-record,.tg-evidence-composition)'
+_RESULT_TAB_ART = '.st-key-sar-results-graphics [role="tab"][aria-selected="true"]::before'
 
 
 def motion_enabled() -> bool:
@@ -195,6 +199,11 @@ def install_motion_styles(enabled: bool) -> None:
   }
 }
 """ if enabled else ""
+    if enabled:
+        # Selection activates decoration; widths, values and graph paths do not move.
+        rules += (_RESULT_TAB_ART + "{animation:tg-menu-icon-greet 2.6s ease-in-out 1 both;}\n" +
+                  _RESULT_ACTIVE + " .tg-result-section-art img{animation:tg-menu-icon-greet 2.8s ease-in-out 1 both;}\n" +
+                  _RESULT_ACTIVE_CARDS + "::after{animation:tg-card-enter 3s ease-out 1 both;}\n")
     # Base rules keep text-bearing containers visible from the first frame.
     # Only empty pseudo-elements carry card highlights. Scene decoration sits
     # behind content and does not capture clicks, focus or pointer movement.
@@ -252,6 +261,10 @@ def install_motion_styles(enabled: bool) -> None:
   outline:2px solid #168C94;outline-offset:3px;box-shadow:0 0 0 5px #168C9414;
 }
 """
+    base += (_RESULT_CARDS + "{position:relative;isolation:isolate;opacity:1;animation:none;transform:none;}\n" +
+             _RESULT_CARDS + '::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;'
+             'border:1px solid #8EADB9;border-radius:inherit;box-shadow:inset 0 0 0 2px #719CAF12;opacity:0;}\n' +
+             '.tg-result-section-copy{opacity:1;animation:none;transform:none;}\n')
     # A disabled rerun must also stop effects from any previously emitted CSS.
     # Both hover subjects and pseudo-elements are explicit, so disabling motion
     # cannot leave an animated edge, glow or PNG active by selector specificity.
@@ -279,6 +292,10 @@ def install_motion_styles(enabled: bool) -> None:
 .tx-exc-graphics .tx-exc-env-tile,.tx-exc-graphics .tx-exc-env-tile:hover,
 .tx-exc-graphics .tx-exc-env-tile::before,.tx-exc-graphics .tx-exc-env-tile:hover::before
 """.strip()
+    stop_selectors += (',\n.st-key-sar-results-graphics [role="tab"]::before,'
+                       '\n.st-key-sar-results-graphics [role="tab"]:hover::before,'
+                       '\n.tg-result-section-art img,\n.tg-result-section-art:hover img,\n.tg-result-section-copy,'
+                       '\n' + _RESULT_CARDS + ',\n' + _RESULT_CARDS + '::after,\n' + _RESULT_CARDS + ':hover::after')
     stop_declarations = "animation:none!important;transition:none!important;transform:none!important;"
     decorations = """
 .tg-result-guide .tg-result-guide-step::after,
@@ -288,6 +305,7 @@ def install_motion_styles(enabled: bool) -> None:
 .tg-motion-card::before,.tg-flow .tg-step::after,
 .tx-exc-graphics .tx-exc-card::before,.tx-exc-graphics .tx-exc-env-tile::before
 """.strip()
+    decorations += ',\n' + _RESULT_CARDS + '::after'
     hover_reset = """
 .tg-motion-card:hover{box-shadow:none!important;}
 .tx-exc-graphics .tx-exc-card:hover:not(:focus-within),

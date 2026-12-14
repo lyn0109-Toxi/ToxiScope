@@ -1,0 +1,66 @@
+{
+  "schema": "toxiscope-result-art.v1",
+  "generation": {
+    "tool": "built-in image_gen__imagegen",
+    "mode": "brand-new image generation",
+    "transparent_background": true,
+    "reference_images": false,
+    "common_prefix": "Use case: productivity-visual. Create one square transparent PNG icon for the result section of a pharmaceutical evidence review web application. Match an established soft 3D navigation icon family: bold simple rounded forms, teal #168C94, deep petrol #172B3A, pearl white, small restrained amber #B77824 accent. Matte surfaces and small frosted glass details, clear edges and very simple readable silhouette at 32 to 48 pixels, even soft studio light, no floor or background plane, no cast shadow outside the object. Center the subject, fill about 80 percent of the square with clear transparent padding. ",
+    "common_suffix": " An isolated editorial interface icon, not a UI screenshot, real chemical structure, measured result, prediction or statement of formation. No text, letters, numbers, chemical formula, labels, axes, graphs of data, checkmarks, approval stamps, warning triangles, people, mascots, logos or watermarks. Genuinely transparent background."
+  },
+  "decorative_only": true,
+  "assets": [
+    {
+      "kind": "evidence",
+      "path": "assets/result-evidence-v1.png",
+      "generated_source_basename": "exec-188d78f1-108d-4c8d-870b-12e98c31847a.png",
+      "bytes": 1015719,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "08dca9b60d50140651a05875914005fcf419a0c62e41017349cc4529d0ef1634",
+      "preserved_byte_for_byte": true,
+      "motif": "Subject: three overlapping rounded report tiles, a teal rear tile and two pearl-white front tiles, each with a few large abstract navy or teal bars and a small amber dot. Represent organizing source records.",
+      "prompt": "Use case: productivity-visual. Create one square transparent PNG icon for the result section of a pharmaceutical evidence review web application. Match an established soft 3D navigation icon family: bold simple rounded forms, teal #168C94, deep petrol #172B3A, pearl white, small restrained amber #B77824 accent. Matte surfaces and small frosted glass details, clear edges and very simple readable silhouette at 32 to 48 pixels, even soft studio light, no floor or background plane, no cast shadow outside the object. Center the subject, fill about 80 percent of the square with clear transparent padding. Subject: three overlapping rounded report tiles, a teal rear tile and two pearl-white front tiles, each with a few large abstract navy or teal bars and a small amber dot. Represent organizing source records. An isolated editorial interface icon, not a UI screenshot, real chemical structure, measured result, prediction or statement of formation. No text, letters, numbers, chemical formula, labels, axes, graphs of data, checkmarks, approval stamps, warning triangles, people, mascots, logos or watermarks. Genuinely transparent background."
+    },
+    {
+      "kind": "properties",
+      "path": "assets/result-properties-v1.png",
+      "generated_source_basename": "exec-db36dc60-d161-4c03-be50-3a2ef6246b19.png",
+      "bytes": 840531,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "96d8a8d35a31edd8f92e2779c9caad92d36956f2012f85ba23a63f6b1d8a19c0",
+      "preserved_byte_for_byte": true,
+      "motif": "Subject: an abstract cluster of three large teal spherical nodes connected by broad rounded bridges beside one small pearl-white property tile with two simple teal geometric blocks. Not a real molecule or a numerical gauge.",
+      "prompt": "Use case: productivity-visual. Create one square transparent PNG icon for the result section of a pharmaceutical evidence review web application. Match an established soft 3D navigation icon family: bold simple rounded forms, teal #168C94, deep petrol #172B3A, pearl white, small restrained amber #B77824 accent. Matte surfaces and small frosted glass details, clear edges and very simple readable silhouette at 32 to 48 pixels, even soft studio light, no floor or background plane, no cast shadow outside the object. Center the subject, fill about 80 percent of the square with clear transparent padding. Subject: an abstract cluster of three large teal spherical nodes connected by broad rounded bridges beside one small pearl-white property tile with two simple teal geometric blocks. Not a real molecule or a numerical gauge. An isolated editorial interface icon, not a UI screenshot, real chemical structure, measured result, prediction or statement of formation. No text, letters, numbers, chemical formula, labels, axes, graphs of data, checkmarks, approval stamps, warning triangles, people, mascots, logos or watermarks. Genuinely transparent background."
+    },
+    {
+      "kind": "impurities",
+      "path": "assets/result-impurities-v1.png",
+      "generated_source_basename": "exec-9532ebcd-440b-471b-9bcc-887def3e1e7b.png",
+      "bytes": 618904,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "c999a6b0d4b69e2415131a48191c79ed67ab219d3fafc59599375405d29b288c",
+      "preserved_byte_for_byte": true,
+      "motif": "Subject: one large teal sphere connected through a broad curved branching path to two smaller pearl-white and amber spheres. A conceptual record-relationship icon, with no arrowhead or chemical-reaction formula, no suggestion that a reaction was observed.",
+      "prompt": "Use case: productivity-visual. Create one square transparent PNG icon for the result section of a pharmaceutical evidence review web application. Match an established soft 3D navigation icon family: bold simple rounded forms, teal #168C94, deep petrol #172B3A, pearl white, small restrained amber #B77824 accent. Matte surfaces and small frosted glass details, clear edges and very simple readable silhouette at 32 to 48 pixels, even soft studio light, no floor or background plane, no cast shadow outside the object. Center the subject, fill about 80 percent of the square with clear transparent padding. Subject: one large teal sphere connected through a broad curved branching path to two smaller pearl-white and amber spheres. A conceptual record-relationship icon, with no arrowhead or chemical-reaction formula, no suggestion that a reaction was observed. An isolated editorial interface icon, not a UI screenshot, real chemical structure, measured result, prediction or statement of formation. No text, letters, numbers, chemical formula, labels, axes, graphs of data, checkmarks, approval stamps, warning triangles, people, mascots, logos or watermarks. Genuinely transparent background."
+    },
+    {
+      "kind": "export",
+      "path": "assets/result-export-v1.png",
+      "generated_source_basename": "exec-d41beb92-21bd-4b99-9681-4a863197233d.png",
+      "bytes": 1052234,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "258e78861535d31f6e7df8e306fd415d67585c2df8441bd5cdfe3300953e3e05",
+      "preserved_byte_for_byte": true,
+      "motif": "Subject: a pearl-white rounded document tile with a folded corner behind a large bold teal downward arrow ending above a simple navy tray. A clear download icon, no checkmark or approval meaning.",
+      "prompt": "Use case: productivity-visual. Create one square transparent PNG icon for the result section of a pharmaceutical evidence review web application. Match an established soft 3D navigation icon family: bold simple rounded forms, teal #168C94, deep petrol #172B3A, pearl white, small restrained amber #B77824 accent. Matte surfaces and small frosted glass details, clear edges and very simple readable silhouette at 32 to 48 pixels, even soft studio light, no floor or background plane, no cast shadow outside the object. Center the subject, fill about 80 percent of the square with clear transparent padding. Subject: a pearl-white rounded document tile with a folded corner behind a large bold teal downward arrow ending above a simple navy tray. A clear download icon, no checkmark or approval meaning. An isolated editorial interface icon, not a UI screenshot, real chemical structure, measured result, prediction or statement of formation. No text, letters, numbers, chemical formula, labels, axes, graphs of data, checkmarks, approval stamps, warning triangles, people, mascots, logos or watermarks. Genuinely transparent background."
+    }
+  ]
+}

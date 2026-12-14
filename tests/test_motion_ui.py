@@ -371,12 +371,17 @@ def test_animation_targets_only_decorative_layer_and_card_containers_without_ani
                 if declarations.get("animation", "none") != "none" or declarations.get("transition", "none") != "none"]
     assert animated
     for selector, declarations in animated:
+        result_decorative_subjects = all(subject in {
+            '.st-key-sar-results-graphics [role="tab"][aria-selected="true"]::before',
+            '.st-key-sar-results-graphics [role="tabpanel"]:not([hidden]) .tg-result-section-art img',
+            '.st-key-sar-results-graphics [role="tabpanel"]:not([hidden]) :is([class*="st-key-sar-property-"],[class*="st-key-sar-export-"],.st-key-sar-reaction-detail,.tg-evidence-inventory .tg-record,.tg-evidence-composition)::after',
+        } for subject in _selector_parts(selector))
         new_decorative_subjects = all(re.fullmatch(pattern, subject.strip())
             for subject in _selector_parts(selector)
             for pattern in [r'(?:\.st-key-analysis-navigation button\[data-variant="segmented_control"\]::before|'
                             r'\.st-key-workspace-navigation \[data-testid="stRadio"\] label:is\(\[data-testid="stRadioOption"\],\[data-baseweb="radio"\]\)::before|'
                             r'\.tg-result-guide\[data-motion-enabled="true"\] \.tg-result-guide-step\[data-stage="[123]"\]::after)'])
-        assert new_decorative_subjects or any(target in selector for target in (".tg-hero-art", ".tg-scene-art", ".tg-motion-card", ".tg-step",
+        assert result_decorative_subjects or new_decorative_subjects or any(target in selector for target in (".tg-hero-art", ".tg-scene-art", ".tg-motion-card", ".tg-step",
                    ".tg-nora-scene", ".tg-nora-body", ".tg-nora-orbit", ".tg-nora-spark",
                    ".tx-exc-graphics .tx-exc-card", ".tx-exc-graphics .tx-exc-env-tile"))
         if declarations.get("animation", "none") != "none":

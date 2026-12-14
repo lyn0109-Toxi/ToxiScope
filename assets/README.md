@@ -81,3 +81,35 @@ three text steps stationary while an outline highlights 1 → 2 → 3, finishing
 within five seconds. The motion toggle and `prefers-reduced-motion` stop these
 effects while preserving the icons and text. Scientific values, statuses and
 source data remain unchanged.
+
+## SAR result artwork v1
+
+Four transparent 1254 × 1254 RGBA PNGs decorate the existing SAR result tabs
+and their section headings:
+
+| PNG | Result section |
+| --- | --- |
+| `result-evidence-v1.png` | Evidence composition |
+| `result-properties-v1.png` | Structure and properties |
+| `result-impurities-v1.png` | Degradation and impurities |
+| `result-export-v1.png` | Review and export |
+
+The generated originals are copied byte for byte, without resizing or
+re-encoding. [result-prompts.json](result-prompts.json) records the built-in
+image-generation settings, exact prompts, source basenames, dimensions and
+SHA-256 hashes. These are registered local PNGs embedded as data URIs; they
+require no external image request and do not represent real molecular graphs,
+measured results, predictions or regulatory approval.
+
+Responsive styles target four native tab cards on desktop and two columns on
+narrow screens. Matching artwork accompanies the three property groups and
+three export cards. The evidence composition bar uses actual package-record
+counts and static count/total segment widths, with distinct empty and
+unavailable states. Source wording, conditions and supporting details remain
+available; the graphics do not imply risk, probability or source independence.
+
+The selected tab PNG greets once over 2.6 seconds, the active section PNG over
+2.8 seconds, and empty card-border decoration over three seconds. The motion
+toggle and `prefers-reduced-motion` stop these effects while preserving the
+icons, text and static data. Scientific values, reported statuses, molecular
+drawings and JSON/TXT download payloads are unchanged.

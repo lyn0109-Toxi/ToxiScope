@@ -102,6 +102,38 @@ same motion setting. NORA's greeting is decoration; it does not signal model
 activity, expert review or an analysis in progress. The guide has a bilingual
 caption and an embedded local vector alternative when the PNG is unavailable.
 
+### SAR result graphics
+
+The four existing SAR result tabs use matching local PNG icons and section
+headings. Responsive styles target four tab cards on desktop and two columns
+on narrow screens, retaining the native tab controls and selection state.
+
+| Result tab | Graphic organization |
+| --- | --- |
+| 근거의 구성 / Evidence composition | Actual package-record counts, a static composition bar and three category cards; a known empty list remains distinct from an unavailable inventory. |
+| 구조·물성 / Structure and properties | Three groups: molecular composition, partition and polarity, and bonds and structural size. Values remain the original descriptors calculated from the assessed graph. |
+| 분해·불순물 / Degradation and impurities | Reference structures, individual study records and reaction-hypothesis details retain their sources, conditions and interpretation limits. |
+| 검토·내보내기 / Review and export | Separate cards for the evidence-package JSON, narrative TXT and structure-audit JSON; the download payloads are unchanged. |
+
+The composition bar's segment widths use each actual bucket count divided by
+the current package's total record count. They do not express risk,
+probability, scientific quality or independent-study counts. Original record
+wording, source/mechanism details, assay conditions, calculation structure and
+review limitations remain available in their supporting tables and expanders.
+
+Four transparent 1254 × 1254 RGBA PNG originals in `assets/result-*-v1.png`
+are preserved byte for byte. [The result artwork manifest](assets/result-prompts.json)
+records exact generation prompts, source basenames, dimensions and SHA-256
+hashes. The local icons are decoration, distinct from bound molecular drawings,
+measured data and scientific results.
+
+The selected tab's PNG greets once for 2.6 seconds, the active section's PNG for
+2.8 seconds, and empty card-border decoration for three seconds. Scientific
+text, values, reported-status colors and the composition bar's widths stay
+stationary. **화면 움직임 / Interface motion** and `prefers-reduced-motion` stop
+these effects while retaining the PNGs and readable content. This presentation
+update does not change scientific calculations, states or JSON/TXT payloads.
+
 ## NORA evidence digest
 
 After a current structure assessment, open **NORA 압축 요약 / NORA evidence

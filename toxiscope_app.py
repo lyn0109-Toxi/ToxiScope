@@ -37,6 +37,7 @@ from presentation.motion import install_motion_styles, motion_enabled, render_mo
 from presentation.visual_assets import render_scene_banner
 from presentation.navigation import install_navigation_styles
 from presentation.result_guide import render_result_guide
+from presentation.result_design import install_result_styles, render_result_heading
 from presentation.nora_digest import render_nora_digest, invalidate_nora_digest
 from presentation.app_translations import text as tx, option_text, option_formatter
 from presentation.structure_translations import display_text as structure_text
@@ -743,15 +744,21 @@ def render_sar_results(res):
     st.session_state.structure_review_export = copy.deepcopy(review)
     render_review_next_step()
     st.button(tx("시험자료·출처 검토 열기"), icon=":material/description:", key="sar_open_evidence_review", on_click=_open_evidence_review)
-    tabs = localized_tabs([tx("근거의 구성"), tx("구조·물성"), tx("분해·불순물"), tx("검토·내보내기")], key="sar_results")
+    install_result_styles()
+    with st.container(key="sar-results-graphics"):
+        tabs = localized_tabs([tx("근거의 구성"), tx("구조·물성"), tx("분해·불순물"), tx("검토·내보내기")], key="sar_results")
     with tabs[0]:
-        render_record_inventory(res)
+        render_result_heading("evidence", tx("근거 기록의 출처"),
+            t("현재 패키지에 담긴 기록을 유형별 건수와 구성으로 살펴봅니다.",
+              "Explore the current package by record type, count and composition."))
+        render_record_inventory(res, show_heading=False)
         with st.expander(tx("원문 근거와 메커니즘"), icon=":material/menu_book:"):
-            for alert in alerts:
-                st.markdown(f"**{alert.get('alert')}**")
-                st.write(alert.get("mechanism") or alert.get("reasoning"))
-                st.caption(alert.get("reference") or alert.get("evidence") or "")
-                st.write({"method": alert.get("method"), "matched_atoms": alert.get("matched_atoms"), "reasoning": alert.get("reasoning")})
+            for number, alert in enumerate(alerts):
+                with st.container(border=True, key=f"sar-evidence-record-{number}"):
+                    st.markdown(f"**{alert.get('alert')}**")
+                    st.write(alert.get("mechanism") or alert.get("reasoning"))
+                    st.caption(alert.get("reference") or alert.get("evidence") or "")
+                    st.write({"method": alert.get("method"), "matched_atoms": alert.get("matched_atoms"), "reasoning": alert.get("reasoning")})
             evidence_rows = [{key: json.dumps(value, ensure_ascii=False, default=str) if isinstance(value, (dict, list)) else value for key, value in item.items()} for item in res.get("evidence_objects", [])]
             st.dataframe(pd.DataFrame(evidence_rows), hide_index=True, width="stretch", alt=tx("원래 출처·검토 이유를 보존한 근거 기록"))
         detail = get_experimental_detail(res.get("canonical_smiles"))
@@ -761,19 +768,39 @@ def render_sar_results(res):
                 st.write(detail.get("overall_conclusion", ""))
                 st.dataframe(pd.DataFrame(detail.get("assay_data", [])), hide_index=True, width="stretch", alt=tx("독립 검증되지 않은 로컬 시험 주장"))
     with tabs[1]:
-        icon_heading(tx("계산 물성 · 구조 기술"), "molecule")
+        render_result_heading("properties", tx("계산 물성 · 구조 기술"),
+            t("분자 구성, 분배·극성, 결합 특징을 같은 입력 구조에서 계산한 값입니다.",
+              "Molecular composition, partition/polarity and bond features are calculated from the same input structure."))
         if profile:
-            fields = [(t("분자식", "Formula"), "formula"), (t("분자량", "Molecular weight"), "molecular_weight"), ("cLogP", "logp"), ("TPSA", "tpsa")]
-            for column, (label, key) in zip(st.columns(4), fields):
-                column.metric(label, profile[key], border=True)
-            d, e, f = st.columns(3)
-            d.metric(tx("수소결합 주개 / 받개"), f'{profile["hbd"]} / {profile["hba"]}', help=tx("RDKit의 구조 기반 계산값입니다."))
-            e.metric(tx("회전 가능 결합"), profile["rotatable_bonds"])
-            f.metric(tx("고리 / 중원자"), f'{profile["ring_count"]} / {profile["heavy_atoms"]}')
+            identity, polarity = st.columns(2, gap="medium")
+            with identity:
+                with st.container(border=True, key="sar-property-identity"):
+                    st.markdown(t("#### 분자 구성", "#### Molecular composition"))
+                    a, b = st.columns(2)
+                    a.metric(t("분자식", "Formula"), profile["formula"], border=True)
+                    b.metric(t("분자량", "Molecular weight"), profile["molecular_weight"], border=True)
+                    b.caption("g/mol")
+            with polarity:
+                with st.container(border=True, key="sar-property-polarity"):
+                    st.markdown(t("#### 분배·극성", "#### Partition and polarity"))
+                    a, b = st.columns(2)
+                    a.metric("cLogP", profile["logp"], border=True)
+                    b.metric("TPSA", profile["tpsa"], border=True)
+                    st.caption(t("cLogP: 무차원 · TPSA: Å²", "cLogP: dimensionless · TPSA: Å²"))
+            with st.container(border=True, key="sar-property-bonds"):
+                st.markdown(t("#### 결합과 구조 크기", "#### Bonds and structural size"))
+                d, e, f = st.columns(3)
+                d.metric(tx("수소결합 주개 / 받개"), f'{profile["hbd"]} / {profile["hba"]}', help=tx("RDKit의 구조 기반 계산값입니다."), border=True)
+                e.metric(tx("회전 가능 결합"), profile["rotatable_bonds"], border=True)
+                f.metric(tx("고리 / 중원자"), f'{profile["ring_count"]} / {profile["heavy_atoms"]}', border=True)
             st.caption(tx("입력 구조를 계산한 기술값 · 측정 물성·임상 안전성·물질 동일성 검증 아님"))
-            st.code(profile["canonical_smiles"], language="text")
+            with st.expander(t("계산 기준 구조 · SMILES", "Calculation structure · SMILES")):
+                st.code(profile["canonical_smiles"], language="text")
         st.dataframe(pd.DataFrame(genotoxic_alert_rows(res)), hide_index=True, width="stretch", alt=tx("규칙 일치 및 미검증 로컬 기록의 구분"))
     with tabs[2]:
+        render_result_heading("impurities", tx("분해·불순물"),
+            t("참고 구조, 시험 기록, 반응 가설을 각각의 출처와 조건에 연결해 살펴봅니다.",
+              "Explore reference structures, study records and reaction hypotheses with their sources and conditions."))
         render_impurity_inventory(impurity_inventory)
         with st.expander(tx("약전별 공개 자료·원문 확인"), icon=":material/menu_book:"):
             render_pharmacopoeial_review(pharmacopoeial_review)
@@ -799,7 +826,7 @@ def render_sar_results(res):
                     (hypothesis_prefix if products[n].get("origin_kind") == "reaction_prediction" else reference_prefix) +
                     products[n].get("name", products[n].get("pathway", str(n))), key="degradant_detail")
                 item = products[selection]
-                x, y = st.columns([1, 1.2])
+                x, y = st.columns([1, 1.2], gap="medium")
                 with x:
                     item_profile = build_structure_profile(item.get("smiles"))
                     product_assessment = item.get("structure_assessment")
@@ -819,14 +846,15 @@ def render_sar_results(res):
                     else:
                         st.info(tx("구조 자료 미등록 · 평가 미실행"))
                 with y:
-                    st.badge(t("반응 규칙의 생성 가설", "Reaction-rule hypothesis") if item.get("origin_kind") == "reaction_prediction" else option_text("미검증 로컬 참조"), color="gray")
-                    st.write(item.get("pathway"))
-                    st.caption(item.get("condition"))
-                    st.caption(tx("실제 생성·검출·약전 적합성 미확정"))
-                    st.write(item.get("structural_explanation"))
-                    st.caption(item.get("class"))
-                    if item.get("source_url"):
-                        st.link_button(tx("출처 보기"), item["source_url"])
+                    with st.container(border=True, key="sar-reaction-detail"):
+                        st.badge(t("반응 규칙의 생성 가설", "Reaction-rule hypothesis") if item.get("origin_kind") == "reaction_prediction" else option_text("미검증 로컬 참조"), color="gray")
+                        st.write(item.get("pathway"))
+                        st.caption(item.get("condition"))
+                        st.caption(tx("실제 생성·검출·약전 적합성 미확정"))
+                        st.write(item.get("structural_explanation"))
+                        st.caption(item.get("class"))
+                        if item.get("source_url"):
+                            st.link_button(tx("출처 보기"), item["source_url"])
                 with st.expander(tx("생성물 원문·근거·한계")):
                     st.json(item, expanded=False)
                 render_structure_audit(item_profile["structure_audit"] if item_profile else product_assessment.get("structure_audit"),
@@ -841,7 +869,9 @@ def render_sar_results(res):
             with st.expander(tx("기존 로컬 참조 지도 · 원문 확인 필요")):
                 st.json(package.get("regulatory_profile", {}), expanded=False)
     with tabs[3]:
-        icon_heading(tx("검토 자료와 내보내기"), "document")
+        render_result_heading("export", tx("검토 자료와 내보내기"),
+            t("근거 패키지, 서술형 초안, 구조 점검 기록을 각각 저장합니다.",
+              "Save the evidence package, narrative draft and structure audit separately."))
         package = st.session_state.evidence_package or {}
         narrative = generate_regulatory_narrative(res, st.session_state.get("assessment_compound_name") or "the submitted compound") + "\n\n" + pharmacopoeial_review_text(pharmacopoeial_review) + "\n\n" + impurity_inventory_text(impurity_inventory)
         export_package = {**package, "narrative": narrative, "structure_review": copy.deepcopy(review),
@@ -859,11 +889,23 @@ def render_sar_results(res):
         with st.expander(tx("검토 보고서 초안"), icon=":material/draft:"):
             st.text_area(tx("Narrative Preview"), value=narrative, height=280,
                          key="narrative_preview:" + hashlib.sha256(narrative.encode()).hexdigest()[:20])
-        x, y = st.columns(2)
-        x.download_button(tx("근거 패키지 JSON"), json.dumps(export_package, ensure_ascii=True, indent=2, default=str), "toxiguard-evidence.json", "application/json", icon=":material/data_object:")
-        y.download_button(tx("검토 초안 TXT"), narrative, "toxiguard-review.txt", "text/plain", icon=":material/download:")
-        st.download_button(tx("구조 점검 묶음 JSON"), json.dumps(review, ensure_ascii=True, indent=2), "toxiguard-structure-review.json", "application/json",
-                           icon=":material/download:", key="structure_review_download")
+        x, y, z = st.columns(3, gap="medium")
+        with x:
+            with st.container(border=True, key="sar-export-package"):
+                st.markdown(t("#### 근거 패키지", "#### Evidence package"))
+                st.caption(t("출처·평가·구조 점검을 함께 저장", "Sources, assessment and structure review"))
+                st.download_button(tx("근거 패키지 JSON"), json.dumps(export_package, ensure_ascii=True, indent=2, default=str), "toxiguard-evidence.json", "application/json", icon=":material/data_object:", width="stretch")
+        with y:
+            with st.container(border=True, key="sar-export-narrative"):
+                st.markdown(t("#### 검토 초안", "#### Review draft"))
+                st.caption(t("서술형 검토 초안", "Narrative review draft"))
+                st.download_button(tx("검토 초안 TXT"), narrative, "toxiguard-review.txt", "text/plain", icon=":material/download:", width="stretch")
+        with z:
+            with st.container(border=True, key="sar-export-structure"):
+                st.markdown(t("#### 구조 점검 기록", "#### Structure audit"))
+                st.caption(t("입력·원자·규칙 연결 점검 기록", "Input, atom and rule linkage audit"))
+                st.download_button(tx("구조 점검 묶음 JSON"), json.dumps(review, ensure_ascii=True, indent=2), "toxiguard-structure-review.json", "application/json",
+                                   icon=":material/download:", key="structure_review_download", width="stretch")
         with st.expander(tx("추적성·패키지 점검"), icon=":material/account_tree:"):
             st.caption(tx("Software workflow checks only; not scientific validation or regulatory acceptance."))
             st.json(package.get("worker_report", {}), expanded=False)

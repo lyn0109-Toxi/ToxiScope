@@ -1,0 +1,111 @@
+{
+  "schema": "sar-result-graphics-validation.v1",
+  "date": "2026-12-13",
+  "timezone": "America/Chicago",
+  "result": "pass",
+  "tests": {
+    "distinct": 143,
+    "passed": 143,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_result_design_cases": 9
+  },
+  "runs": [
+    {
+      "id": "existing_result_regressions",
+      "tests": 123,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 117.666,
+      "files": {
+        "tests.test_screening_visuals": 5,
+        "tests.test_screening_polish_ui": 11,
+        "tests.test_sar_ui": 6,
+        "tests.test_structure_review_ui": 20,
+        "tests.test_screening_data": 57,
+        "tests.test_language_ui": 10,
+        "tests.test_impurity_list_ui": 14
+      }
+    },
+    {
+      "id": "focused_result_design_and_motion",
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 23.359,
+      "files": {
+        "tests.test_result_design_ui": 9,
+        "tests.test_motion_ui": 11
+      }
+    }
+  ],
+  "environment": {
+    "python": "3.14.4",
+    "streamlit": "1.68.0",
+    "rdkit": "2026.03.1"
+  },
+  "coverage": {
+    "result_tabs": 4,
+    "new_png_files": 4,
+    "locales": [
+      "ko",
+      "en"
+    ],
+    "native_tab_index_preserved": true,
+    "seven_property_metrics_preserved": true,
+    "record_counts_and_static_bucket_widths": true,
+    "known_empty_and_unavailable_distinguished": true,
+    "reaction_conditions_sources_and_graph_audit_preserved": true,
+    "current_and_stored_exports_preserved": true,
+    "scientific_records_changed": false
+  },
+  "browser": {
+    "desktop": [
+      1280,
+      720
+    ],
+    "narrow_screen": [
+      390,
+      844
+    ],
+    "desktop_tab_columns": 4,
+    "narrow_screen_tab_columns": 2,
+    "narrow_screen_overflow": false,
+    "english_switch_preserves_nondefault_tab": true,
+    "example_record_counts": [
+      1,
+      0,
+      0
+    ],
+    "example_property_values": [
+      "C8H9NO2",
+      "151.16",
+      "1.35",
+      "49.33",
+      "2 / 2",
+      "1",
+      "1 / 11"
+    ],
+    "new_effect_seconds": {
+      "selected_tab_png": 2.6,
+      "section_png": 2.8,
+      "card_border": 3
+    },
+    "motion_off": "All result tab, heading image and card-border animations compute to none; PNGs remain. Record strip widths and scientific text stay static.",
+    "reduced_motion": "CSS contract tested; system preference not changed",
+    "viewport_override_reset": true
+  },
+  "checks": {
+    "compilation": "pass",
+    "git_diff_check": "pass",
+    "independent_source_review": "pass",
+    "png_git_blob_shas": "Match local binary content"
+  },
+  "warnings": [
+    "Existing anyio pytest-plugin CallSpec2 deprecation warning"
+  ],
+  "limits": "Selected software/presentation regressions and targeted browser checks, not the historical full suite, a formal accessibility audit or scientific/formulation validation."
+}

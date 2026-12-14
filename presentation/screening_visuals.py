@@ -10,6 +10,38 @@ from .i18n import t
 from core.structure import audit_rule_atoms
 
 
+_DESCRIPTIVE_STYLES = """<style>
+.tg-evidence-inventory{color:#203b47;font-family:inherit;margin:12px 0 6px;line-height:1.65}
+.tg-evidence-inventory .tg-evidence-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.tg-evidence-inventory .tg-evidence-total span{font-size:15px;color:#49616e}
+.tg-evidence-inventory .tg-evidence-total b{font-size:19px;font-weight:650;color:#203f4e}
+.tg-evidence-composition{display:flex;width:100%;height:20px;gap:0;overflow:hidden;border-radius:7px;background:#edf1f4;box-sizing:border-box}
+.tg-evidence-segment{display:block;position:relative;isolation:isolate;flex:0 0 auto;height:100%;min-width:0}
+.tg-evidence-segment+.tg-evidence-segment{box-shadow:inset 2px 0 #fff}
+.tg-evidence-inventory .tg-evidence-composition[data-inventory-state="empty"]{border:1px dashed #aabac4;background:#f5f8fa}
+.tg-evidence-inventory .tg-evidence-empty{font-size:15px;color:#49616e;margin:11px 0 0;line-height:1.7}
+.tg-evidence-inventory .tg-record-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.tg-evidence-inventory .tg-record{padding:20px;border:1px solid #d4e0e7;border-radius:14px;background:#fff;min-width:0}
+.tg-evidence-inventory .tg-evidence-record-heading{display:flex;align-items:center;gap:9px;margin:0 0 18px}
+.tg-evidence-inventory .tg-record .tg-icon{flex:0 0 22px;margin:0}
+.tg-evidence-inventory .tg-record p{font-size:15px;font-weight:550;line-height:1.65;color:#3d5564;margin:0;overflow-wrap:anywhere}
+.tg-evidence-inventory .tg-record strong{font-size:30px;line-height:1.25;font-weight:650;color:#203f4e;display:block}
+.tg-evidence-inventory .tg-evidence-swatch{display:inline-block;width:10px;height:10px;border-radius:3px;flex:0 0 10px}
+.tg-evidence-segment[data-bucket-id="rule_screen"],.tg-evidence-inventory .tg-evidence-swatch[data-bucket-id="rule_screen"]{background:#587f9f}
+.tg-evidence-segment[data-bucket-id="unverified_local"],.tg-evidence-inventory .tg-evidence-swatch[data-bucket-id="unverified_local"]{background:#9386ac}
+.tg-evidence-segment[data-bucket-id="other"],.tg-evidence-inventory .tg-evidence-swatch[data-bucket-id="other"]{background:#9caab5}
+.tg-feature-grid.tg-descriptor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.tg-descriptor-grid .tg-feature{display:flex;align-items:center;gap:15px;padding:20px;border:1px solid #d5e1e7;border-radius:14px;background:#fff;min-width:0}
+.tg-descriptor-grid .tg-feature-symbol{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border:1px solid #d6e6ea;border-radius:12px;background:#f1f7f9}
+.tg-descriptor-grid .tg-feature-symbol .tg-icon{display:block;margin:0}
+.tg-descriptor-grid .tg-feature-copy{min-width:0}
+.tg-descriptor-grid .tg-feature b{display:block;font-size:26px;font-weight:650;line-height:1.25;color:#203f4e;margin-bottom:5px}
+.tg-descriptor-grid .tg-feature-copy span{font-size:15px;line-height:1.65;color:#3d5564;overflow-wrap:anywhere}
+@media(max-width:800px){.tg-evidence-inventory .tg-record-grid{gap:12px}.tg-evidence-inventory .tg-record{padding:18px 16px}.tg-evidence-inventory .tg-evidence-record-heading{gap:7px;flex-wrap:wrap}.tg-feature-grid.tg-descriptor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tg-evidence-inventory .tg-record-grid,.tg-feature-grid.tg-descriptor-grid{grid-template-columns:minmax(0,1fr)}.tg-evidence-inventory .tg-record{display:flex;align-items:center;justify-content:space-between;gap:16px}.tg-evidence-inventory .tg-evidence-record-heading{margin:0}.tg-evidence-inventory .tg-record strong{font-size:27px}.tg-descriptor-grid .tg-feature{padding:18px}.tg-evidence-inventory .tg-evidence-total b{font-size:18px}}
+</style>"""
+
+
 def _rule_label(value):
     return {
         "Aromatic Amine": t("방향족 아민", "Aromatic amine"),
@@ -77,9 +109,16 @@ def render_structure_features(smiles):
     if frame.empty:
         st.caption(t("구조 특징을 계산하지 못했습니다.", "Structural features could not be calculated."))
         return frame
-    cells = "".join(f'<div class="tg-feature"><b>{int(row["개수"])}</b>{escape(_feature_display(row)[0])}</div>'
-                    for row in frame.to_dict("records"))
-    st.html(f'<div class="tg-feature-grid" aria-label="{escape(t("계산된 구조 특징", "Calculated structural features"), quote=True)}">{cells}</div>')
+    icons = {"aromatic_rings": "molecule", "amide": "layers", "hydroxyl": "flask"}
+    cells = "".join(
+        '<div class="tg-feature" data-feature-id="' + escape(str(row.get("feature_id", "")), quote=True) + '">'
+        '<span class="tg-feature-symbol" aria-hidden="true">' + svg_icon(icons.get(row.get("feature_id"), "molecule"), 25) + '</span>'
+        '<div class="tg-feature-copy"><b>' + str(int(row["개수"])) + '</b><span>' +
+        escape(_feature_display(row)[0]) + '</span></div></div>'
+        for row in frame.to_dict("records")
+    )
+    st.html(_DESCRIPTIVE_STYLES + '<div class="tg-feature-grid tg-descriptor-grid" aria-label="' +
+            escape(t("계산된 구조 특징", "Calculated structural features"), quote=True) + '">' + cells + '</div>')
     st.caption(t("RDKit 구조 기술 · 독성 점수 아님", "RDKit structural descriptors · not toxicity scores"))
     with st.popover(t("구조 특징의 정의", "Structural feature definitions"), icon=":material/info:"):
         for row in frame.to_dict("records"):
@@ -125,19 +164,44 @@ def render_rule_coverage(coverage, features):
                      alt=t("현재 결과에 함께 기록된 각 SMARTS 규칙의 실행 상태와 실제 일치 수", "Execution status and actual match count for each SMARTS rule stored with this result"))
 
 
-def render_record_inventory(result):
-    icon_heading(t("근거 기록의 출처", "Origins of evidence records"), "layers")
+def render_record_inventory(result, *, show_heading=True):
+    if show_heading:
+        icon_heading(t("근거 기록의 출처", "Origins of evidence records"), "layers")
     frame = evidence_record_composition(result)
     if frame.attrs.get("availability") != "available":
         st.info(t("패키지 기록을 확인할 수 없습니다.", "Package records are unavailable."))
         return
     icons = {"rule_screen": "scan", "unverified_local": "document", "other": "layers"}
     labels = {"rule_screen": t("규칙 스크리닝 기록", "Rule-screening records"), "unverified_local": t("미검증 로컬 기록", "Unverified local records"), "other": t("기타 기록", "Other records")}
-    counts = dict(zip(frame["bucket_id"], frame["기록 수"]))
-    cards = "".join(f'<article class="tg-record">{svg_icon(icons.get(row["bucket_id"], "document"))}'
-                    f'<p>{escape(row["근거 구분"])}</p><strong>{int(row["기록 수"])}</strong></article>'
-                    for row in [{"bucket_id": key, "근거 구분": label, "기록 수": counts.get(key, 0)} for key, label in labels.items()])
-    st.html(f'<div class="tg-record-grid" aria-label="{escape(t("현재 패키지의 기록 분류", "Record categories in the current package"), quote=True)}">{cards}</div>')
+    counts = {key: int(value) for key, value in zip(frame["bucket_id"], frame["기록 수"])}
+    total = int(frame.attrs["total_records"])
+    state = "empty" if total == 0 else "available"
+    # Widths describe the supplied record slots only. They are not risk,
+    # confidence, probability, independent-study counts or verified observations.
+    segments = "".join(
+        '<span class="tg-evidence-segment" data-bucket-id="' + escape(key, quote=True) +
+        '" data-record-count="' + str(counts.get(key, 0)) + '" aria-hidden="true" style="width:' +
+        format(100 * counts.get(key, 0) / total, ".10f").rstrip("0").rstrip(".") + '%"></span>'
+        for key in labels if total > 0 and counts.get(key, 0) > 0
+    )
+    summary = " · ".join(label + " " + str(counts.get(key, 0)) for key, label in labels.items())
+    cards = "".join(
+        '<article class="tg-record" data-bucket-id="' + escape(key, quote=True) +
+        '" data-record-count="' + str(counts.get(key, 0)) + '"><div class="tg-evidence-record-heading">'
+        '<span class="tg-evidence-swatch" data-bucket-id="' + escape(key, quote=True) + '" aria-hidden="true"></span>' +
+        svg_icon(icons.get(key, "document")) + '<p>' + escape(label) + '</p></div><strong>' +
+        str(counts.get(key, 0)) + '</strong></article>'
+        for key, label in labels.items()
+    )
+    empty_note = ('<p class="tg-evidence-empty">' +
+                  escape(t("확인된 빈 기록 목록입니다.", "The supplied record list is confirmed empty.")) + '</p>') if total == 0 else ""
+    st.html(_DESCRIPTIVE_STYLES + '<section class="tg-evidence-inventory" data-inventory-state="' + state +
+            '" aria-label="' + escape(t("현재 패키지의 기록 분류", "Record categories in the current package"), quote=True) + '">'
+            '<div class="tg-evidence-total"><span>' + escape(t("현재 패키지의 기록 구성", "Record composition of the current package")) +
+            '</span><b>' + escape(t("총 {count}건", "Total {count} records", count=total)) + '</b></div>'
+            '<div class="tg-evidence-composition" data-inventory-state="' + state + '" data-total-records="' + str(total) +
+            '" role="img" aria-label="' + escape(summary, quote=True) + '">' + segments + '</div>' + empty_note +
+            '<div class="tg-record-grid">' + cards + '</div></section>')
     st.caption(t("현재 패키지의 기록 수 · 앱 생성 로그는 독립된 시험 근거가 아닙니다.", "Current package record counts · app-generated logs are not independent experimental evidence."))
 
 
