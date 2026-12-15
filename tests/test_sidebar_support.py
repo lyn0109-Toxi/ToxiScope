@@ -1,4 +1,4 @@
-"""Feedback remains an explicit, private-field-only email draft, never delivery."""
+"""Feedback opens the public form or prepares an explicit email, never delivery."""
 from copy import deepcopy
 import builtins
 from html.parser import HTMLParser
@@ -34,6 +34,10 @@ class Markup(HTMLParser):
 
 def _mail_links(app):
     return [item.proto.url for item in app.get("link_button") if item.proto.url.startswith("mailto:")]
+
+
+def _form_links(app):
+    return [item.proto.url for item in app.get("link_button") if item.proto.url.startswith("https://docs.google.com/forms/")]
 
 
 def _assert_encoded_draft(draft):
@@ -127,6 +131,34 @@ def _support_shell():
     render_language_selector()
     with st.sidebar:
         render_sidebar_support()
+
+
+@pytest.mark.parametrize("locale,label", [
+    ("ko", "Google Form으로 피드백 보내기"),
+    ("en", "Send feedback via Google Form"),
+])
+def test_google_form_opens_only_the_published_responder_page_without_private_prefill_or_submission(locale, label):
+    expected_url = ("https://docs.google.com/forms/d/e/"
+                    "1FAIpQLSfAIztzvKVoiubNSWG3VNV7MFKXWZbzfRjXBQ_txq0bUQjtdw/viewform")
+    private = {"main_project_id": "PRIVATE-PROJECT-ONLY", "smiles": "PRIVATE-STRUCTURE-ONLY",
+               "results": {"private": "PRIVATE-ANALYSIS-ONLY"},
+               "evidence_package": {"private_source": "PRIVATE-SOURCE-ONLY"}}
+    app = AppTest.from_function(_support_shell)
+    app.session_state["ui_language"] = locale
+    for key, value in private.items():
+        app.session_state[key] = deepcopy(value)
+    with patch("requests.sessions.Session.request", side_effect=AssertionError("The form must open only on the user's click")) as network:
+        app.run(timeout=30)
+        assert not app.exception
+        assert _form_links(app) == [expected_url] == [support.FEEDBACK_FORM_URL]
+        link = next(item for item in app.get("link_button") if item.proto.url == expected_url)
+        assert link.proto.label == label
+        parsed = urlsplit(link.proto.url)
+        assert parsed.scheme == "https" and parsed.netloc == "docs.google.com"
+        assert parsed.path.endswith("/viewform") and not parsed.query and not parsed.fragment
+        assert {key: app.session_state[key] for key in private} == private
+        assert not app.success and not _mail_links(app)
+        assert network.call_count == 0
 
 
 def _capture_downloads(monkeypatch):
@@ -224,6 +256,7 @@ def test_actual_sidebar_preserves_feedback_draft_raw_text_and_analysis_through_l
     _unavailable_cloud_pngs_use_existing_fallback(monkeypatch)
     with patch("requests.sessions.Session.request", side_effect=AssertionError("Feedback UI must stay offline")) as network:
         app = _named_assessment()
+        assert _form_links(app) == [support.FEEDBACK_FORM_URL]
         sidebar_html = [item.proto.body for item in app.sidebar.get("html")]
         developer = next(index for index, body in enumerate(sidebar_html) if 'class="tg-developer-card"' in body)
         flow = next(index for index, body in enumerate(sidebar_html) if 'class="tg-flow' in body)
@@ -251,11 +284,13 @@ def test_actual_sidebar_preserves_feedback_draft_raw_text_and_analysis_through_l
             assert app.text_area(key="support:message").value == message
             assert app.session_state["support:draft"] == draft
             assert _mail_links(app) == [draft["mailto_url"]]
+            assert _form_links(app) == [support.FEEDBACK_FORM_URL]
             assert {key: app.session_state[key] for key in state_keys} == original
         app.radio(key="workspace").set_value("Toxicity Evidence Review").run(timeout=45)
         assert not app.exception
         assert app.text_input(key="support:title").value == title and app.text_area(key="support:message").value == message
         assert app.session_state["support:draft"] == draft
+        assert _form_links(app) == [support.FEEDBACK_FORM_URL]
         assert {key: app.session_state[key] for key in state_keys} == original
         assert not any(phrase in item.value for item in app.success for phrase in ("전송 완료", "전송완료", "sent successfully", "Email sent"))
         assert network.call_count == 0

@@ -226,15 +226,23 @@ The sidebar displays the owner-provided public developer details:
 **Young Lee**, **Founder in ToxiGuard-Platform Noea**, and
 **lyn0109@gmail.com**, with the development repository linked separately.
 
-The feedback section prepares an email from the category, optional title and
-message entered there. The user opens and sends it through their email app;
+The feedback section opens the published [TOxiScope Google Form](https://docs.google.com/forms/d/e/1FAIpQLSfAIztzvKVoiubNSWG3VNV7MFKXWZbzfRjXBQ_txq0bUQjtdw/viewform).
+Feedback type and details are required; app area, subject and reply email are
+optional. Google sign-in is not required, email addresses are not collected
+automatically, and response summaries are not shared with respondents. New
+response email notifications are enabled for the owning account. The owner
+can review responses from the form editor's **Responses** tab.
+
+An email alternative prepares a draft from the category, optional title and
+message entered in the app. The user opens and sends it through their email app;
 the app does not send mail, claim receipt, attach analysis/project records, or
 store feedback on disk. Editing the fields hides the previous prepared link
 until a new draft is prepared. Long messages remain complete in the preview
 and TXT download, with an empty-body email link for manual pasting. Drafts
 are session-only; download or send them before closing the session.
 
-See [sidebar support validation](docs/validation/sidebar-support.md).
+See [Google Form feedback validation](docs/validation/google-form-feedback.md)
+and the earlier [email draft validation](docs/validation/sidebar-support.md).
 
 ## Streamlit Cloud Deployment
 

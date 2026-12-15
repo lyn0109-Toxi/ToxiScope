@@ -1,0 +1,58 @@
+{
+  "schema": "google-form-feedback-validation.v1",
+  "date": "2026-12-15",
+  "timezone": "America/Chicago",
+  "result": "pass",
+  "tests": {
+    "distinct": 21,
+    "passed": 21,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 9.53,
+    "suite": "tests/test_sidebar_support.py"
+  },
+  "form": {
+    "owner_account": "lyn0109@gmail.com",
+    "published": true,
+    "respondent_url": "https://docs.google.com/forms/d/e/1FAIpQLSfAIztzvKVoiubNSWG3VNV7MFKXWZbzfRjXBQ_txq0bUQjtdw/viewform",
+    "editor_url": "https://docs.google.com/forms/d/1kOU4_WNo9OKUJRB572zqtsIZFVl6DuFXs7KIp2iH1J8/edit#responses",
+    "required": ["Feedback type", "Details"],
+    "optional": ["App area", "Subject", "Reply email"],
+    "reply_email_format_validation": true,
+    "automatic_email_collection": false,
+    "sign_in_required": false,
+    "file_upload": false,
+    "response_summary_shared": false,
+    "new_response_owner_email_notifications": true,
+    "test_response_submitted": false
+  },
+  "checks": {
+    "independent_code_review": "pass",
+    "syntax": "pass",
+    "exact_fixed_respondent_link_in_both_ui_languages": "pass",
+    "no_private_or_analysis_prefill": "pass",
+    "email_alternative_and_state_preservation": "pass",
+    "scientific_state_and_exports": "preserved"
+  },
+  "browser": {
+    "google_form_published": true,
+    "anonymous_incognito_fields_editable": true,
+    "question_required_and_optional_states": "verified",
+    "invalid_reply_email_on_blur": "configured validation message displayed",
+    "owner_notification_setting": "enabled toast observed",
+    "actual_response_and_notification_delivery": "not exercised"
+  },
+  "test_environment": {
+    "python": "3.14",
+    "streamlit": "1.68.0",
+    "initial_environment_issue": "Prior temporary venv had been cleaned; inherited system Streamlit 1.57.0 was below the project's required version",
+    "resolution": "Recreated a temporary validation environment matching the project's Streamlit requirement; no production workaround",
+    "dataless_png_guard": "Existing test-only guard for actual macOS SF_DATALESS bundled PNGs; production asset loading unchanged"
+  },
+  "production_sha256": {
+    "presentation/sidebar_support.py": "58c07e41f525719c2803915f30e978a0c0d4a21535aa3575b02e535dd28af9d7"
+  },
+  "warnings": ["Existing anyio pytest-plugin CallSpec2 deprecation warning"],
+  "limits": "Focused sidebar software, publication, access and field validation. No test response, email delivery test, full historical suite or formal accessibility audit."
+}
