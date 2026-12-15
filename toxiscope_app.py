@@ -40,6 +40,7 @@ from presentation.result_guide import render_result_guide
 from presentation.result_design import install_result_styles, render_result_heading
 from presentation.property_charts import render_property_comparison
 from presentation.comparison_styles import install_comparison_styles
+from presentation.sidebar_support import render_sidebar_support
 from presentation.nora_digest import render_nora_digest, invalidate_nora_digest
 from presentation.app_translations import text as tx, option_text, option_formatter
 from presentation.structure_translations import display_text as structure_text
@@ -180,6 +181,7 @@ with st.sidebar:
             "구조 신호": 2, "불순물 검색": 1, "부형제 검토": 1, "용출 비교": 3, "프로젝트 요약": 4,
         }.get(st.session_state.get("analysis_view", "구조 신호"), 2)
         analysis_flow(flow_step, compact=True)
+    render_sidebar_support()
 
 def run_assessment(compound_name, smiles_value, *, source_candidate=None):
     invalidate_nora_digest()

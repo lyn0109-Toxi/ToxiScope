@@ -220,6 +220,22 @@ and stationary from the first frame. The dialog's motion toggle, global motion
 toggle and operating-system reduced-motion preference each stop its animation.
 The main evidence workspace keeps its quiet background and reading contrast.
 
+## Developer information and feedback
+
+The sidebar displays the owner-provided public developer details:
+**Young Lee**, **Founder in ToxiGuard-Platform Noea**, and
+**lyn0109@gmail.com**, with the development repository linked separately.
+
+The feedback section prepares an email from the category, optional title and
+message entered there. The user opens and sends it through their email app;
+the app does not send mail, claim receipt, attach analysis/project records, or
+store feedback on disk. Editing the fields hides the previous prepared link
+until a new draft is prepared. Long messages remain complete in the preview
+and TXT download, with an empty-body email link for manual pasting. Drafts
+are session-only; download or send them before closing the session.
+
+See [sidebar support validation](docs/validation/sidebar-support.md).
+
 ## Streamlit Cloud Deployment
 
 Use these settings when creating the app on Streamlit Community Cloud:

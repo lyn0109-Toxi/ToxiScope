@@ -1,0 +1,63 @@
+{
+  "schema": "sidebar-support-validation.v1",
+  "date": "2026-12-14",
+  "timezone": "America/Chicago",
+  "result": "pass",
+  "tests": {
+    "distinct": 19,
+    "passed": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 23.95
+  },
+  "developer_profile": {
+    "name": "Young Lee",
+    "role": "Founder in ToxiGuard-Platform Noea",
+    "email": "lyn0109@gmail.com",
+    "source": "Explicit user-provided public details"
+  },
+  "feedback": {
+    "destination": "mailto:lyn0109@gmail.com",
+    "delivery": "User sends in an email client; the app prepares only",
+    "auto_email_sent": false,
+    "automatic_analysis_or_project_attachments": false,
+    "limits": {
+      "title_characters": 120,
+      "message_characters": 4000,
+      "mailto_characters": 6000
+    },
+    "long_message_retained": true,
+    "stale_links_hidden": true,
+    "locale_and_menu_inputs_retained": true,
+    "server_disk_persistence": false
+  },
+  "checks": {
+    "independent_review": "pass",
+    "compilation": "pass",
+    "html_escaping": "pass",
+    "header_injection_and_query_encoding": "pass",
+    "scientific_state_and_exports": "preserved"
+  },
+  "browser": {
+    "local_app_rendered": true,
+    "profile_exact": true,
+    "email_recipient_and_encoded_message": "verified without following mailto link",
+    "stale_link": "Hidden after committed feedback edit",
+    "locale_cycle": "Korean to English preserves original title/message and draft",
+    "mobile_viewport": "Not tested"
+  },
+  "test_environment": {
+    "cloud_only_png_issue": "Initial full-app startup timeout on macOS SF_DATALESS PNG",
+    "final_guard": "Test-only: reject assets/*.png read only when actual SF_DATALESS flag is set; existing production missing-image fallback used",
+    "production_asset_loader_changed": false
+  },
+  "production_sha256": {
+    "presentation/sidebar_support.py": "5b80beb103e4172efc5929b8c4fc8f990d399cf18a72900660293bbcb6111630",
+    "toxiscope_app.py": "c62112ff26632bc196f94782dc687627f5fe8ecbdf448f463d0e7af4fdddf7fd"
+  },
+  "warnings": [
+    "Existing anyio pytest-plugin CallSpec2 deprecation warning"
+  ],
+  "limits": "Focused software and draft/link checks; no actual email delivery, email-client setup, full historical suite or formal accessibility audit."
+}
