@@ -220,6 +220,21 @@ and stationary from the first frame. The dialog's motion toggle, global motion
 toggle and operating-system reduced-motion preference each stop its animation.
 The main evidence workspace keeps its quiet background and reading contrast.
 
+## Graphics and motion refresh
+
+Scene PNGs now have a larger, separate illustration panel and three localized
+review-topic labels. NORA and the native navigation PNGs are larger. Connected
+three-step reading guides use fixed icons, numbers and text with brief halo and
+connector accents. Excipient roles, property icons and environmental status
+badges have clearer panel hierarchy; the source values and category meanings
+are preserved.
+
+Reading-guide decoration settles within five seconds, scene orbit dots within
+eight seconds, and role/card accents play once. The interface motion toggle and
+reduced-motion preference stop these effects. Navigation, guides and scene art
+also adapt to the available content width with the sidebar open, with a compact
+layout for 320px screens. See [graphics refresh validation](docs/validation/graphics-motion-refresh.md).
+
 ## Developer information and feedback
 
 The sidebar displays the owner-provided public developer details:

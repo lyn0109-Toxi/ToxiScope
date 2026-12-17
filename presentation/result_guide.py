@@ -6,6 +6,7 @@ from html import escape
 import streamlit as st
 
 from .i18n import t
+from .icons import svg_icon
 from .motion import motion_enabled
 
 
@@ -42,16 +43,33 @@ _STEPS = {
     ),
 }
 
+# These are interface symbols for the adjacent fixed reading labels, not
+# molecular drawings or a calculated result. Their images never animate.
+_STEP_ICONS = {
+    "structure": ("molecule", "scan", "document"),
+    "impurity": ("layers", "flask", "document"),
+    "excipient": ("molecule", "flask", "document"),
+    "dissolution": ("chart", "scale", "document"),
+    "project": ("document", "layers", "route"),
+    "evidence": ("document", "flask", "scan"),
+}
+
 _STYLE = """<style>
-.tg-result-guide{margin:4px 0 20px;color:#284B5A;opacity:1;animation:none;transform:none;}
+.tg-result-guide{container-type:inline-size;margin:4px 0 20px;color:#284B5A;opacity:1;animation:none;transform:none;}
 .tg-result-guide-title{font-size:14px;font-weight:650;line-height:1.6;margin:0 0 8px;color:#3D5968;}
-.tg-result-guide-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0;margin:0;list-style:none;}
-.tg-result-guide-step{position:relative;isolation:isolate;display:flex;align-items:flex-start;gap:10px;min-width:0;padding:13px 14px;border:1px solid #D5E4EA;border-radius:11px;background:#F7FAFB;opacity:1;animation:none;transform:none;overflow-wrap:anywhere;}
-.tg-result-guide-number{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:#E4EFF2;color:#245A69;font-size:14px;font-weight:650;line-height:1;}
+.tg-result-guide-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:0;margin:0;list-style:none;}
+.tg-result-guide-step{position:relative;isolation:isolate;display:flex;align-items:flex-start;gap:14px;min-width:0;padding:17px 16px;border:1px solid #D0E3E9;border-radius:15px;background:linear-gradient(145deg,#FFFFFF,#F2F8FA);box-shadow:0 5px 16px #174A5907;opacity:1;animation:none;transform:none;overflow-wrap:anywhere;}
+.tg-result-guide-marker{position:relative;display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border:1px solid #BDDDE1;border-radius:13px;background:linear-gradient(140deg,#DFF2F2,#F4FAFB);color:#245A69;}
+.tg-result-guide-marker .tg-icon{display:block;width:23px;height:23px;}
+.tg-result-guide-number{position:absolute;right:-5px;bottom:-6px;display:grid;place-items:center;width:20px;height:20px;border:2px solid #FFFFFF;border-radius:50%;background:#1B7883;color:#FFFFFF;font-size:11px;font-weight:700;line-height:1;}
+.tg-result-guide-halo{position:absolute;inset:-5px;border-radius:16px;pointer-events:none;}
+.tg-result-guide-connector{position:absolute;left:calc(100% + 1px);top:37px;width:20px;height:2px;background:#B3D2DA;pointer-events:none;--tg-guide-travel-x:16px;--tg-guide-travel-y:0px;}
+.tg-result-guide-connector::after{content:"";position:absolute;right:-1px;top:-3px;width:5px;height:8px;background:#6EA5B2;clip-path:polygon(0 0,100% 50%,0 100%);pointer-events:none;}
 .tg-result-guide-copy{min-width:0;}
 .tg-result-guide-copy strong{display:block;font-size:15px;line-height:1.5;font-weight:650;color:#234957;}
 .tg-result-guide-copy span{display:block;font-size:14px;line-height:1.65;color:#45626F;margin-top:3px;}
-@media(max-width:640px){.tg-result-guide-list{grid-template-columns:minmax(0,1fr);gap:7px;}.tg-result-guide-step{padding:11px 13px;}.tg-result-guide{margin-bottom:16px;}}
+@container(max-width:720px){.tg-result-guide-list{grid-template-columns:minmax(0,1fr);gap:18px;}.tg-result-guide-step{padding:14px 15px;gap:13px;}.tg-result-guide-connector{left:35px;top:calc(100% + 1px);width:2px;height:16px;--tg-guide-travel-x:0px;--tg-guide-travel-y:12px;}.tg-result-guide-connector::after{right:-3px;top:auto;bottom:-1px;width:8px;height:5px;clip-path:polygon(0 0,100% 0,50% 100%);}}
+@media(max-width:640px){.tg-result-guide-list{grid-template-columns:minmax(0,1fr);gap:18px;}.tg-result-guide-step{padding:14px 15px;gap:13px;}.tg-result-guide{margin-bottom:18px;}.tg-result-guide-connector{left:35px;top:calc(100% + 1px);width:2px;height:16px;--tg-guide-travel-x:0px;--tg-guide-travel-y:12px;}.tg-result-guide-connector::after{right:-3px;top:auto;bottom:-1px;width:8px;height:5px;clip-path:polygon(0 0,100% 0,50% 100%);}}
 </style>"""
 
 
@@ -62,10 +80,15 @@ def render_result_guide(scene: str) -> None:
     title = escape(t("결과를 읽는 순서", "How to read this view"), quote=True)
     steps = []
     for index, (label, description) in enumerate(_STEPS[scene], 1):
-        steps.append(f'<li class="tg-result-guide-step" data-stage="{index}">'
-                     f'<span class="tg-result-guide-number" aria-hidden="true">{index}</span>'
+        connector = ('<span class="tg-result-guide-connector" aria-hidden="true" '
+                     'data-decorative="true"></span>') if index < len(_STEPS[scene]) else ""
+        marker = ('<span class="tg-result-guide-marker" aria-hidden="true" data-decorative="true">'
+                  '<span class="tg-result-guide-halo" aria-hidden="true" data-decorative="true"></span>' +
+                  svg_icon(_STEP_ICONS[scene][index - 1], 23) +
+                  f'<span class="tg-result-guide-number" aria-hidden="true">{index}</span></span>')
+        steps.append(f'<li class="tg-result-guide-step" data-stage="{index}">' + marker +
                      '<span class="tg-result-guide-copy"><strong>' + escape(t(*label)) + '</strong>'
-                     '<span>' + escape(t(*description)) + '</span></span></li>')
+                     '<span>' + escape(t(*description)) + '</span></span>' + connector + '</li>')
     enabled = str(motion_enabled() is True).lower()
     st.html(_STYLE + f'<section class="tg-result-guide" data-guide-scene="{scene}" '
             f'data-motion-enabled="{enabled}" aria-label="{title}">'

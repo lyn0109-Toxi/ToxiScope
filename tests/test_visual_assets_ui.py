@@ -194,6 +194,13 @@ def test_scene_banner_is_decorative_localized_and_keeps_customer_content(local_s
     active, inactive = (0, 1) if locale == "ko" else (1, 0)
     assert copy["title"][active] in "".join(banner["text"])
     assert copy["title"][inactive] not in "".join(banner["text"])
+    topics = next(node for node in markup.nodes if _class(node, "tg-scene-topics") and banner in node["ancestors"])
+    labels = ["".join(node["text"]) for node in markup.nodes if node["tag"] == "li" and topics in node["ancestors"]]
+    assert labels == [label[active] for label in visual_assets._SCENE_TOPICS[scene]]
+    assert topics["attrs"].get("aria-hidden") != "true"
+    orbit = next(node for node in markup.nodes if _class(node, "tg-scene-orbit") and banner in node["ancestors"])
+    assert orbit["attrs"]["aria-hidden"] == "true"
+    assert not any(node["tag"] in {"a", "button", "input"} for node in markup.nodes if orbit in node["ancestors"])
     assert app.text_input(key="customer_note").value == "원문 {raw} · not a conclusion"
 
 

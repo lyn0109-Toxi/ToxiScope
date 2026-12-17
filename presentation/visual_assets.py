@@ -61,6 +61,15 @@ _SCENE_COPY = {
     },
 }
 
+_SCENE_TOPICS = {
+    "structure": (("구조", "Structure"), ("작용기", "Functional groups"), ("참고 자료", "References")),
+    "impurity": (("물질 연결", "Substance links"), ("구조 비교", "Structure comparison"), ("시험 기록", "Study records")),
+    "excipient": (("제형 역할", "Formulation roles"), ("물성", "Properties"), ("환경 조건", "Environment")),
+    "dissolution": (("용출 곡선", "Profiles"), ("측정 시점", "Sampling times"), ("비교 조건", "Comparison conditions")),
+    "project": (("입력 자료", "Inputs"), ("연결 결과", "Linked results"), ("검토 기록", "Review notes")),
+    "evidence": (("출처", "Sources"), ("적용 범위", "Scope"), ("검토 맥락", "Review context")),
+}
+
 
 def _file_version(info) -> tuple[int, int, int, int]:
     return (info.st_mtime_ns, info.st_size, info.st_ctime_ns, info.st_ino)
@@ -138,21 +147,31 @@ def scene_asset_uri(scene: str) -> str | None:
 
 
 _STYLE = """<style>
-.tg-scene{position:relative;isolation:isolate;overflow:hidden;min-height:144px;margin:6px 0 20px;padding:22px 25px;border:1px solid #dce9ed;border-radius:17px;background:#f2f8fa;color:#173e4e;box-sizing:border-box}
-.tg-scene::after{position:absolute;inset:0;z-index:1;content:"";pointer-events:none;background:linear-gradient(90deg,#f2f8fa 0%,#f2f8fa 48%,#f2f8fad9 59%,#f2f8fa00 76%)}
-.tg-scene .tg-scene-copy{position:relative;z-index:2;width:64%;max-width:650px;opacity:1;transform:none}
-.tg-scene .tg-scene-title{font-size:clamp(1.15rem,2.05vw,1.55rem);font-weight:650;line-height:1.35;letter-spacing:-.025em;margin:0 0 8px;padding:0;color:#173e4e;overflow-wrap:anywhere}
-.tg-scene .tg-scene-subtitle{font-size:15px;line-height:1.65;margin:0;padding:0;color:#385866;word-break:keep-all;overflow-wrap:anywhere}
-.tg-scene .tg-scene-art{position:absolute;z-index:0;inset:0 0 0 56%;width:44%;pointer-events:none;user-select:none;overflow:hidden;background:radial-gradient(ellipse at 65% 40%,#b2dce5 0%,#d4eaf0 38%,#eaf4f7 75%)}
-.tg-scene .tg-scene-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none;user-select:none}
-.tg-scene .tg-scene-art[data-art-source="css-fallback"]::before,.tg-scene .tg-scene-art[data-art-source="css-fallback"]::after{position:absolute;content:"";width:105px;height:105px;border:1px solid #72acbd70;border-radius:31px;transform:rotate(24deg);right:19%;top:10%;background:#ffffff30}
-.tg-scene .tg-scene-art[data-art-source="css-fallback"]::after{width:68px;height:68px;border-radius:50%;right:45%;top:46%;background:#a4d4df35}
-.tg-scene[data-compact="true"]{min-height:132px;margin:0 0 8px;padding:18px 22px;border-radius:14px}
-.tg-scene[data-compact="true"] .tg-scene-title{font-size:24px;line-height:1.35;margin-bottom:7px}
-.tg-scene[data-compact="true"] .tg-scene-subtitle{font-size:15px;line-height:1.65}
+.tg-scene{--scene-accent:#168C94;--scene-wash:#E7F5F3;display:flex;flex-direction:column;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;min-height:216px;margin:6px 0 22px;padding:25px 28px;border:1px solid #D4E3E9;border-radius:22px;background:#FFF;color:#173E4E;box-sizing:border-box;box-shadow:0 8px 24px #163B4B06}
+.tg-scene[data-scene="structure"]{--scene-accent:#27718F;--scene-wash:#E6F2F8}
+.tg-scene[data-scene="impurity"],.tg-scene[data-scene="evidence"]{--scene-accent:#65589B;--scene-wash:#F0EDF8}
+.tg-scene[data-scene="dissolution"]{--scene-accent:#367CA4;--scene-wash:#E8F3FC}
+.tg-scene[data-scene="project"]{--scene-accent:#946B2C;--scene-wash:#F8F1E4}
+.tg-scene::after{position:absolute;left:0;top:24px;bottom:24px;width:4px;z-index:1;content:"";border-radius:0 4px 4px 0;pointer-events:none;background:var(--scene-accent)}
+.tg-scene .tg-scene-copy{position:relative;z-index:2;width:64%;max-width:680px;opacity:1;animation:none;transform:none}
+.tg-scene-eyebrow{display:block;margin:0 0 8px;color:var(--scene-accent);font-size:12px;font-weight:700;letter-spacing:.04em;line-height:1.5}
+.tg-scene .tg-scene-title{font-size:clamp(24px,2.3vw,30px);font-weight:750;line-height:1.35;letter-spacing:-.035em;margin:0 0 10px;padding:0;color:#173E4E;overflow-wrap:anywhere}
+.tg-scene .tg-scene-subtitle{font-size:15px;line-height:1.75;margin:0;padding:0;color:#385866;word-break:keep-all;overflow-wrap:anywhere}
+.tg-scene-topics{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 0;padding:0;list-style:none;max-width:100%}
+.tg-scene-topics li{display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:100%;padding:5px 10px;border:1px solid #DCE8ED;border-radius:8px;background:#F8FBFC;color:#355767;font-size:13px;font-weight:600;line-height:1.6;overflow-wrap:anywhere}
+.tg-scene-topics li::before{content:"";width:5px;height:5px;flex:0 0 5px;border-radius:50%;background:var(--scene-accent);pointer-events:none}
+.tg-scene .tg-scene-art{position:absolute;order:1;z-index:0;inset:12px 12px 12px 67%;width:calc(33% - 12px);border-radius:17px;pointer-events:none;user-select:none;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,var(--scene-wash) 0%,#F8FBFC 80%);box-shadow:inset 0 0 0 1px #163B4B08}
+.tg-scene .tg-scene-art img{position:relative;z-index:1;display:block;width:100%;height:100%;padding:8px;box-sizing:border-box;object-fit:contain;object-position:center;pointer-events:none;user-select:none}
+.tg-scene-orbit{position:absolute;z-index:0;top:18%;left:12%;width:76%;height:64%;box-sizing:border-box;border:1px solid #8FB8C35C;border-radius:50%;pointer-events:none}
+.tg-scene-orbit-dot{pointer-events:none}
+.tg-scene .tg-scene-art[data-art-source="css-fallback"]::before,.tg-scene .tg-scene-art[data-art-source="css-fallback"]::after{position:absolute;content:"";width:105px;height:105px;border:1px solid #72ACBD70;border-radius:31px;transform:rotate(24deg);right:19%;top:10%;background:#FFFFFF60}
+.tg-scene .tg-scene-art[data-art-source="css-fallback"]::after{width:68px;height:68px;border-radius:50%;right:45%;top:46%;background:#A4D4DF35}
+.tg-scene[data-compact="true"]{min-height:192px;margin:0 0 14px;padding:22px 26px;border-radius:19px}
+.tg-scene[data-compact="true"] .tg-scene-title{font-size:26px}
 .tg-scene[data-motion-enabled="false"] .tg-scene-art,.tg-scene[data-motion-enabled="false"] .tg-scene-art *,.tg-scene[data-motion-enabled="false"] .tg-scene-art::before,.tg-scene[data-motion-enabled="false"] .tg-scene-art::after{animation:none!important;transition:none!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){.tg-scene .tg-scene-art,.tg-scene .tg-scene-art *,.tg-scene .tg-scene-art::before,.tg-scene .tg-scene-art::after{animation:none!important;transition:none!important;transform:none!important}}
-@media(max-width:640px){.tg-scene{min-height:148px;padding:18px 16px;margin-bottom:12px;border-radius:14px}.tg-scene .tg-scene-copy{width:70%}.tg-scene .tg-scene-art{left:65%;width:35%}.tg-scene .tg-scene-title{font-size:22px}.tg-scene .tg-scene-subtitle{font-size:15px;line-height:1.65}.tg-scene::after{background:linear-gradient(90deg,#f2f8fa 0%,#f2f8fa 55%,#f2f8fab3 70%,#f2f8fa00 90%)}.tg-scene[data-compact="true"]{min-height:148px;padding:18px 16px}.tg-scene[data-compact="true"] .tg-scene-title{font-size:22px}.tg-scene[data-compact="true"] .tg-scene-subtitle{font-size:15px}.tg-scene .tg-scene-art[data-art-source="css-fallback"]::before{right:8%;width:78px;height:78px}.tg-scene .tg-scene-art[data-art-source="css-fallback"]::after{right:36%;width:48px;height:48px}}
+@container(max-width:520px){.tg-scene .tg-scene-copy{width:100%;max-width:100%}.tg-scene .tg-scene-art{position:relative;inset:auto;width:100%;height:142px;flex:0 0 142px;margin-top:16px;border-radius:13px}.tg-scene-orbit{left:26%;width:48%}}
+@media(max-width:640px){.tg-scene,.tg-scene[data-compact="true"]{display:flex;flex-direction:column;min-height:0;padding:20px 18px;margin-bottom:16px;border-radius:17px}.tg-scene .tg-scene-copy{width:100%;max-width:100%}.tg-scene .tg-scene-art{position:relative;inset:auto;width:100%;height:142px;flex:0 0 142px;margin-top:16px;border-radius:13px}.tg-scene .tg-scene-title,.tg-scene[data-compact="true"] .tg-scene-title{font-size:24px}.tg-scene .tg-scene-subtitle{font-size:15px;line-height:1.7}.tg-scene-topics{margin-top:12px;gap:6px}.tg-scene-topics li{padding:4px 8px}.tg-scene-orbit{left:26%;width:48%}.tg-scene .tg-scene-art[data-art-source="css-fallback"]::before{right:28%;width:78px;height:78px}.tg-scene .tg-scene-art[data-art-source="css-fallback"]::after{right:48%;width:48px;height:48px}}
 </style>"""
 
 
@@ -169,8 +188,12 @@ def render_scene_banner(scene: str, *, compact: bool = False) -> None:
              'data-decorative="true" draggable="false" loading="lazy" decoding="async">') if asset else ""
     motion = str(motion_enabled() is True).lower()
     size = str(compact is True).lower()
+    topics = ''.join('<li>' + escape(t(*topic)) + '</li>' for topic in _SCENE_TOPICS[scene])
+    eyebrow = escape(t("검토 워크벤치", "REVIEW WORKBENCH"))
+    topic_label = escape(t("이 화면의 검토 항목", "Review topics in this view"), quote=True)
     st.html(_STYLE + f'<section class="tg-scene" data-scene="{escape(scene, quote=True)}" '
             f'data-compact="{size}" data-motion-enabled="{motion}">'
-            f'<div class="tg-scene-art" data-art-source="{art_source}" aria-hidden="true" data-decorative="true">{image}</div>'
-            f'<div class="tg-scene-copy"><h2 class="tg-scene-title">{title}</h2>'
-            f'<p class="tg-scene-subtitle">{subtitle}</p></div></section>')
+            f'<div class="tg-scene-art" data-art-source="{art_source}" aria-hidden="true" data-decorative="true">'
+            '<span class="tg-scene-orbit" aria-hidden="true"><span class="tg-scene-orbit-dot"></span></span>' + image + '</div>'
+            f'<div class="tg-scene-copy"><span class="tg-scene-eyebrow">{eyebrow}</span><h2 class="tg-scene-title">{title}</h2>'
+            f'<p class="tg-scene-subtitle">{subtitle}</p><ul class="tg-scene-topics" aria-label="{topic_label}">{topics}</ul></div></section>')

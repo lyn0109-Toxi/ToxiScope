@@ -101,7 +101,39 @@ def install_motion_styles(enabled: bool) -> None:
 }
 @keyframes tg-result-guide-stage{
   0%,100%{opacity:0;}
-  25%,65%{opacity:.86;}
+  25%,65%{opacity:.92;}
+}
+@keyframes tg-guide-halo{
+  0%,100%{opacity:0;transform:scale(.96);}
+  35%,65%{opacity:.85;transform:scale(1.08);}
+}
+@keyframes tg-guide-link-flow{
+  0%{opacity:0;transform:translate3d(0,0,0);}
+  20%{opacity:1;transform:translate3d(0,0,0);}
+  80%{opacity:1;transform:translate3d(var(--tg-guide-travel-x,16px),var(--tg-guide-travel-y,0px),0);}
+  100%{opacity:0;transform:translate3d(var(--tg-guide-travel-x,16px),var(--tg-guide-travel-y,0px),0);}
+}
+@keyframes tg-scene-orbit-pass{
+  0%,100%{opacity:.65;transform:translate3d(0,0,0);}
+  6.25%{transform:translate3d(19.13%,3.81%,0);}
+  12.5%{transform:translate3d(35.36%,14.64%,0);}
+  18.75%{transform:translate3d(46.19%,30.87%,0);}
+  25%{transform:translate3d(50%,50%,0);}
+  31.25%{transform:translate3d(46.19%,69.13%,0);}
+  37.5%{transform:translate3d(35.36%,85.36%,0);}
+  43.75%{transform:translate3d(19.13%,96.19%,0);}
+  50%{opacity:1;transform:translate3d(0,100%,0);}
+  56.25%{transform:translate3d(-19.13%,96.19%,0);}
+  62.5%{transform:translate3d(-35.36%,85.36%,0);}
+  68.75%{transform:translate3d(-46.19%,69.13%,0);}
+  75%{transform:translate3d(-50%,50%,0);}
+  81.25%{transform:translate3d(-46.19%,30.87%,0);}
+  87.5%{transform:translate3d(-35.36%,14.64%,0);}
+  93.75%{transform:translate3d(-19.13%,3.81%,0);}
+}
+@keyframes tg-role-halo{
+  0%,100%{opacity:0;transform:scale(.95);}
+  38%,65%{opacity:.9;transform:scale(1.03);}
 }
 @keyframes tg-nora-greet{
   0%,100%{transform:translate3d(0,0,0) rotate(0deg);}
@@ -133,6 +165,27 @@ def install_motion_styles(enabled: bool) -> None:
 }
 .tg-result-guide[data-motion-enabled="true"] .tg-result-guide-step[data-stage="3"]::after{
   animation-delay:3s;
+}
+.tg-result-guide[data-motion-enabled="true"] .tg-result-guide-halo::before{
+  animation:tg-guide-halo 1.8s ease-out 1 both;
+}
+.tg-result-guide[data-motion-enabled="true"] .tg-result-guide-step[data-stage="2"] .tg-result-guide-halo::before{
+  animation-delay:1.5s;
+}
+.tg-result-guide[data-motion-enabled="true"] .tg-result-guide-step[data-stage="3"] .tg-result-guide-halo::before{
+  animation-delay:3s;
+}
+.tg-result-guide[data-motion-enabled="true"] .tg-result-guide-connector::before{
+  animation:tg-guide-link-flow 1.2s ease-in-out .7s 1 both;
+}
+.tg-result-guide[data-motion-enabled="true"] .tg-result-guide-step[data-stage="2"] .tg-result-guide-connector::before{
+  animation-delay:2.2s;
+}
+.tg-scene[data-motion-enabled="true"] .tg-scene-orbit-dot{
+  animation:tg-scene-orbit-pass 8s linear 1 forwards;
+}
+.tx-role-story[data-motion-enabled="true"] .tx-role-art::before{
+  animation:tg-role-halo 2.6s ease-out 1 both;
 }
 .tg-brand-hero[data-motion-enabled="true"] .tg-hero-art{
   animation:tg-ambient-pan 10s ease-in-out 1 forwards;
@@ -169,11 +222,11 @@ def install_motion_styles(enabled: bool) -> None:
 [data-motion-enabled="true"] .tg-motion-card::before,
 .tx-exc-graphics .tx-exc-card::before,
 .tx-exc-graphics .tx-exc-env-tile::before{
-  animation:tg-card-enter 8s ease-out 1 backwards;
+  animation:tg-card-enter 2.6s ease-out 1 backwards;
   animation-delay:var(--tg-enter-delay,0ms);
 }
 [data-motion-enabled="true"].tg-flow .tg-step.active::after{
-  animation:tg-step-enter 8s ease-out 1 backwards;
+  animation:tg-step-enter 2.6s ease-out 1 backwards;
 }
 [data-motion-enabled="true"] .tg-impurity-grid>li.tg-motion-card:nth-child(3n+2),
 [data-motion-enabled="true"] .tg-assay-grid>li.tg-motion-card:nth-child(3n+2),
@@ -225,8 +278,32 @@ def install_motion_styles(enabled: bool) -> None:
 .tg-motion-card::before{border-radius:18px;}
 .tg-result-guide .tg-result-guide-step::after{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  border:2px solid #93B3C0;border-radius:inherit;
-  box-shadow:0 0 0 3px #87A8B914;opacity:0;
+  border:2px solid #55A6B2;border-radius:inherit;
+  box-shadow:0 0 0 3px #5BA4B31A;opacity:0;
+}
+.tg-result-guide-marker,.tg-result-guide-marker .tg-icon,
+.tg-result-guide-number,.tg-result-guide-copy,
+.tg-result-guide-halo,.tg-result-guide-connector{
+  opacity:1;animation:none;transform:none;
+}
+.tg-result-guide-halo::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  border:1px solid #3BA6B3;border-radius:inherit;box-shadow:0 0 0 3px #57B4BE1F;
+}
+.tg-result-guide-connector::before{
+  content:"";position:absolute;left:0;top:-2px;width:5px;height:5px;
+  pointer-events:none;border-radius:50%;background:#188994;box-shadow:0 0 0 3px #3CACBA1A;opacity:0;
+}
+.tg-scene-orbit,.tg-scene-orbit-dot{pointer-events:none;user-select:none;}
+.tg-scene-orbit-dot{position:absolute;inset:0;transform-origin:center;opacity:.65;}
+.tg-scene-orbit-dot::before{
+  content:"";position:absolute;left:calc(50% - 3px);top:-3px;width:6px;height:6px;box-sizing:border-box;
+  border:1px solid #FFFFFF;border-radius:50%;background:#3A9FAE;box-shadow:0 0 0 4px #78C7D02B;
+}
+.tx-role-art::before{
+  content:"";position:absolute;inset:10%;z-index:-1;pointer-events:none;
+  border:1px solid #71BCC5;border-radius:50%;opacity:0;
+  background:radial-gradient(ellipse,#9DE0E329,transparent 70%);box-shadow:0 0 0 5px #79C6CD14;
 }
 
 .tg-flow .tg-step::after{
@@ -277,6 +354,10 @@ def install_motion_styles(enabled: bool) -> None:
 .tg-result-guide .tg-result-guide-step,.tg-result-guide .tg-result-guide-step:hover,
 .tg-result-guide .tg-result-guide-step::before,.tg-result-guide .tg-result-guide-step::after,
 .tg-result-guide .tg-result-guide-step:hover::before,.tg-result-guide .tg-result-guide-step:hover::after,
+.tg-result-guide-halo::before,.tg-result-guide-halo:hover::before,
+.tg-result-guide-connector::before,.tg-result-guide-connector:hover::before,
+.tg-scene-orbit,.tg-scene-orbit-dot,.tg-scene-orbit-dot::before,
+.tx-role-art::before,.tx-role-art:hover::before,
 .tg-brand-hero .tg-hero-art,.tg-brand-hero .tg-hero-art::before,
 .tg-brand-hero .tg-hero-art::after,.tg-brand-hero .tg-scene-art,
 .tg-brand-hero .tg-scene-art:hover,
@@ -299,6 +380,8 @@ def install_motion_styles(enabled: bool) -> None:
     stop_declarations = "animation:none!important;transition:none!important;transform:none!important;"
     decorations = """
 .tg-result-guide .tg-result-guide-step::after,
+.tg-result-guide-halo::before,.tg-result-guide-connector::before,
+.tx-role-art::before,
 .tg-scene .tg-scene-art[data-art-source="local-png"]::before,
 .tg-scene .tg-scene-art[data-art-source="local-png"]::after,
 .tg-brand-hero .tg-hero-art::before,.tg-brand-hero .tg-hero-art::after,
@@ -325,10 +408,16 @@ def install_motion_styles(enabled: bool) -> None:
 .tg-result-guide[data-motion-enabled="false"] .tg-result-guide-step::before,
 .tg-result-guide[data-motion-enabled="false"] .tg-result-guide-step::after,
 .tg-result-guide[data-motion-enabled="false"] .tg-result-guide-step:hover::before,
-.tg-result-guide[data-motion-enabled="false"] .tg-result-guide-step:hover::after{
+.tg-result-guide[data-motion-enabled="false"] .tg-result-guide-step:hover::after,
+.tg-result-guide[data-motion-enabled="false"] .tg-result-guide-halo::before,
+.tg-result-guide[data-motion-enabled="false"] .tg-result-guide-connector::before,
+.tx-role-story[data-motion-enabled="false"] .tx-role-art::before{
   animation:none!important;transition:none!important;transform:none!important;
 }
-.tg-result-guide[data-motion-enabled="false"] .tg-result-guide-step::after{
+.tg-result-guide[data-motion-enabled="false"] .tg-result-guide-step::after,
+.tg-result-guide[data-motion-enabled="false"] .tg-result-guide-halo::before,
+.tg-result-guide[data-motion-enabled="false"] .tg-result-guide-connector::before,
+.tx-role-story[data-motion-enabled="false"] .tx-role-art::before{
   opacity:0!important;
 }
 .tg-brand-hero[data-motion-enabled="false"] .tg-hero-art,
@@ -341,6 +430,9 @@ def install_motion_styles(enabled: bool) -> None:
 .tg-scene[data-motion-enabled="false"] .tg-scene-art::after,
 .tg-scene[data-motion-enabled="false"] .tg-scene-art,
 .tg-scene[data-motion-enabled="false"] .tg-scene-art:hover,
+.tg-scene[data-motion-enabled="false"] .tg-scene-orbit,
+.tg-scene[data-motion-enabled="false"] .tg-scene-orbit-dot,
+.tg-scene[data-motion-enabled="false"] .tg-scene-orbit-dot::before,
 [data-motion-enabled="false"] .tg-motion-card,
 [data-motion-enabled="false"] .tg-motion-card:hover,
 [data-motion-enabled="false"] .tg-motion-card::before,

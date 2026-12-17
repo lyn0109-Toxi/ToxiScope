@@ -11,35 +11,38 @@ from html import escape
 import streamlit as st
 
 from .i18n import language
+from .motion import motion_enabled
 
 
 _STYLE = """<style>
-.tx-role-story{color:#173642;line-height:1.65;margin:4px 0 24px;max-width:100%;}
+.tx-role-story{color:#173642;line-height:1.65;margin:4px 0 24px;max-width:100%;min-width:0;}
 .tx-role-story *{box-sizing:border-box;}
 .tx-role-title{display:flex;align-items:center;gap:10px;margin:0 0 14px;}
 .tx-role-title h4{font-size:20px;line-height:1.45;margin:0;font-weight:700;}
-.tx-role-title>span{width:7px;height:25px;border-radius:5px;background:#2A8991;}
-.tx-role-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:stretch;}
-.tx-role-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:12px;min-width:0;}
-.tx-role-card{min-width:0;padding:17px 14px 15px;border:1px solid #AFD1D3;border-radius:18px;background:linear-gradient(145deg,#EAF7F5,#F8FCFC);text-align:center;display:flex;flex-direction:column;justify-content:center;gap:8px;}
-.tx-role-art{display:flex;justify-content:center;align-items:center;min-height:76px;color:#267C86;}
-.tx-role-art svg{width:142px;max-width:100%;height:76px;display:block;}
+.tx-role-title>span{width:7px;height:25px;flex:0 0 7px;border-radius:5px;background:#2A8991;box-shadow:4px 0 0 #2A89911A;}
+.tx-role-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;align-items:stretch;}
+.tx-role-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px;min-width:0;}
+.tx-role-card{min-width:0;padding:14px 14px 18px;border:1px solid #ADCED2;border-radius:20px;background:linear-gradient(155deg,#FFFFFF,#F0F9F8);box-shadow:0 6px 18px #234F5A09,inset 0 1px 0 #FFFFFF;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:10px;}
+.tx-role-art{position:relative;isolation:isolate;display:flex;justify-content:center;align-items:center;min-height:112px;padding:12px 5px;color:#267C86;border:1px solid #D2E5E6;border-radius:15px;background:radial-gradient(ellipse at 50% 26%,#FFFFFF 12%,#EFF8F8 65%,#D9EBEE);box-shadow:inset 0 1px 0 #FFFFFF,0 5px 0 -2px #C7DFE2;}
+.tx-role-art::after{content:"";position:absolute;z-index:-1;left:17%;right:17%;bottom:10px;height:15px;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse,#3D90961C,transparent 70%);}
+.tx-role-art svg{position:relative;width:190px;max-width:100%;height:96px;display:block;filter:drop-shadow(0 3px 2px #245E6D14);}
 .tx-role-card h5{margin:0;font-size:19px;line-height:1.5;overflow-wrap:anywhere;color:#174D56;}
-.tx-role-card small{font-size:13px;line-height:1.6;color:#46656D;}
-.tx-role-purpose{min-width:0;padding:21px 23px;border:1px solid #D9E4E9;border-radius:18px;background:#FFF;display:flex;flex-direction:column;justify-content:center;}
+.tx-role-card small{align-self:center;max-width:100%;padding:3px 9px;border:1px solid #D3E5E5;border-radius:20px;background:#FFFFFF;font-size:13px;line-height:1.6;color:#46656D;overflow-wrap:anywhere;}
+.tx-role-purpose{min-width:0;padding:23px 25px;border:1px solid #D5E5E8;border-left:4px solid #78B5BD;border-radius:18px;background:linear-gradient(145deg,#FFFFFF,#F8FCFC);box-shadow:0 5px 18px #234F5A06;display:flex;flex-direction:column;justify-content:center;}
 .tx-role-purpose h5,.tx-role-forms h5{margin:0 0 10px;font-size:15px;line-height:1.6;color:#46616E;font-weight:650;}
 .tx-role-purpose p{font-size:17px;line-height:1.8;margin:0;overflow-wrap:anywhere;}
 .tx-role-diagram-note{font-size:13px;color:#526B76;line-height:1.7;margin:9px 2px 16px;}
 .tx-role-forms{min-width:0;}
 .tx-role-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;}
-.tx-role-form{min-width:0;display:flex;align-items:center;gap:12px;padding:13px 16px;background:#F4F7FA;border:1px solid #D9E4EA;border-radius:13px;}
-.tx-role-form svg{flex:0 0 32px;width:32px;height:32px;color:#5C718E;}
+.tx-role-form{min-width:0;display:flex;align-items:center;gap:12px;padding:13px 16px;background:linear-gradient(135deg,#FFFFFF,#F2F7FA);border:1px solid #D4E1E8;border-radius:13px;box-shadow:0 3px 10px #234F5A05;}
+.tx-role-form svg{flex:0 0 42px;width:42px;height:42px;padding:6px;border:1px solid #D4E4EA;border-radius:12px;background:#EDF4F8;color:#4A6981;}
 .tx-role-form span{font-size:15px;line-height:1.7;color:#284653;overflow-wrap:anywhere;}
 .tx-role-scope{font-size:13px;line-height:1.75;color:#526B76;margin:10px 2px 0;}
 .tx-role-grade{margin-top:14px;border-top:1px solid #DCE7EC;padding-top:11px;}
 .tx-role-grade summary{font-size:14px;color:#355A68;cursor:pointer;line-height:1.7;}
 .tx-role-grade p{font-size:15px;line-height:1.8;margin:10px 0 0;overflow-wrap:anywhere;}
-@media(max-width:700px){.tx-role-layout{grid-template-columns:minmax(0,1fr);gap:12px;}.tx-role-title h4{font-size:19px;}.tx-role-purpose{padding:17px 18px;}.tx-role-purpose p{font-size:16px;}.tx-role-card{padding:14px 12px;}.tx-role-card h5{font-size:18px;}.tx-role-form-grid{grid-template-columns:minmax(0,1fr);}.tx-role-art{min-height:68px;}.tx-role-art svg{height:68px;}.tx-role-board{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));}}
+@media(max-width:700px){.tx-role-layout{grid-template-columns:minmax(0,1fr);gap:12px;}.tx-role-title h4{font-size:19px;}.tx-role-purpose{padding:17px 18px;}.tx-role-purpose p{font-size:16px;}.tx-role-card{padding:12px 12px 16px;}.tx-role-card h5{font-size:18px;}.tx-role-form-grid{grid-template-columns:minmax(0,1fr);}.tx-role-art{min-height:100px;}.tx-role-art svg{height:82px;}.tx-role-board{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));}}
+@media(max-width:420px){.tx-role-card{padding:14px;}.tx-role-art{min-height:112px;}.tx-role-art svg{height:96px;}.tx-role-purpose{padding:18px 16px;}.tx-role-form{padding:12px;}.tx-role-form svg{flex-basis:38px;width:38px;height:38px;}}
 </style>"""
 
 
@@ -110,7 +113,7 @@ def _form_svg(value):
             'data-decorative="true" focusable="false">' + drawing + '</svg>')
 
 
-def role_overview_html(record, locale="ko"):
+def role_overview_html(record, locale="ko", *, motion=False):
     """Render each authored role and form exactly once, without pairwise edges."""
     functions = record.get("functions")
     functions = functions if isinstance(functions, list) else []
@@ -136,7 +139,8 @@ def role_overview_html(record, locale="ko"):
     form_content = ''.join(form_cards) or '<p>' + _e(_l("제형 맥락 미기록", "Dosage-form context not recorded", locale)) + '</p>'
     purpose = _local(record.get("summary"), locale) or _l("사용 목적의 설명이 기록되지 않았습니다.", "A purpose description is not recorded.", locale)
     grade = _local(record.get("grade_note"), locale) or _l("등급별 검토사항 미기록", "Grade-specific review points not recorded", locale)
-    return (_STYLE + '<section class="tx-role-story" data-record-id="' + _e(record.get("id")) + '">'
+    enabled = str(motion is True).lower()
+    return (_STYLE + '<section class="tx-role-story" data-motion-enabled="' + enabled + '" data-record-id="' + _e(record.get("id")) + '">'
             '<div class="tx-role-title"><span aria-hidden="true"></span><h4>' + _e(_l("제형에서 맡는 역할", "Role in the formulation", locale)) + '</h4></div>'
             '<div class="tx-role-layout"><div class="tx-role-board">' + ''.join(role_cards) + '</div>'
             '<div class="tx-role-purpose"><h5>' + _e(_l("자료가 설명하는 쓰임", "Purpose described in the source", locale)) + '</h5><p>' + _e(purpose) + '</p></div></div>'
@@ -151,4 +155,4 @@ def role_overview_html(record, locale="ko"):
 def render_role_overview(record):
     # All source strings are escaped above. Markdown's local SVG path preserves
     # these fixed conceptual diagrams across supported Streamlit releases.
-    st.markdown(role_overview_html(record, language()), unsafe_allow_html=True)
+    st.markdown(role_overview_html(record, language(), motion=motion_enabled()), unsafe_allow_html=True)

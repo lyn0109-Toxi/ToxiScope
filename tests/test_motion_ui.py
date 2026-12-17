@@ -184,7 +184,7 @@ def _selector_parts(selectors):
 def _base_rules(css):
     """Read unconditional rules; media states are checked separately/browser-side."""
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
-    while match := re.search(r"@(?:media|keyframes)\b[^{}]*\{", css):
+    while match := re.search(r"@(?:media|container|keyframes)\b[^{}]*\{", css):
         start, depth = match.end(), 1
         for index in range(start, len(css)):
             depth += (css[index] == "{") - (css[index] == "}")
@@ -380,7 +380,10 @@ def test_animation_targets_only_decorative_layer_and_card_containers_without_ani
             for subject in _selector_parts(selector)
             for pattern in [r'(?:\.st-key-analysis-navigation button\[data-variant="segmented_control"\]::before|'
                             r'\.st-key-workspace-navigation \[data-testid="stRadio"\] label:is\(\[data-testid="stRadioOption"\],\[data-baseweb="radio"\]\)::before|'
-                            r'\.tg-result-guide\[data-motion-enabled="true"\] \.tg-result-guide-step\[data-stage="[123]"\]::after)'])
+                            r'\.tg-result-guide\[data-motion-enabled="true"\] \.tg-result-guide-step\[data-stage="[123]"\]::after|'
+                            r'\.tg-result-guide\[data-motion-enabled="true"\](?: \.tg-result-guide-step\[data-stage="[123]"\])? \.tg-result-guide-(?:halo|connector)::before|'
+                            r'\.tg-scene\[data-motion-enabled="true"\] \.tg-scene-orbit-dot|'
+                            r'\.tx-role-story\[data-motion-enabled="true"\] \.tx-role-art::before)'])
         assert result_decorative_subjects or new_decorative_subjects or any(target in selector for target in (".tg-hero-art", ".tg-scene-art", ".tg-motion-card", ".tg-step",
                    ".tg-nora-scene", ".tg-nora-body", ".tg-nora-orbit", ".tg-nora-spark",
                    ".tx-exc-graphics .tx-exc-card", ".tx-exc-graphics .tx-exc-env-tile"))
@@ -402,6 +405,103 @@ def test_animation_targets_only_decorative_layer_and_card_containers_without_ani
     for frame in frames:
         properties = {item.split(":", 1)[0].strip() for item in frame.split(";") if ":" in item}
         assert properties <= {"opacity", "transform"}
+
+
+def _connected_guide_shell():
+    import streamlit as st
+    from presentation.i18n import render_language_selector
+    from presentation.motion import install_motion_styles, render_motion_control
+    from presentation.result_guide import render_result_guide
+
+    render_language_selector(extra_control=render_motion_control)
+    enabled = st.session_state["ui_motion_enabled"]
+    install_motion_styles(enabled)
+    render_result_guide("excipient")
+    # Empty decorative wrappers are independent of the supplied value and SVG.
+    # The actual role renderer is covered by its own profile/state suite.
+    flag = str(enabled).lower()
+    st.html('<section class="tg-scene" data-motion-enabled="' + flag + '">'
+            '<span class="tg-scene-orbit" aria-hidden="true" data-decorative="true">'
+            '<span class="tg-scene-orbit-dot"></span></span></section>'
+            '<section class="tx-role-story" data-motion-enabled="' + flag + '">'
+            '<div class="tx-role-art"><span class="supplied-value">18.02 g/mol</span></div></section>')
+    st.text_area("Original customer note", key="customer_note")
+
+
+@pytest.mark.parametrize("locale,enabled", [("ko", True), ("en", False)])
+def test_connected_reading_guide_keeps_icons_numbers_and_copy_static_and_decorations_noninteractive(locale, enabled):
+    app = AppTest.from_function(_connected_guide_shell)
+    app.session_state["ui_language"], app.session_state["ui_motion_enabled"] = locale, enabled
+    app.session_state["customer_note"] = "Keep this original note · 미확인"
+    app.run(timeout=30)
+    assert not app.exception
+    markup = _markup(app)
+    guide = next(node for node in markup.nodes if _class(node, "tg-result-guide"))
+    steps = [node for node in markup.nodes if _class(node, "tg-result-guide-step") and guide in node["ancestors"]]
+    assert [step["attrs"]["data-stage"] for step in steps] == ["1", "2", "3"]
+    assert len([node for node in markup.nodes if _class(node, "tg-result-guide-connector")]) == 2
+    assert len([node for node in markup.nodes if _class(node, "tg-result-guide-halo")]) == 3
+    rules = _base_rules("\n".join("".join(style["text"]) for style in markup.styles))
+    for step in steps:
+        assert step["attrs"].get("aria-hidden") != "true"
+        descendants = [node for node in markup.nodes if step in node["ancestors"]]
+        icon = next(node for node in descendants if node["tag"] == "img")
+        assert icon["attrs"]["src"].startswith("data:image/svg+xml;base64,")
+        assert icon["attrs"]["alt"] == "" and icon["attrs"]["aria-hidden"] == "true"
+        for node in descendants:
+            properties = _animation_state(rules, set(node["attrs"].get("class", "").split()))
+            assert properties.get("opacity", "1") == "1"
+            assert properties.get("animation", "none") == "none" and properties.get("transform", "none") == "none"
+            assert "tabindex" not in node["attrs"]
+            if _class(node, "tg-result-guide-halo") or _class(node, "tg-result-guide-connector"):
+                assert node["attrs"]["aria-hidden"] == "true" and not "".join(node["text"]).strip()
+                assert node["attrs"]["data-decorative"] == "true"
+    assert app.text_area(key="customer_note").value == "Keep this original note · 미확인"
+    assert any(_class(node, "supplied-value") and "".join(node["text"]) == "18.02 g/mol" for node in markup.nodes)
+
+
+@pytest.mark.parametrize("enabled", [True, False])
+def test_new_ornaments_stop_for_global_and_reduced_motion_and_only_guide_empty_edges_follow_reading_order(enabled):
+    app = AppTest.from_function(_connected_guide_shell)
+    app.session_state["ui_motion_enabled"] = enabled
+    app.run(timeout=30)
+    assert not app.exception
+    _, css = _motion_styles(app)
+    targets = (".tg-result-guide-halo::before", ".tg-result-guide-connector::before",
+               ".tg-scene-orbit-dot", ".tx-role-art::before")
+    for stopped_css in ([_media_block(css, r"prefers-reduced-motion\s*:\s*reduce")] + ([] if enabled else [css])):
+        stopped = _base_rules(stopped_css)
+        for target in targets:
+            assert any(selector == target and all(properties.get(name) == "none" for name in ("animation", "transition", "transform"))
+                       for selector, properties in stopped), target
+    if not enabled:
+        assert "@keyframes" not in css
+        return
+    rules = _base_rules(css)
+
+    def effect_properties(generic, base, stage=None):
+        selectors = {generic, base}
+        if stage is not None:
+            selectors.add(generic.replace(' .tg-result-guide-', f' .tg-result-guide-step[data-stage="{stage}"] .tg-result-guide-', 1))
+        properties = {}
+        for selector, values in rules:
+            if selector in selectors:
+                properties.update(values)
+        return properties
+
+    halo_ends = []
+    for stage in (1, 2, 3):
+        properties = effect_properties('.tg-result-guide[data-motion-enabled="true"] .tg-result-guide-halo::before',
+                                       '.tg-result-guide-halo::before', stage)
+        assert properties["content"] == '\"\"' and properties["pointer-events"] == "none"
+        halo_ends.append(_animation_end(properties, {}))
+    assert 0 < halo_ends[0] < halo_ends[1] < halo_ends[2] <= 6
+    for generic, base, limit in (
+        ('.tg-scene[data-motion-enabled="true"] .tg-scene-orbit-dot', '.tg-scene-orbit-dot', 10),
+        ('.tx-role-story[data-motion-enabled="true"] .tx-role-art::before', '.tx-role-art::before', 3),
+    ):
+        properties = effect_properties(generic, base)
+        assert 0 < _animation_end(properties, {}) <= limit
 
 
 def _readability_shell():

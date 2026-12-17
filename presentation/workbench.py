@@ -63,13 +63,14 @@ def install_brand():
 .tg-brand-hero .tg-mark i{background:#65D1D0;}.tg-brand-hero .tg-mark i:last-child{background:#CFAB72;}
 .tg-brand-hero .tg-heading{color:#F7FBFC;margin:0 0 14px;max-width:720px;font-size:clamp(27px,3vw,41px);font-weight:650;letter-spacing:-.8px;line-height:1.3;text-wrap:balance;}
 .tg-brand-hero .tg-subtitle{color:#DFECF0;max-width:680px;font-size:15px;line-height:1.7;margin:0;}
-.tg-brand-hero[data-compact="true"]{min-height:100px;padding:12px 23px;border-radius:17px;margin-bottom:9px;}
-.tg-brand-hero[data-compact="true"] .tg-hero-content{grid-template-columns:minmax(0,1fr) 86px;gap:16px;}
-.tg-brand-hero[data-compact="true"] .tg-hero-character{width:86px;height:72px;}
+.tg-brand-hero[data-compact="true"]{min-height:124px;padding:12px 26px;border-radius:20px;margin-bottom:13px;background:radial-gradient(ellipse at 94% 40%,#154A58 0%,#081E2D 54%);}
+.tg-brand-hero[data-compact="true"] .tg-hero-content{grid-template-columns:minmax(0,1fr) 118px;gap:18px;}
+.tg-brand-hero[data-compact="true"] .tg-hero-character{width:118px;height:100px;}
+.tg-brand-hero[data-compact="true"] .tg-nora-scene{height:100%;aspect-ratio:auto;}
 .tg-brand-hero[data-compact="true"] .tg-hero-copy{padding:3px 10px 3px 0;}
 .tg-brand-hero[data-compact="true"] .tg-brand{margin-bottom:5px;gap:10px;}
 .tg-brand-hero[data-compact="true"] .tg-brand-name{font-size:16px;}
-.tg-brand-hero[data-compact="true"] .tg-brand-kicker{font-size:9px;letter-spacing:1.6px;}
+.tg-brand-hero[data-compact="true"] .tg-brand-kicker{font-size:10px;letter-spacing:1.4px;}
 .tg-brand-hero[data-compact="true"] .tg-mark{grid-template-columns:repeat(2,6px);gap:2px;}
 .tg-brand-hero[data-compact="true"] .tg-mark i{width:6px;height:6px;border-radius:2px;}
 .tg-brand-hero[data-compact="true"] .tg-heading{font-size:clamp(23px,2.3vw,29px);line-height:1.2;margin:0;letter-spacing:-.9px;}
@@ -77,7 +78,7 @@ def install_brand():
 .tg-note:focus-within,.tg-record:focus-within,.tg-next:focus-within,.tg-result:focus-within{outline:2px solid #168C94;outline-offset:3px;}
 @media(max-width:760px){.tg-hero-content{grid-template-columns:minmax(0,1fr) 166px;gap:16px;}.tg-hero-character{width:166px;height:180px;}.tg-brand-hero .tg-brand-kicker{letter-spacing:1px;font-size:9px;}}
 @media(max-width:640px){.tg-brand-kicker{display:none}.tg-flow{gap:3px;padding:4px;border-radius:11px;}.tg-step{padding:9px 4px;font-size:14px;word-break:keep-all}.tg-step b{display:block;margin-bottom:4px}.tg-heading{letter-spacing:-.7px}}
-@media(max-width:640px){.tg-brand-hero{min-height:230px;padding:22px 18px;border-radius:17px;}.tg-hero-content{grid-template-columns:minmax(0,1fr) 104px;gap:10px;}.tg-hero-character{width:104px;height:150px;}.tg-hero-art{left:62%;opacity:.38;}.tg-brand-hero::after{background:linear-gradient(90deg,#081E2D 0%,#081E2D 55%,#081E2DD9 100%);}.tg-hero-copy{padding:8px 0;box-shadow:10px 0 14px 6px #081E2D;}.tg-brand-hero .tg-heading{font-size:28px;letter-spacing:-.7px;}.tg-brand-hero .tg-subtitle{font-size:14px;line-height:1.7;}.tg-brand-hero[data-compact="true"]{padding:12px 16px;min-height:100px;}.tg-brand-hero[data-compact="true"] .tg-hero-content{grid-template-columns:minmax(0,1fr) 60px;gap:9px;}.tg-brand-hero[data-compact="true"] .tg-hero-character{width:60px;height:64px;}.tg-brand-hero[data-compact="true"] .tg-heading{font-size:22px;}}
+@media(max-width:640px){.tg-brand-hero{min-height:230px;padding:22px 18px;border-radius:17px;}.tg-hero-content{grid-template-columns:minmax(0,1fr) 104px;gap:10px;}.tg-hero-character{width:104px;height:150px;}.tg-hero-art{left:62%;opacity:.38;}.tg-brand-hero::after{background:linear-gradient(90deg,#081E2D 0%,#081E2D 55%,#081E2DD9 100%);}.tg-hero-copy{padding:8px 0;box-shadow:10px 0 14px 6px #081E2D;}.tg-brand-hero .tg-heading{font-size:28px;letter-spacing:-.7px;}.tg-brand-hero .tg-subtitle{font-size:14px;line-height:1.7;}.tg-brand-hero[data-compact="true"]{padding:12px 16px;min-height:112px;}.tg-brand-hero[data-compact="true"] .tg-hero-content{grid-template-columns:minmax(0,1fr) 82px;gap:10px;}.tg-brand-hero[data-compact="true"] .tg-hero-character{width:82px;height:86px;}.tg-brand-hero[data-compact="true"] .tg-heading{font-size:22px;}}
 </style>""")
 
 

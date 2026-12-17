@@ -1,0 +1,87 @@
+{
+  "schema": "graphics-motion-refresh-validation.v1",
+  "date": "2026-12-16",
+  "timezone": "America/Chicago",
+  "result": "pass",
+  "tests": {
+    "distinct": 280,
+    "passed": 280,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "scope": "excipient_roles_and_graphics",
+        "tests": 216,
+        "passed": 216,
+        "seconds": 53.228
+      },
+      {
+        "scope": "motion_and_navigation",
+        "tests": 32,
+        "passed": 32,
+        "seconds": 22.725
+      },
+      {
+        "scope": "scene_graphics",
+        "tests": 32,
+        "passed": 32,
+        "seconds": 8.945
+      }
+    ]
+  },
+  "checks": {
+    "independent_review": "pass; orbit CSS conflict corrected",
+    "syntax": "pass",
+    "whitespace": "pass",
+    "source_values_and_scope": "preserved",
+    "scientific_state_and_exports": "preserved",
+    "bundled_png_bytes": "unchanged; local cloud placeholders restored from Git objects",
+    "image_network_requests": false,
+    "native_navigation_keys_and_labels": "preserved"
+  },
+  "motion": {
+    "reading_guide_max_seconds": 5,
+    "scene_orbit_seconds": 8,
+    "role_halo_seconds": 2.6,
+    "finite_playback": true,
+    "text_and_numbers_animate": false,
+    "scientific_paths_or_chart_values_animate": false,
+    "global_toggle_stops_effects": true,
+    "explicit_section_disabled_stops_effects": true,
+    "reduced_motion_css_tests": "pass"
+  },
+  "browser": {
+    "desktop_scene_and_role_panels": "pass",
+    "nora_caption_inside_header": true,
+    "korean_and_english": "pass",
+    "motion_off_computed_styles": "animation none; transition 0s; transform none",
+    "width_768_sidebar_open": {
+      "document_overflow_pixels": 0,
+      "navigation_columns": 2,
+      "guide_columns": 1
+    },
+    "width_320_sidebar_collapsed": {
+      "document_overflow_pixels": 0,
+      "readable_english_menu_words": true,
+      "role_columns": 1,
+      "environment_columns": 1,
+      "guide_columns": 1
+    },
+    "temporary_viewport_reset": true,
+    "system_reduced_motion_changed": false
+  },
+  "production_sha256": {
+    "presentation/excipient_graphics.py": "25db7d3433d848e1fe6c8ff1d1d5f455b7303576e4b912481f4b6e472480b260",
+    "presentation/excipient_roles.py": "c1776c82ecce405a81a6e8c2cee54b55ea4edf807f5dd1ea72caa12dd3900fc0",
+    "presentation/motion.py": "9c1aedc85b050835ad6cc70cac5670de6a6e696158f6d0b244554813cbfd741e",
+    "presentation/navigation.py": "429f849bc8f4c13c656e0196ff4624f96af93f08a61de6340dfbb1bce288dab6",
+    "presentation/result_guide.py": "f5891a6784eb5a30c8912b26b8d3b83c51ee66bd727259ee25f70f3a8d42e131",
+    "presentation/visual_assets.py": "265b4a0e0211320710894816cec87b44e168274bdc52d28a90b2a40fddadd80b",
+    "presentation/workbench.py": "2aebff06c90dbe18f09c0d24a1def576410f010a30a8610013d4e6b876470a1b"
+  },
+  "warnings": [
+    "Existing anyio pytest-plugin CallSpec2 deprecation warning"
+  ],
+  "limits": "Focused selected tests and Chromium browser checks; no full historical suite, exhaustive device coverage or formal accessibility audit."
+}
