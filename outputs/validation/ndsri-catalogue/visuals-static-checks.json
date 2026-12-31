@@ -1,0 +1,19 @@
+{
+  "baseline": "/private/tmp/toxiscope-ndsri-visual-final",
+  "cache_free_python": true,
+  "actual_catalogue_sha256": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+  "files": [
+    {
+      "path": "presentation/ndsri_catalogue.py",
+      "python_3_11_grammar": true,
+      "no_trailing_whitespace": true,
+      "sha256": "d3ded7a3bcc40e5ae0aea0691d889a24adca9f9e9d7eab1a7a89e312e2f3cd61"
+    },
+    {
+      "path": "tests/test_ndsri_catalogue_visuals.py",
+      "python_3_11_grammar": true,
+      "no_trailing_whitespace": true,
+      "sha256": "a4774717520bd287cd5e9a2a6a59e15a87fec92cbe9626bacf6613a0ad3908fb"
+    }
+  ]
+}

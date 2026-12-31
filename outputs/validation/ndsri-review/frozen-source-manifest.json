@@ -57,7 +57,14 @@
       "path": "scripts/build_ndsri_catalogue.py",
       "sha256": "65655f4b252257f6b3effa733f136c8af1833dc1890d14ee6ed34a3797403a47",
       "size_bytes": 23009
+    },
+    {
+      "path": "tests/test_workbench_ui.py",
+      "sha256": "42123cc3ba977c129f7321c65cbd35598f9e93f924b1652cd5803d69e7f333ed",
+      "size_bytes": 24661
     }
   ],
-  "scope": "Source equality and Python syntax; not biological validation."
+  "scope": "Source equality and Python syntax; not biological validation.",
+  "implementation_commit": "f141f09697bfc79c9a95a5e850df4950b8cc03f3",
+  "test_refresh_note": "Full regression plus final focused files; the workbench SVG target locator was corrected without implementation changes."
 }

@@ -1,0 +1,85 @@
+{
+  "schema": "ndsri-regression-summary.v1",
+  "implementation_commit": "f141f09697bfc79c9a95a5e850df4950b8cc03f3",
+  "unique_primary_tests": 2778,
+  "passed": 2778,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "subtests_passed_separately": 31,
+  "accounting": "Distinct (classname,name), in artifact order with final focused results replacing earlier cases; sweeps and duplicate runs not added.",
+  "initial_failure": "Old workbench test selected the first SVG, now a catalogue preview; corrected to the exact committed canonical graph, retaining and strengthening atom/highlight/snapshot checks.",
+  "artifacts": [
+    {
+      "path": "outputs/validation/ndsri-review/full-regression-shard-0.xml",
+      "sha256": "38d45e1b0bbcee6a12c099adba62665c5b65e1a629febbb3761339429750b8d4",
+      "suite": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "1353",
+        "time": "341.058",
+        "timestamp": "2026-12-31T10:40:30.442537-06:00",
+        "hostname": "Lee-New-Mac.local"
+      }
+    },
+    {
+      "path": "outputs/validation/ndsri-review/full-regression-shard-1-initial.xml",
+      "sha256": "067509f0669cd8ee93dd52aba3ed4bb90a66c3786723a1ea9b2388ab26109267",
+      "suite": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "1",
+        "skipped": "0",
+        "tests": "1453",
+        "time": "379.224",
+        "timestamp": "2026-12-31T10:40:30.442541-06:00",
+        "hostname": "Lee-New-Mac.local"
+      }
+    },
+    {
+      "path": "outputs/validation/ndsri-review/catalogue-guards.xml",
+      "sha256": "1478541bf9555de574778a814ac84e29120f91624038a59d456313c1dfce88aa",
+      "suite": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "91",
+        "time": "3.567",
+        "timestamp": "2026-12-31T10:44:15.753670-06:00",
+        "hostname": "Lee-New-Mac.local"
+      }
+    },
+    {
+      "path": "outputs/validation/ndsri-review/catalogue-workflow-ui.xml",
+      "sha256": "ec0346d63c50899478bcc81753f049d7b19b1e7fc202e72a1951c3818fcb1516",
+      "suite": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "28",
+        "time": "10.298",
+        "timestamp": "2026-12-31T10:42:19.853874-06:00",
+        "hostname": "Lee-New-Mac.local"
+      }
+    },
+    {
+      "path": "outputs/validation/ndsri-review/workbench-final.xml",
+      "sha256": "efb32d1eceb2b54535a146c7158d12a101eee08ff255dea0e6dc80997ab6c85d",
+      "suite": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "12",
+        "time": "34.620",
+        "timestamp": "2026-12-31T10:48:23.490001-06:00",
+        "hostname": "Lee-New-Mac.local"
+      }
+    }
+  ],
+  "biological_validation": false
+}

@@ -373,6 +373,26 @@ def test_molecule_renderer_uses_canonical_atom_indices_and_preserves_edited_inpu
     from xml.etree import ElementTree as ET
     from presentation import molecule
 
+    def assert_assessed_graph_svg(app, result):
+        # Source-catalogue previews are also genuine molecular SVGs. Select
+        # the committed assessment graph by its exact canonical-SMILES record,
+        # independently of where either depiction appears in the page.
+        drawings = [match.group(0) for item in app.markdown
+                    for match in re.finditer(r"<svg\b.*?</svg>", str(item.value), re.DOTALL)]
+        matching = []
+        marker = "Isomeric SMILES: " + result["canonical_smiles"] + ". "
+        for drawing in drawings:
+            root = ET.fromstring(drawing)
+            description = root.find("{http://www.w3.org/2000/svg}desc")
+            if description is not None and description.text and marker in description.text:
+                matching.append((root, description.text))
+        assert matching, "No SVG is bound to the committed assessment graph"
+        for root, description in matching:
+            assert "RDKit two-dimensional depiction" in description
+            assert "3 atoms; 2 bonds." in description
+            assert "Highlighted submitted atom indices: 1, 2." in description
+            assert {item.get("class") for item in root.iter() if item.tag.endswith("ellipse")} == {"atom-1", "atom-2"}
+
     # A spy wraps the real RDKit renderer; the UI receives actual drawing output.
     with patch.object(molecule, "render_molecule_svg", wraps=molecule.render_molecule_svg) as draw:
         app = _start_workbench()
@@ -384,16 +404,7 @@ def test_molecule_renderer_uses_canonical_atom_indices_and_preserves_edited_inpu
         package = copy.deepcopy(app.session_state["evidence_package"])
         assert result["canonical_smiles"] == "CCCl"
         _assert_draws_match_screening(draw, result)
-        drawings = [match.group(0) for item in app.markdown
-                    for match in re.finditer(r"<svg\b.*?</svg>", str(item.value), re.DOTALL)]
-        assert drawings
-        root = ET.fromstring(drawings[0])
-        description = root.find("{http://www.w3.org/2000/svg}desc")
-        assert description is not None
-        assert description.text is not None
-        assert "RDKit two-dimensional depiction" in description.text
-        assert "Highlighted submitted atom indices: 1, 2" in description.text
-        assert {item.get("class") for item in root.iter() if item.tag.endswith("ellipse")} >= {"atom-1", "atom-2"}
+        assert_assessed_graph_svg(app, result)
         for changed_structure in ("N#CC", "not-a-smiles"):
             draw.reset_mock()
             app.text_area(key="smiles").set_value(changed_structure).run(timeout=30)
@@ -404,6 +415,7 @@ def test_molecule_renderer_uses_canonical_atom_indices_and_preserves_edited_inpu
             assert any("마지막 분석 스냅샷" in item.value for item in app.warning)
             assert "Synthetic canonical-index fixture" in _snapshot_bar(app)
             _assert_draws_match_screening(draw, result)
+            assert_assessed_graph_svg(app, result)
 
 
 def test_noncanonical_degradant_drawing_binds_highlights_without_rewriting_raw_provenance():
