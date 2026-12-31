@@ -1,15 +1,15 @@
 # NDSRI 출처 자료 확대·검색·선택 검증
 
-**상태: 전체 소프트웨어 회귀·확대 자료 UI 검증 통과. 공개 배포 확인 대기.** 이 문서는 소프트웨어와 공식표 전사/연결의 검토 기록이며 독립 독성학적 예측 성능이나 ICH 규제 수용성의 인증서가 아니다.
+**상태: 전체 소프트웨어 회귀·확대 자료 UI·공개 배포 검증 통과.** 이 문서는 소프트웨어와 공식표 전사/연결의 검토 기록이며 독립 독성학적 예측 성능이나 ICH 규제 수용성의 인증서가 아니다.
 
 | 추적 항목 | 기록 |
 | --- | --- |
 | 기준 commit | `ba3e5e7cdbad1718719c4f75746dd5c6630a50fe` |
 | 작업 branch | `codex/ndsri-reference-expansion` |
 | 최종 구현 commit·동결 manifest | 구현 `f141f09697bfc79c9a95a5e850df4950b8cc03f3` · [12개 파일 동결 manifest](../../outputs/validation/ndsri-review/frozen-source-manifest.json) |
-| 전체 회귀·실서비스 확인 | 2,778개 고유 primary 테스트·31개 subtest 통과. 공개 배포 확인 대기. |
+| 전체 회귀·실서비스 확인 | 2,778개 고유 primary 테스트·31개 subtest 통과. 공개 앱 다운로드와 기관별 근거 연결 확인. |
 
-[기계 판독 요약](ndsri-validation-2026-12-31-summary.json)에 현재 수치와 pending 필드를 별도로 보존한다.
+[기계 판독 요약](ndsri-validation-2026-12-31-summary.json)에 현재 수치와 배포 결과를 보존한다.
 
 ## 포함된 자료와 역할
 
@@ -66,5 +66,11 @@ EMA는 Appendix 1의 개별 참고값과 Appendix 2 CPCA 방법·Appendix 3 EAT�
 
 원 독성시험·AI의 독립 도출·제품 내 발생·분석법·환자 위험·규제 class·채택 규격은 독립 검증하지 않았다. CPCA/LTL/복수 불순물 총노출을 새로 계산하지 않는다. source role 미확정, 미지원 stereo, 복합/모호 target, 숫자가 아닌 한도, interim 및 이번 subset 밖 구조는 자동 적용 대상이 아니다.
 
-공개 앱 배포와 새 세션의 검색·기관 승계·JSON/TXT/worker 일치 확인은 현재 대기 중이다. 완료 후 게시 commit과 실제 다운로드 검사를 아래에 기록한다.
+[PR #4](https://github.com/lyn0109-Toxi/ToxiScope/pull/4)를 `cb7089421c6d32de3b5d122f9f6bba6a837b30dc`로 병합하고 [공개 앱](https://toxiguard-ai-toxiscope.streamlit.app/)의 새 브라우저 세션에서 확인했다. 133개 공식 행·NDSRI 37개 구조·48개 기관별 행이 표시됐다. 이름 검색, 구조 SVG, 분자식, 출처 날짜·링크와 명시적 분석 버튼을 확인했다.
+
+실서버의 N-nitroso-diclofenac에서 EMA 78000 ng/day와 FDA 1500 ng/day를 각각 선택했다. FDA 값을 미리 보기만 했을 때 기존 EMA 평가가 유지되고, 명시적 분석 후에만 FDA 값과 기관이 승계됐다. 한글→영문→한글 전환 후에도 평가가 유지됐다. CPCA 범주 5는 ICH Class 5와 구분되며 최종 분류·채택 AI는 미결정, 일반 TTC는 보류, 통계 모델은 미실행 상태였다. 실제 시험 자료나 제품 적용 확인을 합성하지 않았다.
+
+실제로 내려받은 두 기관의 JSON에서 source hash·선택 ID·동일 graph가 현재 자료집과 일치했다. 각 JSON의 review와 worker review가 같고, TXT 전체가 JSON narrative와 같았다. [공개 배포 확인 요약](../../outputs/validation/ndsri-review/production-validation-summary.json), [EMA JSON](../../outputs/validation/ndsri-review/production-ema-evidence.json), [EMA TXT](../../outputs/validation/ndsri-review/production-ema-review.txt), [FDA JSON](../../outputs/validation/ndsri-review/production-fda-evidence.json), [FDA TXT](../../outputs/validation/ndsri-review/production-fda-review.txt).
+
+실서버 runtime은 Python 3.14.11, RDKit 2026.9.3, Streamlit 1.69.0, NumPy 2.6.0, pandas 3.1.2였다. 이 확인은 출처·구조·UI·계산·내보내기의 기술적 일치 검증이며 독성학적 결론이나 규제 수용성의 독립 검증을 의미하지 않는다.
 

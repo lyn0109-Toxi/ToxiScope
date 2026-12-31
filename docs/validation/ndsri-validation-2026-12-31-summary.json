@@ -1,12 +1,13 @@
 {
   "schema": "ndsri-reference-validation-summary.v1",
   "date_utc": "2026-12-31",
-  "status": "software_validation_passed_deployment_pending",
+  "status": "software_and_production_validation_passed",
   "source_control": {
     "base_commit": "ba3e5e7cdbad1718719c4f75746dd5c6630a50fe",
     "branch": "codex/ndsri-reference-expansion",
     "final_source_commit": "f141f09697bfc79c9a95a5e850df4950b8cc03f3",
-    "frozen_source_manifest": "outputs/validation/ndsri-review/frozen-source-manifest.json"
+    "frozen_source_manifest": "outputs/validation/ndsri-review/frozen-source-manifest.json",
+    "merged_code_commit": "cb7089421c6d32de3b5d122f9f6bba6a837b30dc"
   },
   "catalogue": {
     "path": "core/data/nitrosamine_intake_sources.json",
@@ -116,10 +117,21 @@
     "duplicate_focused_runs_added_to_total": false
   },
   "deployment": {
-    "status": "pending_live_smoke",
+    "status": "passed",
     "app_url": "https://toxiguard-ai-toxiscope.streamlit.app/",
-    "deployed_commit": null,
-    "live_smoke_results": null
+    "deployed_commit": "cb7089421c6d32de3b5d122f9f6bba6a837b30dc",
+    "live_smoke_results": "outputs/validation/ndsri-review/production-validation-summary.json",
+    "runtime_versions": {
+      "python": "3.14.11",
+      "rdkit": "2026.9.3",
+      "streamlit": "1.69.0",
+      "numpy": "2.6.0",
+      "pandas": "3.1.2"
+    },
+    "actual_downloads_match_current_catalogue": true,
+    "json_worker_review_equal_for_both_authorities": true,
+    "txt_narrative_equal_for_both_authorities": true,
+    "ko_en_ko_preserved": true
   },
   "limits": {
     "source_snapshot_not_comprehensive": true,

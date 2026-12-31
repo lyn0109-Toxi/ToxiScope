@@ -1,0 +1,79 @@
+{
+  "schema": "ndsri-production-validation.v1",
+  "checked_on_utc": "2026-12-31",
+  "status": "passed",
+  "app_url": "https://toxiguard-ai-toxiscope.streamlit.app/",
+  "deployed_code_commit": "cb7089421c6d32de3b5d122f9f6bba6a837b30dc",
+  "implementation_commit": "f141f09697bfc79c9a95a5e850df4950b8cc03f3",
+  "catalogue_fingerprint": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+  "catalogue_version": "ndsri-catalogue.2026-12-31.v1",
+  "observed_counts": {
+    "official_reference_rows": 133,
+    "ndsri_unique_graphs": 37,
+    "ndsri_authority_rows": 48
+  },
+  "browser_checks": {
+    "local_name_query": "diclofenac",
+    "graph_svg_and_formula_visible": true,
+    "source_dates_and_links_visible": true,
+    "explicit_application_required": true,
+    "fda_preview_did_not_change_existing_ema_assessment": true,
+    "selected_authority_carried_to_intake_review": true,
+    "ko_en_ko_review_preserved": true,
+    "cpca_category_distinct_from_ich_class": true,
+    "no_automatic_model_execution": true
+  },
+  "downloaded_reviews": [
+    {
+      "authority": "EMA",
+      "reference_id": "ema-ndsri-683840f5d8258019f709-lifetime-2026-12-31",
+      "ai_ng_day": 78000.0,
+      "source_date": "2026-10-13",
+      "graph_fingerprint": "683840f5d8258019f709b96715726bc49d222787eb57fe5214bf5bd6dcc19d8b",
+      "exact_source_graph": true,
+      "source_fingerprint_matches_current_catalogue": true,
+      "identity_verified": false,
+      "generic_ttc_ug_day": null,
+      "statistical_model_run_status": "not_performed",
+      "adopted_ai_ng_day": null,
+      "final_class": null,
+      "exposure_and_ratio": null,
+      "json_worker_review_equal": true,
+      "txt_narrative_equal": true,
+      "evidence_path": "outputs/validation/ndsri-review/production-ema-evidence.json",
+      "evidence_sha256": "705f075f59c24cfe7f2ed4633cdfbfd158c1d8398e982c35df86e4d74417c4b9",
+      "text_path": "outputs/validation/ndsri-review/production-ema-review.txt",
+      "text_sha256": "cd4aaf2561c7b4061641059dd0ca0d962581f2bbbf72aca24992abc3c5ed63cb"
+    },
+    {
+      "authority": "FDA",
+      "reference_id": "fda-ndsri-683840f5d8258019f709-lifetime-2026-12-31",
+      "ai_ng_day": 1500.0,
+      "source_date": "2026-09-24",
+      "graph_fingerprint": "683840f5d8258019f709b96715726bc49d222787eb57fe5214bf5bd6dcc19d8b",
+      "exact_source_graph": true,
+      "source_fingerprint_matches_current_catalogue": true,
+      "identity_verified": false,
+      "generic_ttc_ug_day": null,
+      "statistical_model_run_status": "not_performed",
+      "adopted_ai_ng_day": null,
+      "final_class": null,
+      "exposure_and_ratio": null,
+      "json_worker_review_equal": true,
+      "txt_narrative_equal": true,
+      "evidence_path": "outputs/validation/ndsri-review/production-fda-evidence.json",
+      "evidence_sha256": "a62fdd9d393544c4a389d191c254749c7028f2f4f65dcdef393eead8d3a39e42",
+      "text_path": "outputs/validation/ndsri-review/production-fda-review.txt",
+      "text_sha256": "b2ed8370a1ce8e2fe4c3dab454cf8072f19215c589fb77ba023de268193a65a3"
+    }
+  ],
+  "scope": "Public UI plus downloaded source/provenance/export consistency; not biological or regulatory validation.",
+  "runtime_versions": {
+    "python": "3.14.11",
+    "rdkit": "2026.9.3",
+    "streamlit": "1.69.0",
+    "numpy": "2.6.0",
+    "pandas": "3.1.2"
+  },
+  "checked_at_utc": "2026-12-31 18:09:53 UTC"
+}
