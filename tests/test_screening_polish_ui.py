@@ -119,7 +119,7 @@ def _seed_matching_ntr(app):
     return saved_documents, saved_assertions
 
 
-def test_acetaminophen_zero_matches_show_five_executed_rules_neutral_features_and_one_derived_record():
+def test_acetaminophen_zero_matches_show_recorded_executed_rules_neutral_features_and_one_derived_record():
     from presentation import molecule
 
     with patch.object(molecule, "render_molecule_svg", wraps=molecule.render_molecule_svg) as drawing:
@@ -129,14 +129,15 @@ def test_acetaminophen_zero_matches_show_five_executed_rules_neutral_features_an
     assert result["expert_alerts"] == result["statistical_alerts"] == []
     inventory = result["screening_inventory"]
     assert inventory["execution_status"] == "completed"
-    assert inventory["rule_count"] == inventory["executed_rule_count"] == 5
+    assert inventory["rule_count"] == inventory["executed_rule_count"] == len(qsar.ASHBY_ALERTS)
+    assert inventory["ruleset_version"] == qsar.SCREENING_RULESET_VERSION
     assert all(row["execution_status"] == "completed" and row["match_count"] == 0 for row in inventory["rules"])
     markup = _markup(app)
     banner = markup.with_class("tg-result")
-    assert len(banner) == 1 and "실행 규칙 5개 · 일치 0개" in _node_text(banner[0])
+    assert len(banner) == 1 and f"실행 규칙 {inventory['executed_rule_count']}개 · 일치 0개" in _node_text(banner[0])
     assert "패키지 기록 1" in _node_text(banner[0])
     rows = markup.with_class("tg-rule")
-    assert len(rows) == 5
+    assert len(rows) == inventory["rule_count"]
     assert all("미일치 · 0" in _node_text(row) for row in rows)
     assert not markup.with_class("matched")
     assert {_node_text(node) for node in markup.with_class("tg-feature")} == {"1방향족 고리", "1아미드 결합", "1OH기"}
@@ -257,8 +258,16 @@ def test_next_review_action_captures_same_event_dirty_input_and_excludes_old_sna
         assert app.text_input(key="ntr_compound_name").value == value
 
 
-def test_missing_execution_inventory_is_unknown_instead_of_inferred_as_five_zeroes():
+def test_missing_execution_inventory_archives_snapshot_without_inferred_rules_or_losing_independent_work():
     app = _assess()
+    documents, assertions = _seed_matching_ntr(app)
+    app.segmented_control(key="analysis_view").set_value("용출 비교").run(timeout=30)
+    app.button(key='be_calculate').click().run(timeout=30)
+    assert not app.exception
+    be_instance = app.session_state["be_result"]
+    be_payload = copy.deepcopy(be_instance.to_dict())
+    be_export = copy.deepcopy(app.session_state["be_export"])
+    app.segmented_control(key="analysis_view").set_value("구조 신호").run(timeout=30)
     result = copy.deepcopy(app.session_state["results"])
     result.pop("screening_inventory")
     package = copy.deepcopy(app.session_state["evidence_package"])
@@ -267,9 +276,22 @@ def test_missing_execution_inventory_is_unknown_instead_of_inferred_as_five_zero
     app.session_state["evidence_package"] = package
     app.run(timeout=30)
     assert not app.exception
-    assert "실행 범위 확인이 필요합니다" in _text(app)
-    assert "실행 규칙 5개" not in _text(app)
+    assert app.session_state["results"] is None
+    assert app.session_state["evidence_package"] is None
+    assert app.session_state["legacy_source_package"] == package
+    assert app.session_state["evidence_export"] is None
+    assert app.session_state["structure_review_export"] is None
+    assert app.session_state["pharmacopoeial_review_export"] is None
+    assert app.session_state["impurity_inventory_export"] is None
+    assert any("이전 구조 결과를 현재 화면에서 제외했습니다" in item.value for item in app.info)
+    assert f"실행 규칙 {len(qsar.ASHBY_ALERTS)}개" not in _text(app)
     assert not _markup(app).with_class("tg-rule")
+    assert not any(item.proto.label == "근거 패키지 JSON" for item in app.get("download_button"))
+    assert [item.to_dict() for item in app.session_state["ntr_docs"]] == documents
+    assert [item.to_dict() for item in app.session_state["ntr_assertions"]] == assertions
+    assert app.session_state["be_result"] is be_instance
+    assert app.session_state["be_result"].to_dict() == be_payload
+    assert app.session_state["be_export"] == be_export
     assert not app.success
 
 
@@ -277,10 +299,12 @@ def test_failed_rule_is_displayed_as_incomplete_not_an_unmatched_completed_rule(
     broken = dict(qsar.ASHBY_ALERTS["Nitro Group"], smarts="[")
     with patch.dict(qsar.ASHBY_ALERTS, {"Nitro Group": broken}):
         app = _assess()
-    assert app.session_state["results"]["screening_inventory"]["executed_rule_count"] == 4
+    inventory = app.session_state["results"]["screening_inventory"]
+    assert inventory["rule_count"] == len(qsar.ASHBY_ALERTS)
+    assert inventory["executed_rule_count"] == inventory["rule_count"] - 1
     text = _text(app)
-    assert "규칙 실행 4/5개 · 추가 확인 필요" in text
-    assert "실행 오류" in text and "실행 규칙 5개 · 일치 0개" not in text
+    assert f"규칙 실행 {inventory['executed_rule_count']}/{inventory['rule_count']}개 · 추가 확인 필요" in text
+    assert "실행 오류" in text and f"실행 규칙 {inventory['rule_count']}개 · 일치 0개" not in text
     assert not app.success
 
 

@@ -1,12 +1,15 @@
 # TOxiScope
 
-Rule-based structural alert screening and regulatory evidence review with
-impurity evidence, degradation profiling, and draft narrative support.
+Structural alert screening, optional local Ames read-across kNN and regulatory
+evidence review with impurity evidence, degradation profiling and draft narratives.
 
-The SAR screen matches a limited set of SMARTS rules. It does not implement a
-trained statistical model, calibrated mutagenicity probabilities, or a second
-independent QSAR method. No alert is an unknown finding within this limited
-screen, not proof of safety, negative mutagenicity, or ICH M7 Class 5. A shared
+The SAR screen executes **20 versioned SMARTS alert/context rules**, including
+N-nitroso motifs and separately labelled nitrosation-precursor context. An optional
+**VEGA Ames kNN 1.0.1** statistical read-across model runs locally on explicit request.
+The app does not establish calibrated mutagenicity probabilities or independent
+validated complementarity between the model and the expert rules. No alert is an
+unknown finding within this limited screen, not proof of safety, negative
+mutagenicity or ICH M7 Class 5. A shared
 drug-substance alert does not establish control or Class 4. The app leaves the
 ICH M7 class unassigned for qualified review. Local historical dossier assertions
 are unverified source leads; records with identified identity/source errors are
@@ -17,9 +20,11 @@ scientific validation or regulatory acceptance.
 The application reviews supplied molecular graphs and linked source records.
 It does not identify or quantify constituents or related substances in a physical
 sample from HPLC, LC-MS or NMR raw data. Peak integration, calibration, response
-factors, recovery, precision and LOD/LOQ validation are not implemented. The five
-SMARTS rules have no established external predictive performance or validated
-applicability domain. No match, no source record or no generated product is not
+factors, recovery, precision and LOD/LOQ validation are not implemented. The
+hand-authored SMARTS rules have no established external predictive performance
+or validated applicability domain. Technical model-execution checks do not
+reproduce the developer's external model validation. No match, no source record
+or no generated product is not
 a negative assay, absence of impurities or evidence of stability. Disconnected
 graphs retain all fragments and withhold cLogP because a salt/mixture partition
 model is not established.
@@ -27,6 +32,62 @@ model is not established.
 The [structure-based validation review](docs/validation/structure-based-validation-2026-12-31.md)
 records the supported uses, source/identity quarantines, withheld reaction rules,
 software checks and remaining scientific/analytical validation gaps.
+
+## Optional local Ames statistical model
+
+After assessing a current structure, explicitly request **VEGA Ames kNN** from
+the genotoxicity review. Ordinary rule screening, reports and automated tests
+do not download or run this model. The first explicit preparation retrieves the
+official VEGA GUI 1.2.6 software archive (about **218 MiB**) and verifies its fixed
+SHA-256 before extracting the reviewed engine. The app launches only the selected
+model in a headless local Java process; it does not launch the desktop GUI or
+download unrelated Python/Conda models. The upstream engine is not rehosted in
+this repository. See [the official distribution and GPL statement](https://www.vegahub.eu/download/vega-qsar-download/)
+and [third-party notices](scripts/vega/THIRD_PARTY_NOTICES.md).
+
+Deployment requires **Java 17 or newer**. Streamlit Community Cloud uses
+`default-jdk-headless` from `packages.txt` (Java 17 on Debian 12, Java 21 on Debian 13); the JDK compiles the small bridge
+in `scripts/vega/`. A local JRE-only installation may explicitly prepare the
+SHA-pinned Eclipse ECJ compiler (about 3.2 MiB). Administrators can configure
+`TOXISCOPE_VEGA_JAVA` and `TOXISCOPE_VEGA_CACHE` for an existing Java executable
+and persistent runtime cache. Downloads request fixed public software URLs;
+the submitted structure is passed to the local engine on standard input and
+is not sent to a QSAR service. One engine process per Python worker is allowed,
+with a 384 MiB Java heap limit, bounded output and a timeout. Initial preparation,
+runtime availability and individual execution failures remain explicit states.
+
+The endpoint is **bacterial reverse mutation (Ames)**. This is a statistical
+read-across kNN model with up to four model-selected neighbours, not an
+experimental assay or an overall genotoxicity assessment. The displayed raw
+model class is separate from the applicability-qualified model signal. Following
+the [model's QMRF 1.0.1](https://www.vegahub.eu/vegahub-dwn/qmrf/QMRF_KNN_MUTA.pdf),
+ADI ≥0.9 is the model's in-domain category; ADI from 0.65 to below 0.9 is potentially
+outside and below 0.65 is outside. This integration withholds the usable signal
+unless ADI ≥0.9. **ADI is not a toxicity or safety probability.** Missing or
+unsupported outputs remain undetermined. Bundled reference-data observations,
+when returned, retain a separate label and unreviewed-original-study status.
+
+Input is bound to the current canonical graph and model/adapter versions. The
+adapter preserves the submitted structure: it does not remove salts, neutralize,
+select a parent or restore stereochemistry. Disconnected graphs, isotopic labels,
+net-charged structures, unsupported elements and graphs beyond the execution
+size bound are withheld. Net-neutral charge-separated nitro representations may
+run. If the engine's returned graph loses stereochemistry or otherwise differs,
+no model prediction is interpreted. A graph match checks technical consistency;
+it does not establish stereochemical predictive specificity.
+
+Current QA includes packet/input/version/applicability failure cases, successful
+official runtime installation and public-structure engine probes. These are
+software checks, **not an external sensitivity/specificity validation**. A public
+nitrobenzene probe produced a negative kNN class while the expert nitro motif
+matched; both findings remain visible for review. Nitrosamine-specific coverage,
+chromosomal damage and other genotoxic mechanisms require separate evidence.
+No automated CPCA category, enhanced-Ames finding, acceptable intake or final
+ICH M7 class is assigned. N-nitroso/high-potency cohort context withholds the
+generic TTC; a negative model output does not remove that guard. The official
+QMRF also contains inconsistent rat-carcinogenicity wording in section 3.5;
+the executed endpoint and this limitation remain explicit in the audit/export.
+See [implementation evidence and limits](outputs/validation/genotox-expansion/model-feasibility.md).
 
 ## Interface language
 
@@ -458,7 +519,10 @@ software regression checks, not scientific validation or regulatory acceptance.
 ## Core Modules
 
 - `core/regulatory.py`: compatibility API for app and tests
-- `core/qsar.py`: limited SMARTS structural screening; legacy statistical APIs remain for compatibility without model predictions
+- `core/qsar.py`: expanded SMARTS alert/context screening and input-bound optional-model attachment; final ICH M7 class remains unassigned
+- `core/qsar_vega.py`: SHA/version-pinned local VEGA Ames statistical read-across kNN adapter with explicit execution state and applicability
+- `core/structural_alerts.py`: versioned hand-authored alert/precursor catalogue and source-scoped limitations
+- `core/nitrosamine.py`: graph-bound N-nitroso/precursor context and high-potency generic-TTC guard; no automated CPCA or acceptable intake
 - `core/evidence.py`: evidence objects and source traceability
 - `core/compendial.py`: unverified legacy impurity-reference leads with exact name and technical graph binding
 - `core/pharmacopoeia.py`: scoped USP/Ph. Eur./BP/KP public-source review, with unknown coverage and no compliance determination

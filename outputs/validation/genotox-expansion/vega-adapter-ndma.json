@@ -1,0 +1,311 @@
+{
+  "schema": "vega-ames-qsar.v1",
+  "adapter_version": "vega-knn-adapter.2026-12-31.v1",
+  "run_status": "completed",
+  "model_id": "MUTA_KNN",
+  "model_version": "1.0.1",
+  "engine_version": "1.2.6",
+  "method_kind": "knn_read_across_statistical",
+  "endpoint": "Bacterial reverse mutation (Ames), model-reported classification",
+  "input_binding": {
+    "canonical_smiles": "CN(C)N=O",
+    "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+    "input_sha256": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+    "parser_policy_version": "strict-smiles.v1"
+  },
+  "structure_audit": {
+    "schema": "molecular-structure-audit.v1",
+    "audit_version": "strict-smiles-processing.v1",
+    "status": "passed",
+    "scope": "Technical processing of the supplied molecular graph only; not chemical identity, biological validity, safety or regulatory validation.",
+    "input_smiles": "CN(C)N=O",
+    "input_sha256": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+    "input_ascii_repr": null,
+    "parser_policy_version": "strict-smiles.v1",
+    "canonical_smiles": "CN(C)N=O",
+    "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+    "rdkit_version": "2026.09.3",
+    "parser_policy": {
+      "parseName": false,
+      "allowCXSMILES": false,
+      "removeHs": false,
+      "internal_whitespace": "rejected",
+      "fragment_policy": "preserve all",
+      "charge_policy": "preserve; no neutralization"
+    },
+    "checks": [
+      {
+        "check_id": "input_format",
+        "status": "passed",
+        "detail": "SMILES-only input; outer whitespace removed without changing graph content."
+      },
+      {
+        "check_id": "strict_parse",
+        "status": "passed",
+        "detail": "Parsed with name and CX extensions disabled; explicit hydrogen atoms retained."
+      },
+      {
+        "check_id": "sanitization",
+        "status": "passed",
+        "detail": "RDKit valence/aromaticity sanitization completed; this is not identity verification."
+      },
+      {
+        "check_id": "defined_atoms",
+        "status": "passed",
+        "detail": "All atoms have defined elements; no dummy or query atoms."
+      },
+      {
+        "check_id": "supported_bonds",
+        "status": "passed",
+        "detail": "Bond orders retained without conversion or simplification."
+      },
+      {
+        "check_id": "stereo_preservation",
+        "status": "passed",
+        "detail": "Specified stereo annotations retained; unspecified potential stereo was not assigned."
+      },
+      {
+        "check_id": "canonical_roundtrip",
+        "status": "passed",
+        "detail": "Canonical isomeric SMILES and graph invariants retained on reparse; fingerprints are RDKit-version-dependent processing identifiers."
+      }
+    ],
+    "summary": {
+      "atom_count": 5,
+      "bond_count": 4,
+      "formula": "C2H6N2O",
+      "molecular_weight": 74.083,
+      "formal_charge": 0,
+      "charged_atom_count": 0,
+      "fragment_count": 1,
+      "isotope_atom_count": 0,
+      "defined_stereo_count": 0,
+      "unspecified_stereo_count": 0
+    },
+    "fragments": [
+      {
+        "canonical_smiles": "CN(C)N=O",
+        "formula": "C2H6N2O",
+        "formal_charge": 0,
+        "atom_count": 5,
+        "atom_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ],
+    "canonical_roundtrip": {
+      "status": "passed",
+      "canonical_smiles": "CN(C)N=O",
+      "roundtrip_smiles": "CN(C)N=O"
+    },
+    "warnings": [],
+    "errors": [],
+    "identity_verified": false,
+    "biological_validity_established": false
+  },
+  "prediction": "positive",
+  "reported_prediction": "Mutagenic",
+  "reported_prediction_category": "positive",
+  "reported_training_observation": null,
+  "applicability": {
+    "adi": 0.946,
+    "reliability": "good",
+    "status": "in_domain",
+    "definition": "VEGA KNN1.0.1: ADI >=0.9 in domain; 0.65<=ADI<0.9 potentially outside; ADI<0.65 outside. Not a probability.",
+    "reported_components": [
+      {
+        "name": "Similarity index",
+        "reported_value": "0.894"
+      },
+      {
+        "name": "Accuracy index",
+        "reported_value": "1"
+      },
+      {
+        "name": "Concordance index",
+        "reported_value": "1"
+      },
+      {
+        "name": "ACF index",
+        "reported_value": "1"
+      }
+    ]
+  },
+  "neighbors": {
+    "count": 4,
+    "details_loaded": false,
+    "observations_independently_reviewed": false
+  },
+  "graph_processing_verification": true,
+  "provenance": {
+    "source_urls": [
+      "https://www.vegahub.eu/download/vega-qsar-download/",
+      "https://www.vegahub.eu/vegahub-dwn/qmrf/QMRF_KNN_MUTA.pdf"
+    ],
+    "qmrf_url": "https://www.vegahub.eu/vegahub-dwn/qmrf/QMRF_KNN_MUTA.pdf",
+    "model_license": "GPL-3.0 (official VEGA distributor)",
+    "source_offer_url": "https://www.vegahub.eu/contact/",
+    "jar_sha256": "67766ce739ed9ec280c563e4873071028a5d642b8d79fb130096523e70fca6b1",
+    "download_sha256": "4de584c739754b5dbf10a66e2dbb29ec6b28eb14b5f89d18dc65ec0d630b7b48",
+    "download_url": "https://www.vegahub.eu/vegahub-dwn/vega-gui-1.2.6.zip",
+    "engine_rehosted": false,
+    "user_smiles_sent_to_external_service": false
+  },
+  "limitations": [
+    "Local statistical kNN/read-across Ames model output, not an experimental assay or an overall genotoxicity conclusion.",
+    "Applicability indices describe the developer's model support; they are not calibrated mutagenicity or safety probabilities.",
+    "Independent complementarity to the local expert rules and ICH M7 regulatory acceptance are not established.",
+    "The app has not reproduced the model's external predictive-performance validation or verified the underlying original studies.",
+    "Ames coverage does not establish chromosome-damage, aneugenicity or all genotoxic mechanisms; nitrosamine-specific applicability and acceptable intake require separate expert review.",
+    "The official QMRF section3.5 contains inconsistent rat-carcinogenicity wording; the model title, algorithm and executed endpoint identify Ames mutagenicity.",
+    "A returned graph match checks technical input binding only; stereochemical predictive specificity is not established for this application."
+  ],
+  "independent_complementarity_established": false,
+  "scientific_validation_status": "not_established_for_this_app",
+  "final_ich_m7_class": null,
+  "overall_genotoxicity_conclusion": "undetermined",
+  "acceptable_intake": null,
+  "completed_at_utc": "2026-12-31T04:22:17+00:00",
+  "error_code": null,
+  "message": "Local model execution completed. Overall genotoxicity and final ICH M7 class remain undetermined.",
+  "runtime": {
+    "java_version": "17.0.21.1",
+    "heap_limit_mb": 384,
+    "out_of_process": true,
+    "structure_transport": "local_stdin"
+  },
+  "engine_processed_structure": {
+    "schema": "molecular-structure-audit.v1",
+    "audit_version": "strict-smiles-processing.v1",
+    "status": "passed",
+    "scope": "Technical processing of the supplied molecular graph only; not chemical identity, biological validity, safety or regulatory validation.",
+    "input_smiles": "O=NN(C)C",
+    "input_sha256": "b6ced161721fe6ed7c19f0e4c7e76ac11449f203983747ae34623ab3c02a4c45",
+    "input_ascii_repr": null,
+    "parser_policy_version": "strict-smiles.v1",
+    "canonical_smiles": "CN(C)N=O",
+    "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+    "rdkit_version": "2026.09.3",
+    "parser_policy": {
+      "parseName": false,
+      "allowCXSMILES": false,
+      "removeHs": false,
+      "internal_whitespace": "rejected",
+      "fragment_policy": "preserve all",
+      "charge_policy": "preserve; no neutralization"
+    },
+    "checks": [
+      {
+        "check_id": "input_format",
+        "status": "passed",
+        "detail": "SMILES-only input; outer whitespace removed without changing graph content."
+      },
+      {
+        "check_id": "strict_parse",
+        "status": "passed",
+        "detail": "Parsed with name and CX extensions disabled; explicit hydrogen atoms retained."
+      },
+      {
+        "check_id": "sanitization",
+        "status": "passed",
+        "detail": "RDKit valence/aromaticity sanitization completed; this is not identity verification."
+      },
+      {
+        "check_id": "defined_atoms",
+        "status": "passed",
+        "detail": "All atoms have defined elements; no dummy or query atoms."
+      },
+      {
+        "check_id": "supported_bonds",
+        "status": "passed",
+        "detail": "Bond orders retained without conversion or simplification."
+      },
+      {
+        "check_id": "stereo_preservation",
+        "status": "passed",
+        "detail": "Specified stereo annotations retained; unspecified potential stereo was not assigned."
+      },
+      {
+        "check_id": "canonical_roundtrip",
+        "status": "passed",
+        "detail": "Canonical isomeric SMILES and graph invariants retained on reparse; fingerprints are RDKit-version-dependent processing identifiers."
+      }
+    ],
+    "summary": {
+      "atom_count": 5,
+      "bond_count": 4,
+      "formula": "C2H6N2O",
+      "molecular_weight": 74.083,
+      "formal_charge": 0,
+      "charged_atom_count": 0,
+      "fragment_count": 1,
+      "isotope_atom_count": 0,
+      "defined_stereo_count": 0,
+      "unspecified_stereo_count": 0
+    },
+    "fragments": [
+      {
+        "canonical_smiles": "CN(C)N=O",
+        "formula": "C2H6N2O",
+        "formal_charge": 0,
+        "atom_count": 5,
+        "atom_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ],
+    "canonical_roundtrip": {
+      "status": "passed",
+      "canonical_smiles": "CN(C)N=O",
+      "roundtrip_smiles": "CN(C)N=O"
+    },
+    "warnings": [],
+    "errors": [],
+    "identity_verified": false,
+    "biological_validity_established": false
+  },
+  "reported_assessment": "Mutagenic (GOOD reliability)",
+  "reported_engine_output": {
+    "model_key": "MUTA_KNN",
+    "model_name": "Mutagenicity (Ames test) model (KNN-Read-Across)",
+    "model_version": "1.0.1",
+    "status_code": 1,
+    "assessment": "Mutagenic (GOOD reliability)",
+    "submitted_smiles": "CN(C)N=O",
+    "engine_smiles": "O=NN(C)C",
+    "result_names": [
+      "Predicted Mutagen activity",
+      "Molecules used for prediction"
+    ],
+    "results": [
+      "Mutagenic",
+      "4"
+    ],
+    "experimental": "-",
+    "error": "",
+    "adi": "0.946",
+    "ad_names": [
+      "Similarity index",
+      "Accuracy index",
+      "Concordance index",
+      "ACF index"
+    ],
+    "ad_indices": [
+      "0.894",
+      "1",
+      "1",
+      "1"
+    ],
+    "warnings": [],
+    "molecule_errors": [],
+    "elapsed_seconds": 0.421703292
+  }
+}

@@ -142,9 +142,13 @@ def test_missing_or_malformed_match_data_remains_unavailable_not_zero():
 def test_current_screening_result_keeps_quarantined_dossiers_out_of_rule_chart():
     assessment = assess_mutagenicity("Nc1ccccc1")
     result = screening_rule_table(assessment)
+    assert assessment["screening_inventory"]["rule_count"] == 20
     assert result["규칙"].tolist() == ["Aromatic Amine"]
     assert result["일치 수"].tolist() == [1]
-    assert result["일치 원자 수"].tolist() == [7]
+    # The current motif is the amine N and its attached aromatic C, not the
+    # entire phenyl ring used by the earlier five-rule snapshot.
+    assert assessment["expert_alerts"][0]["matched_atoms"] == [[0, 1]]
+    assert result["일치 원자 수"].tolist() == [2]
     assert assessment["historical_evidence"] == []
     assert len(assessment["source_quality_issues"]) == 2
 

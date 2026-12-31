@@ -1,0 +1,27 @@
+{
+  "available": true,
+  "run_status": "completed",
+  "message": "Reviewed local engine is available.",
+  "adapter_version": "vega-knn-adapter.2026-12-31.v1",
+  "provenance": {
+    "source_urls": [
+      "https://www.vegahub.eu/download/vega-qsar-download/",
+      "https://www.vegahub.eu/vegahub-dwn/qmrf/QMRF_KNN_MUTA.pdf"
+    ],
+    "qmrf_url": "https://www.vegahub.eu/vegahub-dwn/qmrf/QMRF_KNN_MUTA.pdf",
+    "model_license": "GPL-3.0 (official VEGA distributor)",
+    "source_offer_url": "https://www.vegahub.eu/contact/",
+    "jar_sha256": "67766ce739ed9ec280c563e4873071028a5d642b8d79fb130096523e70fca6b1",
+    "download_sha256": "4de584c739754b5dbf10a66e2dbb29ec6b28eb14b5f89d18dc65ec0d630b7b48",
+    "download_url": "https://www.vegahub.eu/vegahub-dwn/vega-gui-1.2.6.zip",
+    "engine_rehosted": false,
+    "user_smiles_sent_to_external_service": false
+  },
+  "java": "/private/tmp/genotox-vega-feasibility/java17/jdk-17.0.21.1+2-jre/Contents/Home/bin/java",
+  "java_version": "17.0.21.1",
+  "jar": "/private/tmp/genotox-vega-feasibility/install-validation/Vega-GUI-1.2.6.jar",
+  "classes": "/private/tmp/genotox-vega-feasibility/install-validation/bridge-cb9d8b80f66db632",
+  "working_directory": "/private/tmp/genotox-vega-feasibility/install-validation",
+  "error_code": null,
+  "elapsed_seconds": 14.418434125022031
+}

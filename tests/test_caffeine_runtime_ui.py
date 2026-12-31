@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from streamlit.testing.v1 import AppTest
 
+from core import qsar
 import core.bioequivalence as be
 import nora.evidence as evidence
 import nora.models as models
@@ -84,7 +85,8 @@ def test_real_caffeine_review_and_dissolution_work_keep_classes_approvals_and_nu
         assert package["pharmacopoeial_review"]["input"]["dosage_form"] == "Injectable"
         assert package["structure_origin"]["kind"] == "search_candidate"
         assert assessment["status"] == "review" and assessment["class"] == "Not assigned (expert review required)"
-        assert assessment["screening_inventory"]["executed_rule_count"] == 5
+        assert assessment["screening_inventory"]["executed_rule_count"] == len(qsar.ASHBY_ALERTS)
+        assert assessment["screening_inventory"]["ruleset_version"] == qsar.SCREENING_RULESET_VERSION
         assert assessment["expert_alerts"] == []
 
         app.segmented_control(key="analysis_view").set_value("용출 비교").run(timeout=30)

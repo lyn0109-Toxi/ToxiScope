@@ -156,6 +156,42 @@ def _row_shape(row):
         and row.get("impurity_exposure") is None)
 
 
+def _qualified_model_review(assessment):
+    """Replay only the saved packet, without Java/HTTP or an assay conclusion."""
+    raw = assessment.get("statistical_model")
+    if not isinstance(raw, dict) or raw.get("run_status") in (None, "not_performed"):
+        return None
+    from .qsar import attach_statistical_result
+
+    try:
+        verified = attach_statistical_result(deepcopy(assessment), deepcopy(raw))["statistical_model"]
+    except Exception:
+        verified = {"run_status": "failed", "error_code": "model_review_unavailable"}
+    completed = verified.get("run_status") == "completed" and verified.get("graph_processing_verification") is True
+    applicability = verified.get("applicability") if isinstance(verified.get("applicability"), dict) else {}
+    usable = bool(completed and applicability.get("status") == "in_domain"
+                  and verified.get("prediction") in {"positive", "negative", "equivocal"})
+    comparison = ("run_status", "prediction", "reported_prediction", "reported_prediction_category",
+                  "applicability", "model_version", "graph_processing_verification")
+    return {
+        "schema": "nora-qualified-model-review.v1", "source_kind": "local_qsar_model",
+        "verification_status": "bound_report" if completed else "withheld",
+        "model_id": verified.get("model_id"), "model_version": verified.get("model_version"),
+        "endpoint": verified.get("endpoint"), "method_kind": verified.get("method_kind"),
+        "run_status": verified.get("run_status"), "error_code": verified.get("error_code"),
+        "reported_prediction": verified.get("reported_prediction") if completed else None,
+        "usable_prediction": verified.get("prediction") if usable else None,
+        "applicability": deepcopy(applicability) if completed else {},
+        "stored_summary_recomputed": completed and any(raw.get(k) != verified.get(k) for k in comparison),
+        "is_assay_evidence": False, "is_original_study": False,
+        "customer_sample_observation_established": False,
+        "overall_genotoxicity_conclusion": None, "ich_m7_class": None, "acceptable_intake": None,
+        "model_executed_by_digest": False,
+        "original_ref": "originals#/assessment/statistical_model",
+        "verified_snapshot": deepcopy(verified) if completed else None,
+    }
+
+
 def build_nora_digest(compound_name, assessment, inventory, *, structure_profile=None,
                       context_label=None, source_reviews=None) -> dict[str, Any]:
     """Compress only validated context/leaf records, retaining every original.
@@ -245,6 +281,11 @@ def build_nora_digest(compound_name, assessment, inventory, *, structure_profile
         review("current_assessment_unavailable", "현재 구조·규칙 기록을 확인하지 못했습니다. 다시 분석해야 합니다.",
                "The current structure/rule snapshot is unconfirmed; reassessment is required.", ref="originals#/assessment")
         report["context"]["status"] = "invalid" if not json_ok or not label_ok else "unavailable"
+        raw_model = assessment.get("statistical_model")
+        if isinstance(raw_model, dict) and raw_model.get("run_status") not in (None, "not_performed"):
+            review("local_qsar_parent_context_unconfirmed", "부모 구조·규칙 연결이 미확인이라 저장된 계산모델 보고도 해석하지 않습니다. 원본은 보존합니다.",
+                   "The saved model report is not interpreted because the parent graph/rule context is unconfirmed. Originals are retained.",
+                   ref="originals#/assessment/statistical_model")
         report["fingerprint"] = _hash(report)
         return report
 
@@ -265,6 +306,46 @@ def build_nora_digest(compound_name, assessment, inventory, *, structure_profile
     parent_fact = fact("computed_structure_descriptor", f"입력 그래프 계산값: {formula}, 분자량 {weight:.3f} g/mol.",
         f"Calculated from the submitted graph: {formula}, molecular weight {weight:.3f} g/mol.", [parent_source],
         "originals#/assessment/structure_audit", qualifications=["RDKit graph calculation; not an experimentally measured material property."])
+    model_review = _qualified_model_review(assessment)
+    if model_review is not None:
+        originals["local_qsar_review"] = deepcopy(model_review)
+        bound_model = model_review["verification_status"] == "bound_report"
+        verified_model = model_review["verified_snapshot"] or {}
+        model_provenance = verified_model.get("provenance") or {}
+        model_ref = "originals#/local_qsar_review"
+        sid = source("local_qsar_model", {
+            "title": _bi("로컬 QSAR 계산모델 보고 · 시험 관찰 아님", "Local QSAR model report · not an assay observation"),
+            "access_kind": "saved_local_model_packet_review", "verification_status": model_review["verification_status"],
+            "model_id": model_review["model_id"], "model_version": model_review["model_version"],
+            "endpoint": model_review["endpoint"], "run_status": model_review["run_status"],
+            "source_url": model_provenance.get("qmrf_url"),
+            "is_assay_evidence": False, "is_original_study": False, "model_executed_by_digest": False,
+        }, model_ref, state="model_reported" if bound_model else "model_withheld")
+        model_review["source_ids"] = [sid]
+        report["model_reviews"] = [model_review]
+        report["method"]["local_model_reports_reviewed"] = 1
+        report["method"]["model_executed_by_digest"] = False
+        if bound_model:
+            model_review["display_point"] = fact("local_qsar_model_report",
+                "저장된 QSAR 모델 보고를 같은 입력 구조·현재 어댑터와 연결해 확인했습니다. 모델 예측이며 시험 관찰이나 최종 유전독성 결론이 아닙니다.",
+                "A saved QSAR report was checked against the same input graph and current adapter. It is a model prediction, not an assay observation or overall genotoxicity conclusion.",
+                [sid], model_ref, is_assay_evidence=False, is_original_study=False)
+            review("local_qsar_expert_review", "모델 보고는 실제 시험 근거와 별도로 검토해야 합니다. 적용영역·상보성·원시험 및 니트로사민별 적합성은 추가 전문가 확인이 필요합니다.",
+                   "Review the model report separately from assay evidence. Applicability, complementarity, original studies and nitrosamine-specific suitability require expert assessment.",
+                   [sid], model_ref, is_assay_evidence=False)
+            if model_review["usable_prediction"] is None:
+                review("local_qsar_prediction_withheld", "적용범위 지원 또는 해석 가능한 모델 신호가 확인되지 않아 예측 해석을 보류했습니다. 음성 결과가 아닙니다.",
+                       "Prediction interpretation is withheld because domain support or an interpretable model signal is unconfirmed. This is not a negative finding.", [sid], model_ref)
+            if matched and model_review["usable_prediction"] == "negative":
+                review("local_qsar_rule_match_with_model_negative", "구조 규칙의 모티프 일치와 모델의 음성 예측이 함께 있습니다. 규칙 일치는 양성 시험을 뜻하지 않고 모델 예측은 규칙 신호를 취소하지 않습니다. 방법별 범위를 전문가가 검토해야 합니다.",
+                       "A structural-rule motif match and a model-negative prediction are both present. A match is not a positive assay, and the prediction does not cancel the rule signal. Expert review of each method's scope is required.",
+                       [rule_source, sid], model_ref, is_assay_evidence=False)
+            if model_review["stored_summary_recomputed"]:
+                review("local_qsar_summary_replayed", "저장된 요약 필드 대신 현재 어댑터로 재검증한 원본 엔진 패킷의 보고값을 사용합니다. 저장 원본은 그대로 보존합니다.",
+                       "Reported values come from replaying the saved engine packet through the current adapter, rather than trusting stored summary fields. The saved original is unchanged.", [sid], model_ref)
+        else:
+            review("local_qsar_model_withheld", "모델의 입력·버전·원본 엔진 패킷 연결을 확인하지 못해 보고값 해석을 보류했습니다. 원본은 감사용으로 보존하며 시험 결과로 사용하지 않습니다.",
+                   "Model input, version or saved engine-packet binding could not be confirmed; the report is withheld. Originals remain for audit and are not used as assay results.", [sid], model_ref)
     # Rebuild exclusion metadata from the current graph and quarantine policy.
     # Rejected assay/class assertions remain only in the immutable assessment;
     # neither a stale snapshot nor extra supplied fields can promote them here.

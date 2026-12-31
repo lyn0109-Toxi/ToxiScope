@@ -1,0 +1,16 @@
+{
+  "schema": "decorative-asset.v1",
+  "file": "assets/genotox-methods-guide-v1.png",
+  "use": "Decorative method-separation illustration only; no scientific result, model validation or risk score",
+  "generator": "Built-in image_gen tool",
+  "transparent_background": true,
+  "source_original": "/Users/leeyoung-nam/.codex/generated_images/01a2ca45-759c-7260-990c-1a06d70d2638/exec-151511b4-58c3-4e1e-aa80-0f682873cae6.png",
+  "size": [
+    2149,
+    732
+  ],
+  "mode": "RGBA",
+  "sha256": "c1a18bf77a7e13c2a5195f915ede8bc9c17ad050cee055c680a899c875054eaa",
+  "prompt": "Use case: stylized-concept\nAsset type: transparent decorative PNG for an existing pharmaceutical chemical-evidence review dashboard.\nPrimary request: a polished isometric illustration of three connected translucent glass tiles: a small magnifying lens above a generic geometric cluster, a modest comparison grid of blank cells, and a simple folded-corner source document. The three tiles represent structure-pattern review, statistical comparison, and source evidence. Keep all tile content abstract and decorative.\nStyle: refined soft 3D glass and matte ceramic, restrained navy, teal, cyan and pale blue, matching a clean white scientific web app. Wide compact horizontal composition, generous transparent margins, crisp readable silhouette at small size, no background surface.\nConstraints: true transparent background; no writing, no letters, no numbers, no chemical formulae, no molecular graph or DNA drawing, no charts or result scores, no checkmarks, no positive/negative badges, no human character, no brand or watermark. This is ornament only and must not imply a validated model or a scientific result.",
+  "original_sha256": "c1a18bf77a7e13c2a5195f915ede8bc9c17ad050cee055c680a899c875054eaa"
+}

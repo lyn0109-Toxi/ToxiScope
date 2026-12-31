@@ -1,0 +1,84 @@
+A structural alert and optional local statistical model review was requested for Public NDMA execution probe; not an accuracy validation. This output supports evidence review; it does not establish an ICH M7 classification.
+The application processes supplied molecular graphs and source records. It does not identify constituents in a physical sample, quantify assay/purity or related substances, or validate an HPLC/LC-MS/NMR analytical procedure.
+
+Assessment result:
+- Classification: Not assigned (expert review required)
+- Status: alert
+- Screening method: Rule-based structural alert screening
+- Rule screening finding: Alert identified
+- Alert summary: N-Nitroso Compound
+
+Local statistical model review (separate from expert rules and assays):
+- Statistical model: Completed local model execution; interpretation remains limited by applicability and evidence review.
+- Execution state: completed
+- Model: MUTA_KNN | version 1.0.1
+- Engine version: 1.2.6
+- Adapter version: vega-knn-adapter.2026-12-31.v1
+- Method: statistical read-across kNN; not an independently established complementary method.
+- Endpoint: Bacterial reverse mutation (Ames), model-reported classification
+- Raw model-reported class: Mutagenic
+- Applicability-qualified model signal: positive
+- Applicability domain: in_domain
+- ADI: 0.946; this index is not a mutagenicity or safety probability.
+- Applicability definition: VEGA KNN1.0.1: ADI >=0.9 in domain; 0.65<=ADI<0.9 potentially outside; ADI<0.65 outside. Not a probability.
+- Replayed input canonical SMILES: CN(C)N=O
+- Replayed input graph fingerprint: 26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc
+- Engine-processed graph verification: Matched submitted graph (technical check only).
+- Completed at UTC: 2026-12-31T04:28:52+00:00
+- Engine JAR SHA-256: 67766ce739ed9ec280c563e4873071028a5d642b8d79fb130096523e70fca6b1
+- Official download SHA-256: 4de584c739754b5dbf10a66e2dbb29ec6b28eb14b5f89d18dc65ec0d630b7b48
+- Model licence: GPL-3.0 (official VEGA distributor)
+- Independent-model concordance: Not assessed as a validated complementary-method conclusion; rule motifs and kNN output remain separate evidence.
+- App-specific external predictive validation: Not established. Final ICH M7 class: Not assigned.
+- Execution note: Local model execution completed. Overall genotoxicity and final ICH M7 class remain undetermined.
+- Bundled reference-data observation: Not reported; no assay conclusion is inferred.
+Model source: https://www.vegahub.eu/download/vega-qsar-download/
+Model source: https://www.vegahub.eu/vegahub-dwn/qmrf/QMRF_KNN_MUTA.pdf
+Model source: https://www.vegahub.eu/vegahub-dwn/vega-gui-1.2.6.zip
+Model source: https://www.vegahub.eu/contacts/
+Model limitation: Local statistical kNN/read-across Ames model output, not an experimental assay or an overall genotoxicity conclusion.
+Model limitation: Applicability indices describe the developer's model support; they are not calibrated mutagenicity or safety probabilities.
+Model limitation: Independent complementarity to the local expert rules and ICH M7 regulatory acceptance are not established.
+Model limitation: The app has not reproduced the model's external predictive-performance validation or verified the underlying original studies.
+Model limitation: Ames coverage does not establish chromosome-damage, aneugenicity or all genotoxic mechanisms; nitrosamine-specific applicability and acceptable intake require separate expert review.
+Model limitation: The official QMRF section3.5 contains inconsistent rat-carcinogenicity wording; the model title, algorithm and executed endpoint identify Ames mutagenicity.
+Model limitation: A returned graph match checks technical input binding only; stereochemical predictive specificity is not established for this application.
+
+Technical audit (same-method processing; not identity or biological validation):
+- Input processing status (snapshot): passed
+- Input parser policy (snapshot): strict-smiles.v1
+- Raw input SHA-256 (snapshot): 26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc
+- Fresh stored-rule atom consistency: passed
+- Review use: Technical consistency only; biological interpretation remains undetermined.
+
+Reference integrity review:
+- Reference review version: legacy-dossier-quarantine.2026-12-31.v1
+- Review state: Current exclusion policy applied.
+No known quarantined record is linked by this lookup; this does not establish complete source coverage or independently verified studies.
+
+N-nitroso and process context:
+- Review version: n-nitroso-context.v1
+- Execution state: n_nitroso_identified
+- Recorded N-nitroso sites: 1; amine/nitrite precursor context sites: 0.
+- Alpha-carbon hydrogen counts (graph descriptors only): [3, 3]
+Precursor context is not a mutagenicity finding or evidence of formation. No automated CPCA category, acceptable intake or enhanced Ames result is assigned. Unavailable context execution is not a complete zero-site finding.
+Generic TTC intake/concentration is withheld for high-potency cohort review; compound-specific and authority-specific review is required.
+Review source: https://www.fda.gov/regulatory-information/search-fda-guidance-documents/control-nitrosamine-impurities-human-drugs
+Review source: https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits
+Review source: https://www.fda.gov/media/170461/download
+
+Exposure calculation context (not a compound-specific acceptable intake or control decision):
+- Generic TTC calculation: Withheld for high-potency cohort review; no acceptable intake is assigned.
+- Entered drug daily dose (snapshot): 10 mg/day
+- Treatment duration (snapshot): 3650 dosing days
+- Calculated concentration at entered dose: Withheld for high-potency cohort review; no concentration limit is assigned.
+- Calculation formula: Not applied to this cohort.
+- Calculation version: ttc-mass-fraction.v2
+- Applicability: Withheld: high-potency cohort context requires substance-specific review; not a substance-specific acceptable intake or dosing recommendation.
+
+Structural interpretation:
+N-Nitroso Compound: N-nitroso chemistry requires compound-specific review; activation differs among nitrosamines, nitrosamides and other subclasses.
+
+Limitations and review needs:
+Expanded hand-authored SMARTS screen with a separately requested local VEGA Ames kNN/read-across model; a model is not run automatically with the rule screen. No calibrated mutagenicity probabilities or validated independent-model complementarity are established by this application. Model-developer applicability/performance reports are not an independent validation of this integration. Absence of a matched rule does not establish a negative mutagenicity result or safety. A shared rule motif with the drug substance does not establish equivalent reactivity, safety or impurity control. ICH M7 classification requires qualified review and supporting evidence; this screen does not assign a class. Local historical dossier entries and their citations have not been independently verified.
+The implemented SMARTS rules have limited coverage. Optional VEGA read-across kNN output is a separate model-reported signal; app-specific predictive validation and independent complementarity are not established. No calibrated mutagenicity probabilities are provided. No alert does not establish safety or a negative mutagenicity finding. A shared drug-substance alert does not establish control or ICH M7 Class 4. Local historical dossier assertions have not been independently verified. Final ICH M7 classification requires qualified review of source evidence, applicability, and any additional assessment or experimental evidence.

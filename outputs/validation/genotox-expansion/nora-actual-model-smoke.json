@@ -1,0 +1,126 @@
+{
+  "scope": "Saved local model packet binding and NORA source/assay separation only; not predictive-performance, biological or regulatory validation",
+  "source_fixture_sha256": "2ae0540b63b3af901bc51e9c5370a8bf0cd954fd81777a5f67f1f7de520cdab3",
+  "case_count": 9,
+  "cases": [
+    {
+      "case": "ndma",
+      "verification_status": "bound_report",
+      "usable_prediction": "positive",
+      "adi": 0.946,
+      "study_records": 0,
+      "originals_unchanged": true,
+      "study_records_unchanged": true,
+      "no_model_execution_or_network": true,
+      "no_overall_genotoxicity_or_regulatory_class": true
+    },
+    {
+      "case": "nitrobenzene",
+      "verification_status": "bound_report",
+      "usable_prediction": "negative",
+      "adi": 1.0,
+      "study_records": 0,
+      "originals_unchanged": true,
+      "study_records_unchanged": true,
+      "no_model_execution_or_network": true,
+      "no_overall_genotoxicity_or_regulatory_class": true
+    },
+    {
+      "case": "ethanol",
+      "verification_status": "bound_report",
+      "usable_prediction": "negative",
+      "adi": 1.0,
+      "study_records": 0,
+      "originals_unchanged": true,
+      "study_records_unchanged": true,
+      "no_model_execution_or_network": true,
+      "no_overall_genotoxicity_or_regulatory_class": true
+    },
+    {
+      "case": "acetaminophen",
+      "verification_status": "bound_report",
+      "usable_prediction": "negative",
+      "adi": 1.0,
+      "study_records": 5,
+      "originals_unchanged": true,
+      "study_records_unchanged": true,
+      "no_model_execution_or_network": true,
+      "no_overall_genotoxicity_or_regulatory_class": true
+    },
+    {
+      "case": "stereo-fixture",
+      "verification_status": "withheld",
+      "usable_prediction": null,
+      "adi": null,
+      "study_records": 0,
+      "originals_unchanged": true,
+      "study_records_unchanged": true,
+      "no_model_execution_or_network": true,
+      "no_overall_genotoxicity_or_regulatory_class": true
+    },
+    {
+      "case": "sodium-chloride",
+      "verification_status": "withheld",
+      "usable_prediction": null,
+      "adi": null,
+      "study_records": 0,
+      "originals_unchanged": true,
+      "study_records_unchanged": true,
+      "no_model_execution_or_network": true,
+      "no_overall_genotoxicity_or_regulatory_class": true
+    },
+    {
+      "case": "isotope-fixture",
+      "verification_status": "withheld",
+      "usable_prediction": null,
+      "adi": null,
+      "study_records": 0,
+      "originals_unchanged": true,
+      "study_records_unchanged": true,
+      "no_model_execution_or_network": true,
+      "no_overall_genotoxicity_or_regulatory_class": true
+    },
+    {
+      "case": "charge-fixture",
+      "verification_status": "withheld",
+      "usable_prediction": null,
+      "adi": null,
+      "study_records": 0,
+      "originals_unchanged": true,
+      "study_records_unchanged": true,
+      "no_model_execution_or_network": true,
+      "no_overall_genotoxicity_or_regulatory_class": true
+    },
+    {
+      "case": "nitroso-probe",
+      "verification_status": "bound_report",
+      "usable_prediction": "positive",
+      "adi": 0.902,
+      "study_records": 0,
+      "originals_unchanged": true,
+      "study_records_unchanged": true,
+      "no_model_execution_or_network": true,
+      "no_overall_genotoxicity_or_regulatory_class": true
+    }
+  ],
+  "static_checks": [
+    {
+      "path": "core/nora_digest.py",
+      "python_3_11_grammar": true,
+      "no_trailing_whitespace": true,
+      "sha256": "60155a9c695fe9384853b2900d63edaf55660b22f9d2d88b0c7eea20b12c60f6"
+    },
+    {
+      "path": "presentation/nora_digest.py",
+      "python_3_11_grammar": true,
+      "no_trailing_whitespace": true,
+      "sha256": "f80ca1487ffccc1ec09ed646c77311239b7e075bdc7650b4887d14f21d11c256"
+    },
+    {
+      "path": "tests/test_nora_qsar_review.py",
+      "python_3_11_grammar": true,
+      "no_trailing_whitespace": true,
+      "sha256": "7d65712b06bb76a656da1d6744c35a49fc0ef52c45c25455a06e3486b1e4d33a"
+    }
+  ]
+}

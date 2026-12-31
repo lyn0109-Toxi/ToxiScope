@@ -57,6 +57,22 @@ def test_no_streamlit_context_uses_korean_without_leaking_a_previous_session(mon
     assert i18n.language() == "ko" and i18n.t("검토", "Review") == "검토"
 
 
+def test_optional_model_not_run_keeps_its_scientific_state_in_both_display_languages():
+    from core.qsar import assess_mutagenicity
+    from presentation.genotox_dashboard import build_genotox_dashboard
+
+    assessment = assess_mutagenicity("CCO")
+    original = copy.deepcopy(assessment)
+    for locale, label in (("ko", "모델 분석 미수행"), ("en", "Model analysis not performed")):
+        view = build_genotox_dashboard(assessment, locale=locale)
+        model = view["statistical_model"]
+        assert model["run_status"] == "not_performed"
+        assert model["display_status"] == label
+        assert model["prediction_displayed"] is False
+        assert "미구현" not in model["display_status"] and "Not implemented" not in model["display_status"]
+    assert assessment == original
+
+
 def test_curated_study_translations_require_exact_id_field_and_original_wording(monkeypatch):
     from core.genotoxicity_sources import STUDY_RECORDS
     from presentation import impurity_translations as display

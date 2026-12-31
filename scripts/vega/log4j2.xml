@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="ERROR">
+  <Appenders>
+    <Console name="DIAGNOSTIC" target="SYSTEM_ERR">
+      <PatternLayout pattern="%level %logger{1}: %msg%n"/>
+    </Console>
+  </Appenders>
+  <Loggers><Root level="warn"><AppenderRef ref="DIAGNOSTIC"/></Root></Loggers>
+</Configuration>

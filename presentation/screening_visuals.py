@@ -1,6 +1,7 @@
 """Labelled graphics for recorded rule execution and descriptive structure."""
 from html import escape
 import math
+from collections.abc import Mapping
 
 import streamlit as st
 
@@ -42,14 +43,18 @@ _DESCRIPTIVE_STYLES = """<style>
 </style>"""
 
 
-def _rule_label(value):
-    return {
-        "Aromatic Amine": t("방향족 아민", "Aromatic amine"),
-        "Fused-Ring Aromatic Amine": t("융합고리 방향족 아민", "Fused-ring aromatic amine"),
-        "Nitro Group": t("니트로기", "Nitro group"),
-        "Epoxide / Aziridine": t("에폭사이드 · 아지리딘", "Epoxide / aziridine"),
-        "Alkyl Halide / Acyl Halide": t("알킬 · 아실 할라이드", "Alkyl / acyl halide"),
-    }.get(value, value)
+def _rule_label(value, *, rule_id=None, rule_labels=None):
+    """Use only labels saved with this rule's execution snapshot.
+
+    Missing metadata retains the recorded name; no current catalogue or
+    name-only lookup is used to relabel an older result.
+    """
+    label = rule_labels.get(rule_id) if isinstance(rule_labels, Mapping) and isinstance(rule_id, str) else None
+    if not isinstance(label, Mapping):
+        return value
+    ko, en = label.get("ko"), label.get("en")
+    return t(ko if isinstance(ko, str) and ko.strip() else value,
+             en if isinstance(en, str) and en.strip() else value)
 
 
 def _feature_display(row):
@@ -133,13 +138,14 @@ def render_rule_coverage(coverage, features):
         st.info(t("실행 범위 미확인 · 재분석이 필요합니다.", "Execution coverage unconfirmed · run the analysis again."))
         return
     rows = []
+    recorded_labels = coverage.attrs.get("rule_labels")
     for row in coverage.to_dict("records"):
         state, count = row["실행 상태"], row["일치 수"]
         if state == "completed":
             label, tone = (t("일치 · {count}", "Matched · {count}", count=int(count)), "matched") if count > 0 else (t("미일치 · 0", "No match · 0"), "")
         else:
             label, tone = (t("실행 오류", "Execution failed") if state == "failed" else t("미실행", "Not executed")), ""
-        name = _rule_label(row["규칙"])
+        name = _rule_label(row["규칙"], rule_id=row["rule_id"], rule_labels=recorded_labels)
         rows.append(f'<div class="tg-rule"><span class="tg-rule-label">{svg_icon("scan", 16)}'
                     f'<span title="{escape(name, quote=True)}">{escape(name)}</span></span>'
                     f'<span class="tg-rule-state {tone}">{escape(label)}</span></div>')
@@ -150,13 +156,14 @@ def render_rule_coverage(coverage, features):
         amine = coverage[(coverage["규칙"] == "Aromatic Amine") & (coverage["실행 상태"] == "completed")]
         if not amide.empty and int(amide.iloc[0]["개수"]) > 0 and not amine.empty:
             rule = amine.iloc[0]
-            if rule["일치 수"] == 0 and "!$(NC=O)" in rule["SMARTS"]:
+            if rule["일치 수"] == 0 and any(exclusion in rule["SMARTS"] for exclusion in ("!$(NC=O)", "!$(N-C(=O))", "!$([N]-C(=O))")):
                 note(t("아미드 결합이 확인됩니다. 현재 방향족 아민 규칙에는 NC=O 질소를 제외하는 조건이 포함됩니다.", "An amide bond is present. The current aromatic-amine rule excludes nitrogen in NC=O."), "molecule")
                 st.caption(t("구조와 규칙 정의의 설명 · 생물학적 시험 결과 아님", "Explanation of structure and rule definitions · not a biological test result"))
     with st.expander(t("규칙 원문·실행 기록", "Rule definitions and execution records"), icon=":material/code:"):
         st.caption(t("기록된 규칙 집합: {version} · 현재 규칙을 과거 결과에 덧붙이지 않습니다.", "Recorded ruleset: {version} · current rules are not retrofitted onto past results.", version=coverage.attrs.get("ruleset_version", t("미기록", "Not recorded"))))
         view = coverage.drop(columns=["matched_atoms"], errors="ignore").copy(deep=True)
-        view["규칙"] = view["규칙"].map(_rule_label)
+        view["규칙"] = [_rule_label(name, rule_id=identifier, rule_labels=recorded_labels)
+                        for name, identifier in zip(view["규칙"], view["rule_id"])]
         states = {"completed": t("실행 완료", "Completed"), "failed": t("실행 오류", "Failed"), "not_performed": t("미실행", "Not executed")}
         view["실행 상태"] = view["실행 상태"].map(lambda value: states.get(value, value))
         st.dataframe(view, hide_index=True, width="stretch",
@@ -214,6 +221,19 @@ def render_reference_calculation(ttc, expected_version):
     icon_heading(t("일반 참고값 · 단위 환산", "Generic reference · unit conversion"), "scale")
     if not isinstance(ttc, dict) or ttc.get("calculation_version") != expected_version:
         st.info(t("이전 계산 형식입니다. 다시 분석한 뒤 참고값을 확인하세요.", "This is an older calculation format. Rerun the analysis before viewing reference values."))
+        return
+    if ttc.get("calculation_status") == "withheld_cohort_of_concern":
+        if ttc.get("cohort_review_unavailable"):
+            st.warning(t("고역가 예외 구조의 점검을 완료하지 못해 일반 TTC 섭취량·ppm 환산을 보류했습니다. 입력 용량의 오류나 음성 결과를 뜻하지 않습니다.",
+                         "Generic TTC intake and ppm conversion are withheld because the high-potency exception review was unavailable. This is not an invalid-dose finding or a negative result."))
+            return
+        st.warning(t("N-니트로소·알킬 아족시 등 고역가 우려 구조가 확인되어 일반 TTC 섭취량·ppm 환산을 보류했습니다. 물질별 근거와 해당 규제기관의 기준을 검토해야 합니다.",
+                     "Generic TTC intake and ppm conversion are withheld for the recognised N-nitroso/alkyl-azoxy cohort context. Review substance-specific evidence and the applicable authority's framework."))
+        st.caption(t("CPCA 범주·허용섭취량·실측 노출은 산출하지 않습니다. 구조 규칙이나 일반 Ames 모델의 미일치·음성 예측으로 이 보류를 해제하지 않습니다.",
+                     "No CPCA category, acceptable intake or measured exposure is calculated. A rule no-match or a negative general Ames-model prediction does not release this withholding."))
+        for number, url in enumerate(ttc.get("cohort_source_urls", []), 1):
+            if isinstance(url, str) and url.startswith("https://"):
+                st.link_button(t("고역가·니트로사민 검토 출처 {n}", "High-potency/nitrosamine review source {n}", n=number), url)
         return
     if ttc.get("calculation_status") != "calculated":
         st.warning(t("유효한 입력 용량이 없어 참고농도를 계산하지 않았습니다.", "No reference concentration was calculated because the entered dose is invalid."))

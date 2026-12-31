@@ -1,0 +1,111 @@
+{
+  "scope": "Presentation and saved-packet replay equivalence only; not predictive-performance or biological/regulatory validation",
+  "source_fixture_sha256": "2ae0540b63b3af901bc51e9c5370a8bf0cd954fd81777a5f67f1f7de520cdab3",
+  "case_count": 9,
+  "cases": [
+    {
+      "case": "ndma",
+      "run_status": "completed",
+      "usable_prediction": "positive",
+      "adi": 0.946,
+      "method_relation": "no_overall_conclusion",
+      "original_unchanged": true,
+      "same_as_pure_attachment_replay": true,
+      "no_execution_or_network": true
+    },
+    {
+      "case": "nitrobenzene",
+      "run_status": "completed",
+      "usable_prediction": "negative",
+      "adi": 1.0,
+      "method_relation": "rule_match_with_model_negative",
+      "original_unchanged": true,
+      "same_as_pure_attachment_replay": true,
+      "no_execution_or_network": true
+    },
+    {
+      "case": "ethanol",
+      "run_status": "completed",
+      "usable_prediction": "negative",
+      "adi": 1.0,
+      "method_relation": "no_overall_conclusion",
+      "original_unchanged": true,
+      "same_as_pure_attachment_replay": true,
+      "no_execution_or_network": true
+    },
+    {
+      "case": "acetaminophen",
+      "run_status": "completed",
+      "usable_prediction": "negative",
+      "adi": 1.0,
+      "method_relation": "no_overall_conclusion",
+      "original_unchanged": true,
+      "same_as_pure_attachment_replay": true,
+      "no_execution_or_network": true
+    },
+    {
+      "case": "stereo-fixture",
+      "run_status": "unsupported_input",
+      "usable_prediction": null,
+      "adi": null,
+      "method_relation": "no_overall_conclusion",
+      "original_unchanged": true,
+      "same_as_pure_attachment_replay": true,
+      "no_execution_or_network": true
+    },
+    {
+      "case": "sodium-chloride",
+      "run_status": "failed",
+      "usable_prediction": null,
+      "adi": null,
+      "method_relation": "no_overall_conclusion",
+      "original_unchanged": true,
+      "same_as_pure_attachment_replay": true,
+      "no_execution_or_network": true
+    },
+    {
+      "case": "isotope-fixture",
+      "run_status": "failed",
+      "usable_prediction": null,
+      "adi": null,
+      "method_relation": "no_overall_conclusion",
+      "original_unchanged": true,
+      "same_as_pure_attachment_replay": true,
+      "no_execution_or_network": true
+    },
+    {
+      "case": "charge-fixture",
+      "run_status": "failed",
+      "usable_prediction": null,
+      "adi": null,
+      "method_relation": "no_overall_conclusion",
+      "original_unchanged": true,
+      "same_as_pure_attachment_replay": true,
+      "no_execution_or_network": true
+    },
+    {
+      "case": "nitroso-probe",
+      "run_status": "completed",
+      "usable_prediction": "positive",
+      "adi": 0.902,
+      "method_relation": "no_overall_conclusion",
+      "original_unchanged": true,
+      "same_as_pure_attachment_replay": true,
+      "no_execution_or_network": true
+    }
+  ],
+  "static_checks": [
+    {
+      "path": "presentation/genotox_dashboard.py",
+      "python_3_11_grammar": true,
+      "no_trailing_whitespace": true,
+      "sha256": "a31487de3f9c5e2f1410a7c88d991e91be76ae36c38b281cd7bdd60a3ee1ba01"
+    },
+    {
+      "path": "tests/test_genotox_dashboard.py",
+      "python_3_11_grammar": true,
+      "no_trailing_whitespace": true,
+      "sha256": "50b571f6d9b1915476dae93c7bd4c6f88c0e7b8c2b68142587be67f871a4aa48"
+    }
+  ]
+}
