@@ -1,0 +1,73 @@
+{
+  "schema": "production-genotox-validation.v1",
+  "observed_utc": "2026-12-31T05:12:09.978907+00:00",
+  "url": "https://toxiguard-ai-toxiscope.streamlit.app/",
+  "source_commit": "d5ba01888061e09e1055f3e29c26fc0460d11855",
+  "main_feature_commit": "88a573d22bf3a57f8924fcb762dcfd12d727376e",
+  "runtime": {
+    "python": "3.14.11",
+    "rdkit": "2026.9.3",
+    "streamlit": "1.69.0",
+    "numpy": "2.6.0",
+    "pandas": "3.1.2"
+  },
+  "model_runtime": {
+    "java_version": "21.0.13.1",
+    "heap_limit_mb": 384,
+    "out_of_process": true,
+    "structure_transport": "local_stdin"
+  },
+  "cases": {
+    "ndma": {
+      "artifact": "outputs/validation/genotox-expansion/production-ndma.json",
+      "sha256": "54341dbddbb12dc627bd387318d367fa2d7800ba490a4f677152f97cce82b061",
+      "canonical_smiles": "CN(C)N=O",
+      "rule_count": 20,
+      "matched_rules": 1,
+      "model_status": "completed",
+      "prediction": "positive",
+      "adi": 0.946,
+      "ttc_limit_ug_day": null,
+      "ttc_status": "withheld_cohort_of_concern",
+      "class": "Not assigned (expert review required)"
+    },
+    "nitrobenzene": {
+      "artifact": "outputs/validation/genotox-expansion/production-nitrobenzene.json",
+      "sha256": "0740d22a8643553f9b5690576f448e92d3b93abeb97c9cd7739bb64c39593bab",
+      "canonical_smiles": "O=[N+]([O-])c1ccccc1",
+      "rule_count": 20,
+      "matched_rules": 1,
+      "model_status": "completed",
+      "prediction": "negative",
+      "adi": 1.0,
+      "ttc_limit_ug_day": 10,
+      "ttc_status": "calculated",
+      "class": "Not assigned (expert review required)"
+    },
+    "unsupported": {
+      "artifact": "outputs/validation/genotox-expansion/production-unsupported.json",
+      "sha256": "b07410e0c849505a9594fe38880639801c553bbc3a9039ce3275a29dfe70e341",
+      "canonical_smiles": "CCO.Cl",
+      "rule_count": 20,
+      "matched_rules": 0,
+      "model_status": "unsupported_input",
+      "prediction": "undetermined",
+      "adi": null,
+      "ttc_limit_ug_day": 10,
+      "ttc_status": "calculated",
+      "class": "Not assigned (expert review required)"
+    }
+  },
+  "checks": {
+    "default_not_performed_before_explicit_model_action": true,
+    "ndma_positive_and_ttc_withheld": true,
+    "nitrobenzene_rule_match_and_model_negative_separate": true,
+    "unsupported_not_negative": true,
+    "changed_input_disables_model": true,
+    "ko_en_same_model_and_alpha_h": true,
+    "png_method_map_and_charts_visually_reviewed": true,
+    "nora_prediction_separate_from_study_evidence_visually_reviewed": true,
+    "production_ndma_txt_equals_json_narrative": true
+  },
+  "scope": "Technical deployment and selected workflow checks, not predictive-performance, biological, regulatory or public-load validation."
+}

@@ -1,0 +1,516 @@
+{
+  "schema": "genotox-qsar-expansion-validation-summary.v1",
+  "review_date": "2026-12-31",
+  "status": "software_functional_and_selected_public_deployment_validation_passed",
+  "app": "ToxiScope",
+  "url": "https://toxiguard-ai-toxiscope.streamlit.app/",
+  "scope": "Structural-alert and local Ames kNN workflow, provenance, input binding and presentation checks. Not biological, predictive-performance or regulatory validation.",
+  "source": {
+    "baseline_commit": "57861ad545e714d0a56cbbcfe3c8e5dd1230f2cd",
+    "observed_head": "57861ad545e714d0a56cbbcfe3c8e5dd1230f2cd",
+    "observed_origin_main": "57861ad545e714d0a56cbbcfe3c8e5dd1230f2cd",
+    "branch": "codex/genotox-qsar-expansion",
+    "implementation_location": "committed_and_deployed",
+    "final_source_commit": "d5ba01888061e09e1055f3e29c26fc0460d11855",
+    "deployed_commit": "d5ba01888061e09e1055f3e29c26fc0460d11855",
+    "historical_report_preserved": "docs/validation/structure-based-validation-2026-12-31.md",
+    "historical_summary_preserved": "docs/validation/structure-based-validation-2026-12-31-summary.json",
+    "source_manifest": "outputs/validation/genotox-expansion/final-source-manifest.json",
+    "feature_commit": "88a573d22bf3a57f8924fcb762dcfd12d727376e",
+    "merged_feature_commit": "030d95f19e155e1203a891ec83082beb2d49c7f0",
+    "final_changed_source_manifest": "outputs/validation/genotox-expansion/final-changed-source-manifest.json"
+  },
+  "disposition": {
+    "final_focused_validation": "passed_100_safety_72_replay_33_expectation_187_state_and_model_regression_not_summed",
+    "full_regression_validation": "passed_final_2525_unique_primary_and_31_subtests_via_frozen_full_plus_complete_affected_file_replacement",
+    "final_commit_binding": "passed",
+    "deployment_validation": "passed_selected_production_checks",
+    "independent_predictive_performance": "not_established",
+    "probability_calibration": "not_established",
+    "independent_method_complementarity": "not_established",
+    "nitrosamine_wide_model_applicability": "not_established",
+    "final_ich_m7_class": "not_assigned",
+    "substance_specific_acceptable_intake": "not_established",
+    "physical_sample_identification": "not_implemented",
+    "related_substance_quantitation": "not_implemented",
+    "analytical_method_validation": "not_performed",
+    "actual_local_app_integration": "passed_6_of_6_checks"
+  },
+  "versions": {
+    "structural_ruleset": "expanded-mechanistic-alerts.2026-12-31.v1",
+    "genotox_review": "expanded-genotox-review.v1",
+    "nitrosamine_review": "n-nitroso-context.v1",
+    "reference_review": "legacy-dossier-quarantine.2026-12-31.v1",
+    "adapter": "vega-knn-adapter.2026-12-31.v1",
+    "model_packet_schema": "vega-ames-qsar.v1",
+    "model_id": "MUTA_KNN",
+    "model_version": "1.0.1",
+    "engine_version": "1.2.6"
+  },
+  "structural_alerts": {
+    "legacy_rule_name_count": 5,
+    "new_rule_count": 15,
+    "total_rule_count": 20,
+    "separate_precursor_context_count": 3,
+    "precursor_contexts_counted_as_alerts": false,
+    "rules_are_independent_studies_or_models": false,
+    "rule_type": "hand_authored_smarts_review_motifs",
+    "published_model_performance_inherited": false,
+    "snapshot_bound_rule_metadata": true,
+    "nitro_nitroso_nitramine_nitrite_distinguished": true,
+    "aromatic_amine_primary_secondary_protonated_forms": true,
+    "aromatic_amine_tertiary_forms_excluded": true,
+    "scope_document": "docs/validation/expanded-alert-source-review.md",
+    "new_rule_names": [
+      "N-Nitroso Compound",
+      "Hydrazine / Hydrazide N-N",
+      "Aromatic Azo",
+      "Alkyl Azoxy",
+      "Diaryl Azoxy",
+      "Diazo / Diazonium",
+      "Aromatic Nitroso",
+      "Aromatic N-O Amine",
+      "Beta-Haloethyl Amine",
+      "Alkyl Sulfonate Ester",
+      "Dialkyl Sulfate",
+      "Alpha-Beta Unsaturated Carbonyl",
+      "Aliphatic Aldehyde",
+      "Beta-Lactone",
+      "Nitramine"
+    ]
+  },
+  "nitrosamine_and_intake": {
+    "implemented_generic_ttc_withholding_contexts": [
+      "n_nitroso",
+      "alkyl_azoxy"
+    ],
+    "generic_ttc_withheld_if_context_review_unavailable": true,
+    "negative_model_result_restores_generic_ttc": false,
+    "all_cohort_exceptions_detected": false,
+    "alpha_carbon_h_context": "graph_annotation_only",
+    "cpca_performed": false,
+    "potency_category_assigned": false,
+    "acceptable_intake_assigned": false,
+    "precursor_presence_establishes_formation": false,
+    "fragment_mixtures_reacted": false
+  },
+  "local_model": {
+    "implementation": "actual_official_local_vega_java_engine",
+    "method_kind": "knn_read_across_statistical",
+    "endpoint": "Bacterial reverse mutation (Ames), model-reported classification",
+    "free_software_license_as_reported_by_distributor": "GPL-3.0",
+    "engine_bundled_or_rehosted": false,
+    "explicit_request_required_for_software_download_and_execution": true,
+    "default_model_status": "not_performed",
+    "user_smiles_sent_to_external_prediction_service": false,
+    "structure_transport": "local_stdin",
+    "jar_sha256": "67766ce739ed9ec280c563e4873071028a5d642b8d79fb130096523e70fca6b1",
+    "zip_sha256": "4de584c739754b5dbf10a66e2dbb29ec6b28eb14b5f89d18dc65ec0d630b7b48",
+    "java_requirement": "17_or_later",
+    "observed_local_java": "Temurin 17.0.21.1",
+    "heap_limit_mb": 384,
+    "maximum_concurrent_model_workers": 1,
+    "default_timeout_seconds": 30,
+    "maximum_timeout_seconds": 60,
+    "stdout_stderr_limit_bytes_each": 1000000,
+    "maximum_heavy_atoms": 200,
+    "heavy_atom_bound_is_validated_domain": false,
+    "input_policy": "single_net_neutral_carbon_containing_graph_without_isotopes_or_unsupported_elements",
+    "salt_stripping_or_neutralization_or_parent_selection": false,
+    "raw_and_usable_classification_separated": true,
+    "minimum_usable_adi": 0.9,
+    "adi_is_probability": false,
+    "low_missing_or_invalid_adi": "usable_signal_withheld_raw_report_preserved",
+    "training_reference_observation_is_customer_assay": false,
+    "original_reference_studies_independently_reviewed": false,
+    "developer_external_performance_reproduced": false,
+    "model_documentation_issue": "QMRF section 3.5 rat-carcinogenicity wording is inconsistent with the Ames title, algorithm and executed endpoint",
+    "caesar_used_as_default_statistical_model": false,
+    "notices": "scripts/vega/THIRD_PARTY_NOTICES.md",
+    "deployment_package": "default-jdk-headless",
+    "deployed_java_version": null
+  },
+  "presentation": {
+    "rule_category_bars_from_recorded_inventory_only": true,
+    "counts_are_risk_or_severity_scores": false,
+    "scientific_data_animated": false,
+    "decorative_png": "assets/genotox-methods-guide-v1.png",
+    "decorative_png_is_scientific_result": false,
+    "motion_controls_and_reduced_motion_respected": true,
+    "model_and_study_evidence_separated_in_nora": true,
+    "missing_old_inventory_policy": "archive_original_reset_active_results_and_exports_require_reassessment_preserve_independent_ntr_be_work"
+  },
+  "individual_runs": [
+    {
+      "id": "alert_motifs",
+      "artifact": "/private/tmp/toxiscope-expanded-alerts.xml",
+      "artifact_persistence": "temporary",
+      "tests": 195,
+      "passed": 195,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scope": "technical_motif_fixtures_not_biological_labels"
+    },
+    {
+      "id": "vega_adapter",
+      "artifact": "outputs/validation/genotox-expansion/qsar-vega-tests.xml",
+      "tests": 46,
+      "passed": 46,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "id": "model_reporting_regression",
+      "artifact": "outputs/validation/genotox-expansion/qsar-reporting-tests.xml",
+      "tests": 122,
+      "passed": 122,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "selection_note": "three obsolete no-stat wording cases excluded from this selected run"
+    },
+    {
+      "id": "dashboard",
+      "artifact": "outputs/validation/genotox-expansion/dashboard-tests.xml",
+      "tests": 57,
+      "passed": 57,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "id": "nora",
+      "artifact": "outputs/validation/genotox-expansion/nora-model-tests.xml",
+      "tests": 103,
+      "passed": 103,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "id": "policy_unit",
+      "artifact": "outputs/validation/genotox-expansion/qsar-policy-regression-unit.xml",
+      "tests": 80,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "primary_testcases": 51,
+      "primary_passed": 51,
+      "subtests_passed": 29,
+      "counting_note": "JUnit tests=80 includes 51 primary testcases and 29 subtests"
+    },
+    {
+      "id": "policy_ui",
+      "artifact": "outputs/validation/genotox-expansion/qsar-policy-regression-ui.xml",
+      "tests": 6,
+      "passed": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "id": "screening_labels",
+      "artifact": "outputs/validation/genotox-expansion/screening-label-tests.xml",
+      "tests": 76,
+      "passed": 76,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "id": "independent_attachment_initial",
+      "artifact": "/private/tmp/toxiscope-qsar-attachment-independent.xml",
+      "artifact_persistence": "temporary",
+      "tests": 30,
+      "passed": 26,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0,
+      "scope": "simulated_typed_packets_with_java_and_network_forbidden_not_predictive_performance",
+      "post_fix_rerun": "passed_as_part_of_integrated_safety_100",
+      "post_fix_artifact": "outputs/validation/genotox-expansion/integrated-safety-tests.xml"
+    },
+    {
+      "id": "integrated_safety_final",
+      "artifact": "outputs/validation/genotox-expansion/integrated-safety-tests.xml",
+      "primary_testcases": 100,
+      "primary_passed": 100,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "subtests_passed": 0,
+      "junit_reported_tests": 100
+    },
+    {
+      "id": "final_replay_impact",
+      "artifact": "outputs/validation/genotox-expansion/final-replay-tests.xml",
+      "primary_testcases": 72,
+      "primary_passed": 72,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "subtests_passed": 0,
+      "junit_reported_tests": 72,
+      "component_counts": {
+        "dashboard": 57,
+        "controls": 6,
+        "stale_ui": 9
+      },
+      "java_and_network_execution": false,
+      "scope": "post_frozen_patch_complete_affected_file_rerun_not_additional_independent_total"
+    },
+    {
+      "id": "expectation_fix_complete_files",
+      "artifact": "outputs/validation/genotox-expansion/expectation-fix-tests.xml",
+      "primary_testcases": 33,
+      "primary_passed": 33,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "subtests_passed": 0,
+      "junit_reported_tests": 33,
+      "includes_both_initial_failures": true,
+      "product_code_changed": false
+    },
+    {
+      "id": "full_frozen_shard_1",
+      "artifact": "outputs/validation/genotox-expansion/full-regression-1.xml",
+      "primary_testcases": 1172,
+      "primary_passed": 1171,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "subtests_passed": 0,
+      "junit_reported_tests": 1172
+    },
+    {
+      "id": "full_frozen_shard_2",
+      "artifact": "outputs/validation/genotox-expansion/full-regression-2.xml",
+      "primary_testcases": 1338,
+      "primary_passed": 1337,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "subtests_passed": 31,
+      "junit_reported_tests": 1369
+    },
+    {
+      "id": "unsupported_state_followup",
+      "artifact": "outputs/validation/genotox-expansion/unsupported-state-regression.xml",
+      "primary_testcase_count": 187,
+      "passed": 187,
+      "failures": 0,
+      "scope": "Preserves unsupported-input state during replay; includes attachment, adapter, full-app controls, reporting, dashboard and NORA model regression. Overlaps previous runs."
+    }
+  ],
+  "run_counting_policy": "Individual runs overlap. Do not sum them into an independent total or infer final-source validation from earlier passing runs.",
+  "independent_qa_findings": [
+    {
+      "id": "attachment_input_policy",
+      "initial_failing_cases": [
+        "CCO.Cl",
+        "C[N+](C)(C)C",
+        "[13CH4]"
+      ],
+      "observation": "Simulated completed packets could bypass runner eligibility during saved-packet replay; not actual model predictions for these inputs",
+      "source_remediation_observed": "shared input_policy_error called by runner and attachment",
+      "verification_status": "passed_integrated_safety_100"
+    },
+    {
+      "id": "ttc_reason_idempotence",
+      "initial_failing_cases": 1,
+      "observation": "Repeated attachment duplicated withholding text while retaining TTC withholding and a single model evidence item",
+      "source_remediation_observed": "prior generated withholding reasons removed before current reason is appended",
+      "verification_status": "passed_integrated_safety_100"
+    },
+    {
+      "id": "computational_evidence_tier_label",
+      "observation": "Statistical model evidence inherited a rule-only source-tier label",
+      "source_remediation_observed": "Tier 5 - Computational Structure / QSAR Output",
+      "verification_status": "passed_integrated_safety_100"
+    },
+    {
+      "id": "ui_raw_packet_replay_equivalence",
+      "observation": "Tampered raw ADI/model_key could cause dashboard or JSON to disagree with TXT",
+      "remediation": "UI and dashboard use the same pure raw-packet replay as reporting",
+      "verification_status": "passed_final_replay_72_and_saved_actual_packet_smoke_9"
+    }
+  ],
+  "actual_engine_probes": {
+    "artifact": "outputs/validation/genotox-expansion/vega-actual-model-probes.json",
+    "case_count": 9,
+    "scope": "technical_operability_and_response_input_binding_not_predictive_performance",
+    "cases": [
+      {
+        "case": "ndma",
+        "run_status": "completed",
+        "model_reported_signal": "positive",
+        "adi": 0.946,
+        "graph_processing_verified": true
+      },
+      {
+        "case": "nitrobenzene",
+        "run_status": "completed",
+        "model_reported_signal": "negative",
+        "adi": 1.0,
+        "graph_processing_verified": true,
+        "rule_model_relation": "rule_match_with_model_negative_no_overall_conclusion"
+      },
+      {
+        "case": "ethanol",
+        "run_status": "completed",
+        "model_reported_signal": "negative",
+        "adi": 1.0,
+        "graph_processing_verified": true
+      },
+      {
+        "case": "acetaminophen",
+        "run_status": "completed",
+        "model_reported_signal": "negative",
+        "adi": 1.0,
+        "graph_processing_verified": true
+      },
+      {
+        "case": "nitroso-probe",
+        "run_status": "completed",
+        "model_reported_signal": "positive",
+        "adi": 0.902,
+        "graph_processing_verified": true
+      },
+      {
+        "case": "stereo-fixture",
+        "run_status": "unsupported_input",
+        "error_code": "engine_changed_input_graph"
+      },
+      {
+        "case": "sodium-chloride",
+        "run_status": "unsupported_input",
+        "error_code": "outside_input_policy"
+      },
+      {
+        "case": "isotope-fixture",
+        "run_status": "unsupported_input",
+        "error_code": "outside_input_policy"
+      },
+      {
+        "case": "charge-fixture",
+        "run_status": "unsupported_input",
+        "error_code": "outside_input_policy"
+      }
+    ],
+    "ndma_after_output_limit_changes": "outputs/validation/genotox-expansion/vega-final-adapter-ndma.json",
+    "install_artifact": "outputs/validation/genotox-expansion/vega-runtime-install-validation.json",
+    "installation_elapsed_seconds": 14.418434125022031,
+    "resource_artifact": "outputs/validation/genotox-expansion/vega-resource-probe.txt",
+    "single_macos_jvm_maximum_rss_bytes": 126468096,
+    "public_server_load_test": false,
+    "dashboard_smoke": "outputs/validation/genotox-expansion/dashboard-actual-model-smoke.json",
+    "nora_smoke": "outputs/validation/genotox-expansion/nora-actual-model-smoke.json",
+    "nora_originals_and_study_records_unchanged": true,
+    "nora_model_execution_or_network_during_replay": false,
+    "dashboard_pure_replay_equivalence_smoke": "outputs/validation/genotox-expansion/dashboard-packet-replay-smoke.json"
+  },
+  "primary_sources": [
+    {
+      "id": "ich_m7_r2",
+      "url": "https://www.fda.gov/media/170461/download",
+      "use": "expert-review framework and high-potency cohort boundary"
+    },
+    {
+      "id": "fda_nitrosamine_guidance_rev2",
+      "url": "https://www.fda.gov/media/141720/download",
+      "use": "nitrosamine precursors and substance-specific intake context"
+    },
+    {
+      "id": "fda_cpca",
+      "url": "https://www.fda.gov/drugs/spotlight-cder-science/determining-recommended-acceptable-intake-limits-n-nitrosamine-impurities-pharmaceuticals",
+      "use": "alpha-hydrogen and framework scope; CPCA not implemented"
+    },
+    {
+      "id": "kazius_2005",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15634026/",
+      "use": "motif-family context; original algorithm and performance not inherited"
+    },
+    {
+      "id": "vega_download",
+      "url": "https://www.vegahub.eu/download/vega-qsar-download/",
+      "use": "official local engine and software availability"
+    },
+    {
+      "id": "vega_knn_qmrf",
+      "url": "https://www.vegahub.eu/vegahub-dwn/qmrf/QMRF_KNN_MUTA.pdf",
+      "use": "model endpoint, algorithm, applicability and developer-reported performance; not independently reproduced"
+    }
+  ],
+  "pending_completion": [],
+  "report": "docs/validation/genotox-qsar-expansion-2026-12-31.md",
+  "full_regression": {
+    "summary_artifact": "outputs/validation/genotox-expansion/final-regression-summary.json",
+    "initial_primary_total": 2510,
+    "initial_primary_passed": 2508,
+    "initial_primary_failed": 2,
+    "subtests_passed": 31,
+    "final_primary_unique": 2525,
+    "final_primary_passed": 2525,
+    "final_primary_failed": 0,
+    "method": "full_frozen_regression_followed_by_complete_affected_file_results_replacing_prior_file_versions_including_renamed_cases",
+    "single_all_pass_full_invocation": false,
+    "additional_pass_counts_summed": false,
+    "expectation_fix_rerun_status": "passed_33",
+    "expectation_fix_rerun_artifact": "outputs/validation/genotox-expansion/expectation-fix-tests.xml",
+    "post_frozen_raw_replay_patch_rerun": "outputs/validation/genotox-expansion/final-replay-tests.xml",
+    "post_deployment_state_patch_rerun": "outputs/validation/genotox-expansion/unsupported-state-regression.xml"
+  },
+  "actual_local_app_integration": {
+    "artifact": "outputs/validation/genotox-expansion/actual-app-model-validation.json",
+    "evidence_json": "outputs/validation/genotox-expansion/actual-app-ndma-evidence.json",
+    "review_txt": "outputs/validation/genotox-expansion/actual-app-ndma-review.txt",
+    "scope": "Actual local engine via full Streamlit AppTest; technical integration, not predictive performance validation",
+    "checks": {
+      "explicit_execution": true,
+      "export_model_equal": true,
+      "txt_equal_json_narrative": true,
+      "nitroso_ttc_withheld": true,
+      "no_final_ich_class": true,
+      "graph_preserved": true
+    },
+    "rule_count": 20,
+    "run_status": "completed",
+    "model_reported_signal": "positive",
+    "adi": 0.946,
+    "is_public_deployment_validation": false
+  },
+  "deployment": {
+    "status": "passed_selected_workflow_checks",
+    "source_commit": "d5ba01888061e09e1055f3e29c26fc0460d11855",
+    "deployed_commit": "d5ba01888061e09e1055f3e29c26fc0460d11855",
+    "observed_runtime": {
+      "python": "3.14.11",
+      "rdkit": "2026.9.3",
+      "streamlit": "1.69.0",
+      "numpy": "2.6.0",
+      "pandas": "3.1.2"
+    },
+    "model_runtime": {
+      "java_version": "21.0.13.1",
+      "heap_limit_mb": 384,
+      "out_of_process": true,
+      "structure_transport": "local_stdin"
+    },
+    "checks": {
+      "default_not_performed_before_explicit_model_action": true,
+      "ndma_positive_and_ttc_withheld": true,
+      "nitrobenzene_rule_match_and_model_negative_separate": true,
+      "unsupported_not_negative": true,
+      "changed_input_disables_model": true,
+      "ko_en_same_model_and_alpha_h": true,
+      "png_method_map_and_charts_visually_reviewed": true,
+      "nora_prediction_separate_from_study_evidence_visually_reviewed": true,
+      "production_ndma_txt_equals_json_narrative": true
+    },
+    "artifact": "outputs/validation/genotox-expansion/production-validation-summary.json",
+    "scope": "Technical deployment and selected workflow checks, not predictive-performance, biological, regulatory or public-load validation."
+  }
+}

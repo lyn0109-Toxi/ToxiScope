@@ -1,0 +1,3891 @@
+{
+  "assessment": {
+    "status": "alert",
+    "genotox_review_version": "expanded-genotox-review.v1",
+    "reference_review_version": "legacy-dossier-quarantine.2026-12-31.v1",
+    "class": "Not assigned (expert review required)",
+    "screening_method": "Rule-based structural alert screening",
+    "alerts": [
+      {
+        "method": "Rule-based structural alert screening",
+        "alert": "N-Nitroso Compound",
+        "likelihood": "Not estimated (rule match only)",
+        "mechanism": "N-nitroso chemistry requires compound-specific review; activation differs among nitrosamines, nitrosamides and other subclasses.",
+        "reference": "FDA Control of Nitrosamine Impurities in Human Drugs, Revision 2, September 2024; ICH M7(R2), FDA final guidance, July 2023",
+        "priority": "Expert review",
+        "expert_comment": "Review the full molecule, assay conditions and source evidence; a motif match is not an assay result.",
+        "matched_atoms": [
+          [
+            1,
+            3,
+            4
+          ]
+        ],
+        "label": {
+          "ko": "N-니트로소 구조 · 니트로사민 등",
+          "en": "N-nitroso motif · including nitrosamines"
+        },
+        "category_id": "n_nitroso",
+        "category_label": {
+          "ko": "N-니트로소·니트로사민",
+          "en": "N-nitroso and nitrosamines"
+        },
+        "source_urls": [
+          "https://www.fda.gov/media/141720/download",
+          "https://www.fda.gov/media/170461/download"
+        ],
+        "scope": {
+          "ko": "니트로사민·니트로사미드 등을 포함한 N–N=O와 전하 분리 N+=N–O− 표현입니다. 대응 양성자화 N/O 표현도 검토합니다.",
+          "en": "N–N=O and charge-separated N+=N–O− representations cover nitrosamines, nitrosamides and other N-nitroso subclasses, including represented protonated forms."
+        },
+        "exclusions": {
+          "ko": "니트로기·니트라민·유리 아질산염·아릴 N=O는 이 규칙과 다릅니다. α-H·CPCA 적격성·효력 범주·허용섭취량을 자동 결정하지 않습니다.",
+          "en": "Nitro, nitramine, free nitrite and aryl N=O are distinct. Alpha-H context, CPCA eligibility, potency category and acceptable intake are not automatically assigned."
+        },
+        "limitations": {
+          "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+          "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+        },
+        "source_reviewed_on": "2026-12-31",
+        "review_type": "structural_alert",
+        "pattern_validation_status": "technical_motif_fixtures_only",
+        "requires_compound_specific_intake_review": true,
+        "reasoning": "N-Nitroso Compound SMARTS matched atom index set(s): [[1, 3, 4]]. Review the full molecule, assay conditions and source evidence; a motif match is not an assay result."
+      }
+    ],
+    "expert_alerts": [
+      {
+        "method": "Rule-based structural alert screening",
+        "alert": "N-Nitroso Compound",
+        "likelihood": "Not estimated (rule match only)",
+        "mechanism": "N-nitroso chemistry requires compound-specific review; activation differs among nitrosamines, nitrosamides and other subclasses.",
+        "reference": "FDA Control of Nitrosamine Impurities in Human Drugs, Revision 2, September 2024; ICH M7(R2), FDA final guidance, July 2023",
+        "priority": "Expert review",
+        "expert_comment": "Review the full molecule, assay conditions and source evidence; a motif match is not an assay result.",
+        "matched_atoms": [
+          [
+            1,
+            3,
+            4
+          ]
+        ],
+        "label": {
+          "ko": "N-니트로소 구조 · 니트로사민 등",
+          "en": "N-nitroso motif · including nitrosamines"
+        },
+        "category_id": "n_nitroso",
+        "category_label": {
+          "ko": "N-니트로소·니트로사민",
+          "en": "N-nitroso and nitrosamines"
+        },
+        "source_urls": [
+          "https://www.fda.gov/media/141720/download",
+          "https://www.fda.gov/media/170461/download"
+        ],
+        "scope": {
+          "ko": "니트로사민·니트로사미드 등을 포함한 N–N=O와 전하 분리 N+=N–O− 표현입니다. 대응 양성자화 N/O 표현도 검토합니다.",
+          "en": "N–N=O and charge-separated N+=N–O− representations cover nitrosamines, nitrosamides and other N-nitroso subclasses, including represented protonated forms."
+        },
+        "exclusions": {
+          "ko": "니트로기·니트라민·유리 아질산염·아릴 N=O는 이 규칙과 다릅니다. α-H·CPCA 적격성·효력 범주·허용섭취량을 자동 결정하지 않습니다.",
+          "en": "Nitro, nitramine, free nitrite and aryl N=O are distinct. Alpha-H context, CPCA eligibility, potency category and acceptable intake are not automatically assigned."
+        },
+        "limitations": {
+          "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+          "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+        },
+        "source_reviewed_on": "2026-12-31",
+        "review_type": "structural_alert",
+        "pattern_validation_status": "technical_motif_fixtures_only",
+        "requires_compound_specific_intake_review": true,
+        "reasoning": "N-Nitroso Compound SMARTS matched atom index set(s): [[1, 3, 4]]. Review the full molecule, assay conditions and source evidence; a motif match is not an assay result."
+      }
+    ],
+    "statistical_alerts": [],
+    "historical_evidence": [],
+    "statistical_model": {
+      "schema": "vega-ames-qsar.v1",
+      "adapter_version": "vega-knn-adapter.2026-12-31.v1",
+      "run_status": "completed",
+      "model_id": "MUTA_KNN",
+      "model_version": "1.0.1",
+      "engine_version": "1.2.6",
+      "method_kind": "knn_read_across_statistical",
+      "endpoint": "Bacterial reverse mutation (Ames), model-reported classification",
+      "input_binding": {
+        "canonical_smiles": "CN(C)N=O",
+        "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+        "input_sha256": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+        "parser_policy_version": "strict-smiles.v1"
+      },
+      "structure_audit": {
+        "schema": "molecular-structure-audit.v1",
+        "audit_version": "strict-smiles-processing.v1",
+        "status": "passed",
+        "scope": "Technical processing of the supplied molecular graph only; not chemical identity, biological validity, safety or regulatory validation.",
+        "input_smiles": "CN(C)N=O",
+        "input_sha256": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+        "input_ascii_repr": null,
+        "parser_policy_version": "strict-smiles.v1",
+        "canonical_smiles": "CN(C)N=O",
+        "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+        "rdkit_version": "2026.09.3",
+        "parser_policy": {
+          "parseName": false,
+          "allowCXSMILES": false,
+          "removeHs": false,
+          "internal_whitespace": "rejected",
+          "fragment_policy": "preserve all",
+          "charge_policy": "preserve; no neutralization"
+        },
+        "checks": [
+          {
+            "check_id": "input_format",
+            "status": "passed",
+            "detail": "SMILES-only input; outer whitespace removed without changing graph content."
+          },
+          {
+            "check_id": "strict_parse",
+            "status": "passed",
+            "detail": "Parsed with name and CX extensions disabled; explicit hydrogen atoms retained."
+          },
+          {
+            "check_id": "sanitization",
+            "status": "passed",
+            "detail": "RDKit valence/aromaticity sanitization completed; this is not identity verification."
+          },
+          {
+            "check_id": "defined_atoms",
+            "status": "passed",
+            "detail": "All atoms have defined elements; no dummy or query atoms."
+          },
+          {
+            "check_id": "supported_bonds",
+            "status": "passed",
+            "detail": "Bond orders retained without conversion or simplification."
+          },
+          {
+            "check_id": "stereo_preservation",
+            "status": "passed",
+            "detail": "Specified stereo annotations retained; unspecified potential stereo was not assigned."
+          },
+          {
+            "check_id": "canonical_roundtrip",
+            "status": "passed",
+            "detail": "Canonical isomeric SMILES and graph invariants retained on reparse; fingerprints are RDKit-version-dependent processing identifiers."
+          }
+        ],
+        "summary": {
+          "atom_count": 5,
+          "bond_count": 4,
+          "formula": "C2H6N2O",
+          "molecular_weight": 74.083,
+          "formal_charge": 0,
+          "charged_atom_count": 0,
+          "fragment_count": 1,
+          "isotope_atom_count": 0,
+          "defined_stereo_count": 0,
+          "unspecified_stereo_count": 0
+        },
+        "fragments": [
+          {
+            "canonical_smiles": "CN(C)N=O",
+            "formula": "C2H6N2O",
+            "formal_charge": 0,
+            "atom_count": 5,
+            "atom_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "canonical_roundtrip": {
+          "status": "passed",
+          "canonical_smiles": "CN(C)N=O",
+          "roundtrip_smiles": "CN(C)N=O"
+        },
+        "warnings": [],
+        "errors": [],
+        "identity_verified": false,
+        "biological_validity_established": false
+      },
+      "prediction": "positive",
+      "reported_prediction": "Mutagenic",
+      "reported_prediction_category": "positive",
+      "reported_training_observation": null,
+      "applicability": {
+        "adi": 0.946,
+        "reliability": "good",
+        "status": "in_domain",
+        "definition": "VEGA KNN1.0.1: ADI >=0.9 in domain; 0.65<=ADI<0.9 potentially outside; ADI<0.65 outside. Not a probability.",
+        "reported_components": [
+          {
+            "name": "Similarity index",
+            "reported_value": "0.894"
+          },
+          {
+            "name": "Accuracy index",
+            "reported_value": "1"
+          },
+          {
+            "name": "Concordance index",
+            "reported_value": "1"
+          },
+          {
+            "name": "ACF index",
+            "reported_value": "1"
+          }
+        ]
+      },
+      "neighbors": {
+        "count": 4,
+        "details_loaded": false,
+        "observations_independently_reviewed": false
+      },
+      "graph_processing_verification": true,
+      "provenance": {
+        "source_urls": [
+          "https://www.vegahub.eu/download/vega-qsar-download/",
+          "https://www.vegahub.eu/vegahub-dwn/qmrf/QMRF_KNN_MUTA.pdf"
+        ],
+        "qmrf_url": "https://www.vegahub.eu/vegahub-dwn/qmrf/QMRF_KNN_MUTA.pdf",
+        "model_license": "GPL-3.0 (official VEGA distributor)",
+        "vendor_source_contact_url": "https://www.vegahub.eu/contacts/",
+        "jar_sha256": "67766ce739ed9ec280c563e4873071028a5d642b8d79fb130096523e70fca6b1",
+        "download_sha256": "4de584c739754b5dbf10a66e2dbb29ec6b28eb14b5f89d18dc65ec0d630b7b48",
+        "download_url": "https://www.vegahub.eu/vegahub-dwn/vega-gui-1.2.6.zip",
+        "engine_rehosted": false,
+        "user_smiles_sent_to_external_service": false
+      },
+      "limitations": [
+        "Local statistical kNN/read-across Ames model output, not an experimental assay or an overall genotoxicity conclusion.",
+        "Applicability indices describe the developer's model support; they are not calibrated mutagenicity or safety probabilities.",
+        "Independent complementarity to the local expert rules and ICH M7 regulatory acceptance are not established.",
+        "The app has not reproduced the model's external predictive-performance validation or verified the underlying original studies.",
+        "Ames coverage does not establish chromosome-damage, aneugenicity or all genotoxic mechanisms; nitrosamine-specific applicability and acceptable intake require separate expert review.",
+        "The official QMRF section3.5 contains inconsistent rat-carcinogenicity wording; the model title, algorithm and executed endpoint identify Ames mutagenicity.",
+        "A returned graph match checks technical input binding only; stereochemical predictive specificity is not established for this application."
+      ],
+      "independent_complementarity_established": false,
+      "scientific_validation_status": "not_established_for_this_app",
+      "final_ich_m7_class": null,
+      "overall_genotoxicity_conclusion": "undetermined",
+      "acceptable_intake": null,
+      "completed_at_utc": "2026-12-31T04:51:26+00:00",
+      "error_code": null,
+      "message": "Local model execution completed. Overall genotoxicity and final ICH M7 class remain undetermined.",
+      "engine_processed_structure": {
+        "schema": "molecular-structure-audit.v1",
+        "audit_version": "strict-smiles-processing.v1",
+        "status": "passed",
+        "scope": "Technical processing of the supplied molecular graph only; not chemical identity, biological validity, safety or regulatory validation.",
+        "input_smiles": "O=NN(C)C",
+        "input_sha256": "b6ced161721fe6ed7c19f0e4c7e76ac11449f203983747ae34623ab3c02a4c45",
+        "input_ascii_repr": null,
+        "parser_policy_version": "strict-smiles.v1",
+        "canonical_smiles": "CN(C)N=O",
+        "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+        "rdkit_version": "2026.09.3",
+        "parser_policy": {
+          "parseName": false,
+          "allowCXSMILES": false,
+          "removeHs": false,
+          "internal_whitespace": "rejected",
+          "fragment_policy": "preserve all",
+          "charge_policy": "preserve; no neutralization"
+        },
+        "checks": [
+          {
+            "check_id": "input_format",
+            "status": "passed",
+            "detail": "SMILES-only input; outer whitespace removed without changing graph content."
+          },
+          {
+            "check_id": "strict_parse",
+            "status": "passed",
+            "detail": "Parsed with name and CX extensions disabled; explicit hydrogen atoms retained."
+          },
+          {
+            "check_id": "sanitization",
+            "status": "passed",
+            "detail": "RDKit valence/aromaticity sanitization completed; this is not identity verification."
+          },
+          {
+            "check_id": "defined_atoms",
+            "status": "passed",
+            "detail": "All atoms have defined elements; no dummy or query atoms."
+          },
+          {
+            "check_id": "supported_bonds",
+            "status": "passed",
+            "detail": "Bond orders retained without conversion or simplification."
+          },
+          {
+            "check_id": "stereo_preservation",
+            "status": "passed",
+            "detail": "Specified stereo annotations retained; unspecified potential stereo was not assigned."
+          },
+          {
+            "check_id": "canonical_roundtrip",
+            "status": "passed",
+            "detail": "Canonical isomeric SMILES and graph invariants retained on reparse; fingerprints are RDKit-version-dependent processing identifiers."
+          }
+        ],
+        "summary": {
+          "atom_count": 5,
+          "bond_count": 4,
+          "formula": "C2H6N2O",
+          "molecular_weight": 74.083,
+          "formal_charge": 0,
+          "charged_atom_count": 0,
+          "fragment_count": 1,
+          "isotope_atom_count": 0,
+          "defined_stereo_count": 0,
+          "unspecified_stereo_count": 0
+        },
+        "fragments": [
+          {
+            "canonical_smiles": "CN(C)N=O",
+            "formula": "C2H6N2O",
+            "formal_charge": 0,
+            "atom_count": 5,
+            "atom_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "canonical_roundtrip": {
+          "status": "passed",
+          "canonical_smiles": "CN(C)N=O",
+          "roundtrip_smiles": "CN(C)N=O"
+        },
+        "warnings": [],
+        "errors": [],
+        "identity_verified": false,
+        "biological_validity_established": false
+      },
+      "reported_assessment": "Mutagenic (GOOD reliability)",
+      "reported_engine_output": {
+        "model_key": "MUTA_KNN",
+        "model_name": "Mutagenicity (Ames test) model (KNN-Read-Across)",
+        "model_version": "1.0.1",
+        "status_code": 1,
+        "assessment": "Mutagenic (GOOD reliability)",
+        "submitted_smiles": "CN(C)N=O",
+        "engine_smiles": "O=NN(C)C",
+        "result_names": [
+          "Predicted Mutagen activity",
+          "Molecules used for prediction"
+        ],
+        "results": [
+          "Mutagenic",
+          "4"
+        ],
+        "experimental": "-",
+        "error": "",
+        "adi": "0.946",
+        "ad_names": [
+          "Similarity index",
+          "Accuracy index",
+          "Concordance index",
+          "ACF index"
+        ],
+        "ad_indices": [
+          "0.894",
+          "1",
+          "1",
+          "1"
+        ],
+        "warnings": [],
+        "molecule_errors": [],
+        "elapsed_seconds": 1.214086167
+      },
+      "runtime": {
+        "java_version": "17.0.21.1",
+        "heap_limit_mb": 384,
+        "out_of_process": true,
+        "structure_transport": "local_stdin"
+      }
+    },
+    "source_quality_issues": [],
+    "nitrosamine_review": {
+      "schema": "nitrosamine-graph-review.v1",
+      "version": "n-nitroso-context.v1",
+      "input_binding": {
+        "canonical_smiles": "CN(C)N=O",
+        "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc"
+      },
+      "status": "n_nitroso_identified",
+      "n_nitroso_sites": [
+        {
+          "amine_n_index": 1,
+          "nitroso_n_index": 3,
+          "oxygen_index": 4,
+          "matched_atoms": [
+            1,
+            3,
+            4
+          ],
+          "representation": "N-N=O",
+          "context": "nitrosamine_like",
+          "alpha_carbons": [
+            {
+              "atom_index": 0,
+              "hydrogen_count": 3,
+              "is_aromatic": false,
+              "is_sp3": true,
+              "carbonyl_carbon": false,
+              "isotopic_hydrogen_present": false
+            },
+            {
+              "atom_index": 2,
+              "hydrogen_count": 3,
+              "is_aromatic": false,
+              "is_sp3": true,
+              "carbonyl_carbon": false,
+              "isotopic_hydrogen_present": false
+            }
+          ],
+          "alpha_hydrogen_counts": [
+            3,
+            3
+          ],
+          "isotope_labelled_graph": false,
+          "cpca_assignment": null
+        }
+      ],
+      "precursor_sites": [],
+      "alkyl_azoxy_sites": [],
+      "cohort_contexts": [
+        "n_nitroso"
+      ],
+      "generic_ttc_withheld": true,
+      "generic_ttc_applicability": "Withheld: high-potency cohort context requires substance-specific review",
+      "automated_cpca_performed": false,
+      "acceptable_intake": null,
+      "formation_established": false,
+      "source_urls": [
+        "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/control-nitrosamine-impurities-human-drugs",
+        "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits",
+        "https://www.fda.gov/media/170461/download"
+      ],
+      "limitations": [
+        "Selected graph cues only; unrecognized structures do not establish absence of nitrosation routes or all high-potency cohorts.",
+        "Amine/nitrite precursor sites are process-review context, not mutagenicity alerts or evidence that a nitrosamine forms.",
+        "Alpha-carbon hydrogen counts describe the preserved input graph, including attached isotope-labelled hydrogen; they do not establish metabolic activation or potency.",
+        "No automated CPCA potency category, acceptable intake, formation rate, exposure or final ICH M7 class is assigned.",
+        "A general bacterial-mutagenicity model is not an enhanced Ames assay or a validated nitrosamine-potency model."
+      ]
+    },
+    "shared_alerts": [],
+    "screening_inventory": {
+      "schema": "structural-rule-execution.v1",
+      "ruleset_version": "expanded-mechanistic-alerts.2026-12-31.v1",
+      "ruleset_fingerprint": "1ea670d4f2ff7d3f193a3a2442435b5d6b01d2ca2e9cc4e940a37ddf110895a4",
+      "canonical_smiles": "CN(C)N=O",
+      "execution_status": "completed",
+      "rule_count": 20,
+      "executed_rule_count": 20,
+      "rules": [
+        {
+          "rule_id": "rule-42aa7131b585efa8",
+          "rule_name": "Aromatic Amine",
+          "smarts": "[$([NX3;+0;H1,H2;!$(N-C(=O));!$(N-S(=O)=O)]),$([NX4;+1;H2,H3;!$(N-C(=O));!$(N-S(=O)=O)])]-[c]",
+          "execution_status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null,
+          "label": {
+            "ko": "방향족 아민 · 중성·양성자화형",
+            "en": "Aromatic amine · neutral/protonated forms"
+          },
+          "category_id": "aromatic_amine",
+          "category_label": {
+            "ko": "방향족 아민",
+            "en": "Aromatic amines"
+          },
+          "source_urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/15634026/",
+            "https://www.fda.gov/media/170461/download"
+          ],
+          "scope": {
+            "ko": "방향족 탄소에 결합한 1·2차 아민과 대응 양성자화형입니다. 이종 방향족 고리의 탄소 결합도 포함합니다.",
+            "en": "Primary/secondary amines on aromatic carbon, including heteroaromatic-C attachment and corresponding protonated forms."
+          },
+          "exclusions": {
+            "ko": "아미드·술폰아미드와 3차 아민은 이 규칙에서 제외합니다. 모든 대사 활성화·입체·전자 효과를 모델링하지 않습니다.",
+            "en": "Amides, sulfonamides and tertiary amines are excluded from this query. Metabolic, steric and electronic modulation is not modeled."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": false
+        },
+        {
+          "rule_id": "rule-4bffed5b805a86f9",
+          "rule_name": "Fused-Ring Aromatic Amine",
+          "smarts": "[NX3;H2,H1;!$(NC=O)]-c1ccc2ccccc2c1",
+          "execution_status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null,
+          "label": {
+            "ko": "융합고리 방향족 아민",
+            "en": "Fused-ring aromatic amine"
+          },
+          "category_id": "aromatic_amine",
+          "category_label": {
+            "ko": "방향족 아민",
+            "en": "Aromatic amines"
+          },
+          "source_urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/15634026/",
+            "https://www.fda.gov/media/170461/download"
+          ],
+          "scope": {
+            "ko": "기존 나프틸아민형 질의입니다. 방향족 아민 규칙과 중복될 수 있습니다.",
+            "en": "The retained naphthylamine-like query can overlap the aromatic-amine rule."
+          },
+          "exclusions": {
+            "ko": "모든 융합·다환·전하형을 포괄하지 않습니다.",
+            "en": "Not exhaustive for fused/polycyclic or charged forms."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": false
+        },
+        {
+          "rule_id": "rule-be3fb7d175d7dc7b",
+          "rule_name": "Nitro Group",
+          "smarts": "[N+](=O)[O-]",
+          "execution_status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null,
+          "label": {
+            "ko": "니트로기",
+            "en": "Nitro group"
+          },
+          "category_id": "nitro_nitramine",
+          "category_label": {
+            "ko": "니트로·니트라민",
+            "en": "Nitro and nitramine"
+          },
+          "source_urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/15634026/",
+            "https://www.fda.gov/media/170461/download"
+          ],
+          "scope": {
+            "ko": "전하 분리된 니트로 표현을 찾는 기존 질의입니다. 방향족·비방향족 환경을 구분해 검토해야 합니다.",
+            "en": "The retained charge-separated nitro query requires review of aromatic versus nonaromatic context."
+          },
+          "exclusions": {
+            "ko": "니트로소 N=O와 N-니트로소 N–N=O는 다른 모티프입니다.",
+            "en": "Nitroso N=O and N-nitroso N–N=O are distinct motifs."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": false
+        },
+        {
+          "rule_id": "rule-210211bd7632d16d",
+          "rule_name": "Epoxide / Aziridine",
+          "smarts": "C1[O,N]C1",
+          "execution_status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null,
+          "label": {
+            "ko": "에폭사이드·아지리딘",
+            "en": "Epoxide / aziridine"
+          },
+          "category_id": "strained_ring",
+          "category_label": {
+            "ko": "긴장된 고리",
+            "en": "Strained rings"
+          },
+          "source_urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/15634026/",
+            "https://www.fda.gov/media/170461/download"
+          ],
+          "scope": {
+            "ko": "기존 3원 O/N 고리 질의이며 친핵체 반응 가능성을 검토합니다.",
+            "en": "The retained three-membered O/N ring query identifies a nucleophile-reactivity review motif."
+          },
+          "exclusions": {
+            "ko": "반응 속도·치환 효과·실제 DNA 반응은 계산하지 않습니다.",
+            "en": "Reaction rates, substituent effects and actual DNA reaction are not calculated."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": false
+        },
+        {
+          "rule_id": "rule-6a3e613830bcfe89",
+          "rule_name": "Alkyl Halide / Acyl Halide",
+          "smarts": "[CX4,CX3][Cl,Br,I]",
+          "execution_status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null,
+          "label": {
+            "ko": "알킬·아실 할라이드",
+            "en": "Alkyl / acyl halide"
+          },
+          "category_id": "alkylating_electrophile",
+          "category_label": {
+            "ko": "알킬화 관련 친전자 구조",
+            "en": "Alkylating electrophile motifs"
+          },
+          "source_urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/15634026/",
+            "https://www.fda.gov/media/170461/download"
+          ],
+          "scope": {
+            "ko": "기존 지방족 sp3/sp2 탄소–Cl/Br/I 질의를 유지합니다. 결합 환경별 기전이 다를 수 있습니다.",
+            "en": "The retained aliphatic sp3/sp2 carbon–Cl/Br/I query covers environments with different activation mechanisms."
+          },
+          "exclusions": {
+            "ko": "방향족 C–할로젠·C–F는 포함하지 않습니다. 일치가 실제 알킬화 능력은 아닙니다.",
+            "en": "Aromatic C–halogen and C–F are outside this query. Matching does not establish alkylating activity."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": false
+        },
+        {
+          "rule_id": "rule-cbe3f50fd04b9498",
+          "rule_name": "N-Nitroso Compound",
+          "smarts": "[$([#7]-[NX2]=[O;X1,X2]),$([#7+]=[NX2]-[OX1-])]~[NX2]~[O;X1,X2]",
+          "execution_status": "completed",
+          "match_count": 1,
+          "matched_atoms": [
+            [
+              1,
+              3,
+              4
+            ]
+          ],
+          "error": null,
+          "label": {
+            "ko": "N-니트로소 구조 · 니트로사민 등",
+            "en": "N-nitroso motif · including nitrosamines"
+          },
+          "category_id": "n_nitroso",
+          "category_label": {
+            "ko": "N-니트로소·니트로사민",
+            "en": "N-nitroso and nitrosamines"
+          },
+          "source_urls": [
+            "https://www.fda.gov/media/141720/download",
+            "https://www.fda.gov/media/170461/download"
+          ],
+          "scope": {
+            "ko": "니트로사민·니트로사미드 등을 포함한 N–N=O와 전하 분리 N+=N–O− 표현입니다. 대응 양성자화 N/O 표현도 검토합니다.",
+            "en": "N–N=O and charge-separated N+=N–O− representations cover nitrosamines, nitrosamides and other N-nitroso subclasses, including represented protonated forms."
+          },
+          "exclusions": {
+            "ko": "니트로기·니트라민·유리 아질산염·아릴 N=O는 이 규칙과 다릅니다. α-H·CPCA 적격성·효력 범주·허용섭취량을 자동 결정하지 않습니다.",
+            "en": "Nitro, nitramine, free nitrite and aryl N=O are distinct. Alpha-H context, CPCA eligibility, potency category and acceptable intake are not automatically assigned."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": true
+        },
+        {
+          "rule_id": "rule-b74eb2fc1a4aa437",
+          "rule_name": "Hydrazine / Hydrazide N-N",
+          "smarts": "[N;X3,X4;+0,+1;!$(N=*)]-[N;X3,X4;+0,+1;!$(N=*)]",
+          "execution_status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null,
+          "label": {
+            "ko": "히드라진·히드라지드 N–N",
+            "en": "Hydrazine / hydrazide N–N"
+          },
+          "category_id": "hydrazine",
+          "category_label": {
+            "ko": "히드라진·N–N 구조",
+            "en": "Hydrazine and N–N motifs"
+          },
+          "source_urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/15634026/",
+            "https://publications.jrc.ec.europa.eu/repository/handle/JRC43157"
+          ],
+          "scope": {
+            "ko": "중성 또는 양성자화된 포화 N–N 결합의 넓은 검토 질의입니다. 히드라지드도 포함합니다.",
+            "en": "A broad review query for neutral/protonated saturated N–N bonds, including hydrazides."
+          },
+          "exclusions": {
+            "ko": "아조 N=N·니트로소 N–N=O는 구분합니다. 전체 하위군을 변이원성 양성으로 일반화하지 않습니다.",
+            "en": "Azo N=N and nitroso N–N=O are separate. No positive outcome is generalized across this broad subclass."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": false
+        },
+        {
+          "rule_id": "rule-21c5cb9e57e17a7c",
+          "rule_name": "Aromatic Azo",
+          "smarts": "c-[NX2]=[NX2]-c",
+          "execution_status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null,
+          "label": {
+            "ko": "방향족 아조",
+            "en": "Aromatic azo"
+          },
+          "category_id": "azo_azoxy",
+          "category_label": {
+            "ko": "방향족 아조·아족시",
+            "en": "Aromatic azo and azoxy"
+          },
+          "source_urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/15634026/",
+            "https://publications.jrc.ec.europa.eu/repository/handle/JRC43157"
+          ],
+          "scope": {
+            "ko": "두 방향족 탄소 사이의 C–N=N–C 모티프입니다.",
+            "en": "The C–N=N–C motif between two aromatic carbons is recognized."
+          },
+          "exclusions": {
+            "ko": "모든 아조·염료·대사체를 포괄하지 않으며 환원 생성물은 예측하지 않습니다.",
+            "en": "Not exhaustive for azo compounds, dyes or metabolites; cleavage products are not predicted."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": false
+        },
+        {
+          "rule_id": "rule-04daf7120961adf8",
+          "rule_name": "Alkyl Azoxy",
+          "smarts": "[$([CX4]-[NX2]=[NX3+]([O-])-[#6]),$([#6]-[NX2]=[NX3+]([O-])-[CX4])]-[NX2]=[NX3+]([O-])-[#6]",
+          "execution_status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null,
+          "label": {
+            "ko": "알킬 아족시",
+            "en": "Alkyl azoxy"
+          },
+          "category_id": "alkyl_azoxy",
+          "category_label": {
+            "ko": "알킬 아족시",
+            "en": "Alkyl azoxy"
+          },
+          "source_urls": [
+            "https://www.fda.gov/media/170461/download",
+            "https://publications.jrc.ec.europa.eu/repository/handle/JRC43157"
+          ],
+          "scope": {
+            "ko": "한쪽 이상에 sp3 탄소가 연결된 C–N=N+(O−)–C 표현입니다.",
+            "en": "The represented C–N=N+(O−)–C motif has at least one sp3 carbon substituent."
+          },
+          "exclusions": {
+            "ko": "다이아릴 아족시·아조·아민 N-옥사이드와 구분합니다. 물질별 효력이나 허용섭취량은 계산하지 않습니다.",
+            "en": "Distinguished from diaryl azoxy, azo and amine N-oxides. Compound-specific potency and acceptable intake are not calculated."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": true
+        },
+        {
+          "rule_id": "rule-6bf36a2e242af5f3",
+          "rule_name": "Diaryl Azoxy",
+          "smarts": "c-[NX2]=[NX3+]([O-])-c",
+          "execution_status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null,
+          "label": {
+            "ko": "다이아릴 아족시",
+            "en": "Diaryl azoxy"
+          },
+          "category_id": "azo_azoxy",
+          "category_label": {
+            "ko": "방향족 아조·아족시",
+            "en": "Aromatic azo and azoxy"
+          },
+          "source_urls": [
+            "https://publications.jrc.ec.europa.eu/repository/handle/JRC43157",
+            "https://www.fda.gov/media/170461/download"
+          ],
+          "scope": {
+            "ko": "아족시 결합 양쪽이 방향족 탄소인 표현입니다.",
+            "en": "Both azoxy substituents are aromatic carbons in this query."
+          },
+          "exclusions": {
+            "ko": "알킬 아족시의 TTC 예외 여부를 이 규칙에서 자동 승계하지 않습니다.",
+            "en": "The alkyl-azoxy TTC exception is not automatically inherited by this query."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": false
+        },
+        {
+          "rule_id": "rule-3869555fe23c5551",
+          "rule_name": "Diazo / Diazonium",
+          "smarts": "[$([#6]=[N+]=[N-]),$([#6]-[N+]#N)]~[#7]~[#7]",
+          "execution_status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null,
+          "label": {
+            "ko": "다이아조·다이아조늄",
+            "en": "Diazo / diazonium"
+          },
+          "category_id": "alkylating_electrophile",
+          "category_label": {
+            "ko": "알킬화 관련 친전자 구조",
+            "en": "Alkylating electrophile motifs"
+          },
+          "source_urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/15634026/",
+            "https://publications.jrc.ec.europa.eu/repository/handle/JRC43157"
+          ],
+          "scope": {
+            "ko": "탄소 결합 C=N+=N− 또는 C–N+≡N 표현입니다.",
+            "en": "Carbon-bound C=N+=N− or C–N+≡N representations are recognized."
+          },
+          "exclusions": {
+            "ko": "아조·아지드·니트로사민과 구분하며 모든 공명식·단명 반응종을 포괄하지 않습니다.",
+            "en": "Distinct from azo, azide and nitrosamines; not exhaustive for resonance forms or transient species."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": false
+        },
+        {
+          "rule_id": "rule-b578360c71090561",
+          "rule_name": "Aromatic Nitroso",
+          "smarts": "c-[NX2]=[OX1]",
+          "execution_status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null,
+          "label": {
+            "ko": "방향족 니트로소",
+            "en": "Aromatic nitroso"
+          },
+          "category_id": "nitrogen_oxygen",
+          "category_label": {
+            "ko": "방향족 N–O 구조",
+            "en": "Aromatic nitrogen–oxygen motifs"
+          },
+          "source_urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/15634026/",
+            "https://publications.jrc.ec.europa.eu/repository/handle/JRC43157"
+          ],
+          "scope": {
+            "ko": "방향족 C–N=O 모티프입니다.",
+            "en": "An aromatic C–N=O motif is recognized."
+          },
+          "exclusions": {
+            "ko": "N–N=O·니트로기·방향족 고리 N-옥사이드는 별도 구조입니다.",
+            "en": "N–N=O, nitro groups and aromatic ring N-oxides are distinct structures."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": false
+        },
+        {
+          "rule_id": "rule-070ca247ad33618f",
+          "rule_name": "Aromatic N-O Amine",
+          "smarts": "c-[NX3]-[OX2]",
+          "execution_status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null,
+          "label": {
+            "ko": "방향족 N–O 아민",
+            "en": "Aromatic N–O amine"
+          },
+          "category_id": "nitrogen_oxygen",
+          "category_label": {
+            "ko": "방향족 N–O 구조",
+            "en": "Aromatic nitrogen–oxygen motifs"
+          },
+          "source_urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/15634026/",
+            "https://publications.jrc.ec.europa.eu/repository/handle/JRC43157"
+          ],
+          "scope": {
+            "ko": "방향족 탄소에 연결된 N–O 모티프이며 히드록실아민·O-치환 유도체를 포함합니다.",
+            "en": "An aromatic-C-bound N–O motif covers hydroxylamine and represented O-substituted derivatives."
+          },
+          "exclusions": {
+            "ko": "모든 N-산화·공명·양성자화 표현을 포괄하지 않으며 대사체 생성은 확정하지 않습니다.",
+            "en": "Not exhaustive for N-oxidation, resonance or protonation forms; metabolite formation is not established."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": false
+        },
+        {
+          "rule_id": "rule-8e78a2d4a3d2bb9e",
+          "rule_name": "Beta-Haloethyl Amine",
+          "smarts": "[N;X3,X4;+0,+1;!$(N-C(=O));!$(N-C(=N));!$(N-S(=O)=O)]-[CX4]-[CX4]-[Cl,Br,I]",
+          "execution_status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null,
+          "label": {
+            "ko": "β-할로에틸 아민",
+            "en": "Beta-haloethyl amine"
+          },
+          "category_id": "alkylating_electrophile",
+          "category_label": {
+            "ko": "알킬화 관련 친전자 구조",
+            "en": "Alkylating electrophile motifs"
+          },
+          "source_urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/15634026/",
+            "https://publications.jrc.ec.europa.eu/repository/handle/JRC43157"
+          ],
+          "scope": {
+            "ko": "N–sp3 C–sp3 C–Cl/Br/I 팔을 찾습니다. 하나 이상의 팔이 있을 수 있습니다.",
+            "en": "An N–sp3 C–sp3 C–Cl/Br/I arm is recognized; one or more arms may occur."
+          },
+          "exclusions": {
+            "ko": "아미드·술폰아미드·구아니딘 N은 제외합니다. 질소 머스터드 동정이나 고리화·반응속도·효력을 확정하지 않습니다.",
+            "en": "Amide, sulfonamide and guanidine nitrogen is excluded. Nitrogen-mustard identity, cyclization, reaction rate and potency are not established."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": false
+        },
+        {
+          "rule_id": "rule-9b507d94b675b6bd",
+          "rule_name": "Alkyl Sulfonate Ester",
+          "smarts": "[CX4]-[OX2]-[SX4](=[OX1])(=[OX1])-[#6]",
+          "execution_status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null,
+          "label": {
+            "ko": "알킬 술폰산 에스터",
+            "en": "Alkyl sulfonate ester"
+          },
+          "category_id": "alkylating_electrophile",
+          "category_label": {
+            "ko": "알킬화 관련 친전자 구조",
+            "en": "Alkylating electrophile motifs"
+          },
+          "source_urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/15634026/",
+            "https://publications.jrc.ec.europa.eu/repository/handle/JRC43157"
+          ],
+          "scope": {
+            "ko": "sp3 C–O–S(=O)2–C 에스터 모티프입니다.",
+            "en": "The sp3 C–O–S(=O)2–C ester motif is recognized."
+          },
+          "exclusions": {
+            "ko": "술폰산·술폰산염·술폰아미드는 포함하지 않습니다. 실제 반응성은 별도 확인해야 합니다.",
+            "en": "Sulfonic acids, sulfonate salts and sulfonamides are excluded. Actual reactivity needs separate review."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": false
+        },
+        {
+          "rule_id": "rule-8636c1594fb992bf",
+          "rule_name": "Dialkyl Sulfate",
+          "smarts": "[CX4]-[OX2]-[SX4](=[OX1])(=[OX1])-[OX2]-[CX4]",
+          "execution_status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null,
+          "label": {
+            "ko": "다이알킬 황산 에스터",
+            "en": "Dialkyl sulfate"
+          },
+          "category_id": "alkylating_electrophile",
+          "category_label": {
+            "ko": "알킬화 관련 친전자 구조",
+            "en": "Alkylating electrophile motifs"
+          },
+          "source_urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/15634026/",
+            "https://publications.jrc.ec.europa.eu/repository/handle/JRC43157"
+          ],
+          "scope": {
+            "ko": "양쪽 O에 sp3 탄소가 결합한 황산 다이에스터입니다.",
+            "en": "A sulfate diester with sp3 carbon on both oxygens is recognized."
+          },
+          "exclusions": {
+            "ko": "황산·무기 황산염·알킬 수소황산은 이 질의에서 제외합니다.",
+            "en": "Sulfuric acid, inorganic sulfate and alkyl hydrogen sulfate are outside this query."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": false
+        },
+        {
+          "rule_id": "rule-cde411ec3533652c",
+          "rule_name": "Alpha-Beta Unsaturated Carbonyl",
+          "smarts": "[CX3](=[OX1])-[CX3]=[CX3]",
+          "execution_status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null,
+          "label": {
+            "ko": "α,β-불포화 카르보닐",
+            "en": "Alpha,beta-unsaturated carbonyl"
+          },
+          "category_id": "carbonyl_electrophile",
+          "category_label": {
+            "ko": "친전자성 카르보닐 구조",
+            "en": "Electrophilic carbonyl motifs"
+          },
+          "source_urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/15634026/",
+            "https://publications.jrc.ec.europa.eu/repository/handle/JRC43157"
+          ],
+          "scope": {
+            "ko": "O=C–C=C 모티프입니다. 에스터·아미드 등을 포함하는 넓은 친전자 구조 검토입니다.",
+            "en": "A broad O=C–C=C electrophile-motif review includes represented esters and amides."
+          },
+          "exclusions": {
+            "ko": "입체·전자 효과와 실제 DNA 반응성을 계산하지 않으며, 모든 일치를 Ames 양성으로 해석하지 않습니다.",
+            "en": "Steric/electronic modulation and actual DNA reactivity are not calculated; matching is not an Ames-positive call."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": false
+        },
+        {
+          "rule_id": "rule-ad174fcc425231a6",
+          "rule_name": "Aliphatic Aldehyde",
+          "smarts": "[$([CX3H2]=O),$([CX3H1](=O)-[C])]=[OX1]",
+          "execution_status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null,
+          "label": {
+            "ko": "지방족 알데하이드",
+            "en": "Aliphatic aldehyde"
+          },
+          "category_id": "carbonyl_electrophile",
+          "category_label": {
+            "ko": "친전자성 카르보닐 구조",
+            "en": "Electrophilic carbonyl motifs"
+          },
+          "source_urls": [
+            "https://publications.jrc.ec.europa.eu/repository/handle/JRC43157",
+            "https://www.fda.gov/media/170461/download"
+          ],
+          "scope": {
+            "ko": "포름알데하이드를 포함한 지방족 알데하이드 모티프입니다.",
+            "en": "An aliphatic aldehyde motif, including formaldehyde, is recognized."
+          },
+          "exclusions": {
+            "ko": "방향족 고리 직결 알데하이드·케톤·산·에스터·아미드는 이 질의에서 제외합니다.",
+            "en": "Aryl-bound aldehydes, ketones, acids, esters and amides are outside this query."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": false
+        },
+        {
+          "rule_id": "rule-7be419ed8fb4abaf",
+          "rule_name": "Beta-Lactone",
+          "smarts": "[OX2;R]1[CX4;R][CX4;R][CX3;R]1=[OX1]",
+          "execution_status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null,
+          "label": {
+            "ko": "β-락톤",
+            "en": "Beta-lactone"
+          },
+          "category_id": "strained_ring",
+          "category_label": {
+            "ko": "긴장된 고리",
+            "en": "Strained rings"
+          },
+          "source_urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/15634026/",
+            "https://publications.jrc.ec.europa.eu/repository/handle/JRC43157"
+          ],
+          "scope": {
+            "ko": "탄소 3개와 산소 1개의 4원 고리 에스터입니다.",
+            "en": "A four-membered cyclic ester containing three carbons and one oxygen is recognized."
+          },
+          "exclusions": {
+            "ko": "γ/δ-락톤이나 모든 치환·불포화 락톤을 포괄하지 않습니다. 개환 생성물은 예측하지 않습니다.",
+            "en": "Not exhaustive for gamma/delta or all substituted/unsaturated lactones; ring-opening products are not predicted."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": false
+        },
+        {
+          "rule_id": "rule-140f5dfe75241408",
+          "rule_name": "Nitramine",
+          "smarts": "[NX3;+0]-[NX3;+1](=[OX1])[O-]",
+          "execution_status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null,
+          "label": {
+            "ko": "니트라민 · N-니트로",
+            "en": "Nitramine · N-nitro"
+          },
+          "category_id": "nitro_nitramine",
+          "category_label": {
+            "ko": "니트로·니트라민",
+            "en": "Nitro and nitramine"
+          },
+          "source_urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/15634026/",
+            "https://www.fda.gov/media/170461/download"
+          ],
+          "scope": {
+            "ko": "중성 N–N+(=O)O− 모티프이며 기존 니트로 규칙과 중복될 수 있습니다.",
+            "en": "A neutral N–N+(=O)O− motif can overlap the retained nitro-group rule."
+          },
+          "exclusions": {
+            "ko": "N-니트로소 코호트 예외를 자동 승계하지 않습니다. 모든 니트라민의 결과를 일반화하지 않습니다.",
+            "en": "The N-nitroso cohort exception is not automatically inherited. No outcome is generalized across all nitramines."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": false
+        }
+      ],
+      "limitations": [
+        "Execution of the listed SMARTS rules only; not validated coverage of mutagenicity, a negative result or a safety conclusion.",
+        "Hand-authored graph queries only; not a validated reproduction of Kazius, Toxtree, Derek, VEGA or an OECD model.",
+        "Motif examples are software fixtures, not a biological validation set or measured sensitivity/specificity.",
+        "Matched rules and categories may overlap; their counts are not independent evidence or severity scores.",
+        "No-match does not establish a negative assay, safety, an ICH M7 class or eligibility for a generic TTC.",
+        "N-nitroso and represented alkyl-azoxy matches require compound-specific intake review; no CPCA category or acceptable intake is assigned.",
+        "Aflatoxin-like structures and all other cohort-of-concern, resonance, tautomeric, charge and metabolic pathways are not comprehensively covered.",
+        "Precursor context is separate from current structural alerts and does not predict impurity formation, reaction products or concentrations."
+      ]
+    },
+    "structure_audit": {
+      "schema": "molecular-structure-audit.v1",
+      "audit_version": "strict-smiles-processing.v1",
+      "status": "passed",
+      "scope": "Technical processing of the supplied molecular graph only; not chemical identity, biological validity, safety or regulatory validation.",
+      "input_smiles": "CN(C)N=O",
+      "input_sha256": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+      "input_ascii_repr": null,
+      "parser_policy_version": "strict-smiles.v1",
+      "canonical_smiles": "CN(C)N=O",
+      "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+      "rdkit_version": "2026.09.3",
+      "parser_policy": {
+        "parseName": false,
+        "allowCXSMILES": false,
+        "removeHs": false,
+        "internal_whitespace": "rejected",
+        "fragment_policy": "preserve all",
+        "charge_policy": "preserve; no neutralization"
+      },
+      "checks": [
+        {
+          "check_id": "input_format",
+          "status": "passed",
+          "detail": "SMILES-only input; outer whitespace removed without changing graph content."
+        },
+        {
+          "check_id": "strict_parse",
+          "status": "passed",
+          "detail": "Parsed with name and CX extensions disabled; explicit hydrogen atoms retained."
+        },
+        {
+          "check_id": "sanitization",
+          "status": "passed",
+          "detail": "RDKit valence/aromaticity sanitization completed; this is not identity verification."
+        },
+        {
+          "check_id": "defined_atoms",
+          "status": "passed",
+          "detail": "All atoms have defined elements; no dummy or query atoms."
+        },
+        {
+          "check_id": "supported_bonds",
+          "status": "passed",
+          "detail": "Bond orders retained without conversion or simplification."
+        },
+        {
+          "check_id": "stereo_preservation",
+          "status": "passed",
+          "detail": "Specified stereo annotations retained; unspecified potential stereo was not assigned."
+        },
+        {
+          "check_id": "canonical_roundtrip",
+          "status": "passed",
+          "detail": "Canonical isomeric SMILES and graph invariants retained on reparse; fingerprints are RDKit-version-dependent processing identifiers."
+        }
+      ],
+      "summary": {
+        "atom_count": 5,
+        "bond_count": 4,
+        "formula": "C2H6N2O",
+        "molecular_weight": 74.083,
+        "formal_charge": 0,
+        "charged_atom_count": 0,
+        "fragment_count": 1,
+        "isotope_atom_count": 0,
+        "defined_stereo_count": 0,
+        "unspecified_stereo_count": 0
+      },
+      "fragments": [
+        {
+          "canonical_smiles": "CN(C)N=O",
+          "formula": "C2H6N2O",
+          "formal_charge": 0,
+          "atom_count": 5,
+          "atom_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "canonical_roundtrip": {
+        "status": "passed",
+        "canonical_smiles": "CN(C)N=O",
+        "roundtrip_smiles": "CN(C)N=O"
+      },
+      "warnings": [],
+      "errors": [],
+      "identity_verified": false,
+      "biological_validity_established": false
+    },
+    "qsar_summary": {
+      "expert_call": "Alert identified",
+      "statistical_call": "VEGA Ames kNN model-reported prediction: positive; applicability: in_domain",
+      "concordance": "Not established: rule motifs and a kNN classification are different evidence; independent complementarity requires expert assessment",
+      "applicability_domain": "Limited SMARTS rule coverage; applicability domain and predictive performance have not been validated."
+    },
+    "structural_explanation": "N-Nitroso Compound: N-nitroso chemistry requires compound-specific review; activation differs among nitrosamines, nitrosamides and other subclasses.",
+    "evidence_objects": [
+      {
+        "compound": "NDMA actual local model UI validation",
+        "evidence_type": "structural rule match",
+        "endpoint": "bacterial mutagenicity screening",
+        "result": "Rule matched; mutagenicity not determined",
+        "source_tier": "qsar",
+        "source_name": "Rule-based structural alert screening",
+        "reasoning": "N-Nitroso Compound SMARTS matched atom index set(s): [[1, 3, 4]]. Review the full molecule, assay conditions and source evidence; a motif match is not an assay result.",
+        "confidence": "Low",
+        "source_url": null,
+        "smiles": "CN(C)N=O",
+        "method": "Rule-based structural alert screening",
+        "alert": "N-Nitroso Compound",
+        "mechanism": "N-nitroso chemistry requires compound-specific review; activation differs among nitrosamines, nitrosamides and other subclasses.",
+        "regulatory_mapping": [
+          "Expert review required; no ICH M7 class assigned"
+        ],
+        "details": {
+          "method": "Rule-based structural alert screening",
+          "alert": "N-Nitroso Compound",
+          "likelihood": "Not estimated (rule match only)",
+          "mechanism": "N-nitroso chemistry requires compound-specific review; activation differs among nitrosamines, nitrosamides and other subclasses.",
+          "reference": "FDA Control of Nitrosamine Impurities in Human Drugs, Revision 2, September 2024; ICH M7(R2), FDA final guidance, July 2023",
+          "priority": "Expert review",
+          "expert_comment": "Review the full molecule, assay conditions and source evidence; a motif match is not an assay result.",
+          "matched_atoms": [
+            [
+              1,
+              3,
+              4
+            ]
+          ],
+          "label": {
+            "ko": "N-니트로소 구조 · 니트로사민 등",
+            "en": "N-nitroso motif · including nitrosamines"
+          },
+          "category_id": "n_nitroso",
+          "category_label": {
+            "ko": "N-니트로소·니트로사민",
+            "en": "N-nitroso and nitrosamines"
+          },
+          "source_urls": [
+            "https://www.fda.gov/media/141720/download",
+            "https://www.fda.gov/media/170461/download"
+          ],
+          "scope": {
+            "ko": "니트로사민·니트로사미드 등을 포함한 N–N=O와 전하 분리 N+=N–O− 표현입니다. 대응 양성자화 N/O 표현도 검토합니다.",
+            "en": "N–N=O and charge-separated N+=N–O− representations cover nitrosamines, nitrosamides and other N-nitroso subclasses, including represented protonated forms."
+          },
+          "exclusions": {
+            "ko": "니트로기·니트라민·유리 아질산염·아릴 N=O는 이 규칙과 다릅니다. α-H·CPCA 적격성·효력 범주·허용섭취량을 자동 결정하지 않습니다.",
+            "en": "Nitro, nitramine, free nitrite and aryl N=O are distinct. Alpha-H context, CPCA eligibility, potency category and acceptable intake are not automatically assigned."
+          },
+          "limitations": {
+            "ko": "그래프 모티프의 일치만 확인합니다. 실험 결과·변이원성·발암성·최종 ICH M7 분류나 실제 불순물 존재를 확정하지 않습니다.",
+            "en": "Only a graph motif is recognized. An assay outcome, mutagenicity, carcinogenicity, final ICH M7 class or actual impurity presence is not established."
+          },
+          "source_reviewed_on": "2026-12-31",
+          "review_type": "structural_alert",
+          "pattern_validation_status": "technical_motif_fixtures_only",
+          "requires_compound_specific_intake_review": true,
+          "reasoning": "N-Nitroso Compound SMARTS matched atom index set(s): [[1, 3, 4]]. Review the full molecule, assay conditions and source evidence; a motif match is not an assay result."
+        },
+        "source_tier_label": "Tier 5 - Computational Structure / QSAR Output",
+        "source_tier_rank": 5
+      },
+      {
+        "compound": "Submitted compound",
+        "evidence_type": "local QSAR model prediction",
+        "endpoint": "Bacterial reverse mutation (Ames), model-reported classification",
+        "result": "Model-reported: Mutagenic; usable signal: positive; not an experimental assay or final ICH M7 class",
+        "source_tier": "qsar",
+        "source_name": "VEGA Ames kNN 1.0.1",
+        "reasoning": "Input-bound local model output; applicability=in_domain. Indices are not toxicity probabilities.",
+        "confidence": "Not independently assessed",
+        "source_url": "https://www.vegahub.eu/vegahub-dwn/qmrf/QMRF_KNN_MUTA.pdf",
+        "smiles": "CN(C)N=O",
+        "method": "Local statistical kNN/read-across",
+        "alert": null,
+        "mechanism": null,
+        "regulatory_mapping": [
+          "Expert review; no independent-method concordance or ICH M7 class established"
+        ],
+        "details": {
+          "schema": "vega-ames-qsar.v1",
+          "adapter_version": "vega-knn-adapter.2026-12-31.v1",
+          "run_status": "completed",
+          "model_id": "MUTA_KNN",
+          "model_version": "1.0.1",
+          "engine_version": "1.2.6",
+          "method_kind": "knn_read_across_statistical",
+          "endpoint": "Bacterial reverse mutation (Ames), model-reported classification",
+          "input_binding": {
+            "canonical_smiles": "CN(C)N=O",
+            "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+            "input_sha256": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+            "parser_policy_version": "strict-smiles.v1"
+          },
+          "structure_audit": {
+            "schema": "molecular-structure-audit.v1",
+            "audit_version": "strict-smiles-processing.v1",
+            "status": "passed",
+            "scope": "Technical processing of the supplied molecular graph only; not chemical identity, biological validity, safety or regulatory validation.",
+            "input_smiles": "CN(C)N=O",
+            "input_sha256": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+            "input_ascii_repr": null,
+            "parser_policy_version": "strict-smiles.v1",
+            "canonical_smiles": "CN(C)N=O",
+            "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+            "rdkit_version": "2026.09.3",
+            "parser_policy": {
+              "parseName": false,
+              "allowCXSMILES": false,
+              "removeHs": false,
+              "internal_whitespace": "rejected",
+              "fragment_policy": "preserve all",
+              "charge_policy": "preserve; no neutralization"
+            },
+            "checks": [
+              {
+                "check_id": "input_format",
+                "status": "passed",
+                "detail": "SMILES-only input; outer whitespace removed without changing graph content."
+              },
+              {
+                "check_id": "strict_parse",
+                "status": "passed",
+                "detail": "Parsed with name and CX extensions disabled; explicit hydrogen atoms retained."
+              },
+              {
+                "check_id": "sanitization",
+                "status": "passed",
+                "detail": "RDKit valence/aromaticity sanitization completed; this is not identity verification."
+              },
+              {
+                "check_id": "defined_atoms",
+                "status": "passed",
+                "detail": "All atoms have defined elements; no dummy or query atoms."
+              },
+              {
+                "check_id": "supported_bonds",
+                "status": "passed",
+                "detail": "Bond orders retained without conversion or simplification."
+              },
+              {
+                "check_id": "stereo_preservation",
+                "status": "passed",
+                "detail": "Specified stereo annotations retained; unspecified potential stereo was not assigned."
+              },
+              {
+                "check_id": "canonical_roundtrip",
+                "status": "passed",
+                "detail": "Canonical isomeric SMILES and graph invariants retained on reparse; fingerprints are RDKit-version-dependent processing identifiers."
+              }
+            ],
+            "summary": {
+              "atom_count": 5,
+              "bond_count": 4,
+              "formula": "C2H6N2O",
+              "molecular_weight": 74.083,
+              "formal_charge": 0,
+              "charged_atom_count": 0,
+              "fragment_count": 1,
+              "isotope_atom_count": 0,
+              "defined_stereo_count": 0,
+              "unspecified_stereo_count": 0
+            },
+            "fragments": [
+              {
+                "canonical_smiles": "CN(C)N=O",
+                "formula": "C2H6N2O",
+                "formal_charge": 0,
+                "atom_count": 5,
+                "atom_indices": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ],
+            "canonical_roundtrip": {
+              "status": "passed",
+              "canonical_smiles": "CN(C)N=O",
+              "roundtrip_smiles": "CN(C)N=O"
+            },
+            "warnings": [],
+            "errors": [],
+            "identity_verified": false,
+            "biological_validity_established": false
+          },
+          "prediction": "positive",
+          "reported_prediction": "Mutagenic",
+          "reported_prediction_category": "positive",
+          "reported_training_observation": null,
+          "applicability": {
+            "adi": 0.946,
+            "reliability": "good",
+            "status": "in_domain",
+            "definition": "VEGA KNN1.0.1: ADI >=0.9 in domain; 0.65<=ADI<0.9 potentially outside; ADI<0.65 outside. Not a probability.",
+            "reported_components": [
+              {
+                "name": "Similarity index",
+                "reported_value": "0.894"
+              },
+              {
+                "name": "Accuracy index",
+                "reported_value": "1"
+              },
+              {
+                "name": "Concordance index",
+                "reported_value": "1"
+              },
+              {
+                "name": "ACF index",
+                "reported_value": "1"
+              }
+            ]
+          },
+          "neighbors": {
+            "count": 4,
+            "details_loaded": false,
+            "observations_independently_reviewed": false
+          },
+          "graph_processing_verification": true,
+          "provenance": {
+            "source_urls": [
+              "https://www.vegahub.eu/download/vega-qsar-download/",
+              "https://www.vegahub.eu/vegahub-dwn/qmrf/QMRF_KNN_MUTA.pdf"
+            ],
+            "qmrf_url": "https://www.vegahub.eu/vegahub-dwn/qmrf/QMRF_KNN_MUTA.pdf",
+            "model_license": "GPL-3.0 (official VEGA distributor)",
+            "vendor_source_contact_url": "https://www.vegahub.eu/contacts/",
+            "jar_sha256": "67766ce739ed9ec280c563e4873071028a5d642b8d79fb130096523e70fca6b1",
+            "download_sha256": "4de584c739754b5dbf10a66e2dbb29ec6b28eb14b5f89d18dc65ec0d630b7b48",
+            "download_url": "https://www.vegahub.eu/vegahub-dwn/vega-gui-1.2.6.zip",
+            "engine_rehosted": false,
+            "user_smiles_sent_to_external_service": false
+          },
+          "limitations": [
+            "Local statistical kNN/read-across Ames model output, not an experimental assay or an overall genotoxicity conclusion.",
+            "Applicability indices describe the developer's model support; they are not calibrated mutagenicity or safety probabilities.",
+            "Independent complementarity to the local expert rules and ICH M7 regulatory acceptance are not established.",
+            "The app has not reproduced the model's external predictive-performance validation or verified the underlying original studies.",
+            "Ames coverage does not establish chromosome-damage, aneugenicity or all genotoxic mechanisms; nitrosamine-specific applicability and acceptable intake require separate expert review.",
+            "The official QMRF section3.5 contains inconsistent rat-carcinogenicity wording; the model title, algorithm and executed endpoint identify Ames mutagenicity.",
+            "A returned graph match checks technical input binding only; stereochemical predictive specificity is not established for this application."
+          ],
+          "independent_complementarity_established": false,
+          "scientific_validation_status": "not_established_for_this_app",
+          "final_ich_m7_class": null,
+          "overall_genotoxicity_conclusion": "undetermined",
+          "acceptable_intake": null,
+          "completed_at_utc": "2026-12-31T04:51:26+00:00",
+          "error_code": null,
+          "message": "Local model execution completed. Overall genotoxicity and final ICH M7 class remain undetermined.",
+          "engine_processed_structure": {
+            "schema": "molecular-structure-audit.v1",
+            "audit_version": "strict-smiles-processing.v1",
+            "status": "passed",
+            "scope": "Technical processing of the supplied molecular graph only; not chemical identity, biological validity, safety or regulatory validation.",
+            "input_smiles": "O=NN(C)C",
+            "input_sha256": "b6ced161721fe6ed7c19f0e4c7e76ac11449f203983747ae34623ab3c02a4c45",
+            "input_ascii_repr": null,
+            "parser_policy_version": "strict-smiles.v1",
+            "canonical_smiles": "CN(C)N=O",
+            "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+            "rdkit_version": "2026.09.3",
+            "parser_policy": {
+              "parseName": false,
+              "allowCXSMILES": false,
+              "removeHs": false,
+              "internal_whitespace": "rejected",
+              "fragment_policy": "preserve all",
+              "charge_policy": "preserve; no neutralization"
+            },
+            "checks": [
+              {
+                "check_id": "input_format",
+                "status": "passed",
+                "detail": "SMILES-only input; outer whitespace removed without changing graph content."
+              },
+              {
+                "check_id": "strict_parse",
+                "status": "passed",
+                "detail": "Parsed with name and CX extensions disabled; explicit hydrogen atoms retained."
+              },
+              {
+                "check_id": "sanitization",
+                "status": "passed",
+                "detail": "RDKit valence/aromaticity sanitization completed; this is not identity verification."
+              },
+              {
+                "check_id": "defined_atoms",
+                "status": "passed",
+                "detail": "All atoms have defined elements; no dummy or query atoms."
+              },
+              {
+                "check_id": "supported_bonds",
+                "status": "passed",
+                "detail": "Bond orders retained without conversion or simplification."
+              },
+              {
+                "check_id": "stereo_preservation",
+                "status": "passed",
+                "detail": "Specified stereo annotations retained; unspecified potential stereo was not assigned."
+              },
+              {
+                "check_id": "canonical_roundtrip",
+                "status": "passed",
+                "detail": "Canonical isomeric SMILES and graph invariants retained on reparse; fingerprints are RDKit-version-dependent processing identifiers."
+              }
+            ],
+            "summary": {
+              "atom_count": 5,
+              "bond_count": 4,
+              "formula": "C2H6N2O",
+              "molecular_weight": 74.083,
+              "formal_charge": 0,
+              "charged_atom_count": 0,
+              "fragment_count": 1,
+              "isotope_atom_count": 0,
+              "defined_stereo_count": 0,
+              "unspecified_stereo_count": 0
+            },
+            "fragments": [
+              {
+                "canonical_smiles": "CN(C)N=O",
+                "formula": "C2H6N2O",
+                "formal_charge": 0,
+                "atom_count": 5,
+                "atom_indices": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ],
+            "canonical_roundtrip": {
+              "status": "passed",
+              "canonical_smiles": "CN(C)N=O",
+              "roundtrip_smiles": "CN(C)N=O"
+            },
+            "warnings": [],
+            "errors": [],
+            "identity_verified": false,
+            "biological_validity_established": false
+          },
+          "reported_assessment": "Mutagenic (GOOD reliability)",
+          "reported_engine_output": {
+            "model_key": "MUTA_KNN",
+            "model_name": "Mutagenicity (Ames test) model (KNN-Read-Across)",
+            "model_version": "1.0.1",
+            "status_code": 1,
+            "assessment": "Mutagenic (GOOD reliability)",
+            "submitted_smiles": "CN(C)N=O",
+            "engine_smiles": "O=NN(C)C",
+            "result_names": [
+              "Predicted Mutagen activity",
+              "Molecules used for prediction"
+            ],
+            "results": [
+              "Mutagenic",
+              "4"
+            ],
+            "experimental": "-",
+            "error": "",
+            "adi": "0.946",
+            "ad_names": [
+              "Similarity index",
+              "Accuracy index",
+              "Concordance index",
+              "ACF index"
+            ],
+            "ad_indices": [
+              "0.894",
+              "1",
+              "1",
+              "1"
+            ],
+            "warnings": [],
+            "molecule_errors": [],
+            "elapsed_seconds": 1.214086167
+          },
+          "runtime": {
+            "java_version": "17.0.21.1",
+            "heap_limit_mb": 384,
+            "out_of_process": true,
+            "structure_transport": "local_stdin"
+          }
+        },
+        "source_tier_label": "Tier 5 - Computational Structure / QSAR Output",
+        "source_tier_rank": 5
+      }
+    ],
+    "ttc_info": {
+      "limit_ug_day": null,
+      "limit_ppm": "N/A",
+      "limit_ppm_unrounded": null,
+      "duration_days": 3650,
+      "daily_dose_mg": 10.0,
+      "calculation_version": "ttc-mass-fraction.v2",
+      "calculation_status": "withheld_cohort_of_concern",
+      "input_error": null,
+      "input_units": {
+        "daily_dose_mg": "mg/day",
+        "duration_days": "dosing days"
+      },
+      "output_units": {
+        "limit_ug_day": "ug/day",
+        "limit_ppm": "ppm (ug/g, mass fraction)"
+      },
+      "calculation_formula": "limit_ppm = limit_ug_day * 1000 / daily_dose_mg",
+      "reference_kind": "Generic individual-impurity intake table; applicability not established",
+      "reference_source_url": "https://www.fda.gov/media/170461/download",
+      "reference_source_location": "ICH M7(R2), section 7.3, Table 2",
+      "dose_basis": "User-entered drug daily dose; product/impurity and mass basis are not independently verified",
+      "applicability_status": "Withheld: high-potency cohort context requires substance-specific review",
+      "substance_specific_ai_established": false,
+      "limitations": [
+        "Recognised N-nitroso or alkyl-azoxy cohort context: a generic TTC intake/concentration is withheld; substance-specific evidence and the applicable authority's nitrosamine framework require expert review.",
+        "Generic reference calculation only; not a substance-specific acceptable intake, product specification, control decision or dosing recommendation.",
+        "The existing 30/365/3650-day cutoffs approximate month/year treatment categories; the entered duration and intended dosing schedule require qualified review.",
+        "ICH M7 scope, impurity identity, compound-specific evidence and high-potency exceptions are not established by this limited structural screen.",
+        "Concentration is expressed relative to the entered drug-dose mass basis. No measured impurity concentration or actual exposure has been supplied.",
+        "Values from an earlier or missing calculation_version must be recalculated; the legacy ppm conversion omitted a factor of 1000."
+      ],
+      "cohort_exclusion_applied": true,
+      "withholding_reason": "Recognised N-nitroso or alkyl-azoxy cohort context: a generic TTC intake/concentration is withheld; substance-specific evidence and the applicable authority's nitrosamine framework require expert review.",
+      "withholding_review_version": "n-nitroso-context.v1",
+      "cohort_review_unavailable": false,
+      "cohort_contexts": [
+        "n_nitroso"
+      ],
+      "cohort_source_urls": [
+        "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/control-nitrosamine-impurities-human-drugs",
+        "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits",
+        "https://www.fda.gov/media/170461/download"
+      ]
+    },
+    "canonical_smiles": "CN(C)N=O",
+    "limitations": [
+      "Expanded hand-authored SMARTS screen with a separately requested local VEGA Ames kNN/read-across model; a model is not run automatically with the rule screen.",
+      "No calibrated mutagenicity probabilities or validated independent-model complementarity are established by this application. Model-developer applicability/performance reports are not an independent validation of this integration.",
+      "Absence of a matched rule does not establish a negative mutagenicity result or safety.",
+      "A shared rule motif with the drug substance does not establish equivalent reactivity, safety or impurity control.",
+      "ICH M7 classification requires qualified review and supporting evidence; this screen does not assign a class.",
+      "Local historical dossier entries and their citations have not been independently verified."
+    ],
+    "note": "Structural rule match(es) require expert review. Mutagenicity is undetermined and no ICH M7 class is assigned.",
+    "rule_atom_audit": {
+      "schema": "rule-atom-consistency.v1",
+      "audit_version": "strict-smiles-processing.v1",
+      "scope": "Stored-rule atom/index consistency using the same RDKit method; not a second independent model or biological validation.",
+      "status": "passed",
+      "canonical_smiles": "CN(C)N=O",
+      "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+      "rdkit_version": "2026.09.3",
+      "trusted_highlight_atoms": [
+        1,
+        3,
+        4
+      ],
+      "rule_count": 20,
+      "checked_rule_count": 20,
+      "checks": [
+        {
+          "check_id": "snapshot_binding",
+          "status": "passed",
+          "detail": "Recorded graph and rule-content fingerprint are consistent."
+        },
+        {
+          "check_id": "expert_alert_coherence",
+          "status": "passed",
+          "detail": "Expert-rule alerts agree with stored atom matches."
+        }
+      ],
+      "rules": [
+        {
+          "rule_id": "rule-42aa7131b585efa8",
+          "rule_name": "Aromatic Amine",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-4bffed5b805a86f9",
+          "rule_name": "Fused-Ring Aromatic Amine",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-be3fb7d175d7dc7b",
+          "rule_name": "Nitro Group",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-210211bd7632d16d",
+          "rule_name": "Epoxide / Aziridine",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-6a3e613830bcfe89",
+          "rule_name": "Alkyl Halide / Acyl Halide",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-cbe3f50fd04b9498",
+          "rule_name": "N-Nitroso Compound",
+          "status": "passed",
+          "recorded_match_count": 1,
+          "recomputed_match_count": 1,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-b74eb2fc1a4aa437",
+          "rule_name": "Hydrazine / Hydrazide N-N",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-21c5cb9e57e17a7c",
+          "rule_name": "Aromatic Azo",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-04daf7120961adf8",
+          "rule_name": "Alkyl Azoxy",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-6bf36a2e242af5f3",
+          "rule_name": "Diaryl Azoxy",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-3869555fe23c5551",
+          "rule_name": "Diazo / Diazonium",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-b578360c71090561",
+          "rule_name": "Aromatic Nitroso",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-070ca247ad33618f",
+          "rule_name": "Aromatic N-O Amine",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-8e78a2d4a3d2bb9e",
+          "rule_name": "Beta-Haloethyl Amine",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-9b507d94b675b6bd",
+          "rule_name": "Alkyl Sulfonate Ester",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-8636c1594fb992bf",
+          "rule_name": "Dialkyl Sulfate",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-cde411ec3533652c",
+          "rule_name": "Alpha-Beta Unsaturated Carbonyl",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-ad174fcc425231a6",
+          "rule_name": "Aliphatic Aldehyde",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-7be419ed8fb4abaf",
+          "rule_name": "Beta-Lactone",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-140f5dfe75241408",
+          "rule_name": "Nitramine",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        }
+      ],
+      "limitations": [
+        "Consistency with a recorded SMARTS snapshot does not establish rule coverage, identity, mutagenicity or scientific validity."
+      ]
+    },
+    "harness_manifest": {
+      "status": "Harness Active",
+      "version": "v4.7.0",
+      "engine": "Antigravity v2.5",
+      "policy": "R01-R13",
+      "project_id": "TXS-2026-001",
+      "analyst": "Lee Young-nam",
+      "timestamp_utc": "2026-12-31T04:51:26+00:00",
+      "runtime_versions": {
+        "python": "3.14.4",
+        "rdkit": "2026.9.3",
+        "streamlit": "1.69.0",
+        "numpy": "2.4.4",
+        "pandas": "3.0.2"
+      },
+      "rules": [
+        {
+          "id": "R01",
+          "name": "Think Before Coding",
+          "check": "Assessment states purpose and scope."
+        },
+        {
+          "id": "R02",
+          "name": "Simplicity First",
+          "check": "Output keeps screening logic direct and explainable."
+        },
+        {
+          "id": "R03",
+          "name": "Surgical Changes",
+          "check": "Only requested toxicology evidence workflow is affected."
+        },
+        {
+          "id": "R04",
+          "name": "Plan Work Review",
+          "check": "Result contains validation gates and worker-report."
+        },
+        {
+          "id": "R05",
+          "name": "Regulatory Sync",
+          "check": "Assessment maps to ICH M7 and Q3A/Q3B where relevant."
+        },
+        {
+          "id": "R06",
+          "name": "RDKit Availability",
+          "check": "RDKit import status is recorded."
+        },
+        {
+          "id": "R07",
+          "name": "Evidence Required",
+          "check": "Every decision has structured evidence objects."
+        },
+        {
+          "id": "R08",
+          "name": "Screening Transparency",
+          "check": "Output labels expert rules, optional local read-across kNN execution state, applicability and remaining validation gaps separately."
+        },
+        {
+          "id": "R09",
+          "name": "Source Tiering",
+          "check": "Sources are tiered by guideline, compendial, identity, experimental, screening, or inference."
+        },
+        {
+          "id": "R10",
+          "name": "Structural Explanation",
+          "check": "Alerting substructure and mechanism are explained."
+        },
+        {
+          "id": "R11",
+          "name": "Degradation Link",
+          "check": "Local reference candidates and reaction hypotheses retain provenance and review limitations when available."
+        },
+        {
+          "id": "R12",
+          "name": "CTD Readiness",
+          "check": "Narrative links decision to submission language."
+        },
+        {
+          "id": "R13",
+          "name": "Human Review",
+          "check": "Final result remains decision support pending expert review."
+        }
+      ],
+      "scope": "Software workflow and output completeness checks only; not scientific validation or regulatory acceptance."
+    },
+    "validation_gates": [
+      {
+        "gate": "RDKit",
+        "status": "pass",
+        "detail": "RDKit available: 2026.09.3"
+      },
+      {
+        "gate": "Structure Input",
+        "status": "pass",
+        "detail": "Supplied-graph processing only; chemical identity is not verified. passed"
+      },
+      {
+        "gate": "Evidence Object",
+        "status": "pass",
+        "detail": "2 structured evidence item(s) attached."
+      },
+      {
+        "gate": "Screening Transparency",
+        "status": "pass",
+        "detail": "Method=Rule-based structural alert screening; Local read-across kNN state=completed; model=MUTA_KNN 1.0.1; engine=1.2.6; applicability=in_domain; usable model signal=positive. ADI is not a probability. This checks execution disclosure and current metadata, not predictive validity."
+      },
+      {
+        "gate": "Local QSAR Traceability",
+        "status": "pass",
+        "detail": "Local read-across kNN state=completed; model=MUTA_KNN 1.0.1; engine=1.2.6; applicability=in_domain; usable model signal=positive. ADI is not a probability. Current adapter, artifact and input-binding metadata recorded. A workflow pass does not validate training data, source studies, model accuracy or regulatory acceptance."
+      },
+      {
+        "gate": "QSAR Scientific Validation",
+        "status": "review",
+        "detail": "The app has not reproduced independent external predictive validation for the local Ames read-across kNN model. Technical execution probes and metadata checks do not establish sensitivity, specificity or nitrosamine-wide applicability."
+      },
+      {
+        "gate": "Independent Method Complementarity",
+        "status": "review",
+        "detail": "Independent validated complementarity between expert rules and read-across kNN is not established. Matching outputs are not a final concordance or ICH M7 conclusion; disagreements require qualified review."
+      },
+      {
+        "gate": "Structural Explanation",
+        "status": "pass",
+        "detail": "N-Nitroso Compound: N-nitroso chemistry requires compound-specific review; activation differs among nitrosamines, nitrosamides and other subclasses."
+      },
+      {
+        "gate": "ICH M7 Classification",
+        "status": "review",
+        "detail": "No final ICH M7 class is established by expert rules or the optional read-across kNN model. Qualified evidence review is required."
+      },
+      {
+        "gate": "Reference Integrity",
+        "status": "pass",
+        "detail": "Reference exclusion policy=legacy-dossier-quarantine.2026-12-31.v1; 0 known quarantined record(s) excluded. This checks current exclusion metadata, not independent study validation or complete coverage."
+      },
+      {
+        "gate": "Alert Traceability",
+        "status": "pass",
+        "detail": "1 alert(s) with method labels."
+      },
+      {
+        "gate": "Human Review",
+        "status": "review",
+        "detail": "Decision-support output; final regulatory position requires qualified expert review."
+      }
+    ]
+  },
+  "lookup_review_version": "local-library-quarantine.2026-12-31.v1",
+  "source_quality_issues": [],
+  "known_impurity_matches": [],
+  "degradation_products": [],
+  "degradation_review_version": "degradation-rule-quarantine.v1",
+  "degradation_rule_audit": {
+    "schema": "degradation-rule-review.v1",
+    "version": "degradation-rule-quarantine.v1",
+    "parent_structure_audit": {
+      "schema": "molecular-structure-audit.v1",
+      "audit_version": "strict-smiles-processing.v1",
+      "status": "passed",
+      "scope": "Technical processing of the supplied molecular graph only; not chemical identity, biological validity, safety or regulatory validation.",
+      "input_smiles": "CN(C)N=O",
+      "input_sha256": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+      "input_ascii_repr": null,
+      "parser_policy_version": "strict-smiles.v1",
+      "canonical_smiles": "CN(C)N=O",
+      "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+      "rdkit_version": "2026.09.3",
+      "parser_policy": {
+        "parseName": false,
+        "allowCXSMILES": false,
+        "removeHs": false,
+        "internal_whitespace": "rejected",
+        "fragment_policy": "preserve all",
+        "charge_policy": "preserve; no neutralization"
+      },
+      "checks": [
+        {
+          "check_id": "input_format",
+          "status": "passed",
+          "detail": "SMILES-only input; outer whitespace removed without changing graph content."
+        },
+        {
+          "check_id": "strict_parse",
+          "status": "passed",
+          "detail": "Parsed with name and CX extensions disabled; explicit hydrogen atoms retained."
+        },
+        {
+          "check_id": "sanitization",
+          "status": "passed",
+          "detail": "RDKit valence/aromaticity sanitization completed; this is not identity verification."
+        },
+        {
+          "check_id": "defined_atoms",
+          "status": "passed",
+          "detail": "All atoms have defined elements; no dummy or query atoms."
+        },
+        {
+          "check_id": "supported_bonds",
+          "status": "passed",
+          "detail": "Bond orders retained without conversion or simplification."
+        },
+        {
+          "check_id": "stereo_preservation",
+          "status": "passed",
+          "detail": "Specified stereo annotations retained; unspecified potential stereo was not assigned."
+        },
+        {
+          "check_id": "canonical_roundtrip",
+          "status": "passed",
+          "detail": "Canonical isomeric SMILES and graph invariants retained on reparse; fingerprints are RDKit-version-dependent processing identifiers."
+        }
+      ],
+      "summary": {
+        "atom_count": 5,
+        "bond_count": 4,
+        "formula": "C2H6N2O",
+        "molecular_weight": 74.083,
+        "formal_charge": 0,
+        "charged_atom_count": 0,
+        "fragment_count": 1,
+        "isotope_atom_count": 0,
+        "defined_stereo_count": 0,
+        "unspecified_stereo_count": 0
+      },
+      "fragments": [
+        {
+          "canonical_smiles": "CN(C)N=O",
+          "formula": "C2H6N2O",
+          "formal_charge": 0,
+          "atom_count": 5,
+          "atom_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "canonical_roundtrip": {
+        "status": "passed",
+        "canonical_smiles": "CN(C)N=O",
+        "roundtrip_smiles": "CN(C)N=O"
+      },
+      "warnings": [],
+      "errors": [],
+      "identity_verified": false,
+      "biological_validity_established": false
+    },
+    "chemical_prediction_validated": false,
+    "formation_established": false,
+    "scope": "Software rule execution, quarantine and necessary atom/charge invariants only; not chemical pathway, material identity or experimental validation.",
+    "rules": [
+      {
+        "rule_name": "Acid Hydrolysis (Ester)",
+        "rule_snapshot": {
+          "smarts": "[CX3:1](=[OX1:2])[OX2:3][CX4:4]>>[CX3:1](=[OX1:2])[OX2:3].[OX2][CX4:4]",
+          "condition": "Acidic stress (pH < 2), heat",
+          "rationale": "Acid-catalyzed substitution at the carbonyl center; relevant to prodrugs, esters, and lactone-forming systems.",
+          "reg_significance": "Evaluate under ICH Q3A/Q3B thresholds and stability-indicating method expectations.",
+          "risk_level": "High"
+        },
+        "execution_status": "not_matched",
+        "quarantine_reason": null,
+        "chemical_validation_status": "not_validated",
+        "outcomes": []
+      },
+      {
+        "rule_name": "Base Hydrolysis (Amide)",
+        "rule_snapshot": {
+          "smarts": "[CX3:1](=[OX1:2])[NX3:3][CX4:4]>>[CX3:1](=[OX1:2])[OX2].[NX3:3][CX4:4]",
+          "condition": "Basic stress (pH > 10), prolonged heat",
+          "rationale": "Base-promoted amide cleavage can produce amines/acids that require identity and impurity qualification.",
+          "reg_significance": "Potential process or degradation impurity depending on formation route.",
+          "risk_level": "Medium"
+        },
+        "execution_status": "not_matched",
+        "quarantine_reason": null,
+        "chemical_validation_status": "not_validated",
+        "outcomes": []
+      },
+      {
+        "rule_name": "Aromatic Nitro Reduction",
+        "rule_snapshot": {
+          "smarts": "[N+:1](=[O:2])[O-:3]>>[NX3:1]([H])[H]",
+          "condition": "Reducing agents or anaerobic conditions",
+          "rationale": "Implemented nitro-to-amine graph rule hypothesis; its SMARTS does not require an aromatic attachment and generated nitrogen may retain charge.",
+          "reg_significance": "Potential structural-alert formation pathway requiring qualified review; no ICH M7 class established.",
+          "risk_level": "Critical"
+        },
+        "execution_status": "quarantined",
+        "quarantine_reason": "Quarantined: the stored rule can retain the nitro nitrogen's positive charge in its product and also matches non-aromatic nitro groups. Product charge, applicability and chemical transformation validity have not been established. No products are generated by this rule.",
+        "chemical_validation_status": "not_validated",
+        "outcomes": []
+      },
+      {
+        "rule_name": "Decarboxylation",
+        "rule_snapshot": {
+          "smarts": "[CX3:1](=[OX1:2])[OX2:3][H:4]>>[CX4:1].[OX1]=[CX3]=[OX1]",
+          "condition": "Thermal stress or acid catalysis",
+          "rationale": "Loss of carbon dioxide may change potency and impurity profile.",
+          "reg_significance": "Usually Q3A/Q3B qualification unless a mutagenic alert is introduced.",
+          "risk_level": "Medium"
+        },
+        "execution_status": "quarantined",
+        "quarantine_reason": "Quarantined: the stored rule retains the substrate carbonyl carbon in the organic product and adds a new carbon in CO2. Explicit-H acetic/malonic-acid counterexamples create carbon; implicit-H inputs also have different matching behavior. No products are generated by this rule.",
+        "chemical_validation_status": "not_validated",
+        "outcomes": []
+      }
+    ],
+    "limitations": [
+      "Implemented reaction SMARTS generates graph hypotheses only; no experimental formation, mechanistic validity or product identity is established.",
+      "Suggested stress conditions were not evaluated; reaction rates, yields and product presence are not predicted.",
+      "Legacy review priority is an uncalibrated heuristic, not a clinical or mutagenic risk estimate or a regulatory classification.",
+      "Reaction fragments are screened separately; no complete reaction balance or actual mixture composition is established.",
+      "The added atom/charge balance gate is a necessary software safeguard only; it does not validate a reaction mechanism, product identity, pH state or predictive accuracy."
+    ],
+    "accepted_hypothesis_count": 0,
+    "legacy_reference_count": 0,
+    "quarantined_rule_count": 2,
+    "blocked_application_count": 0,
+    "blocked_outcome_count": 0
+  },
+  "regulatory_profile": {
+    "profile_type": "source-discovery",
+    "smiles": "CN(C)N=O",
+    "monograph_ref": "No curated pharmacopeial impurity profile is loaded yet. Use the source map below to check FDA GSRS, USP-NF, public monograph pages, and compound-specific stability literature.",
+    "dmf_summary": "Until compound-specific impurity data are curated, use limited structural alert screening and targeted source review to identify evidence needs for qualified FDA/ICH impurity assessment; no ICH M7 class is assigned by this app.",
+    "regulatory_sources": [
+      {
+        "name": "FDA ANDAs: Impurities in Drug Products",
+        "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/andas-impurities-drug-products",
+        "scope": "FDA CMC expectations for reporting, identifying, and qualifying degradation products.",
+        "use_in_app": "Use as the FDA basis for degradation product evidence requirements."
+      },
+      {
+        "name": "FDA ICH M7(R2) Guidance / Q&A",
+        "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/questions-and-answers-m7r2-assessment-and-control-dna-reactive-mutagenic-impurities-pharmaceuticals",
+        "scope": "FDA-aligned ICH M7 basis for DNA-reactive impurity assessment and complementary QSAR methods.",
+        "use_in_app": "Use to guide qualified ICH M7 evidence review. This app provides limited rule-based screening and does not assign an ICH M7 class."
+      },
+      {
+        "name": "FDA GSRS / UNII substance search",
+        "url": "https://precision.fda.gov/uniisearch/srs/unii/search?search=NDMA+actual+local+model+UI+validation",
+        "scope": "FDA substance identity, synonyms, regulatory mappings, and external database links.",
+        "use_in_app": "Use to confirm identity, synonyms, salts, and regulatory substance mapping."
+      },
+      {
+        "name": "USP-NF public monograph search",
+        "url": "https://doi.usp.org/search?keyword=NDMA+actual+local+model+UI+validation",
+        "scope": "USP monograph and reference-standard discovery where public DOI pages are available.",
+        "use_in_app": "Use to identify official reference standards and related compound naming."
+      },
+      {
+        "name": "PubChem compound record",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/#query=NDMA+actual+local+model+UI+validation",
+        "scope": "Open chemical identity, identifiers, calculated properties, and linked safety resources.",
+        "use_in_app": "Use as supporting identity evidence, not as final regulatory impurity qualification."
+      }
+    ],
+    "impurities": [],
+    "source_kind": "source_discovery",
+    "verification_status": "unverified",
+    "source_verified": false,
+    "identity_verified": false,
+    "parent_binding": {
+      "input_name": "NDMA actual local model UI validation",
+      "normalized_input_name": "ndma actual local model ui validation",
+      "reference_parent_name": null,
+      "name_match": "none",
+      "submitted_canonical_smiles": "CN(C)N=O",
+      "reference_canonical_smiles": null,
+      "submitted_graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+      "reference_graph_fingerprint": null,
+      "graph_status": "unavailable",
+      "submitted_processing_status": "passed",
+      "reference_processing_status": "failed",
+      "reference_review_version": "local-library-quarantine.2026-12-31.v1",
+      "source_quality_issues": [],
+      "identity_verified": false,
+      "source_verified": false,
+      "scope": "Technical graph comparison to an unverified local reference only; a name or graph match does not verify chemical identity, pharmacopoeial coverage or source content. Salts, isotopes and stereochemistry are not normalized away."
+    }
+  },
+  "regulatory_source_map": [
+    {
+      "name": "FDA ANDAs: Impurities in Drug Products",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/andas-impurities-drug-products",
+      "scope": "FDA CMC expectations for reporting, identifying, and qualifying degradation products.",
+      "use_in_app": "Use as the FDA basis for degradation product evidence requirements."
+    },
+    {
+      "name": "FDA ICH M7(R2) Guidance / Q&A",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/questions-and-answers-m7r2-assessment-and-control-dna-reactive-mutagenic-impurities-pharmaceuticals",
+      "scope": "FDA-aligned ICH M7 basis for DNA-reactive impurity assessment and complementary QSAR methods.",
+      "use_in_app": "Use to guide qualified ICH M7 evidence review. This app provides limited rule-based screening and does not assign an ICH M7 class."
+    },
+    {
+      "name": "FDA GSRS / UNII substance search",
+      "url": "https://precision.fda.gov/uniisearch/srs/unii/search?search=NDMA+actual+local+model+UI+validation",
+      "scope": "FDA substance identity, synonyms, regulatory mappings, and external database links.",
+      "use_in_app": "Use to confirm identity, synonyms, salts, and regulatory substance mapping."
+    },
+    {
+      "name": "USP-NF public monograph search",
+      "url": "https://doi.usp.org/search?keyword=NDMA+actual+local+model+UI+validation",
+      "scope": "USP monograph and reference-standard discovery where public DOI pages are available.",
+      "use_in_app": "Use to identify official reference standards and related compound naming."
+    },
+    {
+      "name": "PubChem compound record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/#query=NDMA+actual+local+model+UI+validation",
+      "scope": "Open chemical identity, identifiers, calculated properties, and linked safety resources.",
+      "use_in_app": "Use as supporting identity evidence, not as final regulatory impurity qualification."
+    }
+  ],
+  "guideline_sources": [
+    {
+      "name": "FDA ICH M7(R2) Guidance / Q&A",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/questions-and-answers-m7r2-assessment-and-control-dna-reactive-mutagenic-impurities-pharmaceuticals",
+      "scope": "Assessment and control of DNA-reactive mutagenic impurities"
+    },
+    {
+      "name": "EMA ICH M7(R2) Scientific Guideline",
+      "url": "https://www.ema.europa.eu/en/ich-m7-assessment-control-dna-reactive-mutagenic-impurities-pharmaceuticals-limit-potential-carcinogenic-risk-scientific-guideline",
+      "scope": "ICH M7(R2), addendum, and Q&A documents"
+    },
+    {
+      "name": "USP Organic Impurities FAQ",
+      "url": "https://www.usp.org/frequently-asked-questions/organic-impurities",
+      "scope": "Terminology and treatment of organic impurities and degradation products"
+    },
+    {
+      "name": "FDA ANDAs: Impurities in Drug Products",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/andas-impurities-drug-products",
+      "scope": "CMC information for reporting, identifying, and qualifying degradation products in ANDA drug products"
+    }
+  ],
+  "source_review_version": "pharmacopoeial-impurity-review.v1",
+  "pharmacopoeial_review": {
+    "schema": "pharmacopoeial-impurity-review.v1",
+    "catalogue_version": "public-compendial-sources.v2",
+    "catalogue_fingerprint": "967b3de0dfe3712599d002ffa7e28652b7958a64c5b9d7a7bb5a15758ba2e754",
+    "source_checked_on": "2026-12-03",
+    "automatic_live_search": false,
+    "input": {
+      "compound_name": "NDMA actual local model UI validation",
+      "canonical_smiles": "CN(C)N=O",
+      "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+      "input_sha256": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+      "dosage_form": "Immediate-release tablet/capsule"
+    },
+    "parent_binding": {
+      "status": "unmatched",
+      "parent_id": null,
+      "reference_name": null,
+      "name_parent_id": null,
+      "graph_parent_id": null,
+      "input_structure_status": "passed",
+      "reference_structure_source_url": null,
+      "identity_verified": false,
+      "scope": "Exact alias/implemented PubChem graph-reference matching for source discovery only; not verification of a material, salt form, pharmacopeial standard or regulatory applicability."
+    },
+    "pharmacopoeias": [
+      {
+        "id": "USP",
+        "label": "USP–NF",
+        "official_portal_url": "https://online.uspnf.com/",
+        "coverage_status": "not_loaded",
+        "record_ids": [],
+        "monograph_fulltext_reviewed": false,
+        "completeness": "not_established",
+        "requirement_status": "not_established",
+        "source_checked_on": "2026-12-03",
+        "search_terms": [
+          "NDMA actual local model UI validation"
+        ],
+        "limits": null,
+        "needs_review": [
+          "현재 적용할 각조·제형·판·추보의 원문과 허용기준 확인이 필요합니다.",
+          "자료 미적재·미확인은 약전 미수재나 불순물 부재를 뜻하지 않습니다."
+        ]
+      },
+      {
+        "id": "Ph.Eur.",
+        "label": "Ph. Eur. (EP)",
+        "official_portal_url": "https://crs.edqm.eu/",
+        "coverage_status": "not_loaded",
+        "record_ids": [],
+        "monograph_fulltext_reviewed": false,
+        "completeness": "not_established",
+        "requirement_status": "not_established",
+        "source_checked_on": "2026-12-03",
+        "search_terms": [
+          "NDMA actual local model UI validation"
+        ],
+        "limits": null,
+        "needs_review": [
+          "현재 적용할 각조·제형·판·추보의 원문과 허용기준 확인이 필요합니다.",
+          "자료 미적재·미확인은 약전 미수재나 불순물 부재를 뜻하지 않습니다."
+        ]
+      },
+      {
+        "id": "BP",
+        "label": "British Pharmacopoeia",
+        "official_portal_url": "https://www.pharmacopoeia.com/",
+        "coverage_status": "not_loaded",
+        "record_ids": [],
+        "monograph_fulltext_reviewed": false,
+        "completeness": "not_established",
+        "requirement_status": "not_established",
+        "source_checked_on": "2026-12-03",
+        "search_terms": [
+          "NDMA actual local model UI validation"
+        ],
+        "limits": null,
+        "needs_review": [
+          "현재 적용할 각조·제형·판·추보의 원문과 허용기준 확인이 필요합니다.",
+          "자료 미적재·미확인은 약전 미수재나 불순물 부재를 뜻하지 않습니다."
+        ]
+      },
+      {
+        "id": "KP",
+        "label": "대한민국약전",
+        "official_portal_url": "https://nedrug.mfds.go.kr/cntnts/158",
+        "coverage_status": "not_loaded",
+        "record_ids": [],
+        "monograph_fulltext_reviewed": false,
+        "completeness": "not_established",
+        "requirement_status": "not_established",
+        "source_checked_on": "2026-12-03",
+        "search_terms": [
+          "NDMA actual local model UI validation"
+        ],
+        "limits": null,
+        "needs_review": [
+          "현재 적용할 각조·제형·판·추보의 원문과 허용기준 확인이 필요합니다.",
+          "자료 미적재·미확인은 약전 미수재나 불순물 부재를 뜻하지 않습니다."
+        ]
+      }
+    ],
+    "records": [],
+    "name_candidate_records": [],
+    "legacy_local_references": [],
+    "authority_sources": [
+      {
+        "source_id": "kp-mfds-2026-44",
+        "pharmacopoeia": "KP",
+        "source_kind": "official_authority_notice",
+        "title": "대한민국약전 전부개정고시 — 식약처 고시 제2026-44호",
+        "url": "https://mfds.go.kr/brd/m_211/view.do?seq=14975",
+        "publisher": "식품의약품안전처",
+        "notice_date": "2026-06-29",
+        "source_checked_on": "2026-12-03",
+        "access_scope": "notice_metadata_only",
+        "compound_specific": false,
+        "supported_claim": "공식 고시와 의약품각조 제1부 별표의 배포 경로를 확인했습니다.",
+        "not_established": [
+          "별표 원문 다운로드를 읽지 못했습니다. 품목별 수재·불순물명·시험법·한도는 확인하지 않았습니다.",
+          "고시 경로의 확인은 현행 규격 전체 확인이나 품목의 KP 적합성 판정이 아닙니다."
+        ]
+      }
+    ],
+    "monograph_fulltext_reviewed": false,
+    "completeness": "not_established",
+    "customer_impurity_presence_established": false,
+    "compliance_established": false,
+    "limits": [
+      "이 목록은 확인한 공개 자료의 제한된 스냅샷이며 약전 전문이나 전체 불순물 데이터베이스가 아닙니다.",
+      "허용기준·정량값·약전 적합성·고객 시료의 불순물 검출 또는 실제 분해를 판정하지 않습니다.",
+      "원료와 각 제형의 각조, 국가별 약전, 인용 연도와 유효 판은 서로 구분해야 합니다.",
+      "표준품 이름·피크 문자·반응 예측 사이에 화학적 동일성이나 문자의 동등성을 자동 부여하지 않습니다.",
+      "KP는 고시 경로만 확인했으며 품목별 별표 원문·불순물·수치 한도는 아직 확인하지 않았습니다."
+    ]
+  },
+  "impurity_inventory": {
+    "schema": "impurity-evidence-inventory.v1",
+    "parent_context": {
+      "input": {
+        "compound_name": "NDMA actual local model UI validation",
+        "canonical_smiles": "CN(C)N=O",
+        "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+        "input_sha256": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+        "dosage_form": "Immediate-release tablet/capsule"
+      },
+      "parent_binding": {
+        "status": "unmatched",
+        "parent_id": null,
+        "reference_name": null,
+        "name_parent_id": null,
+        "graph_parent_id": null,
+        "input_structure_status": "passed",
+        "reference_structure_source_url": null,
+        "identity_verified": false,
+        "scope": "Exact alias/implemented PubChem graph-reference matching for source discovery only; not verification of a material, salt form, pharmacopeial standard or regulatory applicability."
+      }
+    },
+    "rows": [],
+    "inventory_fingerprint": "fc6ab8d97f9e6b3bb666f979",
+    "official_sources_bound": false,
+    "parent_dose_is_impurity_exposure": false,
+    "customer_sample_status": "not_assessed",
+    "completeness": "not_established",
+    "limitations": [
+      "출처 항목·미검증 참고·반응 가설의 목록이며 실제 불순물의 생성·검출이나 전체 불순물 수를 확정하지 않습니다.",
+      "명시적 참고 이름·그래프가 같은 경우에만 문헌 보기용으로 묶고, 각조·제형·역할별 원출처는 모두 보존합니다.",
+      "약전 문자·표준품·적합성 물질은 화학적 동일성이 확인되지 않으면 개별 구조로 추정하지 않습니다.",
+      "문헌 결과와 제한된 SMARTS 일치는 별개입니다. 부모 약물 용량을 불순물 노출·허용한도로 사용하지 않습니다."
+    ]
+  },
+  "narrative": "A structural alert and optional local statistical model review was requested for NDMA actual local model UI validation. This output supports evidence review; it does not establish an ICH M7 classification.\nThe application processes supplied molecular graphs and source records. It does not identify constituents in a physical sample, quantify assay/purity or related substances, or validate an HPLC/LC-MS/NMR analytical procedure.\n\nAssessment result:\n- Classification: Not assigned (expert review required)\n- Status: alert\n- Screening method: Rule-based structural alert screening\n- Rule screening finding: Alert identified\n- Alert summary: N-Nitroso Compound\n\nLocal statistical model review (separate from expert rules and assays):\n- Statistical model: Completed local model execution; interpretation remains limited by applicability and evidence review.\n- Execution state: completed\n- Model: MUTA_KNN | version 1.0.1\n- Engine version: 1.2.6\n- Adapter version: vega-knn-adapter.2026-12-31.v1\n- Method: statistical read-across kNN; not an independently established complementary method.\n- Endpoint: Bacterial reverse mutation (Ames), model-reported classification\n- Raw model-reported class: Mutagenic\n- Applicability-qualified model signal: positive\n- Applicability domain: in_domain\n- ADI: 0.946; this index is not a mutagenicity or safety probability.\n- Applicability definition: VEGA KNN1.0.1: ADI >=0.9 in domain; 0.65<=ADI<0.9 potentially outside; ADI<0.65 outside. Not a probability.\n- Replayed input canonical SMILES: CN(C)N=O\n- Replayed input graph fingerprint: 26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc\n- Engine-processed graph verification: Matched submitted graph (technical check only).\n- Completed at UTC: 2026-12-31T04:51:26+00:00\n- Engine JAR SHA-256: 67766ce739ed9ec280c563e4873071028a5d642b8d79fb130096523e70fca6b1\n- Official download SHA-256: 4de584c739754b5dbf10a66e2dbb29ec6b28eb14b5f89d18dc65ec0d630b7b48\n- Model licence: GPL-3.0 (official VEGA distributor)\n- Independent-model concordance: Not assessed as a validated complementary-method conclusion; rule motifs and kNN output remain separate evidence.\n- App-specific external predictive validation: Not established. Final ICH M7 class: Not assigned.\n- Execution note: Local model execution completed. Overall genotoxicity and final ICH M7 class remain undetermined.\n- Bundled reference-data observation: Not reported; no assay conclusion is inferred.\nModel source: https://www.vegahub.eu/download/vega-qsar-download/\nModel source: https://www.vegahub.eu/vegahub-dwn/qmrf/QMRF_KNN_MUTA.pdf\nModel source: https://www.vegahub.eu/vegahub-dwn/vega-gui-1.2.6.zip\nModel source: https://www.vegahub.eu/contacts/\nModel limitation: Local statistical kNN/read-across Ames model output, not an experimental assay or an overall genotoxicity conclusion.\nModel limitation: Applicability indices describe the developer's model support; they are not calibrated mutagenicity or safety probabilities.\nModel limitation: Independent complementarity to the local expert rules and ICH M7 regulatory acceptance are not established.\nModel limitation: The app has not reproduced the model's external predictive-performance validation or verified the underlying original studies.\nModel limitation: Ames coverage does not establish chromosome-damage, aneugenicity or all genotoxic mechanisms; nitrosamine-specific applicability and acceptable intake require separate expert review.\nModel limitation: The official QMRF section3.5 contains inconsistent rat-carcinogenicity wording; the model title, algorithm and executed endpoint identify Ames mutagenicity.\nModel limitation: A returned graph match checks technical input binding only; stereochemical predictive specificity is not established for this application.\n\nTechnical audit (same-method processing; not identity or biological validation):\n- Input processing status (snapshot): passed\n- Input parser policy (snapshot): strict-smiles.v1\n- Raw input SHA-256 (snapshot): 26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc\n- Fresh stored-rule atom consistency: passed\n- Review use: Technical consistency only; biological interpretation remains undetermined.\n\nReference integrity review:\n- Reference review version: legacy-dossier-quarantine.2026-12-31.v1\n- Review state: Current exclusion policy applied.\nNo known quarantined record is linked by this lookup; this does not establish complete source coverage or independently verified studies.\n\nN-nitroso and process context:\n- Review version: n-nitroso-context.v1\n- Execution state: n_nitroso_identified\n- Recorded N-nitroso sites: 1; amine/nitrite precursor context sites: 0.\n- Alpha-carbon hydrogen counts (graph descriptors only): [3, 3]\nPrecursor context is not a mutagenicity finding or evidence of formation. No automated CPCA category, acceptable intake or enhanced Ames result is assigned. Unavailable context execution is not a complete zero-site finding.\nGeneric TTC intake/concentration is withheld for high-potency cohort review; compound-specific and authority-specific review is required.\nReview source: https://www.fda.gov/regulatory-information/search-fda-guidance-documents/control-nitrosamine-impurities-human-drugs\nReview source: https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits\nReview source: https://www.fda.gov/media/170461/download\n\nExposure calculation context (not a compound-specific acceptable intake or control decision):\n- Generic TTC calculation: Withheld for high-potency cohort review; no acceptable intake is assigned.\n- Entered drug daily dose (snapshot): 10 mg/day\n- Treatment duration (snapshot): 3650 dosing days\n- Calculated concentration at entered dose: Withheld for high-potency cohort review; no concentration limit is assigned.\n- Calculation formula: Not applied to this cohort.\n- Calculation version: ttc-mass-fraction.v2\n- Applicability: Withheld: high-potency cohort context requires substance-specific review; not a substance-specific acceptable intake or dosing recommendation.\n\nStructural interpretation:\nN-Nitroso Compound: N-nitroso chemistry requires compound-specific review; activation differs among nitrosamines, nitrosamides and other subclasses.\n\nLimitations and review needs:\nExpanded hand-authored SMARTS screen with a separately requested local VEGA Ames kNN/read-across model; a model is not run automatically with the rule screen. No calibrated mutagenicity probabilities or validated independent-model complementarity are established by this application. Model-developer applicability/performance reports are not an independent validation of this integration. Absence of a matched rule does not establish a negative mutagenicity result or safety. A shared rule motif with the drug substance does not establish equivalent reactivity, safety or impurity control. ICH M7 classification requires qualified review and supporting evidence; this screen does not assign a class. Local historical dossier entries and their citations have not been independently verified.\nThe implemented SMARTS rules have limited coverage. Optional VEGA read-across kNN output is a separate model-reported signal; app-specific predictive validation and independent complementarity are not established. No calibrated mutagenicity probabilities are provided. No alert does not establish safety or a negative mutagenicity finding. A shared drug-substance alert does not establish control or ICH M7 Class 4. Local historical dossier assertions have not been independently verified. Final ICH M7 classification requires qualified review of source evidence, applicability, and any additional assessment or experimental evidence.\n\nDegradation rule integrity review:\n- Review version: degradation-rule-quarantine.v1\n- Chemical prediction validated: No. Formation established: No.\n- Acid Hydrolysis (Ester): not_matched\n- Base Hydrolysis (Amide): not_matched\n- Aromatic Nitro Reduction: quarantined\n  Withheld: Quarantined: the stored rule can retain the nitro nitrogen's positive charge in its product and also matches non-aromatic nitro groups. Product charge, applicability and chemical transformation validity have not been established. No products are generated by this rule.\n- Decarboxylation: quarantined\n  Withheld: Quarantined: the stored rule retains the substrate carbonyl carbon in the organic product and adds a new carbon in CO2. Explicit-H acetic/malonic-acid counterexamples create carbon; implicit-H inputs also have different matching behavior. No products are generated by this rule.\nAtom/charge conservation is a necessary technical check, not chemical or experimental validation. Withheld rules and empty product lists do not establish stability or absence of impurities.\n\nPharmacopoeial public-source review (not a compliance assessment):\nCatalogue: public-compendial-sources.v2; sources checked 2026-12-03.\nParent source binding: unmatched; identity not independently verified.\nFull monographs/effective editions/acceptance limits are not verified. Customer impurity presence is not established.\n- USP: not_loaded; 0 loaded public source record(s).\n- Ph.Eur.: not_loaded; 0 loaded public source record(s).\n- BP: not_loaded; 0 loaded public source record(s).\n- KP: not_loaded; 0 loaded public source record(s).\n- Authority metadata only: KP | official_authority_notice | notice_metadata_only | https://mfds.go.kr/brd/m_211/view.do?seq=14975; not compound-specific evidence.\nKP notice metadata alone does not establish compound-specific requirements. Local leads and reaction hypotheses remain separate, unverified records.\n\nImpurity structure and evidence list (not sample detection or a safety/classification assessment):",
+  "harness_manifest": {
+    "status": "Harness Active",
+    "version": "v4.7.0",
+    "engine": "Antigravity v2.5",
+    "policy": "R01-R13",
+    "project_id": "TXS-2026-001",
+    "analyst": "Lee Young-nam",
+    "timestamp_utc": "2026-12-31T04:51:26+00:00",
+    "runtime_versions": {
+      "python": "3.14.4",
+      "rdkit": "2026.9.3",
+      "streamlit": "1.69.0",
+      "numpy": "2.4.4",
+      "pandas": "3.0.2"
+    },
+    "rules": [
+      {
+        "id": "R01",
+        "name": "Think Before Coding",
+        "check": "Assessment states purpose and scope."
+      },
+      {
+        "id": "R02",
+        "name": "Simplicity First",
+        "check": "Output keeps screening logic direct and explainable."
+      },
+      {
+        "id": "R03",
+        "name": "Surgical Changes",
+        "check": "Only requested toxicology evidence workflow is affected."
+      },
+      {
+        "id": "R04",
+        "name": "Plan Work Review",
+        "check": "Result contains validation gates and worker-report."
+      },
+      {
+        "id": "R05",
+        "name": "Regulatory Sync",
+        "check": "Assessment maps to ICH M7 and Q3A/Q3B where relevant."
+      },
+      {
+        "id": "R06",
+        "name": "RDKit Availability",
+        "check": "RDKit import status is recorded."
+      },
+      {
+        "id": "R07",
+        "name": "Evidence Required",
+        "check": "Every decision has structured evidence objects."
+      },
+      {
+        "id": "R08",
+        "name": "Screening Transparency",
+        "check": "Output labels expert rules, optional local read-across kNN execution state, applicability and remaining validation gaps separately."
+      },
+      {
+        "id": "R09",
+        "name": "Source Tiering",
+        "check": "Sources are tiered by guideline, compendial, identity, experimental, screening, or inference."
+      },
+      {
+        "id": "R10",
+        "name": "Structural Explanation",
+        "check": "Alerting substructure and mechanism are explained."
+      },
+      {
+        "id": "R11",
+        "name": "Degradation Link",
+        "check": "Local reference candidates and reaction hypotheses retain provenance and review limitations when available."
+      },
+      {
+        "id": "R12",
+        "name": "CTD Readiness",
+        "check": "Narrative links decision to submission language."
+      },
+      {
+        "id": "R13",
+        "name": "Human Review",
+        "check": "Final result remains decision support pending expert review."
+      }
+    ],
+    "scope": "Software workflow and output completeness checks only; not scientific validation or regulatory acceptance."
+  },
+  "validation_gates": [
+    {
+      "gate": "RDKit",
+      "status": "pass",
+      "detail": "RDKit available: 2026.09.3"
+    },
+    {
+      "gate": "Structure Input",
+      "status": "pass",
+      "detail": "Supplied-graph processing only; chemical identity is not verified. passed"
+    },
+    {
+      "gate": "Evidence Object",
+      "status": "pass",
+      "detail": "2 structured evidence item(s) attached."
+    },
+    {
+      "gate": "Screening Transparency",
+      "status": "pass",
+      "detail": "Method=Rule-based structural alert screening; Local read-across kNN state=completed; model=MUTA_KNN 1.0.1; engine=1.2.6; applicability=in_domain; usable model signal=positive. ADI is not a probability. This checks execution disclosure and current metadata, not predictive validity."
+    },
+    {
+      "gate": "Local QSAR Traceability",
+      "status": "pass",
+      "detail": "Local read-across kNN state=completed; model=MUTA_KNN 1.0.1; engine=1.2.6; applicability=in_domain; usable model signal=positive. ADI is not a probability. Current adapter, artifact and input-binding metadata recorded. A workflow pass does not validate training data, source studies, model accuracy or regulatory acceptance."
+    },
+    {
+      "gate": "QSAR Scientific Validation",
+      "status": "review",
+      "detail": "The app has not reproduced independent external predictive validation for the local Ames read-across kNN model. Technical execution probes and metadata checks do not establish sensitivity, specificity or nitrosamine-wide applicability."
+    },
+    {
+      "gate": "Independent Method Complementarity",
+      "status": "review",
+      "detail": "Independent validated complementarity between expert rules and read-across kNN is not established. Matching outputs are not a final concordance or ICH M7 conclusion; disagreements require qualified review."
+    },
+    {
+      "gate": "Structural Explanation",
+      "status": "pass",
+      "detail": "N-Nitroso Compound: N-nitroso chemistry requires compound-specific review; activation differs among nitrosamines, nitrosamides and other subclasses."
+    },
+    {
+      "gate": "ICH M7 Classification",
+      "status": "review",
+      "detail": "No final ICH M7 class is established by expert rules or the optional read-across kNN model. Qualified evidence review is required."
+    },
+    {
+      "gate": "Reference Integrity",
+      "status": "pass",
+      "detail": "Reference exclusion policy=legacy-dossier-quarantine.2026-12-31.v1; 0 known quarantined record(s) excluded. This checks current exclusion metadata, not independent study validation or complete coverage."
+    },
+    {
+      "gate": "Alert Traceability",
+      "status": "pass",
+      "detail": "1 alert(s) with method labels."
+    },
+    {
+      "gate": "Human Review",
+      "status": "review",
+      "detail": "Decision-support output; final regulatory position requires qualified expert review."
+    },
+    {
+      "gate": "Known Impurity Search",
+      "status": "review",
+      "detail": "0 local reference candidate(s) recorded. Count and metadata trace software output only; source verification, identity, pharmacopoeial coverage and sample occurrence require qualified review. An empty result does not establish absence or complete coverage."
+    },
+    {
+      "gate": "Degradation Assessment",
+      "status": "review",
+      "detail": "0 local reference candidate(s) or reaction-rule hypothesis row(s) recorded; quarantined rule count=2. Count traces software output only; formation, mechanism and impurity relevance are not validated and require qualified review. An empty result does not establish stability or absence of degradants."
+    },
+    {
+      "gate": "Regulatory Narrative",
+      "status": "pass",
+      "detail": "Draft narrative generated for expert review."
+    }
+  ],
+  "worker_report": {
+    "schema": "worker-report.v1",
+    "harness": {
+      "status": "Harness Active",
+      "version": "v4.7.0",
+      "engine": "Antigravity v2.5",
+      "policy": "R01-R13",
+      "project_id": "TXS-2026-001",
+      "analyst": "Lee Young-nam",
+      "timestamp_utc": "2026-12-31T04:51:26+00:00",
+      "runtime_versions": {
+        "python": "3.14.4",
+        "rdkit": "2026.9.3",
+        "streamlit": "1.69.0",
+        "numpy": "2.4.4",
+        "pandas": "3.0.2"
+      },
+      "rules": [
+        {
+          "id": "R01",
+          "name": "Think Before Coding",
+          "check": "Assessment states purpose and scope."
+        },
+        {
+          "id": "R02",
+          "name": "Simplicity First",
+          "check": "Output keeps screening logic direct and explainable."
+        },
+        {
+          "id": "R03",
+          "name": "Surgical Changes",
+          "check": "Only requested toxicology evidence workflow is affected."
+        },
+        {
+          "id": "R04",
+          "name": "Plan Work Review",
+          "check": "Result contains validation gates and worker-report."
+        },
+        {
+          "id": "R05",
+          "name": "Regulatory Sync",
+          "check": "Assessment maps to ICH M7 and Q3A/Q3B where relevant."
+        },
+        {
+          "id": "R06",
+          "name": "RDKit Availability",
+          "check": "RDKit import status is recorded."
+        },
+        {
+          "id": "R07",
+          "name": "Evidence Required",
+          "check": "Every decision has structured evidence objects."
+        },
+        {
+          "id": "R08",
+          "name": "Screening Transparency",
+          "check": "Output labels expert rules, optional local read-across kNN execution state, applicability and remaining validation gaps separately."
+        },
+        {
+          "id": "R09",
+          "name": "Source Tiering",
+          "check": "Sources are tiered by guideline, compendial, identity, experimental, screening, or inference."
+        },
+        {
+          "id": "R10",
+          "name": "Structural Explanation",
+          "check": "Alerting substructure and mechanism are explained."
+        },
+        {
+          "id": "R11",
+          "name": "Degradation Link",
+          "check": "Local reference candidates and reaction hypotheses retain provenance and review limitations when available."
+        },
+        {
+          "id": "R12",
+          "name": "CTD Readiness",
+          "check": "Narrative links decision to submission language."
+        },
+        {
+          "id": "R13",
+          "name": "Human Review",
+          "check": "Final result remains decision support pending expert review."
+        }
+      ],
+      "scope": "Software workflow and output completeness checks only; not scientific validation or regulatory acceptance."
+    },
+    "summary": {
+      "classification": "Not assigned (expert review required)",
+      "status": "alert",
+      "qsar_concordance": "Not established: rule motifs and a kNN classification are different evidence; independent complementarity requires expert assessment",
+      "screening_method": "Rule-based structural alert screening",
+      "limitations": [
+        "Expanded hand-authored SMARTS screen with a separately requested local VEGA Ames kNN/read-across model; a model is not run automatically with the rule screen.",
+        "No calibrated mutagenicity probabilities or validated independent-model complementarity are established by this application. Model-developer applicability/performance reports are not an independent validation of this integration.",
+        "Absence of a matched rule does not establish a negative mutagenicity result or safety.",
+        "A shared rule motif with the drug substance does not establish equivalent reactivity, safety or impurity control.",
+        "ICH M7 classification requires qualified review and supporting evidence; this screen does not assign a class.",
+        "Local historical dossier entries and their citations have not been independently verified."
+      ],
+      "statistical_model": {
+        "run_status": "completed",
+        "model_id": "MUTA_KNN",
+        "model_version": "1.0.1",
+        "engine_version": "1.2.6",
+        "method_kind": "knn_read_across_statistical",
+        "prediction": "positive",
+        "reported_prediction": "Mutagenic",
+        "applicability": {
+          "adi": 0.946,
+          "reliability": "good",
+          "status": "in_domain",
+          "definition": "VEGA KNN1.0.1: ADI >=0.9 in domain; 0.65<=ADI<0.9 potentially outside; ADI<0.65 outside. Not a probability.",
+          "reported_components": [
+            {
+              "name": "Similarity index",
+              "reported_value": "0.894"
+            },
+            {
+              "name": "Accuracy index",
+              "reported_value": "1"
+            },
+            {
+              "name": "Concordance index",
+              "reported_value": "1"
+            },
+            {
+              "name": "ACF index",
+              "reported_value": "1"
+            }
+          ]
+        },
+        "independent_complementarity_established": false,
+        "scientific_validation_status": "not_established_for_this_app"
+      },
+      "evidence_count": 2,
+      "known_impurity_count": 0,
+      "degradation_product_count": 0
+    },
+    "validation": {
+      "scope": "Software workflow and output completeness checks only; not scientific validation or regulatory acceptance.",
+      "passed": 9,
+      "review": 6,
+      "failed": 0,
+      "gates": [
+        {
+          "gate": "RDKit",
+          "status": "pass",
+          "detail": "RDKit available: 2026.09.3"
+        },
+        {
+          "gate": "Structure Input",
+          "status": "pass",
+          "detail": "Supplied-graph processing only; chemical identity is not verified. passed"
+        },
+        {
+          "gate": "Evidence Object",
+          "status": "pass",
+          "detail": "2 structured evidence item(s) attached."
+        },
+        {
+          "gate": "Screening Transparency",
+          "status": "pass",
+          "detail": "Method=Rule-based structural alert screening; Local read-across kNN state=completed; model=MUTA_KNN 1.0.1; engine=1.2.6; applicability=in_domain; usable model signal=positive. ADI is not a probability. This checks execution disclosure and current metadata, not predictive validity."
+        },
+        {
+          "gate": "Local QSAR Traceability",
+          "status": "pass",
+          "detail": "Local read-across kNN state=completed; model=MUTA_KNN 1.0.1; engine=1.2.6; applicability=in_domain; usable model signal=positive. ADI is not a probability. Current adapter, artifact and input-binding metadata recorded. A workflow pass does not validate training data, source studies, model accuracy or regulatory acceptance."
+        },
+        {
+          "gate": "QSAR Scientific Validation",
+          "status": "review",
+          "detail": "The app has not reproduced independent external predictive validation for the local Ames read-across kNN model. Technical execution probes and metadata checks do not establish sensitivity, specificity or nitrosamine-wide applicability."
+        },
+        {
+          "gate": "Independent Method Complementarity",
+          "status": "review",
+          "detail": "Independent validated complementarity between expert rules and read-across kNN is not established. Matching outputs are not a final concordance or ICH M7 conclusion; disagreements require qualified review."
+        },
+        {
+          "gate": "Structural Explanation",
+          "status": "pass",
+          "detail": "N-Nitroso Compound: N-nitroso chemistry requires compound-specific review; activation differs among nitrosamines, nitrosamides and other subclasses."
+        },
+        {
+          "gate": "ICH M7 Classification",
+          "status": "review",
+          "detail": "No final ICH M7 class is established by expert rules or the optional read-across kNN model. Qualified evidence review is required."
+        },
+        {
+          "gate": "Reference Integrity",
+          "status": "pass",
+          "detail": "Reference exclusion policy=legacy-dossier-quarantine.2026-12-31.v1; 0 known quarantined record(s) excluded. This checks current exclusion metadata, not independent study validation or complete coverage."
+        },
+        {
+          "gate": "Alert Traceability",
+          "status": "pass",
+          "detail": "1 alert(s) with method labels."
+        },
+        {
+          "gate": "Human Review",
+          "status": "review",
+          "detail": "Decision-support output; final regulatory position requires qualified expert review."
+        },
+        {
+          "gate": "Known Impurity Search",
+          "status": "review",
+          "detail": "0 local reference candidate(s) recorded. Count and metadata trace software output only; source verification, identity, pharmacopoeial coverage and sample occurrence require qualified review. An empty result does not establish absence or complete coverage."
+        },
+        {
+          "gate": "Degradation Assessment",
+          "status": "review",
+          "detail": "0 local reference candidate(s) or reaction-rule hypothesis row(s) recorded; quarantined rule count=2. Count traces software output only; formation, mechanism and impurity relevance are not validated and require qualified review. An empty result does not establish stability or absence of degradants."
+        },
+        {
+          "gate": "Regulatory Narrative",
+          "status": "pass",
+          "detail": "Draft narrative generated for expert review."
+        }
+      ]
+    },
+    "decision": {
+      "use": "decision support",
+      "limitation": "Expert structural alerts and optional local VEGA Ames statistical read-across kNN output support evidence review. App-specific external predictive validation, independently validated method complementarity, calibrated mutagenicity probabilities and final ICH M7 classification are not established. Model applicability is endpoint-specific and is not a safety probability. No-alert, shared-alert and negative model findings require review. Local historical dossier assertions require source verification. Workflow checks do not establish scientific validity or regulatory acceptance."
+    }
+  },
+  "structure_origin": {
+    "schema": "structure-input-origin.v1",
+    "kind": "manual_smiles",
+    "project_id": "TXS-2026-001",
+    "compound_name": "NDMA actual local model UI validation",
+    "input_sha256": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+    "canonical_smiles": "CN(C)N=O",
+    "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+    "recorded_at_utc": "2026-12-31T04:51:23.529603+00:00",
+    "candidate": null,
+    "identity_verified": false,
+    "scope": "Input/selection provenance only; not verification of chemical identity, purity or toxicology."
+  },
+  "structure_review": {
+    "schema": "toxiguard-structure-review.v1",
+    "scope": "Technical input, transformation and stored-rule mapping checks; not identity, toxicity or regulatory validation.",
+    "context": {
+      "project_id": "TXS-2026-001",
+      "compound_name": "NDMA actual local model UI validation",
+      "daily_dose_mg": 10.0
+    },
+    "structure_audit": {
+      "schema": "molecular-structure-audit.v1",
+      "audit_version": "strict-smiles-processing.v1",
+      "status": "passed",
+      "scope": "Technical processing of the supplied molecular graph only; not chemical identity, biological validity, safety or regulatory validation.",
+      "input_smiles": "CN(C)N=O",
+      "input_sha256": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+      "input_ascii_repr": null,
+      "parser_policy_version": "strict-smiles.v1",
+      "canonical_smiles": "CN(C)N=O",
+      "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+      "rdkit_version": "2026.09.3",
+      "parser_policy": {
+        "parseName": false,
+        "allowCXSMILES": false,
+        "removeHs": false,
+        "internal_whitespace": "rejected",
+        "fragment_policy": "preserve all",
+        "charge_policy": "preserve; no neutralization"
+      },
+      "checks": [
+        {
+          "check_id": "input_format",
+          "status": "passed",
+          "detail": "SMILES-only input; outer whitespace removed without changing graph content."
+        },
+        {
+          "check_id": "strict_parse",
+          "status": "passed",
+          "detail": "Parsed with name and CX extensions disabled; explicit hydrogen atoms retained."
+        },
+        {
+          "check_id": "sanitization",
+          "status": "passed",
+          "detail": "RDKit valence/aromaticity sanitization completed; this is not identity verification."
+        },
+        {
+          "check_id": "defined_atoms",
+          "status": "passed",
+          "detail": "All atoms have defined elements; no dummy or query atoms."
+        },
+        {
+          "check_id": "supported_bonds",
+          "status": "passed",
+          "detail": "Bond orders retained without conversion or simplification."
+        },
+        {
+          "check_id": "stereo_preservation",
+          "status": "passed",
+          "detail": "Specified stereo annotations retained; unspecified potential stereo was not assigned."
+        },
+        {
+          "check_id": "canonical_roundtrip",
+          "status": "passed",
+          "detail": "Canonical isomeric SMILES and graph invariants retained on reparse; fingerprints are RDKit-version-dependent processing identifiers."
+        }
+      ],
+      "summary": {
+        "atom_count": 5,
+        "bond_count": 4,
+        "formula": "C2H6N2O",
+        "molecular_weight": 74.083,
+        "formal_charge": 0,
+        "charged_atom_count": 0,
+        "fragment_count": 1,
+        "isotope_atom_count": 0,
+        "defined_stereo_count": 0,
+        "unspecified_stereo_count": 0
+      },
+      "fragments": [
+        {
+          "canonical_smiles": "CN(C)N=O",
+          "formula": "C2H6N2O",
+          "formal_charge": 0,
+          "atom_count": 5,
+          "atom_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "canonical_roundtrip": {
+        "status": "passed",
+        "canonical_smiles": "CN(C)N=O",
+        "roundtrip_smiles": "CN(C)N=O"
+      },
+      "warnings": [],
+      "errors": [],
+      "identity_verified": false,
+      "biological_validity_established": false
+    },
+    "rule_atom_audit": {
+      "schema": "rule-atom-consistency.v1",
+      "audit_version": "strict-smiles-processing.v1",
+      "scope": "Stored-rule atom/index consistency using the same RDKit method; not a second independent model or biological validation.",
+      "status": "passed",
+      "canonical_smiles": "CN(C)N=O",
+      "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+      "rdkit_version": "2026.09.3",
+      "trusted_highlight_atoms": [
+        1,
+        3,
+        4
+      ],
+      "rule_count": 20,
+      "checked_rule_count": 20,
+      "checks": [
+        {
+          "check_id": "snapshot_binding",
+          "status": "passed",
+          "detail": "Recorded graph and rule-content fingerprint are consistent."
+        },
+        {
+          "check_id": "expert_alert_coherence",
+          "status": "passed",
+          "detail": "Expert-rule alerts agree with stored atom matches."
+        }
+      ],
+      "rules": [
+        {
+          "rule_id": "rule-42aa7131b585efa8",
+          "rule_name": "Aromatic Amine",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-4bffed5b805a86f9",
+          "rule_name": "Fused-Ring Aromatic Amine",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-be3fb7d175d7dc7b",
+          "rule_name": "Nitro Group",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-210211bd7632d16d",
+          "rule_name": "Epoxide / Aziridine",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-6a3e613830bcfe89",
+          "rule_name": "Alkyl Halide / Acyl Halide",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-cbe3f50fd04b9498",
+          "rule_name": "N-Nitroso Compound",
+          "status": "passed",
+          "recorded_match_count": 1,
+          "recomputed_match_count": 1,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-b74eb2fc1a4aa437",
+          "rule_name": "Hydrazine / Hydrazide N-N",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-21c5cb9e57e17a7c",
+          "rule_name": "Aromatic Azo",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-04daf7120961adf8",
+          "rule_name": "Alkyl Azoxy",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-6bf36a2e242af5f3",
+          "rule_name": "Diaryl Azoxy",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-3869555fe23c5551",
+          "rule_name": "Diazo / Diazonium",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-b578360c71090561",
+          "rule_name": "Aromatic Nitroso",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-070ca247ad33618f",
+          "rule_name": "Aromatic N-O Amine",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-8e78a2d4a3d2bb9e",
+          "rule_name": "Beta-Haloethyl Amine",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-9b507d94b675b6bd",
+          "rule_name": "Alkyl Sulfonate Ester",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-8636c1594fb992bf",
+          "rule_name": "Dialkyl Sulfate",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-cde411ec3533652c",
+          "rule_name": "Alpha-Beta Unsaturated Carbonyl",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-ad174fcc425231a6",
+          "rule_name": "Aliphatic Aldehyde",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-7be419ed8fb4abaf",
+          "rule_name": "Beta-Lactone",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        },
+        {
+          "rule_id": "rule-140f5dfe75241408",
+          "rule_name": "Nitramine",
+          "status": "passed",
+          "recorded_match_count": 0,
+          "recomputed_match_count": 0,
+          "errors": []
+        }
+      ],
+      "limitations": [
+        "Consistency with a recorded SMARTS snapshot does not establish rule coverage, identity, mutagenicity or scientific validity."
+      ]
+    },
+    "display_canonical_smiles": "CN(C)N=O",
+    "assessment_canonical_smiles": "CN(C)N=O",
+    "highlighting_status": "displayed",
+    "trusted_highlight_atoms": [
+      1,
+      3,
+      4
+    ],
+    "raw_assessment_preserved": true,
+    "structure_origin": {
+      "schema": "structure-input-origin.v1",
+      "kind": "manual_smiles",
+      "project_id": "TXS-2026-001",
+      "compound_name": "NDMA actual local model UI validation",
+      "input_sha256": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+      "canonical_smiles": "CN(C)N=O",
+      "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+      "recorded_at_utc": "2026-12-31T04:51:23.529603+00:00",
+      "candidate": null,
+      "identity_verified": false,
+      "scope": "Input/selection provenance only; not verification of chemical identity, purity or toxicology."
+    },
+    "pharmacopoeial_review": {
+      "schema": "pharmacopoeial-impurity-review.v1",
+      "catalogue_version": "public-compendial-sources.v2",
+      "catalogue_fingerprint": "967b3de0dfe3712599d002ffa7e28652b7958a64c5b9d7a7bb5a15758ba2e754",
+      "source_checked_on": "2026-12-03",
+      "automatic_live_search": false,
+      "input": {
+        "compound_name": "NDMA actual local model UI validation",
+        "canonical_smiles": "CN(C)N=O",
+        "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+        "input_sha256": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+        "dosage_form": "Immediate-release tablet/capsule"
+      },
+      "parent_binding": {
+        "status": "unmatched",
+        "parent_id": null,
+        "reference_name": null,
+        "name_parent_id": null,
+        "graph_parent_id": null,
+        "input_structure_status": "passed",
+        "reference_structure_source_url": null,
+        "identity_verified": false,
+        "scope": "Exact alias/implemented PubChem graph-reference matching for source discovery only; not verification of a material, salt form, pharmacopeial standard or regulatory applicability."
+      },
+      "pharmacopoeias": [
+        {
+          "id": "USP",
+          "label": "USP–NF",
+          "official_portal_url": "https://online.uspnf.com/",
+          "coverage_status": "not_loaded",
+          "record_ids": [],
+          "monograph_fulltext_reviewed": false,
+          "completeness": "not_established",
+          "requirement_status": "not_established",
+          "source_checked_on": "2026-12-03",
+          "search_terms": [
+            "NDMA actual local model UI validation"
+          ],
+          "limits": null,
+          "needs_review": [
+            "현재 적용할 각조·제형·판·추보의 원문과 허용기준 확인이 필요합니다.",
+            "자료 미적재·미확인은 약전 미수재나 불순물 부재를 뜻하지 않습니다."
+          ]
+        },
+        {
+          "id": "Ph.Eur.",
+          "label": "Ph. Eur. (EP)",
+          "official_portal_url": "https://crs.edqm.eu/",
+          "coverage_status": "not_loaded",
+          "record_ids": [],
+          "monograph_fulltext_reviewed": false,
+          "completeness": "not_established",
+          "requirement_status": "not_established",
+          "source_checked_on": "2026-12-03",
+          "search_terms": [
+            "NDMA actual local model UI validation"
+          ],
+          "limits": null,
+          "needs_review": [
+            "현재 적용할 각조·제형·판·추보의 원문과 허용기준 확인이 필요합니다.",
+            "자료 미적재·미확인은 약전 미수재나 불순물 부재를 뜻하지 않습니다."
+          ]
+        },
+        {
+          "id": "BP",
+          "label": "British Pharmacopoeia",
+          "official_portal_url": "https://www.pharmacopoeia.com/",
+          "coverage_status": "not_loaded",
+          "record_ids": [],
+          "monograph_fulltext_reviewed": false,
+          "completeness": "not_established",
+          "requirement_status": "not_established",
+          "source_checked_on": "2026-12-03",
+          "search_terms": [
+            "NDMA actual local model UI validation"
+          ],
+          "limits": null,
+          "needs_review": [
+            "현재 적용할 각조·제형·판·추보의 원문과 허용기준 확인이 필요합니다.",
+            "자료 미적재·미확인은 약전 미수재나 불순물 부재를 뜻하지 않습니다."
+          ]
+        },
+        {
+          "id": "KP",
+          "label": "대한민국약전",
+          "official_portal_url": "https://nedrug.mfds.go.kr/cntnts/158",
+          "coverage_status": "not_loaded",
+          "record_ids": [],
+          "monograph_fulltext_reviewed": false,
+          "completeness": "not_established",
+          "requirement_status": "not_established",
+          "source_checked_on": "2026-12-03",
+          "search_terms": [
+            "NDMA actual local model UI validation"
+          ],
+          "limits": null,
+          "needs_review": [
+            "현재 적용할 각조·제형·판·추보의 원문과 허용기준 확인이 필요합니다.",
+            "자료 미적재·미확인은 약전 미수재나 불순물 부재를 뜻하지 않습니다."
+          ]
+        }
+      ],
+      "records": [],
+      "name_candidate_records": [],
+      "legacy_local_references": [],
+      "authority_sources": [
+        {
+          "source_id": "kp-mfds-2026-44",
+          "pharmacopoeia": "KP",
+          "source_kind": "official_authority_notice",
+          "title": "대한민국약전 전부개정고시 — 식약처 고시 제2026-44호",
+          "url": "https://mfds.go.kr/brd/m_211/view.do?seq=14975",
+          "publisher": "식품의약품안전처",
+          "notice_date": "2026-06-29",
+          "source_checked_on": "2026-12-03",
+          "access_scope": "notice_metadata_only",
+          "compound_specific": false,
+          "supported_claim": "공식 고시와 의약품각조 제1부 별표의 배포 경로를 확인했습니다.",
+          "not_established": [
+            "별표 원문 다운로드를 읽지 못했습니다. 품목별 수재·불순물명·시험법·한도는 확인하지 않았습니다.",
+            "고시 경로의 확인은 현행 규격 전체 확인이나 품목의 KP 적합성 판정이 아닙니다."
+          ]
+        }
+      ],
+      "monograph_fulltext_reviewed": false,
+      "completeness": "not_established",
+      "customer_impurity_presence_established": false,
+      "compliance_established": false,
+      "limits": [
+        "이 목록은 확인한 공개 자료의 제한된 스냅샷이며 약전 전문이나 전체 불순물 데이터베이스가 아닙니다.",
+        "허용기준·정량값·약전 적합성·고객 시료의 불순물 검출 또는 실제 분해를 판정하지 않습니다.",
+        "원료와 각 제형의 각조, 국가별 약전, 인용 연도와 유효 판은 서로 구분해야 합니다.",
+        "표준품 이름·피크 문자·반응 예측 사이에 화학적 동일성이나 문자의 동등성을 자동 부여하지 않습니다.",
+        "KP는 고시 경로만 확인했으며 품목별 별표 원문·불순물·수치 한도는 아직 확인하지 않았습니다."
+      ]
+    },
+    "impurity_inventory": {
+      "schema": "impurity-evidence-inventory.v1",
+      "parent_context": {
+        "input": {
+          "compound_name": "NDMA actual local model UI validation",
+          "canonical_smiles": "CN(C)N=O",
+          "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+          "input_sha256": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+          "dosage_form": "Immediate-release tablet/capsule"
+        },
+        "parent_binding": {
+          "status": "unmatched",
+          "parent_id": null,
+          "reference_name": null,
+          "name_parent_id": null,
+          "graph_parent_id": null,
+          "input_structure_status": "passed",
+          "reference_structure_source_url": null,
+          "identity_verified": false,
+          "scope": "Exact alias/implemented PubChem graph-reference matching for source discovery only; not verification of a material, salt form, pharmacopeial standard or regulatory applicability."
+        }
+      },
+      "rows": [],
+      "inventory_fingerprint": "fc6ab8d97f9e6b3bb666f979",
+      "official_sources_bound": false,
+      "parent_dose_is_impurity_exposure": false,
+      "customer_sample_status": "not_assessed",
+      "completeness": "not_established",
+      "limitations": [
+        "출처 항목·미검증 참고·반응 가설의 목록이며 실제 불순물의 생성·검출이나 전체 불순물 수를 확정하지 않습니다.",
+        "명시적 참고 이름·그래프가 같은 경우에만 문헌 보기용으로 묶고, 각조·제형·역할별 원출처는 모두 보존합니다.",
+        "약전 문자·표준품·적합성 물질은 화학적 동일성이 확인되지 않으면 개별 구조로 추정하지 않습니다.",
+        "문헌 결과와 제한된 SMARTS 일치는 별개입니다. 부모 약물 용량을 불순물 노출·허용한도로 사용하지 않습니다."
+      ]
+    },
+    "functional_groups": {
+      "schema": "descriptive-functional-groups.v1",
+      "status": "completed",
+      "scope": "Descriptive implemented SMARTS motifs only; not identity, toxicity, safety or regulatory validation.",
+      "definition_version": "functional-groups.smarts.v2",
+      "definition_fingerprint": "738dfc86840a82f9d57d8e19a0d58b4558802f4f5aba76872c0f50bd880085b3",
+      "canonical_smiles": "CN(C)N=O",
+      "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+      "input_sha256": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+      "parser_policy_version": "strict-smiles.v1",
+      "rdkit_version": "2026.09.3",
+      "atom_count": 5,
+      "group_definition_count": 23,
+      "executed_group_count": 23,
+      "groups": [
+        {
+          "id": "phenol",
+          "label": "페놀",
+          "smarts": "[O;X2;H1;$([O]-[c])]",
+          "description": "방향족 탄소에 결합한 중성 OH의 O 중심. 알코올과 구분합니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "alcohol",
+          "label": "알코올",
+          "smarts": "[O;X2;H1;$([O]-[C;X4])]",
+          "description": "포화 탄소에 결합한 중성 OH의 O 중심. 페놀·카복실산·에놀은 포함하지 않습니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "ether",
+          "label": "에터",
+          "smarts": "[O;X2;H0;$([O]([#6])[#6]);!$([O]-[C,S,P]=[O,S,N])]",
+          "description": "두 탄소 사이의 중성 O 중심. 카보닐 등에 직접 결합한 에스터형 O와 방향족 o는 제외합니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "amide",
+          "label": "아마이드",
+          "smarts": "[C;X3;$([C](=[O])-[N;X3])](=[O;X1])",
+          "description": "중성 3가 N과 단일결합한 카보닐 중심. C/O만 표시하며, 요소·카바메이트의 해당 중심도 포함합니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "ester",
+          "label": "에스터",
+          "smarts": "[C;X3;$([C](=[O])-[O;X2]-[#6]);!$([C](=[O])-[N])](=[O;X1])",
+          "description": "C(=O)-O-C 문맥의 카보닐 중심(C/O 표시). 카바메이트는 아마이드 쪽에만 분류하며, 탄산 에스터 중심은 포함합니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "carboxylic_acid",
+          "label": "카복실산",
+          "smarts": "[C;X3;$([C]-[#6]),$([C;H1])](=[O;X1])-[O;X2;H1]",
+          "description": "탄소 또는 H에 결합한 중성 C(=O)-OH 모티프. 포름산을 포함하고 탄산·카르밤산은 제외하며 양성자화 상태를 바꾸지 않습니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "carboxylate",
+          "label": "카복실레이트",
+          "smarts": "[C;X3;$([C]-[#6]),$([C;H1])](=[O;X1])-[O;X1;-1]",
+          "description": "탄소 또는 H에 결합한 C(=O)-O⁻ 모티프. 탄산 이온을 제외하며 입력된 음전하를 중성 산으로 바꾸지 않습니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "amine",
+          "label": "중성 아민",
+          "smarts": "[N;X3;+0;$([N]-[#6]);!$(N-[C,S,P]=[O,S,N]);!$(N-[N,O,S,P])]",
+          "description": "탄소에 결합한 중성 3가 N 중심. 아마이드·설폰아마이드·암모늄·방향족 n 등은 제외합니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "ammonium",
+          "label": "유기 암모늄",
+          "smarts": "[N;X4;+1;$([N]-[#6])]",
+          "description": "탄소와 결합한 양전하 4가 N 중심. 무기 NH₄⁺ 및 다른 질소 양이온 전체를 뜻하지 않습니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "ketone",
+          "label": "케톤",
+          "smarts": "[#6]-[C;X3](=[O;X1])-[#6]",
+          "description": "두 탄소에 결합한 C=O 모티프. 알데하이드·산·에스터·아마이드 카보닐과 구분합니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "aldehyde",
+          "label": "알데하이드",
+          "smarts": "[C;X3;H1,H2;!$([C]-[N,O,S,P,F,Cl,Br,I])](=[O;X1])",
+          "description": "카보닐 C에 H가 1~2개 있는 모티프. 포름알데하이드는 포함하고 포름아마이드·포름산 등은 제외합니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "nitrile",
+          "label": "니트릴",
+          "smarts": "[C;X2]#[N;X1]",
+          "description": "C≡N 모티프. C≡C 알카인과 구분하며 이 모티프의 존재만 기술합니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "nitro",
+          "label": "니트로",
+          "smarts": "[N;X3;+1;$([N]-[#6])](=[O;X1])-[O;X1;-1]",
+          "description": "탄소에 결합한 전하분리형 -NO₂ 모티프. 질산 에스터 등 전체 질소-산소 작용기를 포함하지 않습니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "sulfone",
+          "label": "설폰",
+          "smarts": "[S;X4;$([S](=[O])(=[O])([#6])[#6])](=[O;X1])(=[O;X1])",
+          "description": "두 탄소와 결합한 S(=O)₂ 중심(S/O 표시). 설폰아마이드와 구분합니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "sulfonamide",
+          "label": "설폰아마이드",
+          "smarts": "[S;X4;$([S](=[O])(=[O])-[N;X3])](=[O;X1])(=[O;X1])",
+          "description": "중성 3가 N과 결합한 S(=O)₂ 중심(S/O 표시). 해당 N은 중성 아민으로 중복 분류하지 않습니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "thiol",
+          "label": "싸이올",
+          "smarts": "[S;X2;H1;$([S]-[#6]);!$([S]-[C,S,P]=[O,S,N])]",
+          "description": "탄소에 결합한 중성 S-H의 S 중심. 티오산처럼 카보닐에 직접 결합한 경우는 제외합니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "thioether",
+          "label": "싸이오에터",
+          "smarts": "[S;X2;H0;$([S]([#6])[#6]);!$([S]-[C,S,P]=[O,S,N])]",
+          "description": "두 탄소 사이의 중성 S 중심. 방향족 s·티오에스터·산화된 황은 포함하지 않습니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "halogen",
+          "label": "탄소 결합 할로젠",
+          "smarts": "[F,Cl,Br,I]-[#6;!$([C](=[O,S,N]))]",
+          "description": "탄소와 단일결합한 F/Cl/Br/I 모티프. 자유 할라이드 이온 및 아실 할라이드는 제외합니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "alkene",
+          "label": "알켄",
+          "smarts": "C=C",
+          "description": "비방향족 C=C 결합 모티프. 방향족 결합은 별도 작용기로 추정하지 않습니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "alkyne",
+          "label": "알카인",
+          "smarts": "C#C",
+          "description": "C≡C 결합 모티프. C≡N 니트릴과 구분합니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "acyl_halide",
+          "label": "아실 할라이드",
+          "smarts": "[C;X3](=[O;X1])-[F,Cl,Br,I]",
+          "description": "C(=O)-F/Cl/Br/I 모티프. 일반 탄소 결합 할로젠 항목과 구분합니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "isocyanate",
+          "label": "이소시아네이트",
+          "smarts": "[N;X2]=[C;X2]=[O;X1]",
+          "description": "N=C=O 모티프. 이소시안산형 문맥도 포함하며 다른 질소 작용기 전체를 뜻하지 않습니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        },
+        {
+          "id": "aromatic_n_carbonyl",
+          "label": "방향족 N 인접 카보닐",
+          "smarts": "[c;$([c]:[n])](=[O;X1])",
+          "description": "방향족 c=O에서 그 c가 방향족 결합으로 n과 이웃한 C/O 중심. 카페인·일부 방향족 락탐 문맥을 포함하며 일반 아마이드 분류나 타우토머 동등성을 뜻하지 않습니다.",
+          "status": "completed",
+          "match_count": 0,
+          "matched_atoms": [],
+          "error": null
+        }
+      ],
+      "structure_audit": {
+        "schema": "molecular-structure-audit.v1",
+        "audit_version": "strict-smiles-processing.v1",
+        "status": "passed",
+        "scope": "Technical processing of the supplied molecular graph only; not chemical identity, biological validity, safety or regulatory validation.",
+        "input_smiles": "CN(C)N=O",
+        "input_sha256": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+        "input_ascii_repr": null,
+        "parser_policy_version": "strict-smiles.v1",
+        "canonical_smiles": "CN(C)N=O",
+        "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+        "rdkit_version": "2026.09.3",
+        "parser_policy": {
+          "parseName": false,
+          "allowCXSMILES": false,
+          "removeHs": false,
+          "internal_whitespace": "rejected",
+          "fragment_policy": "preserve all",
+          "charge_policy": "preserve; no neutralization"
+        },
+        "checks": [
+          {
+            "check_id": "input_format",
+            "status": "passed",
+            "detail": "SMILES-only input; outer whitespace removed without changing graph content."
+          },
+          {
+            "check_id": "strict_parse",
+            "status": "passed",
+            "detail": "Parsed with name and CX extensions disabled; explicit hydrogen atoms retained."
+          },
+          {
+            "check_id": "sanitization",
+            "status": "passed",
+            "detail": "RDKit valence/aromaticity sanitization completed; this is not identity verification."
+          },
+          {
+            "check_id": "defined_atoms",
+            "status": "passed",
+            "detail": "All atoms have defined elements; no dummy or query atoms."
+          },
+          {
+            "check_id": "supported_bonds",
+            "status": "passed",
+            "detail": "Bond orders retained without conversion or simplification."
+          },
+          {
+            "check_id": "stereo_preservation",
+            "status": "passed",
+            "detail": "Specified stereo annotations retained; unspecified potential stereo was not assigned."
+          },
+          {
+            "check_id": "canonical_roundtrip",
+            "status": "passed",
+            "detail": "Canonical isomeric SMILES and graph invariants retained on reparse; fingerprints are RDKit-version-dependent processing identifiers."
+          }
+        ],
+        "summary": {
+          "atom_count": 5,
+          "bond_count": 4,
+          "formula": "C2H6N2O",
+          "molecular_weight": 74.083,
+          "formal_charge": 0,
+          "charged_atom_count": 0,
+          "fragment_count": 1,
+          "isotope_atom_count": 0,
+          "defined_stereo_count": 0,
+          "unspecified_stereo_count": 0
+        },
+        "fragments": [
+          {
+            "canonical_smiles": "CN(C)N=O",
+            "formula": "C2H6N2O",
+            "formal_charge": 0,
+            "atom_count": 5,
+            "atom_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "canonical_roundtrip": {
+          "status": "passed",
+          "canonical_smiles": "CN(C)N=O",
+          "roundtrip_smiles": "CN(C)N=O"
+        },
+        "warnings": [],
+        "errors": [],
+        "identity_verified": false,
+        "biological_validity_established": false
+      },
+      "limits": [
+        "This is a limited internally implemented descriptive motif inventory, not an externally validated functional-group nomenclature catalog or toxicology model.",
+        "Zero means no match to that completed SMARTS definition on this graph; unlisted motifs and unsupported forms remain outside coverage.",
+        "Counts refer to unique returned atom sets. Distinct motifs may share atoms; their counts must not be added as a number of independent chemical groups or risks.",
+        "Recursive SMARTS provide chemical context but return only explicitly queried atoms. Carbonyl/sulfonyl-center definitions highlight C/O or S/O; the definition describes excluded and included forms.",
+        "No salt stripping, charge neutralization, tautomer normalization or hydrogen removal is performed. Isotopes, explicit H and stereo remain as submitted to the shared parser.",
+        "Functional-group queries are not stereospecific and do not establish identity, reactivity, toxicity, biological activity or regulatory acceptance.",
+        "Enumeration beyond 10000 matches per definition is unavailable, not a truncated exact count."
+      ],
+      "provenance": {
+        "definition_basis": "Actual SMARTS and descriptive definitions implemented in core/functional_groups.py; not externally validated chemistry or toxicity claims.",
+        "engine_documentation_url": "https://www.rdkit.org/docs/GettingStartedInPython.html#substructure-searching",
+        "index_basis": "Zero-based atom indices in canonical_smiles parsed with the recorded strict policy; all fragments retained.",
+        "matching_policy": "RDKit GetSubstructMatches, uniquify=True, useChirality=False; duplicate atom sets removed; limited enumeration reported as unavailable."
+      }
+    },
+    "display_layer": {
+      "mode": "규칙 신호",
+      "selected_ids": [],
+      "highlight_atoms": [],
+      "selection_label": "선택 안 함",
+      "displayed_atoms": [
+        1,
+        3,
+        4
+      ],
+      "scope": "Descriptive annotations are separate from stored toxicology rule alerts."
+    }
+  }
+}
