@@ -25,7 +25,7 @@ SOURCE_TIERS = {
     },
     "qsar": {
         "rank": 5,
-        "label": "Tier 5 - Rule-based Structural Screening",
+        "label": "Tier 5 - Computational Structure / QSAR Output",
         "confidence": "Low",
     },
     "inference": {

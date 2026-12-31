@@ -1,0 +1,14 @@
+[
+  {
+    "path": "tests/test_visual_data.py",
+    "python_3_11_grammar": true,
+    "no_trailing_whitespace": true,
+    "sha256": "5deae8f3bcb090293cd6255c75cbc7360d131d4d91dc0bc290ba2776121748d7"
+  },
+  {
+    "path": "tests/test_structure_explorer_ui.py",
+    "python_3_11_grammar": true,
+    "no_trailing_whitespace": true,
+    "sha256": "d5a99e91d0e8e2c0c58e9cf4870ef8c84f32dc9cb70a5399335b263e826eaedc"
+  }
+]

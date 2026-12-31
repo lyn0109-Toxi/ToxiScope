@@ -1,0 +1,34 @@
+{
+  "scope": "Full frozen regression, followed by complete affected-file reruns. Later complete-file results replace earlier versions, including renamed cases; overlapping runs are not summed. Not a single all-pass full invocation.",
+  "initial_primary_cases": 2510,
+  "initial_primary_passed": 2508,
+  "initial_primary_failed": 2,
+  "subtests_passed": 31,
+  "final_primary_unique": 2521,
+  "final_outcomes": {
+    "passed": 2521
+  },
+  "runs": [
+    {
+      "artifact": "full-regression-1.xml",
+      "primary_cases": 1172,
+      "failures": 1
+    },
+    {
+      "artifact": "full-regression-2.xml",
+      "primary_cases": 1338,
+      "failures": 1
+    },
+    {
+      "artifact": "final-replay-tests.xml",
+      "primary_cases": 72,
+      "failures": 0
+    },
+    {
+      "artifact": "expectation-fix-tests.xml",
+      "primary_cases": 33,
+      "failures": 0
+    }
+  ],
+  "predictive_performance_validation": false
+}

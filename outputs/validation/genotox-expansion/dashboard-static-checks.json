@@ -1,0 +1,12 @@
+{
+  "presentation/genotox_dashboard.py": {
+    "sha256": "cde78c1d5c5166ace81a52d8f0d3300fdae029fc9ccc00aa457390a68b0c3c9a",
+    "python311_grammar": true,
+    "trailing_whitespace_lines": []
+  },
+  "tests/test_genotox_dashboard.py": {
+    "sha256": "d9bd68432229256f580f8d810f79f227cbe3bfbe41477a20f79d6b9f0d147e92",
+    "python311_grammar": true,
+    "trailing_whitespace_lines": []
+  }
+}

@@ -72,7 +72,8 @@ def test_no_alert_inventory_records_the_rules_actually_executed_for_the_structur
     assert inventory["schema"] == "structural-rule-execution.v1"
     assert inventory["execution_status"] == "completed"
     assert inventory["canonical_smiles"] == result["canonical_smiles"]
-    assert inventory["rule_count"] == inventory["executed_rule_count"] == 5
+    assert inventory["rule_count"] == inventory["executed_rule_count"] == len(qsar.ASHBY_ALERTS)
+    assert inventory["ruleset_version"] == qsar.SCREENING_RULESET_VERSION
     assert len(inventory["ruleset_fingerprint"]) == 64
     assert len({row["rule_id"] for row in inventory["rules"]}) == inventory["rule_count"]
     assert all(row["execution_status"] == "completed" and row["match_count"] == 0 and row["matched_atoms"] == [] for row in inventory["rules"])
@@ -120,7 +121,8 @@ def test_invalid_pattern_is_partial_unavailable_not_zero_match_or_complete_cover
     inventory = result["screening_inventory"]
     row = next(row for row in inventory["rules"] if row["rule_name"] == "Nitro Group")
     assert inventory["execution_status"] == "partial"
-    assert inventory["executed_rule_count"] == 4
+    assert inventory["rule_count"] == len(qsar.ASHBY_ALERTS)
+    assert inventory["executed_rule_count"] == inventory["rule_count"] - 1
     assert row["execution_status"] == "failed" and row["error"]
     assert row["match_count"] is None and row["matched_atoms"] is None
     assert "incomplete" in result["qsar_summary"]["expert_call"].lower()

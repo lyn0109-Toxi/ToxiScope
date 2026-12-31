@@ -249,7 +249,12 @@ def test_descriptive_amine_selection_does_not_replace_or_merge_the_trusted_sar_a
     before = copy.deepcopy(app.session_state["results"])
     package = copy.deepcopy(app.session_state["evidence_package"])
     trusted = copy.deepcopy(app.session_state["structure_review_export"]["trusted_highlight_atoms"])
-    assert trusted == [2, 3] and len(before["expert_alerts"]) == 1
+    assert before["screening_inventory"]["rule_count"] == 20
+    assert {row["alert"]: row["matched_atoms"] for row in before["expert_alerts"]} == {
+        "Alkyl Halide / Acyl Halide": [[2, 3]],
+        "Beta-Haloethyl Amine": [[0, 1, 2, 3]],
+    }
+    assert trusted == [0, 1, 2, 3]
     with patch.object(molecule, "render_molecule_svg", wraps=molecule.render_molecule_svg) as drawing:
         app.segmented_control(key="structure_overlay_mode").set_value("작용기").run(timeout=30)
         app.selectbox(key="functional_group_selection").set_value("amine").run(timeout=30)

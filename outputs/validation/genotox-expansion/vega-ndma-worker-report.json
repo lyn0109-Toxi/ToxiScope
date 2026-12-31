@@ -1,0 +1,226 @@
+{
+  "schema": "worker-report.v1",
+  "harness": {
+    "status": "Harness Active",
+    "version": "v4.7.0",
+    "engine": "Antigravity v2.5",
+    "policy": "R01-R13",
+    "project_id": "TXS-2026-001",
+    "analyst": "Lee Young-nam",
+    "timestamp_utc": "2026-12-31T04:41:12+00:00",
+    "runtime_versions": {
+      "python": "3.14.4",
+      "rdkit": "2026.9.3",
+      "streamlit": "1.69.0",
+      "numpy": "2.4.4",
+      "pandas": "3.0.2"
+    },
+    "rules": [
+      {
+        "id": "R01",
+        "name": "Think Before Coding",
+        "check": "Assessment states purpose and scope."
+      },
+      {
+        "id": "R02",
+        "name": "Simplicity First",
+        "check": "Output keeps screening logic direct and explainable."
+      },
+      {
+        "id": "R03",
+        "name": "Surgical Changes",
+        "check": "Only requested toxicology evidence workflow is affected."
+      },
+      {
+        "id": "R04",
+        "name": "Plan Work Review",
+        "check": "Result contains validation gates and worker-report."
+      },
+      {
+        "id": "R05",
+        "name": "Regulatory Sync",
+        "check": "Assessment maps to ICH M7 and Q3A/Q3B where relevant."
+      },
+      {
+        "id": "R06",
+        "name": "RDKit Availability",
+        "check": "RDKit import status is recorded."
+      },
+      {
+        "id": "R07",
+        "name": "Evidence Required",
+        "check": "Every decision has structured evidence objects."
+      },
+      {
+        "id": "R08",
+        "name": "Screening Transparency",
+        "check": "Output labels expert rules, optional local read-across kNN execution state, applicability and remaining validation gaps separately."
+      },
+      {
+        "id": "R09",
+        "name": "Source Tiering",
+        "check": "Sources are tiered by guideline, compendial, identity, experimental, screening, or inference."
+      },
+      {
+        "id": "R10",
+        "name": "Structural Explanation",
+        "check": "Alerting substructure and mechanism are explained."
+      },
+      {
+        "id": "R11",
+        "name": "Degradation Link",
+        "check": "Local reference candidates and reaction hypotheses retain provenance and review limitations when available."
+      },
+      {
+        "id": "R12",
+        "name": "CTD Readiness",
+        "check": "Narrative links decision to submission language."
+      },
+      {
+        "id": "R13",
+        "name": "Human Review",
+        "check": "Final result remains decision support pending expert review."
+      }
+    ],
+    "scope": "Software workflow and output completeness checks only; not scientific validation or regulatory acceptance."
+  },
+  "summary": {
+    "classification": "Not assigned (expert review required)",
+    "status": "alert",
+    "qsar_concordance": "Not established: rule motifs and a kNN classification are different evidence; independent complementarity requires expert assessment",
+    "screening_method": "Rule-based structural alert screening",
+    "limitations": [
+      "Expanded hand-authored SMARTS screen with a separately requested local VEGA Ames kNN/read-across model; a model is not run automatically with the rule screen.",
+      "No calibrated mutagenicity probabilities or validated independent-model complementarity are established by this application. Model-developer applicability/performance reports are not an independent validation of this integration.",
+      "Absence of a matched rule does not establish a negative mutagenicity result or safety.",
+      "A shared rule motif with the drug substance does not establish equivalent reactivity, safety or impurity control.",
+      "ICH M7 classification requires qualified review and supporting evidence; this screen does not assign a class.",
+      "Local historical dossier entries and their citations have not been independently verified."
+    ],
+    "statistical_model": {
+      "run_status": "completed",
+      "model_id": "MUTA_KNN",
+      "model_version": "1.0.1",
+      "engine_version": "1.2.6",
+      "method_kind": "knn_read_across_statistical",
+      "prediction": "positive",
+      "reported_prediction": "Mutagenic",
+      "applicability": {
+        "adi": 0.946,
+        "reliability": "good",
+        "status": "in_domain",
+        "definition": "VEGA KNN1.0.1: ADI >=0.9 in domain; 0.65<=ADI<0.9 potentially outside; ADI<0.65 outside. Not a probability.",
+        "reported_components": [
+          {
+            "name": "Similarity index",
+            "reported_value": "0.894"
+          },
+          {
+            "name": "Accuracy index",
+            "reported_value": "1"
+          },
+          {
+            "name": "Concordance index",
+            "reported_value": "1"
+          },
+          {
+            "name": "ACF index",
+            "reported_value": "1"
+          }
+        ]
+      },
+      "independent_complementarity_established": false,
+      "scientific_validation_status": "not_established_for_this_app"
+    },
+    "evidence_count": 2,
+    "known_impurity_count": 0,
+    "degradation_product_count": 0
+  },
+  "validation": {
+    "scope": "Software workflow and output completeness checks only; not scientific validation or regulatory acceptance.",
+    "passed": 9,
+    "review": 6,
+    "failed": 0,
+    "gates": [
+      {
+        "gate": "RDKit",
+        "status": "pass",
+        "detail": "RDKit available: 2026.09.3"
+      },
+      {
+        "gate": "Structure Input",
+        "status": "pass",
+        "detail": "Supplied-graph processing only; chemical identity is not verified. passed"
+      },
+      {
+        "gate": "Evidence Object",
+        "status": "pass",
+        "detail": "1 structured evidence item(s) attached."
+      },
+      {
+        "gate": "Screening Transparency",
+        "status": "pass",
+        "detail": "Method=Rule-based structural alert screening; Local read-across kNN state=completed; model=MUTA_KNN 1.0.1; engine=1.2.6; applicability=in_domain; usable model signal=positive. ADI is not a probability. This checks execution disclosure and current metadata, not predictive validity."
+      },
+      {
+        "gate": "Local QSAR Traceability",
+        "status": "pass",
+        "detail": "Local read-across kNN state=completed; model=MUTA_KNN 1.0.1; engine=1.2.6; applicability=in_domain; usable model signal=positive. ADI is not a probability. Current adapter, artifact and input-binding metadata recorded. A workflow pass does not validate training data, source studies, model accuracy or regulatory acceptance."
+      },
+      {
+        "gate": "QSAR Scientific Validation",
+        "status": "review",
+        "detail": "The app has not reproduced independent external predictive validation for the local Ames read-across kNN model. Technical execution probes and metadata checks do not establish sensitivity, specificity or nitrosamine-wide applicability."
+      },
+      {
+        "gate": "Independent Method Complementarity",
+        "status": "review",
+        "detail": "Independent validated complementarity between expert rules and read-across kNN is not established. Matching outputs are not a final concordance or ICH M7 conclusion; disagreements require qualified review."
+      },
+      {
+        "gate": "Structural Explanation",
+        "status": "pass",
+        "detail": "N-Nitroso Compound: N-nitroso chemistry requires compound-specific review; activation differs among nitrosamines, nitrosamides and other subclasses."
+      },
+      {
+        "gate": "ICH M7 Classification",
+        "status": "review",
+        "detail": "No final ICH M7 class is established by expert rules or the optional read-across kNN model. Qualified evidence review is required."
+      },
+      {
+        "gate": "Reference Integrity",
+        "status": "pass",
+        "detail": "Reference exclusion policy=legacy-dossier-quarantine.2026-12-31.v1; 0 known quarantined record(s) excluded. This checks current exclusion metadata, not independent study validation or complete coverage."
+      },
+      {
+        "gate": "Alert Traceability",
+        "status": "pass",
+        "detail": "1 alert(s) with method labels."
+      },
+      {
+        "gate": "Human Review",
+        "status": "review",
+        "detail": "Decision-support output; final regulatory position requires qualified expert review."
+      },
+      {
+        "gate": "Known Impurity Search",
+        "status": "review",
+        "detail": "0 local reference candidate(s) recorded. Count and metadata trace software output only; source verification, identity, pharmacopoeial coverage and sample occurrence require qualified review. An empty result does not establish absence or complete coverage."
+      },
+      {
+        "gate": "Degradation Assessment",
+        "status": "review",
+        "detail": "0 local reference candidate(s) or reaction-rule hypothesis row(s) recorded; quarantined rule count=Not recorded. Count traces software output only; formation, mechanism and impurity relevance are not validated and require qualified review. An empty result does not establish stability or absence of degradants."
+      },
+      {
+        "gate": "Regulatory Narrative",
+        "status": "pass",
+        "detail": "Draft narrative generated for expert review."
+      }
+    ]
+  },
+  "decision": {
+    "use": "decision support",
+    "limitation": "Expert structural alerts and optional local VEGA Ames statistical read-across kNN output support evidence review. App-specific external predictive validation, independently validated method complementarity, calibrated mutagenicity probabilities and final ICH M7 classification are not established. Model applicability is endpoint-specific and is not a safety probability. No-alert, shared-alert and negative model findings require review. Local historical dossier assertions require source verification. Workflow checks do not establish scientific validity or regulatory acceptance."
+  }
+}

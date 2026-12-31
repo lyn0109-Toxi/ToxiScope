@@ -26,14 +26,19 @@ def _visible_text(app):
 def test_no_alert_ui_requires_review_without_safe_or_negative_calls():
     app = _assess("CC(=O)OC1=CC=CC=C1C(=O)O")
     assert app.session_state["results"]["status"] == "review"
+    assert app.session_state["results"]["statistical_model"]["run_status"] == "not_performed"
+    assert app.session_state["results"]["statistical_model"]["prediction"] == "undetermined"
     text = _visible_text(app)
     assert "does not establish safety" in text
-    assert "학습된 통계 모델은 구현되어 있지 않습니다" in text
+    assert "로컬 VEGA Ames kNN 모델은 별도 요청 시 실행합니다" in text
+    assert "학습된 통계 모델은 구현되어 있지 않습니다" not in text
     assert "Validated through Harness" not in text
     assert "Class 5" not in text
     assert "Concordant negative" not in text
     assert not any("No " in item.value and "alert" in item.value for item in app.success)
-    assert any(m.label == "통계 모델" and m.value == "미구현" for m in app.metric)
+    assert any(m.label == "로컬 QSAR 모델" and m.value == "미수행" for m in app.metric)
+    model_button = app.button(key="sar_run_qsar_model")
+    assert model_button.label == "QSAR 모델 실행" and not model_button.disabled
 
 
 def test_rule_match_ui_has_atom_mapping_and_no_probability():

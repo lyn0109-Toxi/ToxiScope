@@ -20,9 +20,10 @@ from presentation.screening_visuals import (
     render_screening_banner, render_structure_features, render_rule_coverage,
     render_record_inventory, render_review_next_step, render_reference_calculation,
 )
-from core.qsar import REFERENCE_REVIEW_VERSION, TTC_CALCULATION_VERSION
+from core.qsar import GENOTOX_REVIEW_VERSION, REFERENCE_REVIEW_VERSION, SCREENING_RULESET_VERSION, TTC_CALCULATION_VERSION, attach_statistical_result
 from core.degradation import DEGRADATION_REVIEW_VERSION
 from core.identity import LOOKUP_REVIEW_VERSION
+from core import qsar_vega
 from core.reporting import degradation_quality_narrative
 from core.structure import PARSER_POLICY_VERSION, canonical_molecule_from_smiles, audit_rule_atoms
 from presentation.structure_visuals import render_structure_audit
@@ -48,6 +49,7 @@ from presentation.nora_digest import render_nora_digest, invalidate_nora_digest
 from presentation.app_translations import text as tx, option_text, option_formatter
 from presentation.structure_translations import display_text as structure_text
 from presentation.validation_scope import render_analysis_scope, render_source_quality_issues, render_degradation_quality
+from presentation.genotox_dashboard import render_genotox_dashboard
 
 # Add the current directory to sys.path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -55,6 +57,7 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 try:
     from core.regulatory import (
         build_harnessed_evidence_package,
+        attach_package_model_result,
         generate_regulatory_narrative,
         get_smiles_from_name,
         get_experimental_detail,
@@ -125,6 +128,14 @@ def _current_screening_output(result):
     if not isinstance(result, dict) or "screening_method" not in result:
         return False
     if result.get("reference_review_version") != REFERENCE_REVIEW_VERSION:
+        return False
+    if result.get("genotox_review_version") != GENOTOX_REVIEW_VERSION:
+        return False
+    model = result.get("statistical_model")
+    if not isinstance(model, dict) or model.get("adapter_version") != qsar_vega.ADAPTER_VERSION:
+        return False
+    inventory = result.get("screening_inventory")
+    if not isinstance(inventory, dict) or inventory.get("ruleset_version") != SCREENING_RULESET_VERSION:
         return False
     structure = result.get("structure_audit")
     if not isinstance(structure, dict) or structure.get("parser_policy_version") != PARSER_POLICY_VERSION:
@@ -660,6 +671,24 @@ def render_sar_results(res):
     if res.get("status") == "error":
         st.error(res.get("message", "Screening could not be completed."))
         return
+    # Pure saved-packet replay before charts, NORA and exports; no Java/network.
+    model = res.get("statistical_model") or {}
+    package = st.session_state.evidence_package
+    if model.get("run_status") != "not_performed":
+        checked = attach_statistical_result(res, model)
+        if checked != res or (isinstance(package, dict) and package.get("assessment") != res):
+            if isinstance(package, dict):
+                parent = copy.deepcopy(package)
+                parent["assessment"] = copy.deepcopy(res)
+                package = attach_package_model_result(parent, model,
+                    compound_name=st.session_state.get("assessment_compound_name"))
+                st.session_state.evidence_package = package
+                res = package["assessment"]
+            else:
+                res = checked
+            st.session_state.results = res
+            st.session_state.evidence_export = None
+            invalidate_nora_digest()
     render_result_guide("structure")
     current = build_structure_profile(st.session_state.smiles)
     if (
@@ -701,6 +730,24 @@ def render_sar_results(res):
     render_nora_digest(digest_name, res, impurity_inventory, structure_profile=digest_profile,
                        context_label=f"{assessment_project_id()} / {digest_name}", context=digest_context,
                        is_current=_nora_snapshot_is_current(res))
+    with st.container(border=True, key="sar-qsar-controls"):
+        st.markdown(t("### Ames QSAR · 유사물질 기반 모델", "### Ames QSAR · analogue-based model"))
+        st.caption(t("무료 VEGA 1.2.6의 Ames kNN 1.0.1을 서버 내부에서 실행합니다. 최초 요청 시 공식 모델 파일 약 218 MiB를 내려받습니다. 입력 구조는 외부 모델 서비스로 전송하지 않습니다.",
+                     "Runs the free VEGA 1.2.6 Ames kNN 1.0.1 model inside this server. The first request downloads about 218 MiB of official model files. Input structures are not sent to an external prediction service."))
+        current = _nora_snapshot_is_current(res)
+        if not current:
+            st.info(t("현재 입력으로 구조 분석을 다시 실행한 뒤 QSAR 모델을 요청하세요.", "Reassess the current inputs before requesting the QSAR model."))
+        if st.button(t("QSAR 모델 실행", "Run QSAR model"), key="sar_run_qsar_model", disabled=not current, icon=":material/model_training:"):
+            with st.spinner(t("로컬 모델 준비·실행 중…", "Preparing/running the local model…")):
+                model_result = qsar_vega.run_vega(res.get("canonical_smiles"), allow_download=True)
+                updated = attach_package_model_result(st.session_state.evidence_package, model_result, compound_name=digest_name)
+            st.session_state.evidence_package = updated
+            st.session_state.results = updated["assessment"]
+            st.session_state.evidence_export = None
+            invalidate_nora_digest()
+            st.rerun()
+        st.caption(t("모델 예측·적용영역은 실제 시험 결과와 구분합니다. 독립적 상보성 검증·최종 ICH M7 분류·니트로사민 허용섭취량을 자동 결정하지 않습니다.",
+                     "Model predictions/applicability remain separate from assay results. Independent complementarity, final ICH M7 class and nitrosamine acceptable intakes are not automatically established."))
     map_col, signal_col = st.columns([1.25, 1])
     with map_col:
         with st.container(border=True):
@@ -762,12 +809,14 @@ def render_sar_results(res):
     with signal_col:
         coverage = render_screening_banner(res, rule_atom_audit=review["rule_atom_audit"])
         render_source_quality_issues(source_package if "source_quality_issues" in source_package else res)
-        with st.container(border=True):
+        with st.expander(t("규칙별 실행 상세", "Rule execution details"), icon=":material/fact_check:"):
             render_rule_coverage(coverage, features)
             if res.get("historical_evidence"):
                 st.warning(tx("로컬 문헌 기록 · 출처 미검증"))
         render_structure_audit(review["structure_audit"], rule_atom_audit=review["rule_atom_audit"], key_prefix="parent")
         render_structure_origin(review["structure_origin"])
+    with st.container(key="sar-genotox-dashboard"):
+        render_genotox_dashboard(res, key_prefix="sar-genotox")
     st.session_state.structure_review_export = copy.deepcopy(review)
     render_review_next_step()
     st.button(tx("시험자료·출처 검토 열기"), icon=":material/description:", key="sar_open_evidence_review", on_click=_open_evidence_review)
@@ -919,7 +968,7 @@ def render_sar_results(res):
             pharmacopoeial_review_text(pharmacopoeial_review),
             impurity_inventory_text(impurity_inventory),
         ))
-        export_package = {**package, "narrative": narrative, "structure_review": copy.deepcopy(review),
+        export_package = {**package, "assessment": copy.deepcopy(res), "narrative": narrative, "structure_review": copy.deepcopy(review),
                           "pharmacopoeial_review": copy.deepcopy(pharmacopoeial_review), "impurity_inventory": copy.deepcopy(impurity_inventory)}
         if package.get("pharmacopoeial_review") != pharmacopoeial_review:
             export_package["stored_pharmacopoeial_review"] = copy.deepcopy(package.get("pharmacopoeial_review"))
@@ -958,7 +1007,9 @@ def render_sar_results(res):
         icon_heading(tx("판단 범위와 남은 확인"), "info")
         a, b, c = st.columns(3)
         a.metric(tx("구조 선별"), tx("SMARTS 규칙"), icon=":material/saved_search:")
-        b.metric(tx("학습 통계 모델"), tx("미구현"), icon=":material/model_training:")
+        model_state = (res.get("statistical_model") or {}).get("run_status", "not_performed")
+        model_label = {"not_performed": t("미수행", "Not performed"), "completed": t("실행 기록 있음", "Execution recorded"), "unsupported_input": t("구조 범위 보류", "Input outside scope"), "unavailable": t("준비·실행 불가", "Unavailable"), "failed": t("실행 오류", "Execution failed")}.get(model_state, t("확인 필요", "Needs review"))
+        b.metric(t("로컬 QSAR 모델", "Local QSAR model"), model_label, icon=":material/model_training:")
         c.metric(tx("ICH M7 분류"), tx("전문가 검토"), icon=":material/person_search:")
         st.caption(tx("이 화면은 변이원성 관련 일부 구조 규칙을 선별합니다. 간독성·임상 용량 적정성은 평가하지 않습니다."))
         st.write(tx("• 규칙 미일치는 음성 시험 결과나 안전성 확인을 뜻하지 않습니다."))
@@ -968,8 +1019,9 @@ def render_sar_results(res):
             st.write(res.get("note", ""))
             for limitation in res.get("limitations", []):
                 st.write("• " + limitation)
-            st.metric(tx("Statistical model"), tx("Not implemented"))
-            st.write(tx("No trained statistical model is implemented. No alert does not establish safety or a negative mutagenicity result."))
+            st.metric(tx("Statistical model"), model_label)
+            st.write(t("로컬 VEGA Ames kNN 모델은 별도 요청 시 실행합니다. 구조 경고의 미일치나 모델 음성 예측은 안전·음성 시험·최종 ICH M7 분류를 확정하지 않습니다.",
+                       "The local VEGA Ames kNN model runs on a separate request. A rule no-match or negative model prediction does not establish safety, a negative assay or a final ICH M7 class."))
             st.caption(res.get("qsar_summary", {}).get("applicability_domain", ""))
             st.json(res.get("qsar_summary", {}), expanded=False)
     with st.expander(tx("일반 참고값·단위 환산"), icon=":material/calculate:"):

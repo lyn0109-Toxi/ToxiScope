@@ -9,17 +9,21 @@ from typing import Any
 
 from .evidence import make_evidence, sort_evidence, summarize_concordance
 from .structure import audit_rule_atoms, canonical_molecule_from_smiles
+from .nitrosamine import review_nitrosamine_context, withhold_high_potency_ttc
+from .structural_alerts import ALERT_CATALOGUE_VERSION, CATALOGUE_LIMITATIONS, expanded_alert_catalogue
+from .qsar_vega import ADAPTER_VERSION as VEGA_ADAPTER_VERSION, SCHEMA as VEGA_SCHEMA, ENGINE_JAR_SHA256, default_result as default_vega_result, _interpret as interpret_vega_snapshot, input_policy_error
 
 
 SCREENING_METHOD = "Rule-based structural alert screening"
 UNASSIGNED_CLASS = "Not assigned (expert review required)"
 TTC_CALCULATION_VERSION = "ttc-mass-fraction.v2"
-SCREENING_RULESET_VERSION = "limited-smarts.v1"
+SCREENING_RULESET_VERSION = ALERT_CATALOGUE_VERSION
 REFERENCE_REVIEW_VERSION = "legacy-dossier-quarantine.2026-12-31.v1"
+GENOTOX_REVIEW_VERSION = "expanded-genotox-review.v1"
 TTC_REFERENCE_SOURCE_URL = "https://www.fda.gov/media/170461/download"
 SCREENING_LIMITATIONS = [
-    "Limited hand-coded SMARTS screen; no trained statistical model or independent second model is implemented.",
-    "No calibrated mutagenicity probabilities, performance validation or validated applicability domain are available.",
+    "Expanded hand-authored SMARTS screen with a separately requested local VEGA Ames kNN/read-across model; a model is not run automatically with the rule screen.",
+    "No calibrated mutagenicity probabilities or validated independent-model complementarity are established by this application. Model-developer applicability/performance reports are not an independent validation of this integration.",
     "Absence of a matched rule does not establish a negative mutagenicity result or safety.",
     "A shared rule motif with the drug substance does not establish equivalent reactivity, safety or impurity control.",
     "ICH M7 classification requires qualified review and supporting evidence; this screen does not assign a class.",
@@ -69,6 +73,9 @@ ASHBY_ALERTS: dict[str, dict[str, Any]] = {
         "expert_comment": "Assess reactivity, purge, and exposure before assigning final class.",
     },
 }
+
+
+ASHBY_ALERTS = expanded_alert_catalogue(ASHBY_ALERTS)
 
 
 EXPERIMENTAL_DB = {
@@ -188,6 +195,7 @@ def _rule_inventory(smiles: str | None = None) -> dict[str, Any]:
             "rule_name": name, "smarts": data.get("smarts"),
             "execution_status": "not_performed", "match_count": None,
             "matched_atoms": None, "error": None,
+            **{key: deepcopy(data[key]) for key in ("label", "category_id", "category_label", "source_urls", "scope", "exclusions", "limitations", "source_reviewed_on", "review_type", "pattern_validation_status", "requires_compound_specific_intake_review") if key in data},
         })
     identity = json.dumps([[rule["rule_name"], rule["smarts"]] for rule in rules], ensure_ascii=False, separators=(",", ":"))
     return {
@@ -195,7 +203,7 @@ def _rule_inventory(smiles: str | None = None) -> dict[str, Any]:
         "ruleset_fingerprint": hashlib.sha256(identity.encode()).hexdigest(),
         "canonical_smiles": smiles, "execution_status": "unavailable",
         "rule_count": len(rules), "executed_rule_count": 0, "rules": rules,
-        "limitations": ["Execution of the listed SMARTS rules only; not validated coverage of mutagenicity, a negative result or a safety conclusion."],
+        "limitations": ["Execution of the listed SMARTS rules only; not validated coverage of mutagenicity, a negative result or a safety conclusion.", *CATALOGUE_LIMITATIONS],
     }
 
 
@@ -227,6 +235,7 @@ def _run_expert_rule_screen(smiles: str) -> tuple[list[dict[str, Any]], dict[str
                 "mechanism": data["mechanism"], "reference": data["reference"],
                 "priority": data["priority"], "expert_comment": data["expert_comment"],
                 "matched_atoms": deepcopy(atoms),
+                **{key: deepcopy(data[key]) for key in ("label", "category_id", "category_label", "source_urls", "scope", "exclusions", "limitations", "source_reviewed_on", "review_type", "pattern_validation_status", "requires_compound_specific_intake_review") if key in data},
                 "reasoning": f"{name} SMARTS matched atom index set(s): {atoms}. {data['expert_comment']}",
             })
     completed = sum(row["execution_status"] == "completed" for row in inventory["rules"])
@@ -245,11 +254,12 @@ def get_expert_rule_assessment(smiles: str) -> list[dict[str, Any]]:
 
 
 def get_statistical_assessment(smiles: str) -> list[dict[str, Any]]:
-    """Deprecated compatibility API: no statistical model is implemented.
+    """Deprecated compatibility API: this call does not execute a model.
 
     Always returns an empty list, meaning no statistical assessment was
     performed, never a negative prediction. Rule matches are available from
-    get_expert_rule_assessment; assessment metadata states the missing method.
+    get_expert_rule_assessment. Run the separate local VEGA adapter explicitly
+    for a structure-bound statistical model result.
     """
     return []
 
@@ -342,8 +352,8 @@ def _experimental_evidence(smiles: str, compound: str) -> list[dict[str, Any]]:
 def _screening_summary(expert_alerts: list[dict[str, Any]]) -> dict[str, str]:
     return {
         "expert_call": "Alert identified" if expert_alerts else "No alert identified in implemented rules",
-        "statistical_call": "Not performed (no statistical model implemented)",
-        "concordance": summarize_concordance(expert_alerts, []),
+        "statistical_call": "Not performed (local VEGA Ames kNN model was not run)",
+        "concordance": "Not assessed; the rule screen and optional kNN model are not an established independent complementary pair",
         "applicability_domain": "Limited SMARTS rule coverage; applicability domain and predictive performance have not been validated.",
     }
 
@@ -353,6 +363,7 @@ def _screening_error(message: str, structure_audit=None) -> dict[str, Any]:
     summary["expert_call"] = "Not performed (screening error)"
     result = {
         "status": "error",
+        "genotox_review_version": GENOTOX_REVIEW_VERSION,
         "reference_review_version": REFERENCE_REVIEW_VERSION,
         "message": message,
         "class": UNASSIGNED_CLASS,
@@ -361,7 +372,9 @@ def _screening_error(message: str, structure_audit=None) -> dict[str, Any]:
         "expert_alerts": [],
         "statistical_alerts": [],
         "historical_evidence": [],
+        "statistical_model": default_vega_result(None),
         "source_quality_issues": [],
+        "nitrosamine_review": review_nitrosamine_context(None),
         "shared_alerts": [],
         "screening_inventory": _rule_inventory(),
         "structure_audit": structure_audit or canonical_molecule_from_smiles(None)[1],
@@ -390,6 +403,7 @@ def assess_mutagenicity(
         return _screening_error("Invalid or unsupported SMILES: " + "; ".join(structure_audit["errors"]), structure_audit)
     from rdkit import Chem
     can_smiles = structure_audit["canonical_smiles"]
+    nitrosamine_review = review_nitrosamine_context(can_smiles)
     expert_alerts, screening_inventory = _run_expert_rule_screen(can_smiles)
     evidence = []
     for alert in expert_alerts:
@@ -507,6 +521,7 @@ def assess_mutagenicity(
 
     result = {
         "status": "review" if historical_evidence or not expert_alerts else "alert",
+        "genotox_review_version": GENOTOX_REVIEW_VERSION,
         "reference_review_version": REFERENCE_REVIEW_VERSION,
         "class": UNASSIGNED_CLASS,
         "screening_method": SCREENING_METHOD,
@@ -514,17 +529,68 @@ def assess_mutagenicity(
         "expert_alerts": expert_alerts,
         "statistical_alerts": [],
         "historical_evidence": historical_evidence,
+        "statistical_model": default_vega_result(can_smiles),
         "source_quality_issues": _source_quality_issues(can_smiles),
+        "nitrosamine_review": nitrosamine_review,
         "shared_alerts": shared_alerts,
         "screening_inventory": screening_inventory,
         "structure_audit": structure_audit,
         "qsar_summary": summary,
         "structural_explanation": structural_explanation,
         "evidence_objects": sort_evidence(evidence),
-        "ttc_info": calculate_ttc_limit(daily_dose_mg),
+        "ttc_info": withhold_high_potency_ttc(calculate_ttc_limit(daily_dose_mg), nitrosamine_review),
         "canonical_smiles": can_smiles,
         "limitations": list(SCREENING_LIMITATIONS),
         "note": note + ds_note,
     }
     result["rule_atom_audit"] = audit_rule_atoms(result)
+    return result
+
+
+def attach_statistical_result(assessment, model_result):
+    """Replay a bound engine packet; never make it assay/class evidence."""
+    result = deepcopy(assessment)
+    canonical = result.get("canonical_smiles")
+    parsed_molecule, parsed = canonical_molecule_from_smiles(canonical)
+    model = default_vega_result(canonical)
+    source = model_result if isinstance(model_result, dict) else {}
+    binding, stored = source.get("input_binding"), result.get("structure_audit") or {}
+    valid = (parsed.get("status") == "passed" and input_policy_error(parsed_molecule) is None and result.get("status") != "error"
+             and result.get("genotox_review_version") == GENOTOX_REVIEW_VERSION
+             and source.get("schema") == VEGA_SCHEMA and source.get("adapter_version") == VEGA_ADAPTER_VERSION
+             and all(source.get(k) == model.get(k) for k in ("model_id", "model_version", "engine_version", "method_kind", "endpoint"))
+             and isinstance(binding, dict) and isinstance(source.get("provenance"), dict)
+             and source["provenance"].get("jar_sha256") == ENGINE_JAR_SHA256
+             and all(binding.get(k) == stored.get(k) == parsed.get(k) and parsed.get(k)
+                     for k in ("canonical_smiles", "graph_fingerprint")))
+    if valid and source.get("run_status") == "completed":
+        model = interpret_vega_snapshot(deepcopy(source.get("reported_engine_output")), model)
+        if model.get("run_status") == "completed":
+            model["completed_at_utc"] = source.get("completed_at_utc")
+            if isinstance(source.get("runtime"), dict):
+                model["runtime"] = deepcopy(source["runtime"])
+    elif valid and source.get("run_status") in {"not_performed", "unavailable", "unsupported_input", "failed"}:
+        model.update(run_status=source["run_status"], error_code=source.get("error_code"), message=source.get("message"))
+    else:
+        model.update(run_status="failed", error_code="assessment_binding_mismatch", message="Model input or adapter policy differs; the prediction is withheld.")
+    result["statistical_model"] = model
+    result["statistical_alerts"] = []  # Legacy fragment list is not a model prediction.
+    summary = deepcopy(result.get("qsar_summary") or {})
+    summary["statistical_call"] = ("VEGA Ames kNN model-reported prediction: " + model["prediction"] + "; applicability: " + model["applicability"]["status"] if model["run_status"] == "completed" else "Not performed / not usable: local VEGA model state=" + model["run_status"])
+    summary["concordance"] = "Not established: rule motifs and a kNN classification are different evidence; independent complementarity requires expert assessment"
+    result["qsar_summary"], result["class"] = summary, UNASSIGNED_CLASS
+    evidence = result.get("evidence_objects")
+    result["evidence_objects"] = [e for e in evidence if not isinstance(e, dict) or e.get("evidence_type") != "local QSAR model prediction"] if isinstance(evidence, list) else []
+    if model["run_status"] == "completed":
+        result["evidence_objects"].append(make_evidence(
+            compound="Submitted compound", smiles=canonical, evidence_type="local QSAR model prediction",
+            endpoint=model["endpoint"], result="Model-reported: " + str(model["reported_prediction"]) + "; usable signal: " + model["prediction"] + "; not an experimental assay or final ICH M7 class",
+            source_tier="qsar", source_name="VEGA Ames kNN " + model["model_version"],
+            source_url=model["provenance"]["qmrf_url"], confidence="Not independently assessed",
+            method="Local statistical kNN/read-across", reasoning="Input-bound local model output; applicability=" + model["applicability"]["status"] + ". Indices are not toxicity probabilities.",
+            regulatory_mapping=["Expert review; no independent-method concordance or ICH M7 class established"], details=deepcopy(model)))
+    result["evidence_objects"] = sort_evidence(result["evidence_objects"])
+    result["nitrosamine_review"] = review_nitrosamine_context(canonical)
+    if isinstance(result.get("ttc_info"), dict):
+        result["ttc_info"] = withhold_high_potency_ttc(result["ttc_info"], result["nitrosamine_review"])
     return result

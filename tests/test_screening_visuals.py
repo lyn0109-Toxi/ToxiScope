@@ -1,12 +1,19 @@
 """Presentation boundaries for actual execution, records, units and icons."""
 import base64
 import copy
+import hashlib
+import json
 import re
 from xml.etree import ElementTree as ET
 
+import pandas as pd
+import pytest
 from streamlit.testing.v1 import AppTest
 
+from core import qsar
 from core.qsar import assess_mutagenicity, calculate_ttc_limit
+from presentation.screening_data import executed_rule_coverage
+from presentation.screening_visuals import _rule_label
 
 
 def _html(app):
@@ -46,13 +53,17 @@ from presentation.screening_visuals import render_screening_banner
 render_screening_banner(st.session_state.fixture)
 """
     app = _component(body, result)
-    assert '실행 규칙 5개 · 일치 0개' in _html(app)
+    inventory = result['screening_inventory']
+    assert inventory['rule_count'] == inventory['executed_rule_count'] == len(qsar.ASHBY_ALERTS)
+    assert inventory['ruleset_version'] == qsar.SCREENING_RULESET_VERSION
+    complete_label = f"실행 규칙 {inventory['rule_count']}개 · 일치 0개"
+    assert complete_label in _html(app)
     result['screening_inventory']['rules'][0].update(
         execution_status='failed', match_count=None, matched_atoms=None, error='Synthetic failure')
-    result['screening_inventory'].update(execution_status='partial', executed_rule_count=4)
+    result['screening_inventory'].update(execution_status='partial', executed_rule_count=inventory['rule_count'] - 1)
     app = _component(body, result)
-    assert '규칙 실행 4/5개 · 추가 확인 필요' in _html(app)
-    assert '실행 규칙 5개 · 일치 0개' not in _html(app)
+    assert f"규칙 실행 {inventory['executed_rule_count']}/{inventory['rule_count']}개 · 추가 확인 필요" in _html(app)
+    assert complete_label not in _html(app)
     del result['screening_inventory']
     assert '실행 범위 확인이 필요합니다' in _html(_component(body, result))
 
@@ -105,3 +116,81 @@ render_reference_calculation(st.session_state.fixture, TTC_CALCULATION_VERSION)
     app = _component(body, legacy)
     assert not app.metric
     assert any('다시 분석' in item.value for item in app.info)
+
+
+_RULE_BODY = """
+import pandas as pd
+import streamlit as st
+from presentation.screening_visuals import render_rule_coverage
+st.session_state['ui_language'] = st.session_state.fixture['locale']
+render_rule_coverage(st.session_state.fixture['coverage'], pd.DataFrame())
+"""
+
+
+@pytest.mark.parametrize('locale', ['ko', 'en'])
+def test_all_recorded_rule_labels_localize_graphic_and_table_without_changing_six_columns(locale):
+    result = assess_mutagenicity('CN(C)N=O')
+    before = copy.deepcopy(result)
+    coverage = executed_rule_coverage(result)
+    frame_before = coverage.copy(deep=True)
+    assert len(coverage) == 20
+    assert list(coverage.columns) == ['규칙', '실행 상태', '일치 수', 'rule_id', 'SMARTS', 'matched_atoms']
+    labels = [row['label'][locale] for row in result['screening_inventory']['rules']]
+    assert coverage.attrs['rule_labels'] == {row['rule_id']: row['label'] for row in result['screening_inventory']['rules']}
+    app = _component(_RULE_BODY, {'coverage': coverage, 'locale': locale})
+    assert list(app.dataframe[0].value['규칙']) == labels
+    assert all(label in _html(app) for label in labels)
+    assert result == before
+    pd.testing.assert_frame_equal(coverage, frame_before)
+    assert coverage.attrs == frame_before.attrs
+
+
+@pytest.mark.parametrize('locale', ['ko', 'en'])
+def test_legacy_five_rule_snapshot_without_labels_keeps_recorded_names(locale):
+    result = assess_mutagenicity('CCO')
+    inventory = result['screening_inventory']
+    inventory['rules'] = inventory['rules'][:5]
+    for row in inventory['rules']:
+        row.pop('label', None)
+    inventory['rule_count'] = inventory['executed_rule_count'] = 5
+    inventory['ruleset_version'] = 'stored-five-rule-fixture'
+    identities = [[row['rule_name'], row['smarts']] for row in inventory['rules']]
+    inventory['ruleset_fingerprint'] = hashlib.sha256(json.dumps(identities, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+    coverage = executed_rule_coverage(result)
+    assert len(coverage) == 5
+    app = _component(_RULE_BODY, {'coverage': coverage, 'locale': locale})
+    recorded_names = [row['rule_name'] for row in inventory['rules']]
+    assert list(app.dataframe[0].value['규칙']) == recorded_names
+    assert all(name in _html(app) for name in recorded_names)
+
+
+def test_saved_rule_id_label_wins_over_current_catalogue_and_is_escaped(monkeypatch):
+    result = assess_mutagenicity('CCO')
+    original = copy.deepcopy(result)
+    coverage = executed_rule_coverage(result)
+    identifier = coverage.iloc[0]['rule_id']
+    saved_label = '저장 레이블 </span><script>alert(1)</script>'
+    coverage.attrs['rule_labels'][identifier] = {'ko': saved_label, 'en': 'Saved prior label'}
+    monkeypatch.setattr(qsar, 'ASHBY_ALERTS', {})
+    app = _component(_RULE_BODY, {'coverage': coverage, 'locale': 'ko'})
+    assert app.dataframe[0].value.iloc[0]['규칙'] == saved_label
+    assert '<script>' not in _html(app) and '&lt;script&gt;' in _html(app)
+    assert result == original
+
+
+@pytest.mark.parametrize('label', [None, 'untyped label', {'ko': '', 'en': 'Recorded'}, {'ko': '기록', 'en': []}])
+def test_invalid_saved_bilingual_label_is_not_exported_as_coverage_metadata(label):
+    result = assess_mutagenicity('CCO')
+    rule = result['screening_inventory']['rules'][0]
+    rule['label'] = label
+    before = copy.deepcopy(result)
+    coverage = executed_rule_coverage(result)
+    assert len(coverage) == 20 and len(coverage.columns) == 6
+    assert rule['rule_id'] not in coverage.attrs['rule_labels']
+    assert _rule_label(rule['rule_name'], rule_id=rule['rule_id'], rule_labels=coverage.attrs['rule_labels']) == rule['rule_name']
+    assert result == before
+
+
+@pytest.mark.parametrize('metadata', [None, 'name-only label', {'wrong-rule-id': {'ko': '잘못 연결된 레이블'}}, {'stored-id': None}, {'stored-id': {'ko': [], 'en': ''}}])
+def test_missing_or_malformed_snapshot_labels_keep_the_recorded_name(metadata):
+    assert _rule_label('Recorded name', rule_id='stored-id', rule_labels=metadata) == 'Recorded name'

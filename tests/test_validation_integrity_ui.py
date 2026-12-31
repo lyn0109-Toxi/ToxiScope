@@ -43,12 +43,16 @@ def test_identified_source_errors_are_visible_and_not_reported_as_assay_findings
     assert exported["source_quality_issues"] == package["source_quality_issues"]
 
 
-@pytest.mark.parametrize("policy", ["reference_review_version", "degradation_review_version", "lookup_review_version"])
+@pytest.mark.parametrize("policy", ["reference_review_version", "degradation_review_version", "lookup_review_version", "genotox_review_version", "ruleset_version", "adapter_version"])
 def test_previous_reference_or_reaction_policy_clears_only_the_active_structural_snapshot(policy):
     app = assess()
     old = deepcopy(app.session_state["evidence_package"])
-    if policy == "reference_review_version":
+    if policy in {"reference_review_version", "genotox_review_version"}:
         old["assessment"].pop(policy)
+        app.session_state["results"] = old["assessment"]
+    elif policy in {"ruleset_version", "adapter_version"}:
+        field = "screening_inventory" if policy == "ruleset_version" else "statistical_model"
+        old["assessment"][field].pop(policy)
         app.session_state["results"] = old["assessment"]
     else:
         old.pop(policy)

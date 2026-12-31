@@ -1,0 +1,103 @@
+{
+  "schema": "genotox-visual-actual-model-smoke.v1",
+  "scope": "Actual-engine-result presentation/binding checks only; not model predictive-performance validation",
+  "source_artifact": "outputs/validation/genotox-expansion/vega-actual-model-probes.json",
+  "cases": [
+    {
+      "case": "ndma",
+      "model_run_status": "completed",
+      "display_status": "Model-reported prediction · positive",
+      "prediction_displayed": true,
+      "reported_adi": 0.946,
+      "matched_rules": 1,
+      "method_relation": "no_overall_conclusion",
+      "overall_genotoxicity_conclusion": null
+    },
+    {
+      "case": "nitrobenzene",
+      "model_run_status": "completed",
+      "display_status": "Model-reported prediction · negative",
+      "prediction_displayed": true,
+      "reported_adi": 1.0,
+      "matched_rules": 1,
+      "method_relation": "rule_match_with_model_negative",
+      "overall_genotoxicity_conclusion": null
+    },
+    {
+      "case": "ethanol",
+      "model_run_status": "completed",
+      "display_status": "Model-reported prediction · negative",
+      "prediction_displayed": true,
+      "reported_adi": 1.0,
+      "matched_rules": 0,
+      "method_relation": "no_overall_conclusion",
+      "overall_genotoxicity_conclusion": null
+    },
+    {
+      "case": "acetaminophen",
+      "model_run_status": "completed",
+      "display_status": "Model-reported prediction · negative",
+      "prediction_displayed": true,
+      "reported_adi": 1.0,
+      "matched_rules": 0,
+      "method_relation": "no_overall_conclusion",
+      "overall_genotoxicity_conclusion": null
+    },
+    {
+      "case": "stereo-fixture",
+      "model_run_status": "unsupported_input",
+      "display_status": "Unsupported input · not performed",
+      "prediction_displayed": false,
+      "reported_adi": null,
+      "matched_rules": 1,
+      "method_relation": "no_overall_conclusion",
+      "overall_genotoxicity_conclusion": null
+    },
+    {
+      "case": "sodium-chloride",
+      "model_run_status": "unsupported_input",
+      "display_status": "Unsupported input · not performed",
+      "prediction_displayed": false,
+      "reported_adi": null,
+      "matched_rules": 0,
+      "method_relation": "no_overall_conclusion",
+      "overall_genotoxicity_conclusion": null
+    },
+    {
+      "case": "isotope-fixture",
+      "model_run_status": "unsupported_input",
+      "display_status": "Unsupported input · not performed",
+      "prediction_displayed": false,
+      "reported_adi": null,
+      "matched_rules": 0,
+      "method_relation": "no_overall_conclusion",
+      "overall_genotoxicity_conclusion": null
+    },
+    {
+      "case": "charge-fixture",
+      "model_run_status": "unsupported_input",
+      "display_status": "Unsupported input · not performed",
+      "prediction_displayed": false,
+      "reported_adi": null,
+      "matched_rules": 0,
+      "method_relation": "no_overall_conclusion",
+      "overall_genotoxicity_conclusion": null
+    },
+    {
+      "case": "nitroso-probe",
+      "model_run_status": "completed",
+      "display_status": "Model-reported prediction · positive",
+      "prediction_displayed": true,
+      "reported_adi": 0.902,
+      "matched_rules": 1,
+      "method_relation": "no_overall_conclusion",
+      "overall_genotoxicity_conclusion": null
+    }
+  ],
+  "python_ui_source_sha256": "cde78c1d5c5166ace81a52d8f0d3300fdae029fc9ccc00aa457390a68b0c3c9a",
+  "ui_cases": [
+    "ndma",
+    "nitrobenzene"
+  ],
+  "final_primary_domain_gate_rechecked": true
+}

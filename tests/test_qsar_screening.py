@@ -65,10 +65,14 @@ class RuleBasedScreeningTests(unittest.TestCase):
                     self.assertNotEqual(alert.get("likelihood"), "Certain")
                 assert_no_probability_fields(self, alerts)
 
-    def test_legacy_statistical_entry_point_never_invents_second_model(self):
+    def test_legacy_fragment_entry_point_does_not_execute_optional_statistical_model(self):
         for smiles in (NITROBENZENE, "Nc1ccccc1", ASPIRIN, "invalid"):
             with self.subTest(smiles=smiles):
-                self.assertEqual(get_statistical_assessment(smiles), [])
+                with patch("core.qsar_vega.run_vega", side_effect=AssertionError("Explicit model execution required")):
+                    self.assertEqual(get_statistical_assessment(smiles), [])
+                    result = assess_mutagenicity(smiles)
+                self.assertEqual(result["statistical_model"]["run_status"], "not_performed")
+                self.assertEqual(result["statistical_model"]["prediction"], "undetermined")
 
     def test_no_rule_match_remains_unknown_and_needs_review(self):
         result = assess_mutagenicity(ASPIRIN)
@@ -76,6 +80,8 @@ class RuleBasedScreeningTests(unittest.TestCase):
         self.assertEqual(result["alerts"], [])
         self.assertEqual(result["expert_alerts"], [])
         self.assertEqual(result["statistical_alerts"], [])
+        self.assertEqual(result["statistical_model"]["run_status"], "not_performed")
+        self.assertEqual(result["statistical_model"]["prediction"], "undetermined")
         self.assertNotIn("ICH M7 Class", result["class"])
         self.assertIn("rule-based", result["screening_method"].lower())
         self.assertTrue(result["limitations"])

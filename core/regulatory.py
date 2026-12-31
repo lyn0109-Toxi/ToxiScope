@@ -1,3 +1,5 @@
+from copy import deepcopy
+
 from .compendial import (
     GUIDELINE_SOURCES,
     PHARMACOPEIA_DB,
@@ -13,6 +15,7 @@ from .qsar import (
     EXPERIMENTAL_DB,
     KNOWN_MUTAGENS,
     assess_mutagenicity,
+    attach_statistical_result,
     calculate_ttc_limit,
     get_experimental_detail,
     get_expert_rule_assessment,
@@ -83,3 +86,29 @@ def build_harnessed_evidence_package(compound_name, smiles, daily_dose_mg=10, pr
     package["worker_report"] = build_worker_report(package, project_id=project_id, analyst=analyst)
     package["harness_manifest"] = package["worker_report"]["harness"]
     return package
+
+
+def attach_package_model_result(package, model_result, *, compound_name=None):
+    """Refresh model-dependent exports, preserving the parent/source snapshot."""
+    updated = deepcopy(package)
+    if not isinstance(updated.get("assessment"), dict):
+        raise ValueError("An existing structural assessment is required.")
+    previous = updated["assessment"].get("statistical_model")
+    assessment = attach_statistical_result(updated["assessment"], model_result)
+    if isinstance(previous, dict) and previous.get("run_status") not in (None, "not_performed"):
+        history = updated.get("previous_statistical_model_snapshots", [])
+        updated["previous_statistical_model_snapshots"] = (history if isinstance(history, list) else [])[-2:] + [deepcopy(previous)]
+    updated["assessment"] = assessment
+    assessment["validation_gates"] = validate_assessment(assessment)
+    merged = {**assessment, "source_quality_issues": updated.get("source_quality_issues", assessment.get("source_quality_issues", []))}
+    reference = updated.get("pharmacopoeial_review") or {}
+    name = compound_name or (reference.get("input") or {}).get("compound_name") or "the submitted compound"
+    updated["narrative"] = "\n\n".join((generate_regulatory_narrative(merged, name),
+        degradation_quality_narrative(updated.get("degradation_rule_audit")),
+        pharmacopoeial_review_text(reference), impurity_inventory_text(updated.get("impurity_inventory") or {})))
+    manifest = updated.get("harness_manifest") or {}
+    updated["validation_gates"] = validate_package(updated)
+    updated["worker_report"] = build_worker_report(updated, project_id=manifest.get("project_id", "TXS-2026-001"), analyst=manifest.get("analyst", "Lee Young-nam"))
+    updated["harness_manifest"] = updated["worker_report"]["harness"]
+    assessment["harness_manifest"] = deepcopy(updated["harness_manifest"])
+    return updated

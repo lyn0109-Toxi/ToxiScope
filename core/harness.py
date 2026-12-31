@@ -6,7 +6,7 @@ from importlib.metadata import PackageNotFoundError, version
 import platform
 from typing import Any
 
-from .qsar import REFERENCE_REVIEW_VERSION
+from .qsar import REFERENCE_REVIEW_VERSION, attach_statistical_result
 
 
 HARNESS_VERSION = "v4.7.0"
@@ -22,7 +22,7 @@ POLICY_RULES = [
     {"id": "R05", "name": "Regulatory Sync", "check": "Assessment maps to ICH M7 and Q3A/Q3B where relevant."},
     {"id": "R06", "name": "RDKit Availability", "check": "RDKit import status is recorded."},
     {"id": "R07", "name": "Evidence Required", "check": "Every decision has structured evidence objects."},
-    {"id": "R08", "name": "Screening Transparency", "check": "Output labels rule-based screening and discloses the absent statistical model."},
+    {"id": "R08", "name": "Screening Transparency", "check": "Output labels expert rules, optional local read-across kNN execution state, applicability and remaining validation gaps separately."},
     {"id": "R09", "name": "Source Tiering", "check": "Sources are tiered by guideline, compendial, identity, experimental, screening, or inference."},
     {"id": "R10", "name": "Structural Explanation", "check": "Alerting substructure and mechanism are explained."},
     {"id": "R11", "name": "Degradation Link", "check": "Local reference candidates and reaction hypotheses retain provenance and review limitations when available."},
@@ -70,7 +70,36 @@ def rdkit_status() -> HarnessGate:
 
 def validate_assessment(result: dict[str, Any]) -> list[dict[str, Any]]:
     evidence = result.get("evidence_objects", [])
-    qsar = result.get("qsar_summary", {})
+    checked = attach_statistical_result(result, result.get("statistical_model"))
+    model = checked["statistical_model"]
+    source = result.get("statistical_model")
+    source = source if isinstance(source, dict) else {}
+    source_binding = source.get("input_binding")
+    source_binding = source_binding if isinstance(source_binding, dict) else {}
+    provenance = source.get("provenance")
+    provenance = provenance if isinstance(provenance, dict) else {}
+    metadata_current = (
+        model.get("error_code") != "assessment_binding_mismatch"
+        and source.get("run_status") == model["run_status"]
+        and all(source.get(key) == model.get(key) and model.get(key)
+                for key in ("schema", "adapter_version", "model_id", "model_version", "engine_version", "method_kind", "endpoint"))
+        and all(source_binding.get(key) == model["input_binding"].get(key) and source_binding.get(key)
+                for key in ("canonical_smiles", "graph_fingerprint"))
+        and all(provenance.get(key) == model["provenance"].get(key) and provenance.get(key)
+                for key in ("jar_sha256", "download_sha256", "qmrf_url", "model_license"))
+    )
+    if model["run_status"] == "completed":
+        metadata_current = metadata_current and (
+            source.get("graph_processing_verification") is True
+            and model.get("graph_processing_verification") is True
+            and isinstance(source.get("reported_engine_output"), dict)
+            and isinstance(source.get("completed_at_utc"), str) and bool(source["completed_at_utc"])
+        )
+    model_detail = (
+        f"Local read-across kNN state={model['run_status']}; model={model['model_id']} {model['model_version']}; "
+        f"engine={model['engine_version']}; applicability={model['applicability']['status']}; "
+        f"usable model signal={model['prediction']}. ADI is not a probability. "
+    )
     alerts = result.get("alerts", [])
     structural = result.get("structural_explanation")
 
@@ -89,8 +118,25 @@ def validate_assessment(result: dict[str, Any]) -> list[dict[str, Any]]:
         ),
         HarnessGate(
             "Screening Transparency",
-            "pass" if result.get("screening_method") and result.get("limitations") and "Not performed" in qsar.get("statistical_call", "") else "review",
-            f"Method={result.get('screening_method', 'Not recorded')}; statistical model={qsar.get('statistical_call', 'Not recorded')}. This checks disclosure, not predictive validity.",
+            "pass" if result.get("screening_method") and result.get("limitations") and metadata_current else "review",
+            f"Method={result.get('screening_method', 'Not recorded')}; " + model_detail
+            + "This checks execution disclosure and current metadata, not predictive validity.",
+        ),
+        HarnessGate(
+            "Local QSAR Traceability",
+            "pass" if metadata_current else "review",
+            model_detail + ("Current adapter, artifact and input-binding metadata recorded. " if metadata_current else "Missing, inconsistent or unverifiable execution metadata; reassessment is required. ")
+            + "A workflow pass does not validate training data, source studies, model accuracy or regulatory acceptance.",
+        ),
+        HarnessGate(
+            "QSAR Scientific Validation",
+            "review",
+            "The app has not reproduced independent external predictive validation for the local Ames read-across kNN model. Technical execution probes and metadata checks do not establish sensitivity, specificity or nitrosamine-wide applicability.",
+        ),
+        HarnessGate(
+            "Independent Method Complementarity",
+            "review",
+            "Independent validated complementarity between expert rules and read-across kNN is not established. Matching outputs are not a final concordance or ICH M7 conclusion; disagreements require qualified review.",
         ),
         HarnessGate(
             "Structural Explanation",
@@ -100,7 +146,7 @@ def validate_assessment(result: dict[str, Any]) -> list[dict[str, Any]]:
         HarnessGate(
             "ICH M7 Classification",
             "review",
-            "No final ICH M7 class is established by this rule-based screen. Qualified evidence review is required.",
+            "No final ICH M7 class is established by expert rules or the optional read-across kNN model. Qualified evidence review is required.",
         ),
         HarnessGate(
             "Reference Integrity",
@@ -163,7 +209,8 @@ def build_worker_report(
     project_id: str = "TXS-2026-001",
     analyst: str = "Lee Young-nam",
 ) -> dict[str, Any]:
-    assessment = package.get("assessment", {})
+    raw_assessment = package.get("assessment", {})
+    assessment = attach_statistical_result(raw_assessment, raw_assessment.get("statistical_model"))
     gates = validate_package(package)
     passed = len([g for g in gates if g["status"] == "pass"])
     review = len([g for g in gates if g["status"] == "review"])
@@ -178,6 +225,10 @@ def build_worker_report(
             "qsar_concordance": assessment.get("qsar_summary", {}).get("concordance"),
             "screening_method": assessment.get("screening_method"),
             "limitations": assessment.get("limitations", []),
+            "statistical_model": {
+                key: assessment["statistical_model"].get(key)
+                for key in ("run_status", "model_id", "model_version", "engine_version", "method_kind", "prediction", "reported_prediction", "applicability", "independent_complementarity_established", "scientific_validation_status")
+            },
             "evidence_count": len(assessment.get("evidence_objects", [])),
             "known_impurity_count": len(package.get("known_impurity_matches", [])),
             "degradation_product_count": len(package.get("degradation_products", [])),
@@ -191,6 +242,6 @@ def build_worker_report(
         },
         "decision": {
             "use": "decision support",
-            "limitation": "Limited rule-based structural screening only. No trained statistical model, calibrated mutagenicity probability, independent-model concordance, or final ICH M7 class is provided. No-alert and shared-alert findings require review. Local historical dossier assertions require source verification. Workflow checks do not establish scientific validity or regulatory acceptance.",
+            "limitation": "Expert structural alerts and optional local VEGA Ames statistical read-across kNN output support evidence review. App-specific external predictive validation, independently validated method complementarity, calibrated mutagenicity probabilities and final ICH M7 classification are not established. Model applicability is endpoint-specific and is not a safety probability. No-alert, shared-alert and negative model findings require review. Local historical dossier assertions require source verification. Workflow checks do not establish scientific validity or regulatory acceptance.",
         },
     }

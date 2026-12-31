@@ -46,10 +46,14 @@ def test_missing_screening_fields_never_become_low_risk():
 
 
 @pytest.mark.parametrize("smiles", [ASPIRIN, NITROBENZENE, "Nc1ccccc1"])
-def test_narrative_discloses_missing_model_and_unassigned_class(smiles):
-    narrative = generate_regulatory_narrative(assess_mutagenicity(smiles), "Synthetic example")
+def test_narrative_discloses_model_not_run_and_unassigned_class(smiles):
+    assessment = assess_mutagenicity(smiles)
+    assert assessment["statistical_model"]["run_status"] == "not_performed"
+    narrative = generate_regulatory_narrative(assessment, "Synthetic example")
     assert "Classification: Not assigned (expert review required)" in narrative
-    assert "Statistical model: Not performed (no statistical model implemented)" in narrative
+    assert "Statistical model: Not performed (optional local VEGA Ames read-across kNN model has not run)" in narrative
+    assert "Applicability-qualified model signal: undetermined" in narrative
+    assert "no statistical model implemented" not in narrative
     assert "concordance: Not assessed" in narrative
     assert "No alert does not establish safety" in narrative
     assert "historical dossier assertions have not been independently verified" in narrative

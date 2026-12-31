@@ -107,6 +107,8 @@ def _status(value: Any) -> str:
         "error": t("조회·연결 오류", "Lookup/linkage issue"),
         "local_unverified": t("로컬 기록 · 미검증", "Local record · unverified"),
         "quarantined": t("격리된 출처·동일성 기록 · 시험 근거에서 제외", "Quarantined source/identity record · excluded from assay evidence"),
+        "model_reported": t("계산모델 보고 · 시험 관찰 아님", "Model-reported output · not an assay observation"),
+        "model_withheld": t("계산모델 해석 보류 · 시험 결과 아님", "Model interpretation withheld · not an assay result"),
         "source_records_loaded": t("출처 기록 조회됨", "Source records retrieved"),
         "partial": t("일부 자료만 조회됨", "Partial retrieval"),
         "not_found": t("조회 결과 없음 · 음성 아님", "No records returned · not a negative result"),
@@ -491,12 +493,58 @@ def _render_substances(report: Mapping[str, Any], *, context_id: str, state: dic
                     st.code(payload, language="json")
 
 
+def _render_model_reviews(report: Mapping[str, Any]) -> None:
+    reviews = _mappings(report.get("model_reviews"))
+    if not reviews:
+        return
+    with st.expander(t("계산모델·시험자료 구분", "Computational models and assay evidence"), expanded=False):
+        st.caption(t("저장된 모델 보고를 별도 방법으로 보여줍니다. 이 요약은 Java·모델 실행·외부 조회를 새로 수행하지 않으며, 모델 보고를 실험 결과나 시험 건수에 포함하지 않습니다.",
+                     "Saved model reports are shown as a separate method. This digest does not execute Java/models or perform new lookups, and model reports are not counted as experimental studies."))
+        for review in reviews:
+            if review.get("verification_status") != "bound_report":
+                st.warning(t("입력·버전·엔진 패킷 연결 미확인 · 모델 보고 해석 보류", "Input/version/engine-packet linkage unconfirmed · model interpretation withheld"))
+                continue
+            point = review.get("display_point")
+            if isinstance(point, Mapping):
+                _facts([point])
+            for label, value in ((t("모델·버전(원문)", "Model/version (recorded)"),
+                                  plain(review.get("model_id")) + " " + plain(review.get("model_version"))),
+                                 (t("종말점(원문)", "Endpoint (recorded)"), plain(review.get("endpoint"))),
+                                 (t("방법 유형(원문)", "Method kind (recorded)"), plain(review.get("method_kind")))):
+                if value.strip():
+                    st.caption(label + ": " + value)
+            names = {"positive": t("모델 예측상 양성", "Model-predicted positive"),
+                     "negative": t("모델 예측상 음성", "Model-predicted negative"),
+                     "equivocal": t("모델 예측상 불명확", "Model-predicted equivocal")}
+            recorded = plain(review.get("reported_prediction"))
+            if recorded:
+                st.caption(t("엔진 보고값(원문) · 실험 결과 아님: ", "Engine-reported value (recorded) · not an experimental result: ") + recorded)
+            prediction = names.get(plain(review.get("usable_prediction")))
+            st.write(prediction or t("적용범위·모델 신호 확인 미완료 · 예측 해석 보류", "Domain/model signal unconfirmed · prediction interpretation withheld"))
+            applicability = review.get("applicability")
+            applicability = applicability if isinstance(applicability, Mapping) else {}
+            adi = applicability.get("adi")
+            if type(adi) in (int, float) and 0 <= adi <= 1:
+                st.metric(t("모델 보고 ADI · 0–1 지수", "Model-reported ADI · 0–1 index"), f"{adi:.3f}")
+            st.caption(t("ADI는 모델 개발자의 적용범위 지원 지수이며 독성 확률·안전성 백분율이 아닙니다. 모델 예측으로 전체 유전독성·ICH M7 분류·허용섭취량을 확정하지 않습니다.",
+                         "ADI is the developer's applicability-support index, not a toxicity probability or safety percentage. Model predictions do not establish overall genotoxicity, an ICH M7 class or acceptable intake."))
+            verified = review.get("verified_snapshot")
+            if isinstance(verified, Mapping):
+                for limitation in _lines(verified.get("limitations")):
+                    st.caption(t("모델 한계(원문): ", "Model limitation (recorded): ") + limitation)
+            if review.get("stored_summary_recomputed"):
+                st.info(t("저장된 요약 필드 대신 현재 어댑터로 재검증한 엔진 원본 보고를 사용했습니다. 저장 원본은 보존합니다.", "The saved engine packet was replayed through the current adapter instead of trusting stored summary fields. Originals are retained."))
+
+
 def _render_method(report: Mapping[str, Any]) -> None:
     with st.expander(t("요약 방법·범위·한계", "Digest method, scope and limitations"), expanded=False):
         st.write(t("불러온 구조·시험·출처 기록을 정해진 필드로 압축한 자동 구조화·추출 요약입니다. 생성형 LLM이나 학습된 독성 모델을 실행한 결과가 아닙니다.",
                    "This is an automatic structured/extractive digest of loaded graph, study and source records. It is not output from a generative LLM or a trained toxicology model."))
         st.write(t("예측·후보·미검증 기록과 실제 시험별 보고를 구분하며, 양성·음성을 투표하거나 독성·안전성·규제 결론을 생성하지 않습니다.",
                    "Predictions, candidates and unverified records remain separate from individual reported assays. Outcomes are not voted together and no toxicity, safety or regulatory conclusion is generated."))
+        if report.get("model_reviews"):
+            st.write(t("계산모델 보고가 포함돼도 압축 요약 자체는 학습 독성 모델을 실행하지 않습니다. 모델 보고는 별도 출처로 유지하고 실제 시험·조건별 자료에 승계하지 않습니다.",
+                       "Even when saved model reports are included, the digest itself does not execute a trained toxicology model. Model output remains a separate source and is not inherited as assay/condition-specific evidence."))
         for limitation in _lines(report.get("limitations")):
             st.write(limitation)
         inherited_limits = _shared_rule_limits(report)
@@ -573,6 +621,7 @@ def _show_dialog(name: Any, assessment: Any, inventory: Any, *, structure_profil
             return
         with story_slot:
             _render_substances(report, context_id=context_id, state=state)
+        _render_model_reviews(report)
         with st.expander(t("자료 범위·건수 · 요약 보조 정보", "Record scope and counts · supporting details"), expanded=False):
             _facts(report.get("summary_points"), shared_rule_limits=_shared_rule_limits(report))
             compression = report.get("compression")

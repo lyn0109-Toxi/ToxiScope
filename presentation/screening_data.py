@@ -186,6 +186,10 @@ def executed_rule_coverage(result: Any) -> pd.DataFrame:
         execution_status=status, rule_count=count, executed_rule_count=executed,
         ruleset_version=inventory["ruleset_version"], ruleset_fingerprint=fingerprint,
         canonical_smiles=canonical, limitations=deepcopy(inventory["limitations"]),
+        rule_labels={r["rule_id"]: deepcopy(r["label"]) for r in rules
+                     if isinstance(r.get("label"), dict)
+                     and all(isinstance(r["label"].get(lang), str) and r["label"][lang].strip()
+                             for lang in ("ko", "en"))},
     )
     return table
 

@@ -1,0 +1,20 @@
+TOXISCOPE_QSAR_JSON:{"model_key":"MUTA_KNN","model_name":"Mutagenicity (Ames test) model (KNN-Read-Across)","model_version":"1.0.1","status_code":1,"assessment":"Mutagenic (GOOD reliability)","submitted_smiles":"CN(C)N=O","engine_smiles":"O=NN(C)C","result_names":["Predicted Mutagen activity","Molecules used for prediction"],"results":["Mutagenic","4"],"experimental":"-","error":"","adi":"0.946","ad_names":["Similarity index","Accuracy index","Concordance index","ACF index"],"ad_indices":["0.894","1","1","1"],"warnings":[],"molecule_errors":[],"elapsed_seconds":2.397759458}
+
+        2.75 real         3.35 user         0.31 sys
+           126468096  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                7312  page reclaims
+                1531  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  14  messages sent
+                  24  messages received
+                  13  signals received
+                 601  voluntary context switches
+               15492  involuntary context switches
+         11099995745  instructions retired
+          6874955633  cycles elapsed
+           104121184  peak memory footprint
