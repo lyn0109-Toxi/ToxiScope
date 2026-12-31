@@ -54,6 +54,7 @@ from presentation.intake_classification_review import render_intake_classificati
 from presentation.intake_review_form import render_intake_review_form
 from presentation.ndsri_catalogue import render_ndsri_catalogue
 from presentation.ndsri_comparison import render_ndsri_comparison
+from presentation.compound_pdf_export import render_compound_pdf_export
 from core.ndsri_catalogue import candidate_from_catalogue_record
 from core.intake_review import build_intake_classification_review, replay_intake_review, intake_review_text
 
@@ -996,6 +997,14 @@ def render_sar_results(res):
             t("근거 패키지, 서술형 초안, 구조 점검 기록을 각각 저장합니다.",
               "Save the evidence package, narrative draft and structure audit separately."))
         package = intake_export_package
+        pdf_input_audit = canonical_molecule_from_smiles(st.session_state.get("smiles", ""))[1]
+        pdf_binding = {"project_id": project_id,
+            "compound_name": st.session_state.get("compound_name_input", st.session_state.get("workbench_compound_name", "")),
+            "daily_dose_mg": daily_dose_mg, "input_sha256": pdf_input_audit.get("input_sha256"),
+            "graph_fingerprint": pdf_input_audit.get("graph_fingerprint")}
+        render_compound_pdf_export(package, expected_assessment=res, compound_name=digest_name,
+            project_id=assessment_project_id() or "", expected_binding=pdf_binding,
+            is_current=_nora_snapshot_is_current(res), key_prefix="sar-compound-pdf")
         export_assessment = {**res, "source_quality_issues": package.get("source_quality_issues", res.get("source_quality_issues", []))}
         narrative = "\n\n".join((
             generate_regulatory_narrative(export_assessment, st.session_state.get("assessment_compound_name") or "the submitted compound"),

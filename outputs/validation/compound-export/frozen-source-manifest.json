@@ -1,0 +1,71 @@
+{
+  "schema": "compound-export-source-manifest.v1",
+  "baseline_commit": "5f479a3581166800e1d53b15957d272f9d4c33b6",
+  "files": [
+    {
+      "path": "core/compound_report_snapshot.py",
+      "sha256": "6a24113a2e2ab11c732c44556cd5e913d5d2e0d7e49d10d481dfbb78ad4bf0e9",
+      "bytes": 15211
+    },
+    {
+      "path": "core/compound_pdf_export.py",
+      "sha256": "c45af5299d480d75d8009dfb775a398c585f3d2564c58df3e7b598b76ba67e8d",
+      "bytes": 44662
+    },
+    {
+      "path": "presentation/compound_pdf_export.py",
+      "sha256": "141d18fe1c0a3238c061004fd33849f4f4534a74f7103f705122229f395a8140",
+      "bytes": 5394
+    },
+    {
+      "path": "toxiscope_app.py",
+      "sha256": "6f1813f76fd9cd3354a9f6dff3b216431361b532355b0983ed9d997464596911",
+      "bytes": 84990
+    },
+    {
+      "path": "tests/test_compound_report_snapshot.py",
+      "sha256": "c8ca58f5ce8934b9e160feb54f54f4f9ca500c71dad4447beea1b8103ff50802",
+      "bytes": 13756
+    },
+    {
+      "path": "tests/test_compound_pdf_export.py",
+      "sha256": "428aa3ef44589744d18f25dcb4f4af1a15133c77e92ca8ec33b8871456335615",
+      "bytes": 7750
+    },
+    {
+      "path": "tests/test_compound_export_safety.py",
+      "sha256": "f291784cd858ece627c315361ecaad859404e28c52df90f7639a0e8fe464b8c9",
+      "bytes": 20113
+    },
+    {
+      "path": "tests/test_compound_export_ui.py",
+      "sha256": "87f1c285890e250063a041ae91f8f989bd38706195d348d54cf60ebad4384b4b",
+      "bytes": 7040
+    },
+    {
+      "path": "tests/test_compound_export_workflow.py",
+      "sha256": "d8e3e310687ad09ac41ac2830c1aea913d83ae34d88754f3dbc836976eec5ea5",
+      "bytes": 5223
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "10c882a596d101973a751b31f2674d4b9c9400125bdf17918e567abf9ca16e76",
+      "bytes": 193
+    },
+    {
+      "path": "assets/fonts/NotoSansKR-Regular.ttf",
+      "sha256": "e0b6157c4b4b4bf9c6ce16e6772ca3051cb90b84aeeb9650eacc4f1cbbece757",
+      "bytes": 6224868
+    },
+    {
+      "path": "core/ndsri_pdf_export.py",
+      "sha256": "28d86a4d4603fa031a718a6ed3f3971db158fce836e62b9aba96a06c97f7bf0f",
+      "bytes": 33181
+    },
+    {
+      "path": "presentation/genotox_dashboard.py",
+      "sha256": "a31487de3f9c5e2f1410a7c88d991e91be76ae36c38b281cd7bdd60a3ee1ba01",
+      "bytes": 38091
+    }
+  ]
+}
