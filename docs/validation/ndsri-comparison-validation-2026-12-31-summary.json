@@ -1,0 +1,112 @@
+{
+  "schema": "ndsri-comparison-validation-summary.v1",
+  "date_utc": "2026-12-31",
+  "status": "software_and_local_browser_validation_passed_deployment_pending",
+  "source_control": {
+    "base_commit": "45ce16388251307957ffdbfebbf3d0d6f6cdacf6",
+    "implementation_commit": "0f5d45426a0e102dea6d788c05681f142476b593",
+    "frozen_source_manifest": "outputs/validation/ndsri-comparison/frozen-source-manifest.json"
+  },
+  "corpus": {
+    "ndsri_reference_records": 48,
+    "ndsri_unique_graphs": 37,
+    "authority_counts": {
+      "EMA": 37,
+      "FDA": 11
+    },
+    "catalogue_sha256": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d"
+  },
+  "independent_safety_validation": {
+    "status": "passed",
+    "cases": 21,
+    "passed": 21,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time_seconds": 5.801,
+    "junit": "outputs/validation/ndsri-comparison/safety-focused.xml",
+    "junit_sha256": "c400489495dd9b99a783db810c1d71b222be7fd1e1f453eb02e58830c9b8fb2d",
+    "input_files": [
+      {
+        "path": "core/ndsri_comparison.py",
+        "sha256": "242c01193b58220de47da74db826347a5ec93ea9012acb0f5084d6fc212ded75"
+      },
+      {
+        "path": "presentation/ndsri_comparison.py",
+        "sha256": "61223194324f13e604e5b9aa87f19c3352fea9bbfb397f72340ff98639fcebe5"
+      },
+      {
+        "path": "tests/test_ndsri_comparison_safety.py",
+        "sha256": "05f8f4f951084047a27479d7e360306d2f9f39ef4da20815cf809d23a274d596"
+      }
+    ],
+    "synthetic_attestations_are_not_studies": true,
+    "counts_added_again_to_full_regression": false,
+    "tested_snapshot": "/private/tmp/toxiscope-ndsri-comparison-safety",
+    "module_refresh_sequence": "outputs/validation/ndsri-comparison/module-refresh-sequence.json"
+  },
+  "review_isolation": {
+    "exact_graph_and_authority_only": true,
+    "fresh_source_and_full_rule_inventory_required": true,
+    "copied_classes_ai_matrix_or_model_ignored": true,
+    "qualified_user_entries_not_independently_reviewed_studies": true,
+    "final_class": null,
+    "adopted_ai_ng_day": null
+  },
+  "visual_validation": {
+    "status": "pure_chart_semantics_passed_final_renderer_and_browser_pending",
+    "cases_included_in_21": 3,
+    "official_ai_points_checked": 48,
+    "ich_cells_checked": 336,
+    "cpca_category5_not_ich_class5": true,
+    "positive_log_axis_only": true,
+    "missing_or_failed_values_not_zero": true,
+    "candidate_final_and_authority_scopes_separate": true,
+    "local_browser_layout": "passed_1312x750",
+    "renderer_cases": 27,
+    "core_cases": 31,
+    "default_focus_graphs": 8,
+    "maximum_focus_graphs": 12,
+    "full_width": true,
+    "lazy_comparison": true,
+    "current_review_binding_not_human_review": true,
+    "screenshot": "outputs/validation/ndsri-comparison/local-chart-current-review-final.jpg"
+  },
+  "full_regression": {
+    "status": "passed_after_final_ui_and_test_isolation_fixes",
+    "unique_cases": 2861,
+    "passed": 2861,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "subtests_passed_separately": 31,
+    "initial_primary_cases": 2857,
+    "initial_passed": 2855,
+    "initial_failed": 2,
+    "final_impacted_files": 50,
+    "final_impacted_passed": 962,
+    "duplicate_runs_added": false,
+    "summary": "outputs/validation/ndsri-comparison/regression-summary.json"
+  },
+  "deployment": {
+    "status": "pending",
+    "app_url": "https://toxiguard-ai-toxiscope.streamlit.app/"
+  },
+  "sources": [
+    {
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits",
+      "checked_on": "2026-12-31"
+    },
+    {
+      "url": "https://www.fda.gov/media/170461/download",
+      "edition": "M7(R2), July2023",
+      "checked_on": "2026-12-31"
+    },
+    {
+      "url": "https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/referral-procedures-human-medicines/nitrosamine-impurities/nitrosamine-impurities-guidance-marketing-authorisation-holders",
+      "edition": "current landing references Q&A Rev24 November2026",
+      "checked_on": "2026-12-31"
+    }
+  ],
+  "scope": "Source/rule/review binding and presentation semantics; not biological predictivity, original-study verification, product risk or regulatory acceptance."
+}
