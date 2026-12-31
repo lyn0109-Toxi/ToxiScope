@@ -4,9 +4,9 @@
   "initial_primary_passed": 2508,
   "initial_primary_failed": 2,
   "subtests_passed": 31,
-  "final_primary_unique": 2521,
+  "final_primary_unique": 2525,
   "final_outcomes": {
-    "passed": 2521
+    "passed": 2525
   },
   "runs": [
     {
@@ -27,6 +27,11 @@
     {
       "artifact": "expectation-fix-tests.xml",
       "primary_cases": 33,
+      "failures": 0
+    },
+    {
+      "artifact": "unsupported-state-regression.xml",
+      "primary_cases": 187,
       "failures": 0
     }
   ],

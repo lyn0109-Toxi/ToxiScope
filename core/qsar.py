@@ -555,7 +555,7 @@ def attach_statistical_result(assessment, model_result):
     model = default_vega_result(canonical)
     source = model_result if isinstance(model_result, dict) else {}
     binding, stored = source.get("input_binding"), result.get("structure_audit") or {}
-    valid = (parsed.get("status") == "passed" and input_policy_error(parsed_molecule) is None and result.get("status") != "error"
+    valid = (parsed.get("status") == "passed" and result.get("status") != "error"
              and result.get("genotox_review_version") == GENOTOX_REVIEW_VERSION
              and source.get("schema") == VEGA_SCHEMA and source.get("adapter_version") == VEGA_ADAPTER_VERSION
              and all(source.get(k) == model.get(k) for k in ("model_id", "model_version", "engine_version", "method_kind", "endpoint"))
@@ -563,7 +563,10 @@ def attach_statistical_result(assessment, model_result):
              and source["provenance"].get("jar_sha256") == ENGINE_JAR_SHA256
              and all(binding.get(k) == stored.get(k) == parsed.get(k) and parsed.get(k)
                      for k in ("canonical_smiles", "graph_fingerprint")))
-    if valid and source.get("run_status") == "completed":
+    eligibility_error = input_policy_error(parsed_molecule)
+    if valid and source.get("run_status") == "completed" and eligibility_error:
+        model.update(run_status="unsupported_input", error_code="outside_input_policy", message=eligibility_error)
+    elif valid and source.get("run_status") == "completed":
         model = interpret_vega_snapshot(deepcopy(source.get("reported_engine_output")), model)
         if model.get("run_status") == "completed":
             model["completed_at_utc"] = source.get("completed_at_utc")

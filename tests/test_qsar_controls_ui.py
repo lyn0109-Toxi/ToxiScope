@@ -11,10 +11,10 @@ from core import qsar_vega as vega
 APP = str(Path(__file__).resolve().parents[1] / "streamlit_app.py")
 
 
-def _assess():
+def _assess(smiles="CN(C)N=O"):
     app = AppTest.from_file(APP).run(timeout=45)
     app.text_input(key="compound_name_input").set_value("NDMA technical fixture")
-    app.text_area(key="smiles").set_value("CN(C)N=O")
+    app.text_area(key="smiles").set_value(smiles)
     app.button(key="sar_run_assessment").click().run(timeout=45)
     assert not app.exception
     return app
@@ -38,6 +38,16 @@ def test_structural_screen_does_not_automatically_run_or_download_the_model():
     assert result["statistical_model"]["run_status"]=="not_performed"
     assert result["nitrosamine_review"]["generic_ttc_withheld"]
     assert app.button(key="sar_run_qsar_model").disabled is False
+
+
+def test_unsupported_input_keeps_the_specific_state_without_preparing_java():
+    app=_assess("CCO.Cl")
+    with patch("core.qsar_vega.ensure_runtime",side_effect=AssertionError("Unsupported input must not prepare Java")):
+        app.button(key="sar_run_qsar_model").click().run(timeout=45)
+    assert not app.exception
+    model=app.session_state["evidence_export"]["assessment"]["statistical_model"]
+    assert model["run_status"]=="unsupported_input"
+    assert model["prediction"]=="undetermined" and model["error_code"]=="outside_input_policy"
 
 
 def test_model_action_updates_exports_without_restoring_ndma_ttc_or_assigning_class():

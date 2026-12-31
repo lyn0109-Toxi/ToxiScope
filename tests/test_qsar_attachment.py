@@ -18,6 +18,18 @@ ETHANOL = "CCO"
 NDMA_MOTIF = "CN(C)N=O"
 
 
+@pytest.mark.parametrize("smiles", ["CCO.Cl", "C[N+](C)(C)C", "[13CH4]"])
+def test_valid_unsupported_input_record_retains_its_reason_without_model_evidence(smiles):
+    parent=qsar.assess_mutagenicity(smiles)
+    packet=vega.default_result(smiles)
+    packet.update(run_status="unsupported_input",error_code="outside_input_policy",message="Unsupported graph; no model was run.")
+    result=qsar.attach_statistical_result(parent,packet)
+    assert result["statistical_model"]["run_status"]=="unsupported_input"
+    assert result["statistical_model"]["error_code"]=="outside_input_policy"
+    assert result["statistical_model"]["prediction"]=="undetermined"
+    assert not model_evidence(result)
+
+
 @pytest.fixture(autouse=True)
 def no_java_preparation_or_network(monkeypatch):
     def forbidden(*args, **kwargs):
