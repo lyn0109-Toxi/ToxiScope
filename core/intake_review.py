@@ -8,6 +8,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+from functools import lru_cache
 from urllib.parse import urlparse
 from .structure import canonical_molecule_from_smiles, audit_rule_atoms
 from .nitrosamine import review_nitrosamine_context
@@ -45,8 +46,17 @@ def _url(value):
 
 
 def load_intake_catalogue():
+    """Return a detached view; source bytes, not file dates, invalidate parsing."""
     try:
-        payload = CATALOGUE_PATH.read_bytes(); data = json.loads(payload)
+        return deepcopy(_parse_intake_catalogue(CATALOGUE_PATH.read_bytes()))
+    except OSError:
+        return {"status": "unavailable", "version": None, "snapshot_date": None, "fingerprint": None, "records": []}
+
+
+@lru_cache(maxsize=2)
+def _parse_intake_catalogue(payload):
+    try:
+        data = json.loads(payload)
         if data.get("schema") != "nitrosamine-intake-sources.v1" or not isinstance(data.get("records"), list):
             raise ValueError("Unsupported intake source snapshot")
         records, ids = [], set()

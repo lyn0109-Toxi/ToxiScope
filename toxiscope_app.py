@@ -52,6 +52,8 @@ from presentation.validation_scope import render_analysis_scope, render_source_q
 from presentation.genotox_dashboard import render_genotox_dashboard
 from presentation.intake_classification_review import render_intake_classification_review
 from presentation.intake_review_form import render_intake_review_form
+from presentation.ndsri_catalogue import render_ndsri_catalogue
+from core.ndsri_catalogue import candidate_from_catalogue_record
 from core.intake_review import build_intake_classification_review, replay_intake_review, intake_review_text
 
 # Add the current directory to sys.path
@@ -1094,7 +1096,7 @@ def render_compound_name():
 
 
 def render_structure_inputs(name):
-    search_tab, manual_tab = localized_tabs([tx("구조 검색"), tx("SMILES 직접 입력")], key="structure_input")
+    search_tab, manual_tab, ndsri_tab = localized_tabs([tx("구조 검색"), tx("SMILES 직접 입력"), t("NDSRI 자료집", "NDSRI catalogue")], key="structure_input")
     with search_tab:
         candidate = render_structure_search(name, project_id=project_id)
         if candidate:
@@ -1119,6 +1121,26 @@ def render_structure_inputs(name):
                 st.rerun()
             else:
                 st.warning(tx("SMILES 문자열을 입력하세요."))
+    with ndsri_tab:
+        record = render_ndsri_catalogue(name, key_prefix="ndsri")
+        if record is not None:
+            candidate = candidate_from_catalogue_record(record)
+            if candidate is None:
+                st.warning(t("자료집 버전이나 구조 연결이 달라 선택을 보류했습니다. 현재 자료에서 다시 선택하세요.", "Selection was withheld because the catalogue or structure linkage changed. Select again from the current references."))
+            else:
+                selected_name = candidate["name"]
+                st.session_state.pending_structure = candidate["smiles"]
+                st.session_state.pending_compound_name = selected_name
+                run_assessment(selected_name, candidate["smiles"], source_candidate=candidate)
+                reference = candidate["catalogue_reference"]
+                updated = attach_package_intake_review(st.session_state.evidence_package, {"jurisdiction": reference["jurisdiction"]}, compound_name=selected_name)
+                updated["ndsri_catalogue_selection"] = {"record_id": reference["id"], "catalogue_fingerprint": candidate["provenance"]["catalogue_fingerprint"],
+                    "jurisdiction": reference["jurisdiction"], "source_url": reference["source_url"],
+                    "scope": "Explicit official-reference selection; no occurrence, material identity or adopted intake established."}
+                st.session_state.evidence_package = updated
+                st.session_state.results = updated["assessment"]
+                st.session_state["_i18n_tab_index:sar_methods"] = 1
+                st.rerun()
 
 
 has_screening = bool(st.session_state.results and st.session_state.results.get("status") != "error")
