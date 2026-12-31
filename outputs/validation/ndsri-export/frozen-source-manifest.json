@@ -1,0 +1,66 @@
+{
+  "schema": "ndsri-export-source-manifest.v1",
+  "baseline_commit": "2a8e657f623604c2e48d17e7b04bb61bee9f4957",
+  "files": [
+    {
+      "path": "presentation/ndsri_comparison.py",
+      "sha256": "b04515cf59b3c4c4fd7cf9ae83914127a246d74e3f076e4da33c92c37a294fab",
+      "bytes": 33120
+    },
+    {
+      "path": "core/ndsri_chart_export.py",
+      "sha256": "1904c004b027d557cb3eac5b2035e3d703bc9e4da804c281a54d076f327790cd",
+      "bytes": 17033
+    },
+    {
+      "path": "core/ndsri_pdf_export.py",
+      "sha256": "28d86a4d4603fa031a718a6ed3f3971db158fce836e62b9aba96a06c97f7bf0f",
+      "bytes": 33181
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "10c882a596d101973a751b31f2674d4b9c9400125bdf17918e567abf9ca16e76",
+      "bytes": 193
+    },
+    {
+      "path": "assets/fonts/NotoSansKR-Regular.ttf",
+      "sha256": "e0b6157c4b4b4bf9c6ce16e6772ca3051cb90b84aeeb9650eacc4f1cbbece757",
+      "bytes": 6224868
+    },
+    {
+      "path": "assets/fonts/OFL-NotoSansKR.txt",
+      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+      "bytes": 4388
+    },
+    {
+      "path": "assets/fonts/NotoSansKR-provenance.json",
+      "sha256": "05ea4c703d642a02ea3268090a150ba2412b447909740e1efbb436774a01b85f",
+      "bytes": 808
+    },
+    {
+      "path": "assets/fonts/README.md",
+      "sha256": "ea8b07557c453b6e14a3f0268c4f2e55c2f5339741df0479b12347a5d71c9dbb",
+      "bytes": 806
+    },
+    {
+      "path": "tests/test_ndsri_chart_export.py",
+      "sha256": "ee6799e31c185027a799cb88468d3d5b129a7732517c3a8227390368e0aabdaa",
+      "bytes": 10580
+    },
+    {
+      "path": "tests/test_ndsri_pdf_export.py",
+      "sha256": "97e0295c50ad83903c21a0805f88f6dc6d964604c5bb47c868e2c33536e744b5",
+      "bytes": 9643
+    },
+    {
+      "path": "tests/test_ndsri_export_safety.py",
+      "sha256": "c8ea7efbc0d9a04afa607b5a37ec99bd3c3fac6d23ef76327c16b4900f45d7a5",
+      "bytes": 13184
+    },
+    {
+      "path": "tests/test_ndsri_export_ui.py",
+      "sha256": "a6e6051ea268d69f1c913a0ae9310798e3b203cd3595c2df1af7ec82b3514833",
+      "bytes": 5728
+    }
+  ]
+}

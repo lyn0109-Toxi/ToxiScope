@@ -1,0 +1,15 @@
+{
+  "schema": "toxiscope-font-provenance.v1",
+  "family": "Noto Sans KR",
+  "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf",
+  "retrieved_on": "2026-12-31",
+  "source_sha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252",
+  "derived_sha256": "e0b6157c4b4b4bf9c6ce16e6772ca3051cb90b84aeeb9650eacc4f1cbbece757",
+  "derivation": "fontTools.varLib.instancer wght=400; updateFontNames=True; no glyph subsetting",
+  "license_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanskr/OFL.txt",
+  "license": "SIL Open Font License 1.1",
+  "license_sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+  "reserved_font_name_not_used": "Source",
+  "glyf_truetype": true,
+  "glyph_count": 24964
+}
