@@ -1,0 +1,115 @@
+{
+  "schema": "compound-export-validation.v1",
+  "date": "2026-12-31",
+  "status": "passed",
+  "baseline_commit": "5f479a3581166800e1d53b15957d272f9d4c33b6",
+  "scope": "Software export and evidence traceability only; not original studies, execution authenticity, chemical identity, predictive performance or regulatory certification",
+  "focused_safety": {
+    "status": "passed",
+    "primary_passed": 50,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 52.19,
+    "junit": "outputs/validation/compound-export/safety-focused.xml",
+    "source_manifest": "outputs/validation/compound-export/independent-frozen-source-manifest.json",
+    "snapshot_implementation_sha256": "6a24113a2e2ab11c732c44556cd5e913d5d2e0d7e49d10d481dfbb78ad4bf0e9",
+    "pdf_implementation_sha256": "c45af5299d480d75d8009dfb775a398c585f3d2564c58df3e7b598b76ba67e8d",
+    "synthetic_fixtures_not_actual_studies_or_model_runs": true,
+    "intermediate_runs_not_added": [
+      21,
+      44,
+      49
+    ]
+  },
+  "pdf_render_review": {
+    "status": "passed",
+    "renderer": "PyMuPDF",
+    "reports": [
+      {
+        "stem": "benign-ko",
+        "locale": "ko",
+        "pages": 10,
+        "bytes": 77743,
+        "sha256": "7359d26e04b90e4e9a91c19f4e503b9bb81f5c7600270f3312df9bb2de50c247",
+        "file": "outputs/validation/compound-export/benign-ko.pdf",
+        "contact_sheet": "outputs/validation/compound-export/benign-ko-contact.png"
+      },
+      {
+        "stem": "aromatic-positive-en",
+        "locale": "en",
+        "pages": 10,
+        "bytes": 66099,
+        "sha256": "87029f11dd75c75af9f61b5994192640d09b28a3b5b69c1ef437e1d67fcc1baa",
+        "file": "outputs/validation/compound-export/aromatic-positive-en.pdf",
+        "contact_sheet": "outputs/validation/compound-export/aromatic-positive-en-contact.png"
+      },
+      {
+        "stem": "aromatic-outside-ko",
+        "locale": "ko",
+        "pages": 10,
+        "bytes": 95885,
+        "sha256": "6aeb27478adf87b4d55fd5cc99170d5f7c0c22f5bc6e757432c06102b30a57fa",
+        "file": "outputs/validation/compound-export/aromatic-outside-ko.pdf",
+        "contact_sheet": "outputs/validation/compound-export/aromatic-outside-ko-contact.png"
+      },
+      {
+        "stem": "aromatic-negative-en",
+        "locale": "en",
+        "pages": 10,
+        "bytes": 66102,
+        "sha256": "3be3769c4be94c233530957dbae0d3a5d760f49e08c4bf537a96e830f1e1eeaa",
+        "file": "outputs/validation/compound-export/aromatic-negative-en.pdf",
+        "contact_sheet": "outputs/validation/compound-export/aromatic-negative-en-contact.png"
+      },
+      {
+        "stem": "nitroso-negative-ko",
+        "locale": "ko",
+        "pages": 10,
+        "bytes": 89662,
+        "sha256": "ac7b6b2e544c3328f904e8320db9a33c4838ce058ef7f222338853db1a24d25d",
+        "file": "outputs/validation/compound-export/nitroso-negative-ko.pdf",
+        "contact_sheet": "outputs/validation/compound-export/nitroso-negative-ko-contact.png"
+      }
+    ],
+    "total_pages_rendered": 50,
+    "outside_page_text_blocks": 0,
+    "visual_review": "All5contact-sheets and selected full-size structural/model/ICH/final pages reviewed",
+    "manifest": "outputs/validation/compound-export/independent-render-manifest.json",
+    "intermediate_orphan_notice_fixed": true,
+    "pdf_implementation_sha256": "c45af5299d480d75d8009dfb775a398c585f3d2564c58df3e7b598b76ba67e8d"
+  },
+  "full_regression": {
+    "status": "passed",
+    "manifest": "outputs/validation/compound-export/regression-summary.json",
+    "primary_passed": 3105,
+    "subtests_passed": 31,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_cases": 144,
+    "collection_identity_exact": true,
+    "ntr_ui_separately_scheduled_default_timeout_unchanged": true
+  },
+  "production_download": {
+    "status": "passed",
+    "manifest": "outputs/validation/compound-export/production-download-manifest.json",
+    "pages": 10,
+    "bytes": 95590,
+    "all_10_pages_visual_review_passed": true,
+    "outside_page_text_blocks": 0,
+    "new_model_executed": false
+  },
+  "local_validation_runtime": {
+    "python": "3.14.4",
+    "rdkit": "2026.09.3",
+    "streamlit": "1.69.0",
+    "reportlab": "4.5.0",
+    "pypdf": "6.14.2",
+    "Pillow": "12.2.0",
+    "PyMuPDF": "1.28.2"
+  },
+  "implementation_commit": "afc73823f87bd44cf86e53441ed068d05eb754f3",
+  "deployed_merge_commit": "9d9843da3a42c8c337195d2aae7ae3bf00d3ea30",
+  "pull_request": "https://github.com/lyn0109-Toxi/ToxiScope/pull/7"
+}

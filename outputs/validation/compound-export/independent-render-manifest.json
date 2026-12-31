@@ -1,0 +1,797 @@
+[
+  {
+    "stem": "benign-ko",
+    "locale": "ko",
+    "pages": 10,
+    "bytes": 77743,
+    "sha256": "7359d26e04b90e4e9a91c19f4e503b9bb81f5c7600270f3312df9bb2de50c247",
+    "snapshot_fingerprint": "9a7ef5fd6d52ccecbc1516f988ee5d78adc0db6616c970975f59797822471319",
+    "metadata": {
+      "catalogue_fingerprint": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+      "catalogue_version": "ndsri-catalogue.2026-12-31.v1",
+      "compound_name": "Synthetic general-compound PDF fixture",
+      "executed_rule_count": 20,
+      "input_binding": {
+        "canonical_smiles": "CCO",
+        "compound_name": "Synthetic general-compound PDF fixture",
+        "daily_dose_mg": 10.0,
+        "graph_fingerprint": "ab1de819ede91df490e6441934decfa9041b49f91d6bbadbba4df634ccff57fa",
+        "input_sha256": "ab1de819ede91df490e6441934decfa9041b49f91d6bbadbba4df634ccff57fa",
+        "project_id": "GENERAL-PDF-QA"
+      },
+      "limited_rule_count": 20,
+      "locale": "ko",
+      "model_run_status": "not_performed",
+      "package_fingerprint": "078cf2be7849bde502d2865022a05e3d54b5c2f27ec5130e18268828b3e97050",
+      "policy_versions": {
+        "adapter": "vega-knn-adapter.2026-12-31.v1",
+        "engine": "1.2.6",
+        "engine_jar_sha256": "67766ce739ed9ec280c563e4873071028a5d642b8d79fb130096523e70fca6b1",
+        "export": "compound-report.2026-12-31.v1",
+        "genotoxicity": "expanded-genotox-review.v1",
+        "intake_review": "intake-classification-review.2026-12-31.v1",
+        "model": "1.0.1",
+        "model_id": "MUTA_KNN",
+        "nitrosamine": "n-nitroso-context.v1",
+        "parser": "strict-smiles.v1",
+        "reference_review": "legacy-dossier-quarantine.2026-12-31.v1",
+        "rule_screening": "expanded-mechanistic-alerts.2026-12-31.v1",
+        "structure_audit": "strict-smiles-processing.v1",
+        "ttc": "ttc-mass-fraction.v2"
+      },
+      "project_id": "GENERAL-PDF-QA",
+      "review_state": "current",
+      "schema": "compound-report-snapshot.v1",
+      "scope": "Current input graph, limited structural rules, replayed saved QSAR record and user-attested ICH M7 criteria; not sample identity, original-study validation or a final regulatory decision.",
+      "snapshot_date": "2026-12-31",
+      "snapshot_fingerprint": "9a7ef5fd6d52ccecbc1516f988ee5d78adc0db6616c970975f59797822471319",
+      "source_binding": {
+        "catalogue_fingerprint": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+        "catalogue_status": "current",
+        "catalogue_version": "ndsri-catalogue.2026-12-31.v1",
+        "files": {
+          "core/data/nitrosamine_intake_sources.json": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+          "core/genotoxicity_sources.py": "3b614b350e92b9e75f870101298f402d4e0ebcdbd78efe68d36bbbbeaae32de7",
+          "core/intake_review.py": "215b815860a1b255f2f675456e577edb4538e44fe88e984908dcb946b7df21db",
+          "core/nitrosamine.py": "516344c95441f7caecdac894bed10d38d619c5d0242c4fff19150e33b00cb74c",
+          "core/qsar.py": "02c113b387c29dfa95c51c272359e0833c6a9f7a6f12b2e35120cbe37553354a",
+          "core/qsar_vega.py": "ea3caa698516299c16476e3fd309c6395a86273a7e3d7af4f61d99c015cd6dd7",
+          "core/structural_alerts.py": "c03b0f69098e5444cf24499df81703aea2c3582b8d8c9812f455bc0462eecb80",
+          "core/structure.py": "c1e6453b61fda2f75464728d189e8c7d048c6906be7da05ca48ba949c75a5acc",
+          "presentation/genotox_dashboard.py": "a31487de3f9c5e2f1410a7c88d991e91be76ae36c38b281cd7bdd60a3ee1ba01",
+          "scripts/vega/VegaAmesRunner.java": "cb9d8b80f66db6321002a3ecb34cac551bc679ee633f9b21718304b676c9924d"
+        },
+        "policies": {
+          "adapter": "vega-knn-adapter.2026-12-31.v1",
+          "engine": "1.2.6",
+          "engine_jar_sha256": "67766ce739ed9ec280c563e4873071028a5d642b8d79fb130096523e70fca6b1",
+          "export": "compound-report.2026-12-31.v1",
+          "genotoxicity": "expanded-genotox-review.v1",
+          "intake_review": "intake-classification-review.2026-12-31.v1",
+          "model": "1.0.1",
+          "model_id": "MUTA_KNN",
+          "nitrosamine": "n-nitroso-context.v1",
+          "parser": "strict-smiles.v1",
+          "reference_review": "legacy-dossier-quarantine.2026-12-31.v1",
+          "rule_screening": "expanded-mechanistic-alerts.2026-12-31.v1",
+          "structure_audit": "strict-smiles-processing.v1",
+          "ttc": "ttc-mass-fraction.v2"
+        },
+        "snapshot_date": "2026-12-31"
+      },
+      "source_fingerprint": "da4b76b08ce0917b3586990a99507fa649155ce319076318dd213e3a24f4bc26",
+      "version": "compound-report.2026-12-31.v1"
+    },
+    "page_checks": [
+      {
+        "page": 1,
+        "outside_page_text_blocks": [],
+        "text_chars": 541,
+        "vector_drawings": 8,
+        "images": 1
+      },
+      {
+        "page": 2,
+        "outside_page_text_blocks": [],
+        "text_chars": 761,
+        "vector_drawings": 51,
+        "images": 0
+      },
+      {
+        "page": 3,
+        "outside_page_text_blocks": [],
+        "text_chars": 590,
+        "vector_drawings": 10,
+        "images": 0
+      },
+      {
+        "page": 4,
+        "outside_page_text_blocks": [],
+        "text_chars": 603,
+        "vector_drawings": 59,
+        "images": 0
+      },
+      {
+        "page": 5,
+        "outside_page_text_blocks": [],
+        "text_chars": 474,
+        "vector_drawings": 23,
+        "images": 0
+      },
+      {
+        "page": 6,
+        "outside_page_text_blocks": [],
+        "text_chars": 818,
+        "vector_drawings": 13,
+        "images": 0
+      },
+      {
+        "page": 7,
+        "outside_page_text_blocks": [],
+        "text_chars": 971,
+        "vector_drawings": 37,
+        "images": 0
+      },
+      {
+        "page": 8,
+        "outside_page_text_blocks": [],
+        "text_chars": 480,
+        "vector_drawings": 10,
+        "images": 0
+      },
+      {
+        "page": 9,
+        "outside_page_text_blocks": [],
+        "text_chars": 1347,
+        "vector_drawings": 59,
+        "images": 0
+      },
+      {
+        "page": 10,
+        "outside_page_text_blocks": [],
+        "text_chars": 1535,
+        "vector_drawings": 24,
+        "images": 0
+      }
+    ],
+    "visual_review": "passed_contact_sheet_and_selected_full_size_pages",
+    "file": "outputs/validation/compound-export/benign-ko.pdf",
+    "contact_sheet": "outputs/validation/compound-export/benign-ko-contact.png"
+  },
+  {
+    "stem": "aromatic-positive-en",
+    "locale": "en",
+    "pages": 10,
+    "bytes": 66099,
+    "sha256": "87029f11dd75c75af9f61b5994192640d09b28a3b5b69c1ef437e1d67fcc1baa",
+    "snapshot_fingerprint": "e7976f5d210ad492d2c8e49ac19aba563d9dad86188b486124f2d003e561e77d",
+    "metadata": {
+      "catalogue_fingerprint": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+      "catalogue_version": "ndsri-catalogue.2026-12-31.v1",
+      "compound_name": "Synthetic general-compound PDF fixture",
+      "executed_rule_count": 20,
+      "input_binding": {
+        "canonical_smiles": "Nc1ccccc1",
+        "compound_name": "Synthetic general-compound PDF fixture",
+        "daily_dose_mg": 10.0,
+        "graph_fingerprint": "21e9e6150c40c85711414c26e90362e12f4a60827a92f99cb2fad08748e20990",
+        "input_sha256": "21e9e6150c40c85711414c26e90362e12f4a60827a92f99cb2fad08748e20990",
+        "project_id": "GENERAL-PDF-QA"
+      },
+      "limited_rule_count": 20,
+      "locale": "en",
+      "model_run_status": "completed",
+      "package_fingerprint": "8e7b126c64e9bc70a28a02fbd02a39054f982ece563bc86b25c03407655b5fbd",
+      "policy_versions": {
+        "adapter": "vega-knn-adapter.2026-12-31.v1",
+        "engine": "1.2.6",
+        "engine_jar_sha256": "67766ce739ed9ec280c563e4873071028a5d642b8d79fb130096523e70fca6b1",
+        "export": "compound-report.2026-12-31.v1",
+        "genotoxicity": "expanded-genotox-review.v1",
+        "intake_review": "intake-classification-review.2026-12-31.v1",
+        "model": "1.0.1",
+        "model_id": "MUTA_KNN",
+        "nitrosamine": "n-nitroso-context.v1",
+        "parser": "strict-smiles.v1",
+        "reference_review": "legacy-dossier-quarantine.2026-12-31.v1",
+        "rule_screening": "expanded-mechanistic-alerts.2026-12-31.v1",
+        "structure_audit": "strict-smiles-processing.v1",
+        "ttc": "ttc-mass-fraction.v2"
+      },
+      "project_id": "GENERAL-PDF-QA",
+      "review_state": "current",
+      "schema": "compound-report-snapshot.v1",
+      "scope": "Current input graph, limited structural rules, replayed saved QSAR record and user-attested ICH M7 criteria; not sample identity, original-study validation or a final regulatory decision.",
+      "snapshot_date": "2026-12-31",
+      "snapshot_fingerprint": "e7976f5d210ad492d2c8e49ac19aba563d9dad86188b486124f2d003e561e77d",
+      "source_binding": {
+        "catalogue_fingerprint": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+        "catalogue_status": "current",
+        "catalogue_version": "ndsri-catalogue.2026-12-31.v1",
+        "files": {
+          "core/data/nitrosamine_intake_sources.json": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+          "core/genotoxicity_sources.py": "3b614b350e92b9e75f870101298f402d4e0ebcdbd78efe68d36bbbbeaae32de7",
+          "core/intake_review.py": "215b815860a1b255f2f675456e577edb4538e44fe88e984908dcb946b7df21db",
+          "core/nitrosamine.py": "516344c95441f7caecdac894bed10d38d619c5d0242c4fff19150e33b00cb74c",
+          "core/qsar.py": "02c113b387c29dfa95c51c272359e0833c6a9f7a6f12b2e35120cbe37553354a",
+          "core/qsar_vega.py": "ea3caa698516299c16476e3fd309c6395a86273a7e3d7af4f61d99c015cd6dd7",
+          "core/structural_alerts.py": "c03b0f69098e5444cf24499df81703aea2c3582b8d8c9812f455bc0462eecb80",
+          "core/structure.py": "c1e6453b61fda2f75464728d189e8c7d048c6906be7da05ca48ba949c75a5acc",
+          "presentation/genotox_dashboard.py": "a31487de3f9c5e2f1410a7c88d991e91be76ae36c38b281cd7bdd60a3ee1ba01",
+          "scripts/vega/VegaAmesRunner.java": "cb9d8b80f66db6321002a3ecb34cac551bc679ee633f9b21718304b676c9924d"
+        },
+        "policies": {
+          "adapter": "vega-knn-adapter.2026-12-31.v1",
+          "engine": "1.2.6",
+          "engine_jar_sha256": "67766ce739ed9ec280c563e4873071028a5d642b8d79fb130096523e70fca6b1",
+          "export": "compound-report.2026-12-31.v1",
+          "genotoxicity": "expanded-genotox-review.v1",
+          "intake_review": "intake-classification-review.2026-12-31.v1",
+          "model": "1.0.1",
+          "model_id": "MUTA_KNN",
+          "nitrosamine": "n-nitroso-context.v1",
+          "parser": "strict-smiles.v1",
+          "reference_review": "legacy-dossier-quarantine.2026-12-31.v1",
+          "rule_screening": "expanded-mechanistic-alerts.2026-12-31.v1",
+          "structure_audit": "strict-smiles-processing.v1",
+          "ttc": "ttc-mass-fraction.v2"
+        },
+        "snapshot_date": "2026-12-31"
+      },
+      "source_fingerprint": "da4b76b08ce0917b3586990a99507fa649155ce319076318dd213e3a24f4bc26",
+      "version": "compound-report.2026-12-31.v1"
+    },
+    "page_checks": [
+      {
+        "page": 1,
+        "outside_page_text_blocks": [],
+        "text_chars": 918,
+        "vector_drawings": 8,
+        "images": 1
+      },
+      {
+        "page": 2,
+        "outside_page_text_blocks": [],
+        "text_chars": 1326,
+        "vector_drawings": 52,
+        "images": 0
+      },
+      {
+        "page": 3,
+        "outside_page_text_blocks": [],
+        "text_chars": 1114,
+        "vector_drawings": 13,
+        "images": 0
+      },
+      {
+        "page": 4,
+        "outside_page_text_blocks": [],
+        "text_chars": 1153,
+        "vector_drawings": 59,
+        "images": 0
+      },
+      {
+        "page": 5,
+        "outside_page_text_blocks": [],
+        "text_chars": 1067,
+        "vector_drawings": 23,
+        "images": 0
+      },
+      {
+        "page": 6,
+        "outside_page_text_blocks": [],
+        "text_chars": 1501,
+        "vector_drawings": 13,
+        "images": 0
+      },
+      {
+        "page": 7,
+        "outside_page_text_blocks": [],
+        "text_chars": 1331,
+        "vector_drawings": 37,
+        "images": 0
+      },
+      {
+        "page": 8,
+        "outside_page_text_blocks": [],
+        "text_chars": 1060,
+        "vector_drawings": 10,
+        "images": 0
+      },
+      {
+        "page": 9,
+        "outside_page_text_blocks": [],
+        "text_chars": 1660,
+        "vector_drawings": 59,
+        "images": 0
+      },
+      {
+        "page": 10,
+        "outside_page_text_blocks": [],
+        "text_chars": 2564,
+        "vector_drawings": 24,
+        "images": 0
+      }
+    ],
+    "visual_review": "passed_contact_sheet_and_selected_full_size_pages",
+    "file": "outputs/validation/compound-export/aromatic-positive-en.pdf",
+    "contact_sheet": "outputs/validation/compound-export/aromatic-positive-en-contact.png"
+  },
+  {
+    "stem": "aromatic-outside-ko",
+    "locale": "ko",
+    "pages": 10,
+    "bytes": 95885,
+    "sha256": "6aeb27478adf87b4d55fd5cc99170d5f7c0c22f5bc6e757432c06102b30a57fa",
+    "snapshot_fingerprint": "b09c62720bc7e7dcc3c02676c6c9f06d16121105784e5f7a7eec9b39dbc26aa8",
+    "metadata": {
+      "catalogue_fingerprint": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+      "catalogue_version": "ndsri-catalogue.2026-12-31.v1",
+      "compound_name": "Synthetic general-compound PDF fixture",
+      "executed_rule_count": 20,
+      "input_binding": {
+        "canonical_smiles": "Nc1ccccc1",
+        "compound_name": "Synthetic general-compound PDF fixture",
+        "daily_dose_mg": 10.0,
+        "graph_fingerprint": "21e9e6150c40c85711414c26e90362e12f4a60827a92f99cb2fad08748e20990",
+        "input_sha256": "21e9e6150c40c85711414c26e90362e12f4a60827a92f99cb2fad08748e20990",
+        "project_id": "GENERAL-PDF-QA"
+      },
+      "limited_rule_count": 20,
+      "locale": "ko",
+      "model_run_status": "completed",
+      "package_fingerprint": "023a2592afb82b0af9cd8a6f31a0a127d9323ab2171552f9527ee81164dc2a65",
+      "policy_versions": {
+        "adapter": "vega-knn-adapter.2026-12-31.v1",
+        "engine": "1.2.6",
+        "engine_jar_sha256": "67766ce739ed9ec280c563e4873071028a5d642b8d79fb130096523e70fca6b1",
+        "export": "compound-report.2026-12-31.v1",
+        "genotoxicity": "expanded-genotox-review.v1",
+        "intake_review": "intake-classification-review.2026-12-31.v1",
+        "model": "1.0.1",
+        "model_id": "MUTA_KNN",
+        "nitrosamine": "n-nitroso-context.v1",
+        "parser": "strict-smiles.v1",
+        "reference_review": "legacy-dossier-quarantine.2026-12-31.v1",
+        "rule_screening": "expanded-mechanistic-alerts.2026-12-31.v1",
+        "structure_audit": "strict-smiles-processing.v1",
+        "ttc": "ttc-mass-fraction.v2"
+      },
+      "project_id": "GENERAL-PDF-QA",
+      "review_state": "current",
+      "schema": "compound-report-snapshot.v1",
+      "scope": "Current input graph, limited structural rules, replayed saved QSAR record and user-attested ICH M7 criteria; not sample identity, original-study validation or a final regulatory decision.",
+      "snapshot_date": "2026-12-31",
+      "snapshot_fingerprint": "b09c62720bc7e7dcc3c02676c6c9f06d16121105784e5f7a7eec9b39dbc26aa8",
+      "source_binding": {
+        "catalogue_fingerprint": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+        "catalogue_status": "current",
+        "catalogue_version": "ndsri-catalogue.2026-12-31.v1",
+        "files": {
+          "core/data/nitrosamine_intake_sources.json": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+          "core/genotoxicity_sources.py": "3b614b350e92b9e75f870101298f402d4e0ebcdbd78efe68d36bbbbeaae32de7",
+          "core/intake_review.py": "215b815860a1b255f2f675456e577edb4538e44fe88e984908dcb946b7df21db",
+          "core/nitrosamine.py": "516344c95441f7caecdac894bed10d38d619c5d0242c4fff19150e33b00cb74c",
+          "core/qsar.py": "02c113b387c29dfa95c51c272359e0833c6a9f7a6f12b2e35120cbe37553354a",
+          "core/qsar_vega.py": "ea3caa698516299c16476e3fd309c6395a86273a7e3d7af4f61d99c015cd6dd7",
+          "core/structural_alerts.py": "c03b0f69098e5444cf24499df81703aea2c3582b8d8c9812f455bc0462eecb80",
+          "core/structure.py": "c1e6453b61fda2f75464728d189e8c7d048c6906be7da05ca48ba949c75a5acc",
+          "presentation/genotox_dashboard.py": "a31487de3f9c5e2f1410a7c88d991e91be76ae36c38b281cd7bdd60a3ee1ba01",
+          "scripts/vega/VegaAmesRunner.java": "cb9d8b80f66db6321002a3ecb34cac551bc679ee633f9b21718304b676c9924d"
+        },
+        "policies": {
+          "adapter": "vega-knn-adapter.2026-12-31.v1",
+          "engine": "1.2.6",
+          "engine_jar_sha256": "67766ce739ed9ec280c563e4873071028a5d642b8d79fb130096523e70fca6b1",
+          "export": "compound-report.2026-12-31.v1",
+          "genotoxicity": "expanded-genotox-review.v1",
+          "intake_review": "intake-classification-review.2026-12-31.v1",
+          "model": "1.0.1",
+          "model_id": "MUTA_KNN",
+          "nitrosamine": "n-nitroso-context.v1",
+          "parser": "strict-smiles.v1",
+          "reference_review": "legacy-dossier-quarantine.2026-12-31.v1",
+          "rule_screening": "expanded-mechanistic-alerts.2026-12-31.v1",
+          "structure_audit": "strict-smiles-processing.v1",
+          "ttc": "ttc-mass-fraction.v2"
+        },
+        "snapshot_date": "2026-12-31"
+      },
+      "source_fingerprint": "da4b76b08ce0917b3586990a99507fa649155ce319076318dd213e3a24f4bc26",
+      "version": "compound-report.2026-12-31.v1"
+    },
+    "page_checks": [
+      {
+        "page": 1,
+        "outside_page_text_blocks": [],
+        "text_chars": 548,
+        "vector_drawings": 8,
+        "images": 1
+      },
+      {
+        "page": 2,
+        "outside_page_text_blocks": [],
+        "text_chars": 761,
+        "vector_drawings": 52,
+        "images": 0
+      },
+      {
+        "page": 3,
+        "outside_page_text_blocks": [],
+        "text_chars": 604,
+        "vector_drawings": 13,
+        "images": 0
+      },
+      {
+        "page": 4,
+        "outside_page_text_blocks": [],
+        "text_chars": 603,
+        "vector_drawings": 59,
+        "images": 0
+      },
+      {
+        "page": 5,
+        "outside_page_text_blocks": [],
+        "text_chars": 474,
+        "vector_drawings": 23,
+        "images": 0
+      },
+      {
+        "page": 6,
+        "outside_page_text_blocks": [],
+        "text_chars": 836,
+        "vector_drawings": 13,
+        "images": 0
+      },
+      {
+        "page": 7,
+        "outside_page_text_blocks": [],
+        "text_chars": 974,
+        "vector_drawings": 37,
+        "images": 0
+      },
+      {
+        "page": 8,
+        "outside_page_text_blocks": [],
+        "text_chars": 707,
+        "vector_drawings": 10,
+        "images": 0
+      },
+      {
+        "page": 9,
+        "outside_page_text_blocks": [],
+        "text_chars": 1398,
+        "vector_drawings": 59,
+        "images": 0
+      },
+      {
+        "page": 10,
+        "outside_page_text_blocks": [],
+        "text_chars": 1535,
+        "vector_drawings": 24,
+        "images": 0
+      }
+    ],
+    "visual_review": "passed_contact_sheet_and_selected_full_size_pages",
+    "file": "outputs/validation/compound-export/aromatic-outside-ko.pdf",
+    "contact_sheet": "outputs/validation/compound-export/aromatic-outside-ko-contact.png"
+  },
+  {
+    "stem": "aromatic-negative-en",
+    "locale": "en",
+    "pages": 10,
+    "bytes": 66102,
+    "sha256": "3be3769c4be94c233530957dbae0d3a5d760f49e08c4bf537a96e830f1e1eeaa",
+    "snapshot_fingerprint": "84f66ce43da50a33b89d364fcf021909c77b5607226dfebb1eaf301119f07609",
+    "metadata": {
+      "catalogue_fingerprint": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+      "catalogue_version": "ndsri-catalogue.2026-12-31.v1",
+      "compound_name": "Synthetic general-compound PDF fixture",
+      "executed_rule_count": 20,
+      "input_binding": {
+        "canonical_smiles": "Nc1ccccc1",
+        "compound_name": "Synthetic general-compound PDF fixture",
+        "daily_dose_mg": 10.0,
+        "graph_fingerprint": "21e9e6150c40c85711414c26e90362e12f4a60827a92f99cb2fad08748e20990",
+        "input_sha256": "21e9e6150c40c85711414c26e90362e12f4a60827a92f99cb2fad08748e20990",
+        "project_id": "GENERAL-PDF-QA"
+      },
+      "limited_rule_count": 20,
+      "locale": "en",
+      "model_run_status": "completed",
+      "package_fingerprint": "8a435234b3a03fd2b9fa5cab6be9d5078a834274c84b53f6f1b83384ee9beab7",
+      "policy_versions": {
+        "adapter": "vega-knn-adapter.2026-12-31.v1",
+        "engine": "1.2.6",
+        "engine_jar_sha256": "67766ce739ed9ec280c563e4873071028a5d642b8d79fb130096523e70fca6b1",
+        "export": "compound-report.2026-12-31.v1",
+        "genotoxicity": "expanded-genotox-review.v1",
+        "intake_review": "intake-classification-review.2026-12-31.v1",
+        "model": "1.0.1",
+        "model_id": "MUTA_KNN",
+        "nitrosamine": "n-nitroso-context.v1",
+        "parser": "strict-smiles.v1",
+        "reference_review": "legacy-dossier-quarantine.2026-12-31.v1",
+        "rule_screening": "expanded-mechanistic-alerts.2026-12-31.v1",
+        "structure_audit": "strict-smiles-processing.v1",
+        "ttc": "ttc-mass-fraction.v2"
+      },
+      "project_id": "GENERAL-PDF-QA",
+      "review_state": "current",
+      "schema": "compound-report-snapshot.v1",
+      "scope": "Current input graph, limited structural rules, replayed saved QSAR record and user-attested ICH M7 criteria; not sample identity, original-study validation or a final regulatory decision.",
+      "snapshot_date": "2026-12-31",
+      "snapshot_fingerprint": "84f66ce43da50a33b89d364fcf021909c77b5607226dfebb1eaf301119f07609",
+      "source_binding": {
+        "catalogue_fingerprint": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+        "catalogue_status": "current",
+        "catalogue_version": "ndsri-catalogue.2026-12-31.v1",
+        "files": {
+          "core/data/nitrosamine_intake_sources.json": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+          "core/genotoxicity_sources.py": "3b614b350e92b9e75f870101298f402d4e0ebcdbd78efe68d36bbbbeaae32de7",
+          "core/intake_review.py": "215b815860a1b255f2f675456e577edb4538e44fe88e984908dcb946b7df21db",
+          "core/nitrosamine.py": "516344c95441f7caecdac894bed10d38d619c5d0242c4fff19150e33b00cb74c",
+          "core/qsar.py": "02c113b387c29dfa95c51c272359e0833c6a9f7a6f12b2e35120cbe37553354a",
+          "core/qsar_vega.py": "ea3caa698516299c16476e3fd309c6395a86273a7e3d7af4f61d99c015cd6dd7",
+          "core/structural_alerts.py": "c03b0f69098e5444cf24499df81703aea2c3582b8d8c9812f455bc0462eecb80",
+          "core/structure.py": "c1e6453b61fda2f75464728d189e8c7d048c6906be7da05ca48ba949c75a5acc",
+          "presentation/genotox_dashboard.py": "a31487de3f9c5e2f1410a7c88d991e91be76ae36c38b281cd7bdd60a3ee1ba01",
+          "scripts/vega/VegaAmesRunner.java": "cb9d8b80f66db6321002a3ecb34cac551bc679ee633f9b21718304b676c9924d"
+        },
+        "policies": {
+          "adapter": "vega-knn-adapter.2026-12-31.v1",
+          "engine": "1.2.6",
+          "engine_jar_sha256": "67766ce739ed9ec280c563e4873071028a5d642b8d79fb130096523e70fca6b1",
+          "export": "compound-report.2026-12-31.v1",
+          "genotoxicity": "expanded-genotox-review.v1",
+          "intake_review": "intake-classification-review.2026-12-31.v1",
+          "model": "1.0.1",
+          "model_id": "MUTA_KNN",
+          "nitrosamine": "n-nitroso-context.v1",
+          "parser": "strict-smiles.v1",
+          "reference_review": "legacy-dossier-quarantine.2026-12-31.v1",
+          "rule_screening": "expanded-mechanistic-alerts.2026-12-31.v1",
+          "structure_audit": "strict-smiles-processing.v1",
+          "ttc": "ttc-mass-fraction.v2"
+        },
+        "snapshot_date": "2026-12-31"
+      },
+      "source_fingerprint": "da4b76b08ce0917b3586990a99507fa649155ce319076318dd213e3a24f4bc26",
+      "version": "compound-report.2026-12-31.v1"
+    },
+    "page_checks": [
+      {
+        "page": 1,
+        "outside_page_text_blocks": [],
+        "text_chars": 918,
+        "vector_drawings": 8,
+        "images": 1
+      },
+      {
+        "page": 2,
+        "outside_page_text_blocks": [],
+        "text_chars": 1326,
+        "vector_drawings": 52,
+        "images": 0
+      },
+      {
+        "page": 3,
+        "outside_page_text_blocks": [],
+        "text_chars": 1118,
+        "vector_drawings": 13,
+        "images": 0
+      },
+      {
+        "page": 4,
+        "outside_page_text_blocks": [],
+        "text_chars": 1153,
+        "vector_drawings": 59,
+        "images": 0
+      },
+      {
+        "page": 5,
+        "outside_page_text_blocks": [],
+        "text_chars": 1067,
+        "vector_drawings": 23,
+        "images": 0
+      },
+      {
+        "page": 6,
+        "outside_page_text_blocks": [],
+        "text_chars": 1501,
+        "vector_drawings": 13,
+        "images": 0
+      },
+      {
+        "page": 7,
+        "outside_page_text_blocks": [],
+        "text_chars": 1331,
+        "vector_drawings": 37,
+        "images": 0
+      },
+      {
+        "page": 8,
+        "outside_page_text_blocks": [],
+        "text_chars": 1060,
+        "vector_drawings": 10,
+        "images": 0
+      },
+      {
+        "page": 9,
+        "outside_page_text_blocks": [],
+        "text_chars": 1664,
+        "vector_drawings": 59,
+        "images": 0
+      },
+      {
+        "page": 10,
+        "outside_page_text_blocks": [],
+        "text_chars": 2564,
+        "vector_drawings": 24,
+        "images": 0
+      }
+    ],
+    "visual_review": "passed_contact_sheet_and_selected_full_size_pages",
+    "file": "outputs/validation/compound-export/aromatic-negative-en.pdf",
+    "contact_sheet": "outputs/validation/compound-export/aromatic-negative-en-contact.png"
+  },
+  {
+    "stem": "nitroso-negative-ko",
+    "locale": "ko",
+    "pages": 10,
+    "bytes": 89662,
+    "sha256": "ac7b6b2e544c3328f904e8320db9a33c4838ce058ef7f222338853db1a24d25d",
+    "snapshot_fingerprint": "d4d73e41b5281b4823bb4cedc498ceef0d5e6daeac7458b5d251e73844e2a174",
+    "metadata": {
+      "catalogue_fingerprint": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+      "catalogue_version": "ndsri-catalogue.2026-12-31.v1",
+      "compound_name": "Synthetic general-compound PDF fixture",
+      "executed_rule_count": 20,
+      "input_binding": {
+        "canonical_smiles": "CN(C)N=O",
+        "compound_name": "Synthetic general-compound PDF fixture",
+        "daily_dose_mg": 10.0,
+        "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+        "input_sha256": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc",
+        "project_id": "GENERAL-PDF-QA"
+      },
+      "limited_rule_count": 20,
+      "locale": "ko",
+      "model_run_status": "completed",
+      "package_fingerprint": "2fc43b70424b68adc1d4904e58e95ba85a833b5e7c0bd909ea8e0a8141186c4b",
+      "policy_versions": {
+        "adapter": "vega-knn-adapter.2026-12-31.v1",
+        "engine": "1.2.6",
+        "engine_jar_sha256": "67766ce739ed9ec280c563e4873071028a5d642b8d79fb130096523e70fca6b1",
+        "export": "compound-report.2026-12-31.v1",
+        "genotoxicity": "expanded-genotox-review.v1",
+        "intake_review": "intake-classification-review.2026-12-31.v1",
+        "model": "1.0.1",
+        "model_id": "MUTA_KNN",
+        "nitrosamine": "n-nitroso-context.v1",
+        "parser": "strict-smiles.v1",
+        "reference_review": "legacy-dossier-quarantine.2026-12-31.v1",
+        "rule_screening": "expanded-mechanistic-alerts.2026-12-31.v1",
+        "structure_audit": "strict-smiles-processing.v1",
+        "ttc": "ttc-mass-fraction.v2"
+      },
+      "project_id": "GENERAL-PDF-QA",
+      "review_state": "current",
+      "schema": "compound-report-snapshot.v1",
+      "scope": "Current input graph, limited structural rules, replayed saved QSAR record and user-attested ICH M7 criteria; not sample identity, original-study validation or a final regulatory decision.",
+      "snapshot_date": "2026-12-31",
+      "snapshot_fingerprint": "d4d73e41b5281b4823bb4cedc498ceef0d5e6daeac7458b5d251e73844e2a174",
+      "source_binding": {
+        "catalogue_fingerprint": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+        "catalogue_status": "current",
+        "catalogue_version": "ndsri-catalogue.2026-12-31.v1",
+        "files": {
+          "core/data/nitrosamine_intake_sources.json": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+          "core/genotoxicity_sources.py": "3b614b350e92b9e75f870101298f402d4e0ebcdbd78efe68d36bbbbeaae32de7",
+          "core/intake_review.py": "215b815860a1b255f2f675456e577edb4538e44fe88e984908dcb946b7df21db",
+          "core/nitrosamine.py": "516344c95441f7caecdac894bed10d38d619c5d0242c4fff19150e33b00cb74c",
+          "core/qsar.py": "02c113b387c29dfa95c51c272359e0833c6a9f7a6f12b2e35120cbe37553354a",
+          "core/qsar_vega.py": "ea3caa698516299c16476e3fd309c6395a86273a7e3d7af4f61d99c015cd6dd7",
+          "core/structural_alerts.py": "c03b0f69098e5444cf24499df81703aea2c3582b8d8c9812f455bc0462eecb80",
+          "core/structure.py": "c1e6453b61fda2f75464728d189e8c7d048c6906be7da05ca48ba949c75a5acc",
+          "presentation/genotox_dashboard.py": "a31487de3f9c5e2f1410a7c88d991e91be76ae36c38b281cd7bdd60a3ee1ba01",
+          "scripts/vega/VegaAmesRunner.java": "cb9d8b80f66db6321002a3ecb34cac551bc679ee633f9b21718304b676c9924d"
+        },
+        "policies": {
+          "adapter": "vega-knn-adapter.2026-12-31.v1",
+          "engine": "1.2.6",
+          "engine_jar_sha256": "67766ce739ed9ec280c563e4873071028a5d642b8d79fb130096523e70fca6b1",
+          "export": "compound-report.2026-12-31.v1",
+          "genotoxicity": "expanded-genotox-review.v1",
+          "intake_review": "intake-classification-review.2026-12-31.v1",
+          "model": "1.0.1",
+          "model_id": "MUTA_KNN",
+          "nitrosamine": "n-nitroso-context.v1",
+          "parser": "strict-smiles.v1",
+          "reference_review": "legacy-dossier-quarantine.2026-12-31.v1",
+          "rule_screening": "expanded-mechanistic-alerts.2026-12-31.v1",
+          "structure_audit": "strict-smiles-processing.v1",
+          "ttc": "ttc-mass-fraction.v2"
+        },
+        "snapshot_date": "2026-12-31"
+      },
+      "source_fingerprint": "da4b76b08ce0917b3586990a99507fa649155ce319076318dd213e3a24f4bc26",
+      "version": "compound-report.2026-12-31.v1"
+    },
+    "page_checks": [
+      {
+        "page": 1,
+        "outside_page_text_blocks": [],
+        "text_chars": 550,
+        "vector_drawings": 8,
+        "images": 1
+      },
+      {
+        "page": 2,
+        "outside_page_text_blocks": [],
+        "text_chars": 761,
+        "vector_drawings": 51,
+        "images": 0
+      },
+      {
+        "page": 3,
+        "outside_page_text_blocks": [],
+        "text_chars": 603,
+        "vector_drawings": 13,
+        "images": 0
+      },
+      {
+        "page": 4,
+        "outside_page_text_blocks": [],
+        "text_chars": 603,
+        "vector_drawings": 59,
+        "images": 0
+      },
+      {
+        "page": 5,
+        "outside_page_text_blocks": [],
+        "text_chars": 474,
+        "vector_drawings": 23,
+        "images": 0
+      },
+      {
+        "page": 6,
+        "outside_page_text_blocks": [],
+        "text_chars": 1144,
+        "vector_drawings": 13,
+        "images": 0
+      },
+      {
+        "page": 7,
+        "outside_page_text_blocks": [],
+        "text_chars": 977,
+        "vector_drawings": 37,
+        "images": 0
+      },
+      {
+        "page": 8,
+        "outside_page_text_blocks": [],
+        "text_chars": 735,
+        "vector_drawings": 10,
+        "images": 0
+      },
+      {
+        "page": 9,
+        "outside_page_text_blocks": [],
+        "text_chars": 1396,
+        "vector_drawings": 59,
+        "images": 0
+      },
+      {
+        "page": 10,
+        "outside_page_text_blocks": [],
+        "text_chars": 1535,
+        "vector_drawings": 24,
+        "images": 0
+      }
+    ],
+    "visual_review": "passed_contact_sheet_and_selected_full_size_pages",
+    "file": "outputs/validation/compound-export/nitroso-negative-ko.pdf",
+    "contact_sheet": "outputs/validation/compound-export/nitroso-negative-ko-contact.png"
+  }
+]

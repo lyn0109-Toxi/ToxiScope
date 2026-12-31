@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "app_url": "https://toxiguard-ai-toxiscope.streamlit.app/",
+  "implementation_commit": "afc73823f87bd44cf86e53441ed068d05eb754f3",
+  "deployed_merge_commit": "9d9843da3a42c8c337195d2aae7ae3bf00d3ea30",
+  "pdf": {
+    "path": "output/pdf/compound-graphic-review-ko.pdf",
+    "pages": 10,
+    "bytes": 95590,
+    "sha256": "5314b94b03b25623a211c06a5af494c2dbe03b9b80e886c80d144d0356d1fdf0",
+    "source_structure_and_state_checks": [
+      "Aniline",
+      "Nc1ccccc1",
+      "ICH M7",
+      "QSAR",
+      "모델 미실행",
+      "20",
+      "충족 입력",
+      "https://www.fda.gov/media/170461/download"
+    ],
+    "outside_page_text_blocks": 0,
+    "visual_review": "passed_all_10_pages"
+  },
+  "screenshot": "outputs/validation/compound-export/production-download-controls.jpg",
+  "scope": "Actual public-app original input and default unreviewed, statistical-model-not-performed state; no new statistical model execution or biological evidence."
+}

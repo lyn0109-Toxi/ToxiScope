@@ -1,0 +1,228 @@
+{
+  "schema": "compound-export-regression-summary.v1",
+  "status": "passed_final_collection_union",
+  "baseline_commit": "5f479a3581166800e1d53b15957d272f9d4c33b6",
+  "final_source_commit": "afc73823f87bd44cf86e53441ed068d05eb754f3",
+  "final_snapshot": "/private/tmp/toxiscope-compound-export-final",
+  "frozen_source_manifest": "outputs/validation/compound-export/frozen-source-manifest.json",
+  "frozen_source_manifest_sha256": "467cf218e2c139409460722c56742b64f985821da6c555ef67c406e08859e674",
+  "manifest_files_verified_equal_to_final_snapshot": [
+    "core/compound_report_snapshot.py",
+    "core/compound_pdf_export.py",
+    "presentation/compound_pdf_export.py",
+    "toxiscope_app.py",
+    "tests/test_compound_report_snapshot.py",
+    "tests/test_compound_pdf_export.py",
+    "tests/test_compound_export_safety.py",
+    "tests/test_compound_export_ui.py",
+    "tests/test_compound_export_workflow.py",
+    "requirements.txt",
+    "assets/fonts/NotoSansKR-Regular.ttf",
+    "core/ndsri_pdf_export.py",
+    "presentation/genotox_dashboard.py"
+  ],
+  "baseline_and_final_scientific_files": [
+    {
+      "path": "core/qsar.py",
+      "sha256": "02c113b387c29dfa95c51c272359e0833c6a9f7a6f12b2e35120cbe37553354a",
+      "baseline_and_final_equal": true
+    },
+    {
+      "path": "core/structure.py",
+      "sha256": "c1e6453b61fda2f75464728d189e8c7d048c6906be7da05ca48ba949c75a5acc",
+      "baseline_and_final_equal": true
+    },
+    {
+      "path": "core/structural_alerts.py",
+      "sha256": "c03b0f69098e5444cf24499df81703aea2c3582b8d8c9812f455bc0462eecb80",
+      "baseline_and_final_equal": true
+    },
+    {
+      "path": "core/qsar_vega.py",
+      "sha256": "ea3caa698516299c16476e3fd309c6395a86273a7e3d7af4f61d99c015cd6dd7",
+      "baseline_and_final_equal": true
+    },
+    {
+      "path": "core/intake_review.py",
+      "sha256": "215b815860a1b255f2f675456e577edb4538e44fe88e984908dcb946b7df21db",
+      "baseline_and_final_equal": true
+    },
+    {
+      "path": "core/nitrosamine.py",
+      "sha256": "516344c95441f7caecdac894bed10d38d619c5d0242c4fff19150e33b00cb74c",
+      "baseline_and_final_equal": true
+    },
+    {
+      "path": "core/genotoxicity_sources.py",
+      "sha256": "3b614b350e92b9e75f870101298f402d4e0ebcdbd78efe68d36bbbbeaae32de7",
+      "baseline_and_final_equal": true
+    },
+    {
+      "path": "core/data/nitrosamine_intake_sources.json",
+      "sha256": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+      "baseline_and_final_equal": true
+    },
+    {
+      "path": "assets/fonts/NotoSansKR-Regular.ttf",
+      "sha256": "e0b6157c4b4b4bf9c6ce16e6772ca3051cb90b84aeeb9650eacc4f1cbbece757",
+      "baseline_and_final_equal": true
+    },
+    {
+      "path": "core/ndsri_pdf_export.py",
+      "sha256": "28d86a4d4603fa031a718a6ed3f3971db158fce836e62b9aba96a06c97f7bf0f",
+      "baseline_and_final_equal": true
+    },
+    {
+      "path": "presentation/genotox_dashboard.py",
+      "sha256": "a31487de3f9c5e2f1410a7c88d991e91be76ae36c38b281cd7bdd60a3ee1ba01",
+      "baseline_and_final_equal": true
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "10c882a596d101973a751b31f2674d4b9c9400125bdf17918e567abf9ca16e76",
+      "baseline_and_final_equal": true
+    }
+  ],
+  "primary_tests": {
+    "baseline_parallel_cases": 2958,
+    "baseline_serial_ntr_cases": 3,
+    "baseline_unique_reexecuted": 2961,
+    "new_final_component_cases": 144,
+    "final_unique_collected": 3105,
+    "final_unique_passed": 3105,
+    "final_failed": 0,
+    "final_errors": 0,
+    "final_skipped": 0
+  },
+  "subtests": {
+    "passed": 31,
+    "counted_separately_from_primary": true,
+    "source": "Final baseline XML suite counts minus primary testcase counts; confirmed against the baseline log."
+  },
+  "final_component_refresh": {
+    "primary_cases": 144,
+    "module_count": 5,
+    "modules": {
+      "tests.test_compound_report_snapshot": 49,
+      "tests.test_compound_pdf_export": 22,
+      "tests.test_compound_export_safety": 50,
+      "tests.test_compound_export_ui": 15,
+      "tests.test_compound_export_workflow": 8
+    },
+    "source_manifest_verified": true
+  },
+  "ntr_serial_schedule": {
+    "primary_cases": 3,
+    "passed": 3,
+    "status": "passed",
+    "default_rerun_timeout_seconds": 3,
+    "test_code_or_timeout_changed": false,
+    "reason": "Existing NTR UI was run alone before concurrent full-suite workers using unchanged tests and the default 3-second rerun limit."
+  },
+  "accounting": {
+    "identity": [
+      "classname",
+      "name"
+    ],
+    "precedence": [
+      "outputs/validation/compound-export/regression-shard-0.xml",
+      "outputs/validation/compound-export/regression-shard-1.xml",
+      "outputs/validation/compound-export/regression-ntr-ui.xml",
+      "outputs/validation/compound-export/regression-final-focused.xml"
+    ],
+    "rule": "Last matching XML outcome wins; the identity union exactly equals final collect-only.",
+    "duplicate_rows_in_final_inputs": 0,
+    "missing": 0,
+    "unexpected": 0,
+    "excluded_from_count": [
+      "Earlier candidate workflow7 run",
+      "Separate UI15 development run",
+      "Agent-only50 safety rerun",
+      "Partial and repeated safety runs",
+      "Rendered pages",
+      "Previous-task results"
+    ],
+    "biological_or_regulatory_validation": false
+  },
+  "observed_final_regression_failures": [],
+  "artifacts": [
+    {
+      "path": "outputs/validation/compound-export/regression-shard-0.xml",
+      "sha256": "e2297d19e80ac1a98caa31af0494baf4144a69269e02ef167a8762a1d08fe315",
+      "xml_suite_counts": {
+        "tests": 1434,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "primary_testcases": 1434,
+      "primary_outcomes": {
+        "passed": 1434
+      },
+      "subtests_counted_separately": 0,
+      "time_seconds": 654.318
+    },
+    {
+      "path": "outputs/validation/compound-export/regression-shard-1.xml",
+      "sha256": "13a4c3ff2d3a12e9dcb1523e345fdee84905b905d1a349d46bb0acc7c02b6f44",
+      "xml_suite_counts": {
+        "tests": 1555,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "primary_testcases": 1524,
+      "primary_outcomes": {
+        "passed": 1524
+      },
+      "subtests_counted_separately": 31,
+      "time_seconds": 703.644
+    },
+    {
+      "path": "outputs/validation/compound-export/regression-ntr-ui.xml",
+      "sha256": "c48f117d7ff41106640bbde96a72da775d06630a2b4d7a84ca07b551bd237a01",
+      "xml_suite_counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "primary_testcases": 3,
+      "primary_outcomes": {
+        "passed": 3
+      },
+      "subtests_counted_separately": 0,
+      "time_seconds": 8.91
+    },
+    {
+      "path": "outputs/validation/compound-export/regression-final-focused.xml",
+      "sha256": "87425add335407967b71bf22b8f243b4054c37f6cc1fd6a77555a4c40c5176d9",
+      "xml_suite_counts": {
+        "tests": 144,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "primary_testcases": 144,
+      "primary_outcomes": {
+        "passed": 144
+      },
+      "subtests_counted_separately": 0,
+      "time_seconds": 139.902
+    }
+  ],
+  "final_collection": {
+    "path": "outputs/validation/compound-export/final-collection.log",
+    "sha256": "dcfb5ddc5fc7809342d7f57b1fabbd17ad4660271486e331f75f50fa985c6284",
+    "exact_primary_identity_set_verified": true,
+    "collected_primary_cases": 3105,
+    "normalized_sorted_node_ids_sha256": "d06811bd0a7539520e550c1672275233af423b292b6ab6b470cc5bbdd7531139"
+  },
+  "production_qa_scope": {
+    "status": "passed",
+    "manifest": "outputs/validation/compound-export/production-download-manifest.json"
+  },
+  "scope": "Existing suite rerun, unchanged NTR UI serial run, final new component checks and frozen source equality. Not toxicological predictive validation, execution authentication, original-study review or regulatory certification.",
+  "merged_main_commit": "9d9843da3a42c8c337195d2aae7ae3bf00d3ea30",
+  "pull_request": "https://github.com/lyn0109-Toxi/ToxiScope/pull/7"
+}
