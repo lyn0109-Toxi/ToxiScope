@@ -1,7 +1,7 @@
 {
   "schema": "ndsri-comparison-validation-summary.v1",
   "date_utc": "2026-12-31",
-  "status": "software_and_local_browser_validation_passed_deployment_pending",
+  "status": "software_and_public_app_validation_passed",
   "source_control": {
     "base_commit": "45ce16388251307957ffdbfebbf3d0d6f6cdacf6",
     "implementation_commit": "0f5d45426a0e102dea6d788c05681f142476b593",
@@ -25,8 +25,11 @@
     "skipped": 0,
     "time_seconds": 5.801,
     "junit": "outputs/validation/ndsri-comparison/safety-focused.xml",
-    "junit_sha256": "c400489495dd9b99a783db810c1d71b222be7fd1e1f453eb02e58830c9b8fb2d",
-    "input_files": [
+    "junit_sha256": "a62f10715a6529663bc38f542cd636334c94c7fc3add187b8c03a1d51ebc1866",
+    "synthetic_attestations_are_not_studies": true,
+    "counts_added_again_to_full_regression": false,
+    "module_refresh_sequence": "outputs/validation/ndsri-comparison/module-refresh-sequence.json",
+    "initial_input_files": [
       {
         "path": "core/ndsri_comparison.py",
         "sha256": "242c01193b58220de47da74db826347a5ec93ea9012acb0f5084d6fc212ded75"
@@ -40,10 +43,10 @@
         "sha256": "05f8f4f951084047a27479d7e360306d2f9f39ef4da20815cf809d23a274d596"
       }
     ],
-    "synthetic_attestations_are_not_studies": true,
-    "counts_added_again_to_full_regression": false,
-    "tested_snapshot": "/private/tmp/toxiscope-ndsri-comparison-safety",
-    "module_refresh_sequence": "outputs/validation/ndsri-comparison/module-refresh-sequence.json"
+    "initial_snapshot": "/private/tmp/toxiscope-ndsri-comparison-safety",
+    "final_revalidation_junit": "outputs/validation/ndsri-comparison/final-ui-shard-1.xml",
+    "final_source_manifest": "outputs/validation/ndsri-comparison/frozen-source-manifest.json",
+    "input_metadata_note": "Initial pure-chart source hashes are historical; all21 safety cases were revalidated in the final UI shard against the final11-file manifest."
   },
   "review_isolation": {
     "exact_graph_and_authority_only": true,
@@ -89,8 +92,19 @@
     "summary": "outputs/validation/ndsri-comparison/regression-summary.json"
   },
   "deployment": {
-    "status": "pending",
-    "app_url": "https://toxiguard-ai-toxiscope.streamlit.app/"
+    "status": "passed",
+    "app_url": "https://toxiguard-ai-toxiscope.streamlit.app/",
+    "deployed_commit": "4b91c6c5a09151e941923579479c219351e01e6a",
+    "evidence": "outputs/validation/ndsri-comparison/production-validation-summary.json",
+    "runtime_versions": {
+      "python": "3.14.11",
+      "rdkit": "2026.9.3",
+      "streamlit": "1.69.0",
+      "numpy": "2.6.0",
+      "pandas": "3.1.2"
+    },
+    "focus_and_language_preserved": true,
+    "json_txt_worker_consistent": true
   },
   "sources": [
     {

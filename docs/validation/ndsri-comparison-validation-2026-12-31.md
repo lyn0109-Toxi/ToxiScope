@@ -2,7 +2,7 @@
 
 검토일: 2026-12-31. 기준 commit: `45ce16388251307957ffdbfebbf3d0d6f6cdacf6`.
 
-**현재 상태: 전체 소프트웨어 회귀와 최종 비교 화면 검증 통과. 공개 배포 확인 대기.** 이 문서는 소프트웨어·출처 연결·표시 의미를 검증한다. 독성 예측 성능, 원 독성시험, 제품별 위험이나 규제 수용성을 독립 인증하지 않는다.
+**현재 상태: 전체 소프트웨어 회귀·최종 비교 화면·공개 배포 검증 통과.** 이 문서는 소프트웨어·출처 연결·표시 의미를 검증한다. 독성 예측 성능, 원 독성시험, 제품별 위험이나 규제 수용성을 독립 인증하지 않는다.
 
 ## 비교 데이터와 해석
 
@@ -57,4 +57,8 @@ ICH M7 패널은 기본적으로 연구 자료를 검토하지 않은 상태다.
 
 ## 배포와 적용 범위
 
-공개 앱 배포와 실제 다운로드의 비교 검토·원문·JSON/TXT/worker 일치는 배포 후 기록한다. 원 독성시험·예측 정확도·CPCA/AI의 독립 도출·제품별 발생·최종 ICH M7 class·규제 수용성은 이 기술 검증의 대상이 아니다.
+[PR #5](https://github.com/lyn0109-Toxi/ToxiScope/pull/5)를 `4b91c6c5a09151e941923579479c219351e01e6a`로 병합한 뒤 공개 앱의 새 세션에서 확인했다. 초기 compact 버튼이 전체 너비 미리보기를 열고, CAS 66505-80-4의 EMA 구조를 명시적으로 분석하면 NDSRI 비교 탭이 선택됐다. 37개 구조·48개 기관별 기록, 기본8개 중 현재 Diclofenac 포함, FDA1500/EMA78000 ng/day의 별도 점을 확인했다. ICH 상태는 EMA 현재 행에만 연결되고 FDA와 다른 구조의 근거는 미검토로 유지됐다.
+
+비교 대상을8개에서7개로 바꾼 뒤 한글→영문→한글 전환에서도 선택과 검토가 유지됐다. 실제 저장한 JSON에서 원문·선택 ID·현재 자료집 hash·동일 graph를 확인했고, review와 worker review가 같고 TXT 전체가 JSON narrative와 같았다. 최종 class·채택 AI는 미결정, 일반 TTC는 보류, 통계 모델은 이 검토에서 미실행이었다. 내려받은 파일은 브라우저 정리 전에 검증 폴더에 복사해 보존했다.
+
+[실서비스 확인 요약](../../outputs/validation/ndsri-comparison/production-validation-summary.json), [실제 JSON](../../outputs/validation/ndsri-comparison/production-evidence.json), [실제 TXT](../../outputs/validation/ndsri-comparison/production-review.txt). Runtime: Python3.14.11·RDKit2026.9.3·Streamlit1.69.0·NumPy2.6.0·pandas3.1.2. 원 독성시험·예측 정확도·CPCA/AI의 독립 도출·제품별 발생·최종 ICH M7 class·규제 수용성은 이 기술 검증의 대상이 아니다.

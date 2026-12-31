@@ -1,0 +1,53 @@
+{
+  "schema": "ndsri-comparison-production-validation.v1",
+  "checked_on_utc": "2026-12-31",
+  "status": "passed",
+  "app_url": "https://toxiguard-ai-toxiscope.streamlit.app/",
+  "deployed_code_commit": "4b91c6c5a09151e941923579479c219351e01e6a",
+  "implementation_commit": "0f5d45426a0e102dea6d788c05681f142476b593",
+  "catalogue_fingerprint": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+  "observed_counts": {
+    "ndsri_graphs": 37,
+    "authority_records": 48,
+    "initial_focus": 8,
+    "changed_focus": 7,
+    "records_without_linked_review": 47
+  },
+  "checks": {
+    "compact_launcher": true,
+    "full_width_preview_before_analysis": true,
+    "persistent_comparison_tab_after_explicit_analysis": true,
+    "analysed_graph_in_default_focus": true,
+    "same_graph_fda_1500_ema_78000_separate": true,
+    "current_ema_review_isolated_from_fda_and_other_graphs": true,
+    "focus_changes_read_only": true,
+    "ko_en_ko_focus_preserved": true,
+    "candidate_final_columns_present": true,
+    "source_date_and_url_visible": true,
+    "json_worker_review_equal": true,
+    "txt_narrative_equal": true,
+    "source_and_graph_match": true,
+    "final_class_and_adopted_ai_unassigned": true,
+    "generic_ttc_withheld": true,
+    "comparison_did_not_execute_statistical_model": true
+  },
+  "runtime_versions": {
+    "python": "3.14.11",
+    "rdkit": "2026.9.3",
+    "streamlit": "1.69.0",
+    "numpy": "2.6.0",
+    "pandas": "3.1.2"
+  },
+  "downloads": [
+    {
+      "path": "outputs/validation/ndsri-comparison/production-evidence.json",
+      "sha256": "87f319d870c07bfa9a3b7711f446ec59e8e1a069c736355fb9376cff45d1677b"
+    },
+    {
+      "path": "outputs/validation/ndsri-comparison/production-review.txt",
+      "sha256": "cd4aaf2561c7b4061641059dd0ca0d962581f2bbbf72aca24992abc3c5ed63cb"
+    }
+  ],
+  "native_png_export_validation": "not_confirmed_after_local_automation_timeout_not_counted_as_pass",
+  "scope": "Software/source/graphic/export consistency; not biological predictivity or regulatory acceptance."
+}
