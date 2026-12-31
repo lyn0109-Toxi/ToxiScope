@@ -11,7 +11,7 @@ from rdkit import Chem
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
-from core.identity import search_compounds
+from core.identity import LOOKUP_REVIEW_VERSION, search_compounds
 from core.structure import canonical_molecule_from_smiles
 from nora.evidence import EvidenceAssertion, extract_document
 
@@ -120,7 +120,7 @@ def test_multiple_search_candidates_do_not_apply_the_first_record_or_relabel_a_s
     for number, candidate in enumerate(records, 1):
         candidate.update(name=f"Synthetic candidate {number}", label=f"Synthetic candidate {number}", query=query,
                          query_type="name", source="Synthetic provider fixture (unverified)")
-    report = {"schema": "compound-structure-search.v1", "status": "completed", "query": query,
+    report = {"schema": "compound-structure-search.v1", "lookup_review_version": LOOKUP_REVIEW_VERSION, "status": "completed", "query": query,
               "query_type": "name", "candidates": records, "lookup_attempts": [], "uncertainty": [],
               "requires_selection": True}
     with patch("core.identity.search_compounds", return_value=report) as search:
@@ -144,7 +144,7 @@ def test_external_consent_and_cached_candidates_are_bound_to_exact_query_type_an
     app.text_input(key="structure_search_query").set_value(query).run(timeout=30)
     assert not _consent(app, query).value
     _consent(app, query).check().run(timeout=30)
-    report = {"schema": "compound-structure-search.v1", "status": "no_results", "candidates": [],
+    report = {"schema": "compound-structure-search.v1", "lookup_review_version": LOOKUP_REVIEW_VERSION, "status": "no_results", "candidates": [],
               "lookup_attempts": [], "uncertainty": []}
     with patch("core.identity.search_compounds", return_value=report) as search:
         app.button(key="sar_name_lookup").click().run(timeout=30)

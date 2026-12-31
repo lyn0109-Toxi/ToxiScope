@@ -122,3 +122,26 @@ def test_local_structure_helper_preserves_api_without_compendial_authentication(
     assert record["smiles"] == "CCO" and record["source_kind"] == "legacy_local_reference"
     assert record["source_verified"] is False and record["identity_verified"] is False
     assert compendial.get_local_smiles("Demo") is None
+
+
+def test_known_quarantined_parent_graph_is_auditable_but_never_a_usable_reference():
+    from rdkit import Chem
+    from rdkit.Chem import rdMolDescriptors
+
+    before = deepcopy(compendial.PHARMACOPEIA_DB["Atorvastatin"])
+    assert rdMolDescriptors.CalcMolFormula(Chem.MolFromSmiles(before["smiles"])) == "C25H26FNO5S"
+    assert before["structure_verification_status"] == "quarantined"
+    assert "C33H35FN2O5" in before["structure_quarantine"]["reason"]
+    assert compendial.get_local_smiles("Atorvastatin") is None
+    profile = compendial.get_pharmacopeia_info("Atorvastatin")
+    assert profile["smiles"] is None and profile["source_quality_issues"][0]["status"] == "quarantined"
+    for submitted in (before["smiles"], "CCO", None):
+        report = compendial.get_regulatory_profile("Atorvastatin", submitted)
+        binding = report["parent_binding"]
+        assert binding["graph_status"] == binding["reference_processing_status"] == "quarantined"
+        assert binding["reference_canonical_smiles"] is binding["reference_graph_fingerprint"] is None
+        assert binding["source_quality_issues"][0]["record_id"] == "library:Atorvastatin"
+        assert binding["reference_review_version"] == compendial.LOCAL_REFERENCE_REVIEW_VERSION
+        assert binding["identity_verified"] is False
+    profile["source_quality_issues"][0]["review_source_urls"].append("changed-by-test")
+    assert compendial.PHARMACOPEIA_DB["Atorvastatin"] == before

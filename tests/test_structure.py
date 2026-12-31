@@ -246,7 +246,7 @@ def test_display_structural_counts_use_the_same_strict_parser_policy():
     assert "[2H]" in table.attrs["canonical_smiles"]
 
 
-def test_explicit_ordinary_hydrogens_retain_the_same_unverified_local_leads_without_changing_graph():
+def test_explicit_ordinary_hydrogens_retain_source_quarantine_without_changing_graph():
     before = copy.deepcopy(qsar.EXPERIMENTAL_DB)
     implicit = qsar.assess_mutagenicity("Nc1ccccc1")
     explicit = qsar.assess_mutagenicity("[H]N([H])c1ccccc1")
@@ -255,17 +255,18 @@ def test_explicit_ordinary_hydrogens_retain_the_same_unverified_local_leads_with
     assert explicit["canonical_smiles"].count("[H]") == 2
     assert implicit["structure_audit"]["graph_fingerprint"] != explicit["structure_audit"]["graph_fingerprint"]
     for result in (implicit, explicit):
-        historical = result["historical_evidence"][0]
-        assert historical["name"] == "Aniline"
-        assert historical["source_verified"] is False
-        assert "not identity verification" in historical["lookup_scope"]
-        assert "ordinary-H normalization on a copy" in historical["lookup_method"]
+        assert result["historical_evidence"] == []
+        assert {item["record_id"] for item in result["source_quality_issues"]} == {
+            "legacy-aniline-assays", "legacy-aniline-class-hint",
+        }
+        assert all(item["status"] == "quarantined" and not item["negative_result_established"]
+                   for item in result["source_quality_issues"])
         assert result["class"] == qsar.UNASSIGNED_CLASS
         assert result["rule_atom_audit"]["status"] == "passed"
         assays = [item for item in result["evidence_objects"] if item["evidence_type"] == "unverified local assay assertion"]
-        assert len(assays) == 3
-        assert all(item["confidence"] == "Low" and item["details"]["source_verified"] is False for item in assays)
-    assert qsar.get_experimental_detail("Nc1ccccc1")["assay_data"] == qsar.get_experimental_detail("[H]N([H])c1ccccc1")["assay_data"]
+        assert assays == []
+    assert qsar.get_experimental_detail("Nc1ccccc1") is None
+    assert qsar.get_experimental_detail("[H]N([H])c1ccccc1") is None
     assert qsar.EXPERIMENTAL_DB == before
 
 
@@ -274,6 +275,7 @@ def test_local_hydrogen_lookup_does_not_strip_isotopes_charges_or_other_fragment
     result = qsar.assess_mutagenicity(source)
     assert result["structure_audit"]["status"] == "passed"
     assert result["historical_evidence"] == []
+    assert result["source_quality_issues"] == []
     assert qsar.get_experimental_detail(source) is None
 
 

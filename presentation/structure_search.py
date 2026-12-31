@@ -16,6 +16,7 @@ from .structure_translations import display_text
 from core import identity
 from core.structure import canonical_molecule_from_smiles
 from .molecule import render_molecule_svg
+from .validation_scope import render_source_quality_issues
 
 
 _SEARCH_TYPES = {"name": "이름·별칭·CAS", "cid": "PubChem CID", "smiles": "SMILES"}
@@ -86,9 +87,14 @@ def render_structure_search(default_query="", *, project_id=""):
     if not isinstance(report, dict):
         st.caption(t('로컬 예시 검색은 외부 전송 없이 사용할 수 있습니다. 광범위한 검색에는 PubChem 전송 허용이 필요합니다.', 'Local examples can be searched without external transmission. Broader searches require permission to query PubChem.'))
         return None
+    if report.get("lookup_review_version") != identity.LOOKUP_REVIEW_VERSION:
+        st.warning(t('후보 정책이 갱신되어 이전 검색 결과의 선택을 보류했습니다. 다시 검색해 주세요.',
+                     'Candidate review policy changed. Selection from the older search is withheld; search again.'))
+        return None
     if st.session_state.get("structure_search_binding") != (project_id, query_type, query):
         st.caption(t('검색 조건이 바뀌었습니다. 다시 검색하면 현재 조건의 후보를 볼 수 있습니다.', 'Search settings changed. Search again to see candidates for the current query.'))
         return None
+    render_source_quality_issues(report, key_prefix="lookup")
     candidates = report.get("candidates") or []
     if not candidates:
         status = report.get("status")
@@ -113,7 +119,10 @@ def render_structure_search(default_query="", *, project_id=""):
         mol, audit = canonical_molecule_from_smiles(candidate.get("smiles"))
         _, provider_audit = canonical_molecule_from_smiles(candidate.get("raw_provider_smiles"))
         recorded_audit = candidate.get("structure_audit") or {}
-        bound = bool(mol is not None and audit["canonical_smiles"] == candidate.get("canonical_smiles")
+        bound = bool(candidate.get("lookup_review_version") == identity.LOOKUP_REVIEW_VERSION
+                     and isinstance(candidate.get("provenance"), dict)
+                     and candidate["provenance"].get("lookup_review_version") == identity.LOOKUP_REVIEW_VERSION
+                     and mol is not None and audit["canonical_smiles"] == candidate.get("canonical_smiles")
                      and audit["graph_fingerprint"] == recorded_audit.get("graph_fingerprint")
                      and provider_audit["status"] == "passed"
                      and provider_audit["canonical_smiles"] == audit["canonical_smiles"]

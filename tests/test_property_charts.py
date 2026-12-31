@@ -159,6 +159,36 @@ def test_salts_fragments_and_isotopes_are_not_silently_removed(smiles):
     assert frame.iloc[0]["fragment_count"] == audit["summary"]["fragment_count"]
 
 
+@pytest.mark.parametrize("smiles", ["[Na+].[Cl-]", "CCO.CN", "CC(=O)[O-].[Na+]"])
+def test_disconnected_graph_clogp_is_withheld_without_removing_other_graph_descriptors(smiles, monkeypatch):
+    mol, audit = canonical_molecule_from_smiles(smiles)
+    monkeypatch.setattr(Descriptors, "MolLogP", lambda _mol: pytest.fail("Disconnected cLogP must not be calculated"))
+    frame = build_property_comparison(smiles, "Whole disconnected graph", [], locale="en")
+    parent = frame.iloc[0]
+    assert parent["status"] == "available"
+    assert pd.isna(parent["logp"])
+    assert parent["logp_status"] == "disconnected_graph"
+    assert "withheld" in parent["logp_reason"]
+    assert "Whole preserved disconnected graph" in parent["structure_scope"]
+    assert parent["fragment_count"] == 2
+    assert parent["canonical_smiles"] == audit["canonical_smiles"]
+    assert parent["molecular_weight"] == Descriptors.MolWt(mol)
+    assert parent["tpsa"] == Descriptors.TPSA(mol)
+    assert build_property_chart(frame, "logp", locale="en") is None
+    assert chart_rows(build_property_chart(frame, "molecular_weight"))[0]["plot_value"] == Descriptors.MolWt(mol)
+    assert chart_rows(build_property_chart(frame, "tpsa"))[0]["plot_value"] == Descriptors.TPSA(mol)
+
+
+def test_disconnected_reference_has_no_clogp_bar_or_zero_but_keeps_other_metrics():
+    frame = build_property_comparison(APAP, "Connected parent", [reference("CCO"), reference("[Na+].[Cl-]", row_id="SALT")], locale="en")
+    rows = chart_rows(build_property_chart(frame, "logp", locale="en"))
+    assert [row["source_row_id"] for row in rows] == ["", "synthetic-reference"]
+    assert pd.isna(frame.iloc[2]["logp"])
+    assert frame.iloc[2]["molecular_weight"] == pytest.approx(58.443)
+    assert frame.iloc[2]["tpsa"] == 0  # A real whole-graph TPSA zero is retained.
+    assert [row["source_row_id"] for row in chart_rows(build_property_chart(frame, "molecular_weight"))] == ["", "synthetic-reference", "SALT"]
+
+
 def test_reference_limit_and_selection_keep_parent_and_original_record_order():
     records = [reference(row_id=f"R-{i}", name=f"Reference {i}") for i in range(12)]
     frame = build_property_comparison(APAP, "Parent", records)
@@ -235,3 +265,23 @@ def test_ui_unavailable_parent_and_reference_show_reasons_without_chart_or_zero(
     text = "\n".join(item.value for item in [*app.caption, *app.info])
     assert "0으로 대체하지 않습니다" in text
     assert any("Unknown letter" in str(table.value) for table in app.dataframe)
+
+
+def test_ui_disconnected_parent_explains_clogp_withholding_and_other_metrics_remain_available():
+    app = AppTest.from_function(_component)
+    app.session_state["parent_smiles"] = "CCO.CN"
+    app.session_state["references"] = [reference("CCO")]
+    app.session_state["scientific_snapshot"] = {"export": b'unchanged original export', "smiles": "CCO.CN"}
+    app.run(timeout=30)
+    assert not app.exception and charts(app)
+    mw = chart_frame(app).iloc[0]["plot_value"]
+    app.radio(key="ui_language").set_value("en")
+    app.selectbox(key="property-test:metric").set_value("logp").run(timeout=30)
+    assert not app.exception and not charts(app)
+    text = "\n".join(item.value for item in app.info)
+    assert "disconnected" in text and "not replaced with zero" in text
+    assert "Individual components, composition and an active parent are not selected automatically" in text
+    assert any("cLogP withheld" in str(value) for table in app.dataframe for value in table.value.to_numpy().ravel())
+    app.selectbox(key="property-test:metric").set_value("molecular_weight").run(timeout=30)
+    assert not app.exception and chart_frame(app).iloc[0]["plot_value"] == mw
+    assert app.session_state["scientific_snapshot"] == {"export": b'unchanged original export', "smiles": "CCO.CN"}

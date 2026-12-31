@@ -106,6 +106,7 @@ def _status(value: Any) -> str:
         "discovery_link": t("탐색 링크 · 미조회", "Discovery link · not fetched"),
         "error": t("조회·연결 오류", "Lookup/linkage issue"),
         "local_unverified": t("로컬 기록 · 미검증", "Local record · unverified"),
+        "quarantined": t("격리된 출처·동일성 기록 · 시험 근거에서 제외", "Quarantined source/identity record · excluded from assay evidence"),
         "source_records_loaded": t("출처 기록 조회됨", "Source records retrieved"),
         "partial": t("일부 자료만 조회됨", "Partial retrieval"),
         "not_found": t("조회 결과 없음 · 음성 아님", "No records returned · not a negative result"),

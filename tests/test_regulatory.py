@@ -45,7 +45,9 @@ class RegulatoryIntegrationTests(unittest.TestCase):
             )
         self.assertEqual(package["assessment"]["status"], "alert")
         self.assertEqual(package["assessment"]["statistical_alerts"], [])
-        self.assertTrue(package["degradation_products"])
+        self.assertEqual(package["degradation_products"], [])
+        self.assertTrue(any(rule["rule_name"] == "Aromatic Nitro Reduction" and rule["execution_status"] == "quarantined"
+                            for rule in package["degradation_rule_audit"]["rules"]))
         report = package["worker_report"]
         self.assertEqual(report["schema"], "worker-report.v1")
         self.assertEqual(report["harness"]["project_id"], "TEST-SAR")
@@ -56,13 +58,15 @@ class RegulatoryIntegrationTests(unittest.TestCase):
 
     def test_local_identity_lookup_does_not_need_external_requests(self):
         with patch("requests.get", side_effect=AssertionError("Unexpected network request")):
-            result = get_smiles_from_name("Atorvastatin")
+            result = get_smiles_from_name("Aspirin")
         self.assertIsNotNone(result)
         self.assertTrue(result["smiles"])
         self.assertTrue(result["evidence"])
 
     def test_degradation_screen_propagates_review_instead_of_safe(self):
-        degradants = predict_degradation_products(NITROBENZENE)
+        # Use an allowed, technically balanced acyclic hydrolysis hypothesis;
+        # the legacy nitro reduction rule is now quarantined.
+        degradants = predict_degradation_products("CC(=O)OC")
         self.assertTrue(degradants)
         for item in degradants:
             with self.subTest(product=item["smiles"]):

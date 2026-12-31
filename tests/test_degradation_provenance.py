@@ -7,7 +7,7 @@ import pytest
 from rdkit import Chem
 
 from core import compendial
-from core.degradation import DEGRADATION_RULES, _known_product_result, predict_degradation_products
+from core.degradation import DEGRADATION_RULES, _known_product_result, build_degradation_review, predict_degradation_products
 from core.harness import build_worker_report, get_harness_manifest, validate_package
 from core.ontology import classify_degradation_risk
 from core.structure import audit_rule_atoms
@@ -129,16 +129,15 @@ def test_reaction_hypotheses_retain_exact_rule_and_priority_without_risk_claims(
 
 
 @pytest.mark.parametrize("smiles", ["C[N+](=O)[O-]", "c1ccccc1[N+](=O)[O-]"])
-def test_actual_nitro_rule_scope_and_charged_product_are_disclosed(smiles):
-    product, = predict_degradation_products(smiles)
-    assert product["legacy_rule_name"] == "Aromatic Nitro Reduction"
-    assert product["pathway"] == "Nitro reduction SMARTS hypothesis"
-    assert product["legacy_review_priority"] == "Critical" and product["risk"] == "Review needed"
-    assert Chem.GetFormalCharge(Chem.MolFromSmiles(product["smiles"])) == 1
-    assert product["structure_assessment"]["structure_audit"]["summary"]["formal_charge"] == 1
-    assert any("also matches aliphatic nitro groups" in text and "may retain nitrogen charge" in text for text in product["limitations"])
-    assert "not a clinical or mutagenic risk estimate" in " ".join(product["limitations"])
-    assert all(e["compound"] == "Nitro reduction SMARTS hypothesis product" for e in product["evidence_objects"])
+def test_actual_nitro_rule_scope_and_charged_product_are_quarantined(smiles):
+    review = build_degradation_review(smiles)
+    assert review["products"] == []
+    rule = next(row for row in review["rule_audit"]["rules"] if row["rule_name"] == "Aromatic Nitro Reduction")
+    assert rule["execution_status"] == "quarantined"
+    assert "positive charge" in rule["quarantine_reason"]
+    assert "non-aromatic" in rule["quarantine_reason"]
+    assert rule["outcomes"] == []
+    assert rule["chemical_validation_status"] == "not_validated"
 
 
 @pytest.mark.parametrize("known,products", [([], []), ([{"source_url": "https://example.invalid/vendor"}], []),

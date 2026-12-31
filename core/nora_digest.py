@@ -16,7 +16,7 @@ from typing import Any
 from .genotoxicity import get_genotoxicity_evidence
 from .impurities import build_impurity_inventory
 from .pharmacopoeia import build_pharmacopoeial_review
-from .qsar import _run_expert_rule_screen
+from .qsar import REFERENCE_REVIEW_VERSION, _run_expert_rule_screen, _source_quality_issues
 from .structure import audit_rule_atoms, canonical_molecule_from_smiles
 
 
@@ -265,7 +265,31 @@ def build_nora_digest(compound_name, assessment, inventory, *, structure_profile
     parent_fact = fact("computed_structure_descriptor", f"입력 그래프 계산값: {formula}, 분자량 {weight:.3f} g/mol.",
         f"Calculated from the submitted graph: {formula}, molecular weight {weight:.3f} g/mol.", [parent_source],
         "originals#/assessment/structure_audit", qualifications=["RDKit graph calculation; not an experimentally measured material property."])
-    if assessment.get("historical_evidence"):
+    # Rebuild exclusion metadata from the current graph and quarantine policy.
+    # Rejected assay/class assertions remain only in the immutable assessment;
+    # neither a stale snapshot nor extra supplied fields can promote them here.
+    quality_issues = _source_quality_issues(parent["canonical_smiles"])
+    if assessment.get("source_quality_issues", []) != quality_issues:
+        review("source_quality_snapshot_unconfirmed", "저장된 출처 격리 기록이 현재 정책과 달라 현재 그래프의 격리 메타데이터만 사용했습니다.",
+               "The stored source-quality snapshot differs from the current policy; only current graph-linked exclusion metadata is used.",
+               ref="originals#/assessment")
+    if quality_issues:
+        originals["source_quality_review"] = {"review_version": REFERENCE_REVIEW_VERSION,
+            "canonical_smiles": parent["canonical_smiles"], "graph_fingerprint": parent["graph_fingerprint"],
+            "issues": deepcopy(quality_issues)}
+        for index, issue in enumerate(quality_issues):
+            ref = f"originals#/source_quality_review/issues/{index}"
+            sid = source("quarantined_source_metadata", {
+                "title": "Quarantined local source/identity record: " + issue["record_id"],
+                "access_kind": "local_source_quality_review_metadata", "source_checked_on": issue["reviewed_on"],
+                "review_version": REFERENCE_REVIEW_VERSION, **deepcopy(issue)}, ref, state="quarantined")
+            review("quarantined_source_record",
+                f"격리된 출처·동일성 기록: {issue['record_id']} (기록명: {issue['recorded_name']}). 시험 근거·독성 판정·ICH M7 분류에서 제외했습니다.",
+                f"Quarantined source/identity record: {issue['record_id']} (recorded label: {issue['recorded_name']}). Excluded from assay evidence, toxicity conclusions and ICH M7 classification.",
+                [sid], ref, quarantine_metadata=deepcopy(issue),
+                qualifications=[_bi("격리 검토 메타데이터만 보존합니다. 원래 시험 결과나 음성 결과로 해석하지 않습니다.",
+                                     "Only exclusion-review metadata is retained here; it is not an assay outcome or a negative finding.")])
+    if assessment.get("historical_evidence") and not quality_issues:
         sid = source("legacy_local_dossier", {"title": "Unverified local dossier", "records": assessment["historical_evidence"]},
                      "originals#/assessment/historical_evidence", state="local_unverified")
         review("local_dossier_unverified", "로컬 독성 기록은 원문·동일성 검토가 필요합니다.",

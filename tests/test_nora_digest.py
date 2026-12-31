@@ -181,15 +181,72 @@ def test_snapshot_fingerprint_includes_analysis_changes_but_excludes_locale_and_
     assert digest.input_context_fingerprint("Other label", assessment, inventory) != first["input_context_fingerprint"]
 
 
-def test_historical_dossier_is_only_an_unverified_lead_and_modified_rule_set_is_withheld():
+def test_quarantined_aniline_records_remain_review_gaps_not_assay_evidence_and_foreign_rules_are_withheld():
     assessment, inventory = inputs("Aniline", "Nc1ccccc1")
+    before = deepcopy((assessment, inventory))
     report = digest.build_nora_digest("Aniline", assessment, inventory)
-    assert any(source["state"] == "local_unverified" for source in report["sources"])
-    assert any(gap["kind"] == "local_dossier_unverified" for gap in report["review_queue"])
+    assert not any(source["state"] == "local_unverified" for source in report["sources"])
+    gaps = [gap for gap in report["review_queue"] if gap["kind"] == "quarantined_source_record"]
+    assert len(gaps) == 2
+    assert {gap["quarantine_metadata"]["record_id"] for gap in gaps} == {
+        "legacy-aniline-assays", "legacy-aniline-class-hint"}
+    ledger = {source["id"]: source for source in report["sources"]}
+    for gap in gaps:
+        assert "격리된 출처·동일성 기록" in gap["text"]["ko"]
+        assert "Excluded from assay evidence" in gap["text"]["en"]
+        assert "reported_result" not in gap and "endpoint" not in gap
+        assert original(report, gap["original_ref"]) == gap["quarantine_metadata"]
+        metadata = gap["quarantine_metadata"]
+        assert metadata["used_as_assay_evidence"] is False
+        assert metadata["used_for_ich_m7_class"] is False
+        assert metadata["negative_result_established"] is False
+        assert metadata["reviewed_on"] and metadata["review_source_urls"]
+        for source_id in gap["source_ids"]:
+            source = ledger[source_id]
+            assert source["state"] == "quarantined" and source["loaded"] is False
+            assert source["source_kind"] == "quarantined_source_metadata"
+            assert "assay_data" not in source["record"] and "reported_ich_m7_class" not in source["record"]
+    assert not any(source["source_kind"] == "reported_study_summary" for source in report["sources"])
+    assert report["counts"]["study_records"] == 0
+    assert report["originals"]["assessment"] == before[0] and (assessment, inventory) == before
+    displayed = json.dumps(facts(report), ensure_ascii=False)
+    assert "Ames (TA98)" not in displayed and "Local dossier reports Positive" not in displayed
     altered = deepcopy(assessment)
     altered["screening_inventory"]["ruleset_version"] = "old-or-foreign.v1"
     refused = digest.build_nora_digest("Aniline", altered, inventory)
     assert refused["context"]["status"] == "unavailable" and refused["substances"] == []
+
+
+def test_quarantined_identity_metadata_survives_without_authenticating_the_wrong_bap_graph():
+    wrong_graph = "c1ccc2c(c1)ccc3c2ccc4c3ccc5c4cccc5"
+    assessment, inventory = inputs("Benzo[a]pyrene", wrong_graph)
+    report = digest.build_nora_digest("Benzo[a]pyrene", assessment, inventory)
+    gaps = [gap for gap in report["review_queue"] if gap["kind"] == "quarantined_source_record"]
+    assert len(gaps) == 1
+    assert gaps[0]["quarantine_metadata"]["record_id"] == "legacy-benzoapyrene-identity"
+    assert "C22H14" in gaps[0]["quarantine_metadata"]["reason"]
+    assert report["context"]["material_identity_verified"] is False
+    assert report["counts"]["study_records"] == 0
+    assert not any(source["source_kind"] in {"reported_study_summary", "legacy_local_dossier"}
+                   for source in report["sources"])
+    assert report["originals"]["assessment"] == assessment
+
+
+def test_stale_or_forged_quarantine_snapshot_cannot_display_rejected_assay_assertions():
+    assessment, inventory = inputs("Aniline", "Nc1ccccc1")
+    assessment["historical_evidence"] = [{"name": "Aniline", "reported_result": "Positive",
+        "assay_data": [{"test": "RAW WRONG ASSAY", "result": "Positive"}]}]
+    assessment["source_quality_issues"] = [{"status": "loaded", "reported_result": "Positive",
+        "assay_data": [{"test": "FORGED ASSAY", "result": "Positive"}]}]
+    before = deepcopy(assessment)
+    report = digest.build_nora_digest("Aniline", assessment, inventory)
+    assert any(gap["kind"] == "source_quality_snapshot_unconfirmed" for gap in report["review_queue"])
+    assert len([gap for gap in report["review_queue"] if gap["kind"] == "quarantined_source_record"]) == 2
+    assert report["originals"]["assessment"] == before == assessment
+    displayed = json.dumps({key: value for key, value in report.items() if key != "originals"}, ensure_ascii=False)
+    assert "RAW WRONG ASSAY" not in displayed and "FORGED ASSAY" not in displayed
+    assert not any(source["source_kind"] in {"reported_study_summary", "legacy_local_dossier"}
+                   for source in report["sources"])
 
 
 def test_compression_keeps_all_original_studies_and_conditions_and_announces_omitted_ranges(monkeypatch):

@@ -58,6 +58,39 @@ def _html(app):
     return "\n".join(item.proto.body for item in app.get("html"))
 
 
+@pytest.mark.parametrize("locale", ["ko", "en"])
+def test_quarantined_source_review_gap_is_visible_without_an_assay_outcome_badge(data, locale, monkeypatch):
+    assessment = assess_mutagenicity("Nc1ccccc1", compound_name="Aniline", daily_dose_mg=500)
+    inventory = build_impurity_inventory(build_pharmacopoeial_review("Aniline", assessment["canonical_smiles"]))
+    context = deepcopy(data["context"])
+    context.update(compound_name="Aniline", input_sha256=assessment["structure_audit"]["input_sha256"],
+                   graph_fingerprint=assessment["structure_audit"]["graph_fingerprint"])
+    sample = {"name": "Aniline", "assessment": assessment, "inventory": inventory, "context": context}
+    before = deepcopy(sample)
+    fetch = Mock(side_effect=AssertionError("Quarantine review must stay offline"))
+    monkeypatch.setattr("presentation.nora_digest.lookup_substance_sources", fetch)
+    app = _start(sample)
+    app.radio(key="ui_language").set_value(locale).run(timeout=45)
+    _open(app)
+    markup = _html(app)
+    assert 'data-fact-kind="quarantined_source_record"' in markup
+    assert "legacy-aniline-assays" in markup and "legacy-aniline-class-hint" in markup
+    assert ("격리된 출처·동일성 기록" if locale == "ko" else "Quarantined source/identity record") in markup
+    assert '<span class="tg-digest-outcome" data-outcome="positive">' not in markup
+    assert '<span class="tg-digest-outcome" data-outcome="negative">' not in markup
+    assert "Ames (TA98)" not in markup and "Local dossier reports Positive" not in markup
+    status = "\n".join(item.value for item in app.markdown)
+    assert ("시험 근거에서 제외" if locale == "ko" else "excluded from assay evidence") in status
+    exported = app.session_state["nora_digest_export"]["digest"]
+    assert exported["counts"]["study_records"] == 0
+    assert exported["originals"]["assessment"] == before["assessment"]
+    assert len([gap for gap in exported["review_queue"] if gap["kind"] == "quarantined_source_record"]) == 2
+    assert all(source["loaded"] is False for source in exported["sources"] if source["state"] == "quarantined")
+    fetch.assert_not_called()
+    for key, value in before.items():
+        assert app.session_state[key] == value
+
+
 def test_launcher_and_open_are_local_only_with_real_blue_shield_and_originals(data, monkeypatch):
     fetch = Mock(side_effect=AssertionError("No automatic network lookup"))
     monkeypatch.setattr("presentation.nora_digest.lookup_substance_sources", fetch)
