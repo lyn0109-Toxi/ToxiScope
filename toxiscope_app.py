@@ -824,6 +824,8 @@ def render_sar_results(res):
         render_structure_audit(review["structure_audit"], rule_atom_audit=review["rule_atom_audit"], key_prefix="parent")
         render_structure_origin(review["structure_origin"])
     with st.container(key="sar-genotox-dashboard"):
+        if st.session_state.pop("_ndsri_comparison_activate", False):
+            st.session_state["_i18n_tab_index:sar_methods"] = 2
         method_tabs = localized_tabs([t("구조 경고·QSAR", "Structural alerts and QSAR"), t("허용섭취량·ICH M7", "Acceptable intake and ICH M7"), t("NDSRI 비교", "NDSRI comparison")], key="sar_methods")
         with method_tabs[0]:
             render_genotox_dashboard(res, key_prefix="sar-genotox")
@@ -845,8 +847,11 @@ def render_sar_results(res):
                 st.session_state.evidence_export = None
                 st.rerun()
         with method_tabs[2]:
+            active_comparison = st.session_state.get("_i18n_tab_index:sar_methods") == 2
+            if active_comparison:
+                st.html('<span id="ndsri-comparison-board"></span>')
             render_ndsri_comparison(current_package=intake_export_package if _nora_snapshot_is_current(res) else None,
-                                    key_prefix="sar-ndsri-comparison")
+                                    key_prefix="sar-ndsri-comparison", compact=not active_comparison)
     st.session_state.structure_review_export = copy.deepcopy(review)
     render_review_next_step()
     st.button(tx("시험자료·출처 검토 열기"), icon=":material/description:", key="sar_open_evidence_review", on_click=_open_evidence_review)
@@ -1146,6 +1151,7 @@ def render_structure_inputs(name):
                 st.session_state.evidence_package = updated
                 st.session_state.results = updated["assessment"]
                 st.session_state["_i18n_tab_index:sar_methods"] = 2
+                st.session_state["_ndsri_comparison_open"] = True
                 st.rerun()
 
 
@@ -1217,6 +1223,10 @@ else:
         else:
             empty_signal()
             st.caption(tx("입력·변환 점검과 독성 판단은 구분합니다."))
+
+if not has_screening and st.session_state.get("_ndsri_comparison_open"):
+    st.html('<span id="ndsri-comparison-board"></span>')
+    render_ndsri_comparison(key_prefix="sar-ndsri-comparison")
 
 st.caption(t("TOxiScope · {project} · 출처와 검토 상태를 보존하는 분석 워크벤치",
              "TOxiScope · {project} · an evidence workbench preserving sources and review status", project=project_id))

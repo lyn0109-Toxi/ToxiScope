@@ -2,7 +2,7 @@
   "schema": "ndsri-comparison-frozen-sources.v1",
   "baseline_commit": "45ce16388251307957ffdbfebbf3d0d6f6cdacf6",
   "catalogue_sha256": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
-  "snapshot": "/private/tmp/toxiscope-ndsri-comparison-freeze",
+  "snapshot": "/private/tmp/toxiscope-ndsri-comparison-final",
   "files": [
     {
       "path": "core/ndsri_comparison.py",
@@ -11,18 +11,18 @@
     },
     {
       "path": "presentation/ndsri_comparison.py",
-      "sha256": "145361729f5652f3e345e350659292354c51e2b6f26fc5d179bb788336c70310",
-      "size_bytes": 27360
+      "sha256": "362f376007488bb6eae28b2612f3207c74f73020225e97443ad72a4ae8e3d1f3",
+      "size_bytes": 28337
     },
     {
       "path": "presentation/ndsri_catalogue.py",
-      "sha256": "26845a09a1aba32f4907a98a091abc84dc76d7c992672ac99ab324db921254a6",
-      "size_bytes": 21883
+      "sha256": "f93b677a812606c79458dcbbf2fd6fc6f29a6c63163d75354496d8a1bd4afe55",
+      "size_bytes": 21897
     },
     {
       "path": "toxiscope_app.py",
-      "sha256": "85f0ffe00c032c46b0162194a9cf7db299ba92823cd13b816151d895dc9ce2d2",
-      "size_bytes": 83591
+      "sha256": "13d5b1f0d867ea78f215bf5385b8da58dfb979f6dcc9c5d02bcc38cdb97773ba",
+      "size_bytes": 84208
     },
     {
       "path": "tests/test_ndsri_comparison.py",
@@ -31,18 +31,18 @@
     },
     {
       "path": "tests/test_ndsri_comparison_visuals.py",
-      "sha256": "39e10e921d0ee649f2279725a512086ef0fc0d87cd17036589d2988b23d4c927",
-      "size_bytes": 13513
+      "sha256": "dca9bd939bdbb17169a85cb32ad45eb0f28b3cb18350788bca21d7b4e5ea893e",
+      "size_bytes": 16672
     },
     {
       "path": "tests/test_ndsri_comparison_safety.py",
-      "sha256": "05f8f4f951084047a27479d7e360306d2f9f39ef4da20815cf809d23a274d596",
-      "size_bytes": 15539
+      "sha256": "94f1ece1f95b27647c0e1615a433239abb32c7200a5c2f796169bd099a2eca22",
+      "size_bytes": 15813
     },
     {
       "path": "tests/test_ndsri_comparison_workflow_ui.py",
-      "sha256": "c47f80cbef61f88cd30b1d86cb1a3434b40feffaa78cee7a05a44758c51d0495",
-      "size_bytes": 4162
+      "sha256": "8686f447d89cff5d610c136610b8ad0122134a5fe418f0e9bbf89610468a2779",
+      "size_bytes": 4234
     },
     {
       "path": "tests/test_workbench_ui.py",
@@ -59,5 +59,7 @@
       "sha256": "d0a994764858b496d2279dd00ebc2198d8a6cd4de58c8270505d1ab852dffc59",
       "size_bytes": 21870
     }
-  ]
+  ],
+  "initial_implementation_commit": "8e53c6c07aaff2fbccb994b4bc2eaf6f312291bd",
+  "note": "Final compact launchers and full-width comparison; unchanged scientific engine and official catalogue."
 }

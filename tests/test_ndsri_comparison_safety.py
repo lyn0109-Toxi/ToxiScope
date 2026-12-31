@@ -273,14 +273,18 @@ def test_graphics_do_not_turn_cpca5_or_copied_final5_into_an_ich_result():
 
 
 def test_visual_missing_ai_and_failed_alerts_are_not_plotted_as_zero(monkeypatch):
+    from importlib import import_module
     from presentation.ndsri_comparison import build_ndsri_comparison_visuals, comparison_ai_chart
-    snapshot = comparison.build_ndsri_comparison("diclofenac")
+    # AppTest's deployment bootstrap can replace modules after collection.
+    # Patch the same current provider that the visual builder freshly imports.
+    current_comparison = import_module("core.ndsri_comparison")
+    snapshot = current_comparison.build_ndsri_comparison("diclofenac")
     ema = row_for(snapshot, diclofenac())
     ema["ai_ng_day"] = None
     ema["ai_reference_status"] = "withheld_ambiguous_reference"
     for row in snapshot["records"]:
         row["alerts"].update(status="withheld", matched_rule_count=None, matched_site_count=None, rules=[])
-    monkeypatch.setattr(comparison, "build_ndsri_comparison", lambda *a, **k: deepcopy(snapshot))
+    monkeypatch.setattr(current_comparison, "build_ndsri_comparison", lambda *a, **k: deepcopy(snapshot))
     view = build_ndsri_comparison_visuals("diclofenac", locale="en")
     held = next(p for p in view["ai_points"] if p["authority"] == "EMA")
     assert held["ai_ng_day"] is None and held["value_status"] == "withheld"

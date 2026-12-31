@@ -178,7 +178,7 @@ def _rows(view, field, graph_ids):
 
 def _y(view, selected, labels=True):
     axes = {c["graph_id"]: c["axis_label"] for c in view.get("compounds", [])}
-    return alt.Y("axis_label:N", title=None, sort=[axes[fp] for fp in selected], axis=alt.Axis(labelLimit=300, labelFontSize=12, ticks=False, domain=False) if labels else None)
+    return alt.Y("axis_label:N", title=None, sort=[axes[fp] for fp in selected], axis=alt.Axis(labelLimit=210, labelFontSize=12, ticks=False, domain=False) if labels else None)
 
 
 def _state_color(rows, locale, legend=True):
@@ -226,7 +226,7 @@ def comparison_ai_chart(view, graph_ids=None, *, labels=False):
     if held:
         plots.append(alt.Chart(pd.DataFrame(held)).mark_text(text="—", color="#87959e", size=19).encode(x=alt.value(12), y=_y(view, selected, labels), yOffset=offset, tooltip=tooltip))
     chart = plots[0] if len(plots) == 1 else alt.layer(*plots)
-    return chart.properties(title=_l("② 기관별 허용섭취량 참고값", "② Authority intake references", locale), width=235, height=max(90, len(selected) * 45))
+    return chart.properties(title=_l("② 기관별 허용섭취량 참고값", "② Authority intake references", locale), width=205, height=max(90, len(selected) * 45))
 
 
 def comparison_ich_chart(view, graph_ids=None, *, labels=False):
@@ -243,14 +243,14 @@ def comparison_ich_chart(view, graph_ids=None, *, labels=False):
             alt.Tooltip("lane:N", title=_l("근거 경로", "Evidence path", locale)), alt.Tooltip("state_label:N", title=_l("상태", "State", locale)),
             alt.Tooltip("review_scope:N", title=_l("연결 범위", "Linked scope", locale)), alt.Tooltip("met_count:Q", title=_l("입력 기준 수 · 위험도 아님", "Entered criteria · not risk", locale)),
             alt.Tooltip("missing_count:Q", title=_l("남은 기준 수", "Remaining criteria", locale)), alt.Tooltip("candidate:N", title=_l("조건부 후보", "Conditional candidate", locale)), alt.Tooltip("final:N", title=_l("최종 분류", "Final class", locale))],
-    ).properties(title=_l("③ ICH M7 근거 상태 · 후보·최종", "③ ICH M7 evidence · candidate and final", locale), width=260, height=max(90, len(selected) * 45))
+    ).properties(title=_l("③ ICH M7 근거 상태 · 후보·최종", "③ ICH M7 evidence · candidate and final", locale), width=230, height=max(90, len(selected) * 45))
 
 
 def comparison_dashboard_chart(view, graph_ids=None):
     charts = [comparison_alert_chart(view, graph_ids), comparison_ai_chart(view, graph_ids), comparison_ich_chart(view, graph_ids)]
     if any(c is None for c in charts):
         return None
-    return alt.hconcat(*charts, spacing=20).resolve_scale(y="shared", color="independent", shape="independent").configure_view(stroke=None).configure_axis(labelColor="#325766", titleColor="#325766", titleFontSize=12).configure_title(fontSize=14, color="#244f61", anchor="start")
+    return alt.hconcat(*charts, spacing=12).resolve_scale(y="shared", color="independent", shape="independent").configure_view(stroke=None).configure_axis(labelColor="#325766", titleColor="#325766", titleFontSize=12).configure_title(fontSize=14, color="#244f61", anchor="start")
 
 
 _STYLE = """<style>
@@ -274,8 +274,17 @@ def _focus_defaults(view):
     return [fp for fp in order if fp in defaults]
 
 
-def render_ndsri_comparison(query="", jurisdiction="all", *, current_package=None, key_prefix="ndsri_compare"):
+def render_ndsri_comparison(query="", jurisdiction="all", *, current_package=None, key_prefix="ndsri_compare", compact=False):
     """Display comparisons; chart selection never applies or changes analysis."""
+    if compact is True:
+        st.markdown("**" + t("NDSRI 비교 그래픽", "NDSRI comparison graphics") + "**")
+        st.caption(t("구조 경고·기관별 허용섭취량·ICH M7 근거를 전체 너비에서 나란히 비교합니다.", "Compare structural alerts, authority intake references and ICH M7 evidence across the full page width."))
+        if st.button(t("전체 너비 비교차트 보기", "Open full-width comparison"), key=key_prefix + "_open", width="stretch"):
+            st.session_state["_ndsri_comparison_open"] = True
+            st.session_state["_ndsri_comparison_activate"] = True
+        if st.session_state.get("_ndsri_comparison_open") is True:
+            st.markdown("[" + t("아래 전체 너비 차트로 이동", "Go to the full-width chart below") + "](#ndsri-comparison-board)")
+        return None
     locale = language()
     st.html(comparison_hero_html(locale, enabled=motion_enabled()))
     view = build_ndsri_comparison_visuals(query, jurisdiction, current_package=current_package, locale=locale)
@@ -294,7 +303,8 @@ def render_ndsri_comparison(query="", jurisdiction="all", *, current_package=Non
     if view["truncated"]:
         st.info(t("첫 50개 기관별 기록까지 비교합니다. 검색어나 관할로 범위를 좁혀주세요.", "Comparison includes at most the first 50 authority records. Narrow the query or authority."))
     choices = {c["graph_id"]: c["axis_label"] for c in view["compounds"]}
-    digest = hashlib.sha256(json.dumps([view["catalogue_fingerprint"], query, jurisdiction]).encode()).hexdigest()[:16]
+    bound_graphs = sorted({r["graph_id"] for r in view["ich_cells"] if r["review_state"] == "current"})
+    digest = hashlib.sha256(json.dumps([view["catalogue_fingerprint"], query, jurisdiction, bound_graphs]).encode()).hexdigest()[:16]
     focus_key = key_prefix + "_focus:" + digest
     locale_key = focus_key + ":locale"
     if focus_key in st.session_state and st.session_state.get(locale_key) != locale:

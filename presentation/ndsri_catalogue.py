@@ -174,7 +174,7 @@ def render_ndsri_catalogue(default_query="", *, current_package=None, key_prefix
         return None
     if only:
         render_ndsri_comparison(query, jurisdiction, current_package=current_package,
-                                key_prefix=key_prefix + "_comparison")
+                                key_prefix=key_prefix + "_comparison", compact=True)
     else:
         cols = st.columns(3)
         cols[0].metric(t("공식 참고 행 · 전체", "Official-reference rows · total"), view["total_reference_count"], border=True)

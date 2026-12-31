@@ -31,6 +31,7 @@ def assessed():
 def test_catalogue_comparison_renders_locally_before_any_analysis():
     with offline(), patch("streamlit.altair_chart", wraps=st.altair_chart) as charts:
         app = AppTest.from_file(APP).run(timeout=60)
+        app.button(key="ndsri_comparison_open").click().run(timeout=60)
     assert not app.exception
     assert app.session_state["results"] is None
     assert app.session_state["evidence_package"] is None

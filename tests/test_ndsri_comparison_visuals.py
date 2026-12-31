@@ -235,3 +235,58 @@ def test_all_37_highlighted_structure_previews_bind_real_canonical_atoms():
         ellipses = {x.get("class") for x in root.iter() if x.tag.endswith("ellipse")}
         assert ellipses == {"atom-" + str(i) for i in row["highlight_atoms"]}
     assert view == original
+
+
+def test_full_width_chart_dimensions_preserve_labels_and_all_ich_lanes():
+    view = build_ndsri_comparison_visuals("diclofenac", locale="en")
+    chart = comparison_dashboard_chart(view).to_dict()
+    assert chart["spacing"] == 12
+    assert chart["hconcat"][0]["encoding"]["y"]["axis"]["labelLimit"] == 210
+    assert chart["hconcat"][1]["width"] == 205 and chart["hconcat"][2]["width"] == 230
+    assert chart["hconcat"][2]["encoding"]["x"]["sort"] == ["C1", "C2", "C3", "C4", "C5", "Candidate", "Final"]
+
+
+@pytest.mark.parametrize("locale", ["ko", "en"])
+def test_compact_entry_skips_all_core_work_and_only_opens_presentation_state(locale):
+    app = AppTest.from_string("""
+import streamlit as st
+from presentation.ndsri_comparison import render_ndsri_comparison
+render_ndsri_comparison(current_package=st.session_state['package'],key_prefix='ndsri_comparison',compact=True)
+""")
+    package = {"sentinel": "No scientific mutation"}
+    app.session_state["ui_language"] = locale
+    app.session_state["package"] = deepcopy(package)
+    app.session_state["results"] = {"sentinel": "Existing assessment"}
+    app.session_state["smiles"] = "CCO"
+    with patch("presentation.ndsri_comparison.build_ndsri_comparison_visuals", side_effect=AssertionError("Compact mode cannot build comparisons")), patch("subprocess.Popen", side_effect=AssertionError("Compact mode cannot run Java or another process")):
+        app.run(timeout=30)
+        assert not app.exception and not app.get("arrow_vega_lite_chart")
+        assert "_ndsri_comparison_open" not in app.session_state
+        app.button(key="ndsri_comparison_open").click().run(timeout=30)
+    assert not app.exception and app.session_state["_ndsri_comparison_open"] is True
+    assert app.session_state["_ndsri_comparison_activate"] is True
+    assert app.session_state["package"] == package and app.session_state["results"] == {"sentinel": "Existing assessment"}
+    assert app.session_state["smiles"] == "CCO"
+    assert any("#ndsri-comparison-board" in m.value for m in app.markdown)
+
+
+def test_new_bound_graph_refreshes_default_focus_but_same_graph_attestations_keep_user_focus():
+    app = _app("en", query="")
+    old_key = app.multiselect[0].key
+    package = _package()
+    bound = package["assessment"]["structure_audit"]["graph_fingerprint"]
+    assert bound not in app.multiselect[0].value
+    app.session_state["package"] = package
+    app.run(timeout=45)
+    assert not app.exception and app.multiselect[0].key != old_key
+    assert bound in app.multiselect[0].value
+    chosen = [bound, next(fp for fp in app.multiselect[0].value if fp != bound)]
+    app.multiselect[0].set_value(chosen).run(timeout=45)
+    key = app.multiselect[0].key
+    request = deepcopy(package["intake_classification_review"]["request"])
+    request["bacterial_result"] = "not_available"
+    changed = {"assessment": package["assessment"], "intake_classification_review": build_intake_classification_review(package["assessment"], request)}
+    app.session_state["package"] = changed
+    app.run(timeout=45)
+    assert not app.exception and app.multiselect[0].key == key
+    assert app.multiselect[0].value == chosen
