@@ -360,8 +360,12 @@ def _assert_draws_match_screening(draw, result):
     expected = Chem.MolFromSmiles(result["canonical_smiles"])
     expected_atoms = sorted({index for alert in result["expert_alerts"]
                              for match in alert.get("matched_atoms", []) for index in match})
-    assert draw.call_args_list
-    for call in draw.call_args_list:
+    # Comparison close-ups draw other, source-bound graphs on the same page.
+    # Keep the assessment-index checks scoped to the actual submitted graph.
+    calls = [call for call in draw.call_args_list
+             if Chem.MolToSmiles(call.args[0], isomericSmiles=True) == result["canonical_smiles"]]
+    assert calls, "The committed assessment graph was not drawn"
+    for call in calls:
         assert _indexed_molecule(call.args[0]) == _indexed_molecule(expected)
         assert list(call.kwargs["highlight_atoms"]) == expected_atoms
     assert any(expected.GetAtomWithIdx(index).GetSymbol() == "Cl" for index in expected_atoms)

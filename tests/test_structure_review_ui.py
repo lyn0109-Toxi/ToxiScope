@@ -51,6 +51,14 @@ def _strict_rdkit_molecule(source):
     return Chem.MolFromSmiles(canonical, params), canonical
 
 
+def _draws_for_graph(drawing, canonical):
+    # Independent catalogue/comparison close-ups also use the real renderer.
+    calls = [call for call in drawing.call_args_list
+             if Chem.MolToSmiles(call.args[0], isomericSmiles=True) == canonical]
+    assert calls, "The inspected assessment graph was not drawn"
+    return calls
+
+
 def _json_download(download, *, key=None, key_prefix=None):
     calls = [call for call in download.call_args_list
              if (key is not None and call.kwargs.get("key") == key)
@@ -89,10 +97,10 @@ def test_standard_graph_details_survive_assessment_and_actual_svg_rendering(sour
     assert audit["summary"]["defined_stereo_count"] == defined
     assert audit["summary"]["unspecified_stereo_count"] == unspecified
     assert audit["identity_verified"] is False and audit["biological_validity_established"] is False
-    assert drawing.call_args_list
-    assert all(_ordered_graph(call.args[0]) == _ordered_graph(expected) for call in drawing.call_args_list)
+    parent_draws = _draws_for_graph(drawing, canonical)
+    assert all(_ordered_graph(call.args[0]) == _ordered_graph(expected) for call in parent_draws)
     if ":3" in source:
-        assert any(atom.GetAtomicNum() == 1 and atom.GetAtomMapNum() == 3 for atom in drawing.call_args.args[0].GetAtoms())
+        assert any(atom.GetAtomicNum() == 1 and atom.GetAtomMapNum() == 3 for atom in parent_draws[-1].args[0].GetAtoms())
     if fragments == 2:
         assert sorted(fragment["formal_charge"] for fragment in audit["fragments"]) == [-1, 1]
     if unspecified:
@@ -182,8 +190,7 @@ def test_corrupt_stored_rule_maps_withhold_highlights_warn_and_export_fresh_fail
     with patch.object(molecule, "render_molecule_svg", wraps=molecule.render_molecule_svg) as drawing:
         app.run(timeout=30)
     assert not app.exception
-    assert drawing.call_args_list
-    assert all(not call.kwargs["highlight_atoms"] for call in drawing.call_args_list)
+    assert all(not call.kwargs["highlight_atoms"] for call in _draws_for_graph(drawing, corrupt["canonical_smiles"]))
     review = app.session_state["structure_review_export"]
     assert review["highlighting_status"] == "withheld"
     assert review["trusted_highlight_atoms"] is None
@@ -218,8 +225,8 @@ def test_conflicting_raw_audit_graph_is_not_overlaid_with_another_assessed_graph
     with patch.object(molecule, "render_molecule_svg", wraps=molecule.render_molecule_svg) as drawing:
         app.run(timeout=30)
     assert not app.exception
-    assert all(not call.kwargs["highlight_atoms"] for call in drawing.call_args_list)
     review = app.session_state["structure_review_export"]
+    assert all(not call.kwargs["highlight_atoms"] for call in _draws_for_graph(drawing, review["display_canonical_smiles"]))
     assert review["display_canonical_smiles"] == "CC#N"
     assert review["assessment_canonical_smiles"] == "CCCl"
     assert review["highlighting_status"] == "withheld" and review["trusted_highlight_atoms"] is None

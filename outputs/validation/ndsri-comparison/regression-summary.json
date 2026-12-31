@@ -1,0 +1,245 @@
+{
+  "schema": "ndsri-comparison-regression-summary.v1",
+  "status": "passed_after_final_ui_refresh",
+  "final_source_commit": "0f5d45426a0e102dea6d788c05681f142476b593",
+  "baseline_commit": "45ce16388251307957ffdbfebbf3d0d6f6cdacf6",
+  "frozen_source_manifest": "outputs/validation/ndsri-comparison/frozen-source-manifest.json",
+  "frozen_source_manifest_sha256": "085e5f3172f292d78b3971edec22d8d154579cc67e1b6213daa95b217d73c8c1",
+  "final_snapshot": "/private/tmp/toxiscope-ndsri-comparison-final",
+  "manifest_files_verified_equal_to_final_snapshot": [
+    "core/ndsri_comparison.py",
+    "presentation/ndsri_comparison.py",
+    "presentation/ndsri_catalogue.py",
+    "toxiscope_app.py",
+    "tests/test_ndsri_comparison.py",
+    "tests/test_ndsri_comparison_visuals.py",
+    "tests/test_ndsri_comparison_safety.py",
+    "tests/test_ndsri_comparison_workflow_ui.py",
+    "tests/test_workbench_ui.py",
+    "tests/test_structure_review_ui.py",
+    "tests/test_structure_explorer_ui.py"
+  ],
+  "catalogue_sha256": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+  "initial_and_final_scientific_files": [
+    {
+      "path": "core/qsar.py",
+      "sha256": "02c113b387c29dfa95c51c272359e0833c6a9f7a6f12b2e35120cbe37553354a",
+      "initial_and_final_snapshot_equal": true
+    },
+    {
+      "path": "core/intake_review.py",
+      "sha256": "215b815860a1b255f2f675456e577edb4538e44fe88e984908dcb946b7df21db",
+      "initial_and_final_snapshot_equal": true
+    },
+    {
+      "path": "core/nitrosamine.py",
+      "sha256": "516344c95441f7caecdac894bed10d38d619c5d0242c4fff19150e33b00cb74c",
+      "initial_and_final_snapshot_equal": true
+    },
+    {
+      "path": "core/structure.py",
+      "sha256": "c1e6453b61fda2f75464728d189e8c7d048c6906be7da05ca48ba949c75a5acc",
+      "initial_and_final_snapshot_equal": true
+    },
+    {
+      "path": "core/qsar_vega.py",
+      "sha256": "ea3caa698516299c16476e3fd309c6395a86273a7e3d7af4f61d99c015cd6dd7",
+      "initial_and_final_snapshot_equal": true
+    },
+    {
+      "path": "core/ndsri_comparison.py",
+      "sha256": "242c01193b58220de47da74db826347a5ec93ea9012acb0f5084d6fc212ded75",
+      "initial_and_final_snapshot_equal": true
+    },
+    {
+      "path": "core/data/nitrosamine_intake_sources.json",
+      "sha256": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+      "initial_and_final_snapshot_equal": true
+    }
+  ],
+  "primary_tests": {
+    "initial_collected": 2857,
+    "initial_passed": 2855,
+    "initial_failed": 2,
+    "final_unique_collected": 2861,
+    "final_unique_passed": 2861,
+    "final_failed": 0,
+    "final_errors": 0,
+    "final_skipped": 0,
+    "new_cases_after_initial_collection": 4
+  },
+  "subtests": {
+    "passed": 31,
+    "counted_separately_from_primary": true,
+    "source": "Initial full shard 1 log and XML suite-count delta; these unchanged scientific cases were retained."
+  },
+  "final_ui_refresh": {
+    "status": "passed",
+    "primary_cases": 962,
+    "module_count": 50,
+    "module_selection_rule": "Every final-snapshot test module containing AppTest, plus all ndsri_comparison test modules.",
+    "modules": [
+      "tests/test_be_ui.py",
+      "tests/test_caffeine_runtime_ui.py",
+      "tests/test_compendial_review_ui.py",
+      "tests/test_disconnected_property_ui.py",
+      "tests/test_excipient_charts.py",
+      "tests/test_excipient_expansion_ui.py",
+      "tests/test_excipient_graphic_refresh.py",
+      "tests/test_excipient_material_ui.py",
+      "tests/test_excipient_roles.py",
+      "tests/test_excipient_ui.py",
+      "tests/test_excipient_visual_ui.py",
+      "tests/test_functional_group_visuals.py",
+      "tests/test_genotox_dashboard.py",
+      "tests/test_impurity_charts.py",
+      "tests/test_impurity_list_ui.py",
+      "tests/test_impurity_list_visuals.py",
+      "tests/test_impurity_search_integration.py",
+      "tests/test_impurity_search_ui.py",
+      "tests/test_intake_classification_visuals.py",
+      "tests/test_intake_review_ui.py",
+      "tests/test_language_ui.py",
+      "tests/test_motion_ui.py",
+      "tests/test_navigation_ui.py",
+      "tests/test_ndsri_catalogue_visuals.py",
+      "tests/test_ndsri_comparison.py",
+      "tests/test_ndsri_comparison_safety.py",
+      "tests/test_ndsri_comparison_visuals.py",
+      "tests/test_ndsri_comparison_workflow_ui.py",
+      "tests/test_ndsri_workflow_ui.py",
+      "tests/test_nora_digest_integration.py",
+      "tests/test_nora_digest_ui.py",
+      "tests/test_nora_qsar_review.py",
+      "tests/test_ntr_review_ui.py",
+      "tests/test_ntr_ui.py",
+      "tests/test_ntr_visual_ui.py",
+      "tests/test_pharmacopoeia_visuals.py",
+      "tests/test_property_charts.py",
+      "tests/test_qsar_controls_ui.py",
+      "tests/test_result_design_ui.py",
+      "tests/test_runtime_reload.py",
+      "tests/test_sar_ui.py",
+      "tests/test_screening_polish_ui.py",
+      "tests/test_screening_visuals.py",
+      "tests/test_sidebar_support.py",
+      "tests/test_structure_explorer_ui.py",
+      "tests/test_structure_review_ui.py",
+      "tests/test_structure_visuals.py",
+      "tests/test_validation_integrity_ui.py",
+      "tests/test_visual_assets_ui.py",
+      "tests/test_workbench_ui.py"
+    ],
+    "includes_all_new_comparison_tests": true,
+    "initial_results_superseded_by_matching_final_primary_keys": 958
+  },
+  "accounting": {
+    "identity": [
+      "classname",
+      "name"
+    ],
+    "precedence": [
+      "initial-full-shard-0.xml",
+      "initial-full-shard-1.xml",
+      "final-ui-shard-0.xml",
+      "final-ui-shard-1.xml"
+    ],
+    "rule": "Last final UI result replaces the matching initial full result. The union exactly equals the final collect-only primary-case set.",
+    "duplicate_runs_added": false,
+    "focused_runs_added": false,
+    "source_graph_sweeps_added": false,
+    "biological_or_regulatory_validation": false
+  },
+  "initial_failures_and_resolution": [
+    {
+      "classname": "tests.test_disconnected_property_ui",
+      "name": "test_app_property_panel_withholds_clogp_and_preserves_the_scientific_snapshot[ko-[Na+].[Cl-]]",
+      "status": "failure",
+      "message": "RuntimeError: AppTest script run timed out after 45(s)",
+      "artifact": "outputs/validation/ndsri-comparison/initial-full-shard-0.xml",
+      "resolution": "The initial AppTest rerun timed out after 45 seconds during the TPSA view transition; preceding cLogP and preserved scientific-snapshot assertions had passed. The complete final UI module passed without a change to scientific engine or catalogue.",
+      "final_outcome": "passed",
+      "resolved_in": "final-ui-shard-1.xml"
+    },
+    {
+      "classname": "tests.test_ndsri_comparison_safety",
+      "name": "test_visual_missing_ai_and_failed_alerts_are_not_plotted_as_zero",
+      "status": "failure",
+      "message": "assert (78000.0 is None)",
+      "artifact": "outputs/validation/ndsri-comparison/initial-full-shard-1.xml",
+      "resolution": "The test patched a stale imported renderer namespace after app bootstrap/module reset. It now targets the live renderer import; the final missing-AI/failed-alert test passed, preserving unknown rather than zero.",
+      "final_outcome": "passed",
+      "resolved_in": "final-ui-shard-1.xml"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "outputs/validation/ndsri-comparison/initial-full-shard-0.xml",
+      "sha256": "056072368b6b95a443052e10703a525810894dfeb2a5557e6719378fc1d9b68a",
+      "xml_suite_counts": {
+        "tests": 1408,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "primary_testcases": 1408,
+      "primary_outcomes": {
+        "passed": 1407,
+        "failure": 1
+      },
+      "time_seconds": 929.577
+    },
+    {
+      "path": "outputs/validation/ndsri-comparison/initial-full-shard-1.xml",
+      "sha256": "756d69b8c9f314f5779ef94549220319a559c78d69fd13793a2f9f53251b87a9",
+      "xml_suite_counts": {
+        "tests": 1480,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "primary_testcases": 1449,
+      "primary_outcomes": {
+        "passed": 1448,
+        "failure": 1
+      },
+      "time_seconds": 969.297
+    },
+    {
+      "path": "outputs/validation/ndsri-comparison/final-ui-shard-0.xml",
+      "sha256": "de14984010ceb93c4f75977cb4082ecd893d8c7bd0363773d65018cb3b687238",
+      "xml_suite_counts": {
+        "tests": 620,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "primary_testcases": 620,
+      "primary_outcomes": {
+        "passed": 620
+      },
+      "time_seconds": 273.387
+    },
+    {
+      "path": "outputs/validation/ndsri-comparison/final-ui-shard-1.xml",
+      "sha256": "1a759564896862df5f879db5fd892760a5f299d265048f5a0c8be1220bf03439",
+      "xml_suite_counts": {
+        "tests": 342,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "primary_testcases": 342,
+      "primary_outcomes": {
+        "passed": 342
+      },
+      "time_seconds": 307.145
+    }
+  ],
+  "final_collection": {
+    "path": "/private/tmp/ndsri-compare-final-collection.log",
+    "sha256": "0014ac0b8f3031c38525ae83345850f502f5c22384d22243624887d5f7f7daa9",
+    "exact_primary_identity_set_verified": true
+  },
+  "scope": "Full initial regression for unchanged scientific engines and catalogue, refreshed final UI coverage for every AppTest-bearing/comparison module, plus exact final-source equality. Not toxicological predictive validation or regulatory certification."
+}

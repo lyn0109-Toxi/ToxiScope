@@ -1,0 +1,65 @@
+{
+  "schema": "ndsri-comparison-frozen-sources.v1",
+  "baseline_commit": "45ce16388251307957ffdbfebbf3d0d6f6cdacf6",
+  "catalogue_sha256": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+  "snapshot": "/private/tmp/toxiscope-ndsri-comparison-final",
+  "files": [
+    {
+      "path": "core/ndsri_comparison.py",
+      "sha256": "242c01193b58220de47da74db826347a5ec93ea9012acb0f5084d6fc212ded75",
+      "size_bytes": 13972
+    },
+    {
+      "path": "presentation/ndsri_comparison.py",
+      "sha256": "362f376007488bb6eae28b2612f3207c74f73020225e97443ad72a4ae8e3d1f3",
+      "size_bytes": 28337
+    },
+    {
+      "path": "presentation/ndsri_catalogue.py",
+      "sha256": "f93b677a812606c79458dcbbf2fd6fc6f29a6c63163d75354496d8a1bd4afe55",
+      "size_bytes": 21897
+    },
+    {
+      "path": "toxiscope_app.py",
+      "sha256": "13d5b1f0d867ea78f215bf5385b8da58dfb979f6dcc9c5d02bcc38cdb97773ba",
+      "size_bytes": 84208
+    },
+    {
+      "path": "tests/test_ndsri_comparison.py",
+      "sha256": "9e8f4d93f593df940288e4918f7bc06012bf9ca07fde2baf20e0fb968db2c2d3",
+      "size_bytes": 13446
+    },
+    {
+      "path": "tests/test_ndsri_comparison_visuals.py",
+      "sha256": "dca9bd939bdbb17169a85cb32ad45eb0f28b3cb18350788bca21d7b4e5ea893e",
+      "size_bytes": 16672
+    },
+    {
+      "path": "tests/test_ndsri_comparison_safety.py",
+      "sha256": "94f1ece1f95b27647c0e1615a433239abb32c7200a5c2f796169bd099a2eca22",
+      "size_bytes": 15813
+    },
+    {
+      "path": "tests/test_ndsri_comparison_workflow_ui.py",
+      "sha256": "8686f447d89cff5d610c136610b8ad0122134a5fe418f0e9bbf89610468a2779",
+      "size_bytes": 4234
+    },
+    {
+      "path": "tests/test_workbench_ui.py",
+      "sha256": "df495995f6c54e8181db2116255529f325bf522fe9a83c6a2cbd7a41d7667654",
+      "size_bytes": 24984
+    },
+    {
+      "path": "tests/test_structure_review_ui.py",
+      "sha256": "4a85483f8edfbc17d169fc33e1e92c35ecd1153831a9d538c71ec6dbdc7f98e2",
+      "size_bytes": 13738
+    },
+    {
+      "path": "tests/test_structure_explorer_ui.py",
+      "sha256": "d0a994764858b496d2279dd00ebc2198d8a6cd4de58c8270505d1ab852dffc59",
+      "size_bytes": 21870
+    }
+  ],
+  "initial_implementation_commit": "8e53c6c07aaff2fbccb994b4bc2eaf6f312291bd",
+  "note": "Final compact launchers and full-width comparison; unchanged scientific engine and official catalogue."
+}
