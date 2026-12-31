@@ -1,0 +1,79 @@
+{
+  "schema": "production-intake-classification-check.v1",
+  "observed_utc": "2026-12-31T06:32:14.355677+00:00",
+  "code_commit": "963a2166c8353deb9b9527b8b3cddd66437fc9f4",
+  "merge_commit": "11998c12d0f58310dad59c7b17ae34bae6c510d6",
+  "runtime": {
+    "python": "3.14.11",
+    "rdkit": "2026.9.3",
+    "streamlit": "1.69.0",
+    "numpy": "2.6.0",
+    "pandas": "3.1.2"
+  },
+  "scenario": "Synthetic software comparison, not actual exposure or reviewed biological findings",
+  "checks": {
+    "fda_ndma_96_ng_day_displayed": true,
+    "ema_ndma_96_ng_day_displayed": true,
+    "source_location_cas_and_dates_displayed": true,
+    "ema_header_and_landing_dates_separate": true,
+    "entered_1_2_ppm_times_10_mg_equals_12_ng_day": true,
+    "ratio_0_125_and_reference_9_6_ppm": true,
+    "ko_en_switch_preserves_values_and_tab": true,
+    "five_class_evidence_matrix_without_final_class": true,
+    "png_cards_and_charts_visually_reviewed": true,
+    "json_txt_worker_consistent": true,
+    "generic_ttc_remains_withheld": true,
+    "no_adopted_ai_or_final_class": true
+  },
+  "evidence_json_sha256": "562a77e78d7200c12b5f4f143bdcae2e5dc7109d0976e54265edd37ca7bc4e9b",
+  "source_reference": {
+    "id": "ema-ndma-lifetime-2026-12-31",
+    "compound_id": "ndma",
+    "name": "N-nitrosodimethylamine",
+    "synonyms": [
+      "NDMA"
+    ],
+    "cas": "62-75-9",
+    "smiles": "CN(C)N=O",
+    "jurisdiction": "EMA",
+    "ai_ng_day": 96.0,
+    "basis": "compound_specific",
+    "potency_category": null,
+    "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx",
+    "source_section": "N-nitrosamines worksheet, row 142; name B142, SMILES D142, CAS E142, CPCA H142, AI I142, note J142",
+    "source_date": "2026-10-13",
+    "retrieved_on": "2026-12-31",
+    "identity_source_urls": [
+      "https://pubchem.ncbi.nlm.nih.gov/compound/6124",
+      "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/62-75-9/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,IUPACName/JSON"
+    ],
+    "identity_verification": "CAS-indexed PubChem PUG REST response checked against the corresponding EMA name, CAS and SMILES row.",
+    "pubchem_cid": 6124,
+    "identity_response_sha256": "9db433f91965115454b47b8e4824df15e095dae4a5a1eb7942410972d4b61767",
+    "molecular_formula": "C2H6N2O",
+    "molecular_weight_g_mol": 74.08,
+    "molecular_weight_provenance": "PubChem property; not a measurement on a customer sample",
+    "intake_context": "lifetime_reference",
+    "limit_is_published_not_app_derived": true,
+    "cpca_performed_by_app": false,
+    "original_toxicology_studies_independently_reviewed": false,
+    "automatic_product_applicability_established": false,
+    "limitations": [
+      "Published lifetime reference intake for the identified impurity; applicability to a particular product is not automatically established.",
+      "No impurity concentration, patient exposure, analytical result, final ICH M7 class or product release decision is inferred from this entry.",
+      "Use the current authority-specific framework for multiple impurities, treatment duration, route and product scope; no interim or less-than-lifetime adjustment is included here.",
+      "A structural alert or negative general QSAR prediction does not derive or override this published limit."
+    ],
+    "source_landing_page_url": "https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/referral-procedures-human-medicines/nitrosamine-impurities/nitrosamine-impurities-guidance-marketing-authorisation-holders",
+    "source_document_reference": "EMA/CHMP/219920/2026/Rev. 14",
+    "source_document_date": "2026-10-01",
+    "source_date_precision": "landing_page_last_updated_day",
+    "source_workbook_sha256": "f9ce9fdf32e67d34b5805e326aa3d81fe74f315e65a32b746af1280407cf0c5e",
+    "basis_note": "EMA row note attributes this limit to the CPDB harmonic-mean TD50 database; underlying studies were not independently reassessed here.",
+    "canonical_smiles": "CN(C)N=O",
+    "graph_fingerprint": "26c934b5063a6bfee097507d7aab4cffd33cf6dedd8fd351db098bb1923688bc"
+  },
+  "candidate_class": null,
+  "final_class": null,
+  "independent_biological_or_regulatory_validation": false
+}

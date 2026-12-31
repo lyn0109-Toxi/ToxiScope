@@ -1,0 +1,267 @@
+{
+  "schema": "nitrosamine-ai-m7-validation-summary.v1",
+  "date_utc": "2026-12-31",
+  "document_status": "software_and_selected_production_checks_passed",
+  "ai_definition": "acceptable_intake",
+  "source_control": {
+    "base_commit": "a927d8c4342aa9e63ef667be1437aba2caa56766",
+    "branch": "codex/nitrosamine-ai-m7-review",
+    "final_implementation_commit": "963a2166c8353deb9b9527b8b3cddd66437fc9f4",
+    "frozen_source_manifest": "outputs/validation/intake-review/final-source-manifest.json",
+    "final_commit_binding_established": true,
+    "merge_commit": "11998c12d0f58310dad59c7b17ae34bae6c510d6",
+    "final_changed_source_manifest": "outputs/validation/intake-review/final-changed-source-manifest.json"
+  },
+  "scope": {
+    "supported": [
+      "official_lifetime_ai_reference_transcription_and_exact_graph_linkage",
+      "single_impurity_exposure_scenario_and_reference_ratio",
+      "user_attested_conditional_ich_m7_evidence_paths",
+      "forms_graphics_bilingual_labels_and_bounded_motion",
+      "replayed_consistent_txt_json_and_worker_outputs",
+      "stale_withholding_persists_on_replay"
+    ],
+    "not_automated": [
+      "final_ich_m7_classification",
+      "adopted_project_ai_or_specification",
+      "safety_compliance_or_release_verdict",
+      "standalone_cpca_category_or_potency_calculation",
+      "less_than_lifetime_adjustment",
+      "multiple_nitrosamine_exposure_aggregation",
+      "class5_from_local_qsar",
+      "class5_from_negative_carcinogenicity_or_external_complementary_qsar_specialist_paths",
+      "nitrosamine_cohort_class4_or_class5_candidate_paths"
+    ],
+    "not_automated_is_not_a_legal_prohibition": true,
+    "reviewer_adequacy_entries": "user_attested_not_independently_verified",
+    "final_class": null,
+    "adopted_ai_ng_day": null
+  },
+  "official_reference_catalogue": {
+    "path": "core/data/nitrosamine_intake_sources.json",
+    "schema": "nitrosamine-intake-sources.v1",
+    "snapshot_date": "2026-12-31",
+    "draft_sha256": "89003b5a796d07fdeeb68e22931b71bf10287c9efe45329c7fab9b35e581260b",
+    "records": 12,
+    "unique_compounds": 6,
+    "jurisdictions_kept_separate": [
+      "FDA",
+      "EMA"
+    ],
+    "unit": "ng/day",
+    "context": "published_lifetime_reference_not_project_adoption",
+    "source_review": "docs/validation/nitrosamine-ai-source-review.md",
+    "fda_table_updated_on": "2026-09-24",
+    "ema_landing_updated_on": "2026-10-13",
+    "ema_document_header_date": "2026-10-01",
+    "ema_metadata_difference_preserved": true,
+    "reference_values": [
+      {
+        "compound": "NDMA",
+        "cas": "62-75-9",
+        "fda_ng_day": 96,
+        "ema_ng_day": 96
+      },
+      {
+        "compound": "NDEA",
+        "cas": "55-18-5",
+        "fda_ng_day": 26.5,
+        "ema_ng_day": 26.5
+      },
+      {
+        "compound": "NMBA",
+        "cas": "61445-55-4",
+        "fda_ng_day": 1500,
+        "ema_ng_day": 1500
+      },
+      {
+        "compound": "NMPA",
+        "cas": "614-00-6",
+        "fda_ng_day": 100,
+        "ema_ng_day": 100
+      },
+      {
+        "compound": "NIPEA / NEIPA",
+        "cas": "16339-04-1",
+        "fda_ng_day": 400,
+        "ema_ng_day": 400
+      },
+      {
+        "compound": "NDIPA",
+        "cas": "601-77-4",
+        "fda_ng_day": 1500,
+        "ema_ng_day": 1500
+      }
+    ],
+    "original_toxicology_studies_independently_validated": false,
+    "customer_sample_identity_or_occurrence_established": false,
+    "product_applicability_automatically_established": false
+  },
+  "conditional_class_review_paths": {
+    "1": "qualified_user_attestations_for_bacterial_positive_and_carcinogenicity_positive",
+    "2": "qualified_user_attestations_for_bacterial_positive_and_reviewed_carcinogenicity_data_absence",
+    "3": "current_structural_alert_and_qualified_reviewed_bacterial_and_carcinogenicity_data_absence",
+    "4": "general_compound_only_distinct_reference_shared_queries_negative_adequacy_and_alert_environment_attestation",
+    "5": "general_compound_only_qualified_bacterial_negative_attestation",
+    "unreviewed_is_data_absence": false,
+    "cpca_category_is_ich_class": false,
+    "enhanced_ames_negative_automatically_sets_1500ng_day": false,
+    "local_hand_rules_and_knn_establish_complementarity": false
+  },
+  "focused_validation": {
+    "aggregate_unique_test_count": null,
+    "do_not_add_to_full_regression_count": true,
+    "superseded_failed_or_duplicate_runs_not_counted": true,
+    "results": [
+      {
+        "scope": "core_functional_and_guard_tests",
+        "test_file": "tests/test_intake_review.py",
+        "passed": 70,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit": "outputs/validation/genotox-expansion/intake-review-tests.xml",
+        "evidence_status": "junit_inspected_at_draft"
+      },
+      {
+        "scope": "official_source_transcription_identity_and_metadata",
+        "test_file": "tests/test_nitrosamine_intake_sources.py",
+        "passed": 42,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit": "/private/tmp/toxiscope-nitrosamine-intake-sources.xml",
+        "evidence_status": "junit_inspected_at_draft_temporary_path"
+      },
+      {
+        "scope": "graphics_language_status_and_motion",
+        "test_file": "tests/test_intake_classification_visuals.py",
+        "passed": 23,
+        "failures": null,
+        "errors": null,
+        "skipped": null,
+        "junit": "outputs/validation/intake-review/final-core.xml",
+        "evidence_status": "final_core_xml_and_initial_graphics_xml_preserved"
+      },
+      {
+        "scope": "full_app_form_display_export_workflow",
+        "test_file": "tests/test_intake_review_ui.py",
+        "passed": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit": "/private/tmp/toxiscope-intake-ui.xml",
+        "evidence_status": "junit_inspected_at_draft_temporary_path"
+      },
+      {
+        "scope": "independent_package_and_replay_integration_qa",
+        "test_file": "tests/test_intake_package_review.py",
+        "passed": 31,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit": "/private/tmp/toxiscope-intake-package-independent-qa-final.xml",
+        "evidence_status": "final_junit_inspected_at_draft_temporary_path"
+      }
+    ],
+    "fixtures_are_toxicological_or_regulatory_validation_data": false
+  },
+  "full_regression": {
+    "status": "passed_after_documented_fixes_and_reruns",
+    "initial_unique_primary": 2697,
+    "initial_failed": 14,
+    "unique_collected_final": 2701,
+    "unique_executed": 2701,
+    "passed": 2701,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "subtests_passed": 31,
+    "single_all_pass_full_invocation": false,
+    "duplicate_rerun_accounting": "Initial full frozen regression followed by affected-file and selected-case reruns; latest applicable result for each unchanged test identity. Overlapping runs not summed; not a single all-pass full invocation.",
+    "runs": [
+      {
+        "artifact": "outputs/validation/intake-review/full-1.xml",
+        "primary_cases": 1071,
+        "failed": 9
+      },
+      {
+        "artifact": "outputs/validation/intake-review/full-2.xml",
+        "primary_cases": 1626,
+        "failed": 5
+      },
+      {
+        "artifact": "outputs/validation/intake-review/locale-rerun.xml",
+        "primary_cases": 25,
+        "failed": 0
+      },
+      {
+        "artifact": "outputs/validation/intake-review/final-core.xml",
+        "primary_cases": 168,
+        "failed": 0
+      },
+      {
+        "artifact": "outputs/validation/intake-review/affected-rerun.xml",
+        "primary_cases": 73,
+        "failed": 6
+      },
+      {
+        "artifact": "outputs/validation/intake-review/final-integrity.xml",
+        "primary_cases": 61,
+        "failed": 0
+      }
+    ],
+    "summary_artifact": "outputs/validation/intake-review/final-regression-summary.json"
+  },
+  "deployment": {
+    "status": "passed_selected_synthetic_reference_scenario",
+    "app_url": "https://toxiguard-ai-toxiscope.streamlit.app/",
+    "deployed_code_commit": "963a2166c8353deb9b9527b8b3cddd66437fc9f4",
+    "merge_commit": "11998c12d0f58310dad59c7b17ae34bae6c510d6",
+    "checks": {
+      "fda_ndma_96_ng_day_displayed": true,
+      "ema_ndma_96_ng_day_displayed": true,
+      "source_location_cas_and_dates_displayed": true,
+      "ema_header_and_landing_dates_separate": true,
+      "entered_1_2_ppm_times_10_mg_equals_12_ng_day": true,
+      "ratio_0_125_and_reference_9_6_ppm": true,
+      "ko_en_switch_preserves_values_and_tab": true,
+      "five_class_evidence_matrix_without_final_class": true,
+      "png_cards_and_charts_visually_reviewed": true,
+      "json_txt_worker_consistent": true,
+      "generic_ttc_remains_withheld": true,
+      "no_adopted_ai_or_final_class": true
+    },
+    "runtime": {
+      "python": "3.14.11",
+      "rdkit": "2026.9.3",
+      "streamlit": "1.69.0",
+      "numpy": "2.6.0",
+      "pandas": "3.1.2"
+    },
+    "artifact": "outputs/validation/intake-review/production-validation-summary.json",
+    "scenario": "Synthetic software comparison, not actual exposure or reviewed biological findings",
+    "independent_biological_or_regulatory_validation": false
+  },
+  "scientific_and_regulatory_limits": {
+    "independent_biological_predictive_validation_established": false,
+    "original_study_adequacy_independently_verified": false,
+    "final_ich_m7_regulatory_acceptance_established": false,
+    "patient_safety_or_product_compliance_established": false,
+    "software_pass_is_scientific_validation": false
+  },
+  "final_focused_runs": [
+    {
+      "artifact": "outputs/validation/intake-review/final-core.xml",
+      "passed": 168
+    },
+    {
+      "artifact": "outputs/validation/intake-review/locale-rerun.xml",
+      "passed": 25
+    },
+    {
+      "artifact": "outputs/validation/intake-review/final-integrity.xml",
+      "passed": 61
+    }
+  ]
+}
