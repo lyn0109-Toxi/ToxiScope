@@ -15,6 +15,7 @@ SCREENING_METHOD = "Rule-based structural alert screening"
 UNASSIGNED_CLASS = "Not assigned (expert review required)"
 TTC_CALCULATION_VERSION = "ttc-mass-fraction.v2"
 SCREENING_RULESET_VERSION = "limited-smarts.v1"
+REFERENCE_REVIEW_VERSION = "legacy-dossier-quarantine.2026-12-31.v1"
 TTC_REFERENCE_SOURCE_URL = "https://www.fda.gov/media/170461/download"
 SCREENING_LIMITATIONS = [
     "Limited hand-coded SMARTS screen; no trained statistical model or independent second model is implemented.",
@@ -73,8 +74,12 @@ ASHBY_ALERTS: dict[str, dict[str, Any]] = {
 EXPERIMENTAL_DB = {
     "Nc1ccccc1": {
         "name": "Aniline",
-        "verification_status": "unverified",
+        "verification_status": "quarantined",
         "source_verified": False,
+        "quarantine_id": "legacy-aniline-assays",
+        "quarantine_reviewed_on": "2026-12-31",
+        "quarantine_reason": "The cited NTP TR-211 concerns C.I. Acid Orange 10, not aniline. The legacy positive bacterial-mutation assertions conflict with the aniline discussion in the ICH M7(R2) Addendum. Raw records are retained for audit only, not reported as assay evidence.",
+        "quarantine_review_urls": ["https://ntp.niehs.nih.gov/publications/reports/tr/tr211", "https://www.fda.gov/media/170459/download"],
         "assay_data": [
             {"test": "Ames (TA98)", "result": "Positive", "condition": "+S9 activation", "source": "NTP TR-211"},
             {"test": "Ames (TA100)", "result": "Positive", "condition": "+S9 activation", "source": "NTP TR-211"},
@@ -90,15 +95,23 @@ KNOWN_MUTAGENS = {
         "class": 2,
         "name": "Aniline",
         "evidence": "Local dossier reports positive Ames evidence and cites NTP; not independently verified",
-        "verification_status": "unverified",
+        "verification_status": "quarantined",
         "source_verified": False,
+        "quarantine_id": "legacy-aniline-class-hint",
+        "quarantine_reviewed_on": "2026-12-31",
+        "quarantine_reason": "The legacy class hint relies on unsupported local positive-Ames assertions. The ICH M7(R2) Addendum describes aniline separately; this record cannot establish a mutagenicity result or ICH class.",
+        "quarantine_review_urls": ["https://www.fda.gov/media/170459/download"],
     },
     "c1ccc2c(c1)ccc3c2ccc4c3ccc5c4cccc5": {
         "class": 1,
         "name": "Benzo[a]pyrene",
         "evidence": "Local dossier labels this structure as a carcinogen/mutagen; identity and source assertions not independently verified",
-        "verification_status": "unverified",
+        "verification_status": "quarantined",
         "source_verified": False,
+        "quarantine_id": "legacy-benzoapyrene-identity",
+        "quarantine_reviewed_on": "2026-12-31",
+        "quarantine_reason": "The legacy graph has molecular formula C22H14; the named benzo[a]pyrene reference (PubChem CID 2336) is C20H12. Identity is inconsistent, so its historical class assertion is excluded.",
+        "quarantine_review_urls": ["https://pubchem.ncbi.nlm.nih.gov/compound/2336"],
     },
 }
 
@@ -274,8 +287,31 @@ def get_experimental_detail(smiles: str | None) -> dict[str, Any] | None:
     key = _local_lead_lookup_key(smiles)
     if not key:
         return None
-    record = next((entry for source, entry in EXPERIMENTAL_DB.items() if _local_lead_lookup_key(source) == key), None)
+    record = next((entry for source, entry in EXPERIMENTAL_DB.items()
+                   if entry.get("verification_status") != "quarantined" and _local_lead_lookup_key(source) == key), None)
     return {**deepcopy(record), **_local_lookup_metadata(key)} if record else None
+
+
+def _source_quality_issues(smiles: str) -> list[dict[str, Any]]:
+    """Expose exclusion provenance, never raw rejected assay/class assertions."""
+    key = _local_lead_lookup_key(smiles)
+    if key is None:
+        return []
+    issues = []
+    for dataset, records in (("local_assay_dossier", EXPERIMENTAL_DB), ("local_historical_dossier", KNOWN_MUTAGENS)):
+        for source, record in records.items():
+            if record.get("verification_status") != "quarantined" or _local_lead_lookup_key(source) != key:
+                continue
+            issues.append({
+                "record_id": record["quarantine_id"], "dataset": dataset,
+                "recorded_name": record["name"], "status": "quarantined",
+                "reason": record["quarantine_reason"],
+                "reviewed_on": record["quarantine_reviewed_on"],
+                "review_source_urls": list(record["quarantine_review_urls"]),
+                "used_as_assay_evidence": False, "used_for_ich_m7_class": False,
+                "negative_result_established": False,
+            })
+    return issues
 
 
 def _experimental_evidence(smiles: str, compound: str) -> list[dict[str, Any]]:
@@ -317,6 +353,7 @@ def _screening_error(message: str, structure_audit=None) -> dict[str, Any]:
     summary["expert_call"] = "Not performed (screening error)"
     result = {
         "status": "error",
+        "reference_review_version": REFERENCE_REVIEW_VERSION,
         "message": message,
         "class": UNASSIGNED_CLASS,
         "screening_method": SCREENING_METHOD,
@@ -324,6 +361,7 @@ def _screening_error(message: str, structure_audit=None) -> dict[str, Any]:
         "expert_alerts": [],
         "statistical_alerts": [],
         "historical_evidence": [],
+        "source_quality_issues": [],
         "shared_alerts": [],
         "screening_inventory": _rule_inventory(),
         "structure_audit": structure_audit or canonical_molecule_from_smiles(None)[1],
@@ -396,7 +434,9 @@ def assess_mutagenicity(
     # Neither the cited assays nor the dossier's identity/class claims are verified.
     lead_lookup_key = _local_lead_lookup_key(can_smiles)
     known = next(
-        (record for key, record in KNOWN_MUTAGENS.items() if lead_lookup_key is not None and _local_lead_lookup_key(key) == lead_lookup_key),
+        (record for key, record in KNOWN_MUTAGENS.items()
+         if record.get("verification_status") != "quarantined"
+         and lead_lookup_key is not None and _local_lead_lookup_key(key) == lead_lookup_key),
         None,
     )
     if known and lead_lookup_key is not None:
@@ -467,12 +507,14 @@ def assess_mutagenicity(
 
     result = {
         "status": "review" if historical_evidence or not expert_alerts else "alert",
+        "reference_review_version": REFERENCE_REVIEW_VERSION,
         "class": UNASSIGNED_CLASS,
         "screening_method": SCREENING_METHOD,
         "alerts": expert_alerts + historical_evidence,
         "expert_alerts": expert_alerts,
         "statistical_alerts": [],
         "historical_evidence": historical_evidence,
+        "source_quality_issues": _source_quality_issues(can_smiles),
         "shared_alerts": shared_alerts,
         "screening_inventory": screening_inventory,
         "structure_audit": structure_audit,

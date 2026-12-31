@@ -39,6 +39,7 @@ _REASONS = {
     "identity_conflict": ("동일성 충돌 · 구조 연결 보류", "Identity conflict; graph link withheld"),
     "unbound_structure": ("저장 구조·점검 연결 미확인", "Stored graph/audit binding not established"),
     "descriptor_failed": ("계산값 미확인", "Descriptor calculation unavailable"),
+    "disconnected_graph": ("다단편 입력 · 혼합물·염의 분배계수 모델이 없어 cLogP 보류", "Disconnected graph; cLogP withheld because no mixture/salt partition model is established"),
 }
 _SCOPES = {
     "available_reference": ("명칭 연결 참고 구조 · 동일성 미확인", "Name-linked reference graph; identity unverified"),
@@ -85,18 +86,20 @@ def _reference_graph(row):
 
 
 def _descriptors(molecule):
+    from rdkit import Chem
     from rdkit.Chem import Descriptors, Lipinski
 
+    single_fragment = len(Chem.GetMolFrags(molecule)) == 1
     values = {
         "molecular_weight": Descriptors.MolWt(molecule),
-        "logp": Descriptors.MolLogP(molecule),
+        "logp": Descriptors.MolLogP(molecule) if single_fragment else None,
         "tpsa": Descriptors.TPSA(molecule),
         "hbd": int(Lipinski.NumHDonors(molecule)),
         "hba": int(Lipinski.NumHAcceptors(molecule)),
         "rotatable_bonds": int(Lipinski.NumRotatableBonds(molecule)),
         "ring_count": int(Lipinski.RingCount(molecule)),
     }
-    if not all(math.isfinite(value) for value in values.values()):
+    if not all(math.isfinite(value) for metric, value in values.items() if metric != "logp" or single_fragment):
         raise ValueError("Nonfinite calculated descriptor")
     return values
 
@@ -115,6 +118,8 @@ def build_property_comparison(parent_smiles, parent_label, impurity_records, *, 
     """Keep every supplied row, including unavailable rows with missing values.
 
     Values are unrounded RDKit descriptors of all preserved graph fragments.
+    cLogP is withheld for disconnected graphs; no mixture/salt partition model,
+    composition or active-parent selection is inferred.
     Input order is retained and no name-to-structure inference is attempted.
     """
     records = impurity_records if isinstance(impurity_records, Sequence) and not isinstance(impurity_records, (str, bytes)) else []
@@ -138,24 +143,30 @@ def build_property_comparison(parent_smiles, parent_label, impurity_records, *, 
         parent = identifier == "parent"
         structure = source.get("structure") if isinstance(source.get("structure"), Mapping) else {}
         structure_status = structure.get("status") if isinstance(structure.get("status"), str) else ""
+        fragments = fresh.get("summary", {}).get("fragment_count") if fresh and status == "available" else None
+        logp_status = "disconnected_graph" if status == "available" and fragments > 1 else status
         scope = _l("입력된 현재 구조 · 물질 동일성 확인 아님", "Current supplied graph; substance identity not verified", locale) if parent else _l(*_SCOPES.get(structure_status, ("구조 범위 미확인", "Graph scope not established")), locale)
+        if fragments is not None and fragments > 1:
+            scope += _l(" · 보존된 전체 다단편 그래프; 개별 성분·혼합비·활성 모체를 선택하지 않음",
+                        " · Whole preserved disconnected graph; no component, composition or active parent selected", locale)
         source_titles, source_urls = (_l("입력 구조 · RDKit 계산", "Supplied graph · RDKit calculation", locale), "") if parent else _source_fields(source, locale)
         role = _l("현재 화합물", "Current compound", locale) if parent else _l("참고·후보·가설 구조", "Reference/candidate/hypothesis", locale)
         output.append({"comparison_id": identifier, "source_row_id": str(source.get("row_id", "")), "source_index": index,
                        "series": "parent" if parent else "reference", "series_label": role, "name": name,
                        "chart_label": (_l("현재", "Current", locale) if parent else f"{index:02d}") + " · " + name,
                        "status": status, "status_label": _l(*_REASONS[status], locale), "structure_scope": scope,
+                       "logp_status": logp_status, "logp_reason": _l(*_REASONS[logp_status], locale),
                        "identity_status": str(source.get("identity_status", "")), "source_titles": source_titles, "source_urls": source_urls,
                        "canonical_smiles": fresh.get("canonical_smiles") if fresh and status == "available" else None,
                        "graph_fingerprint": fresh.get("graph_fingerprint") if fresh and status == "available" else None,
                        "rdkit_version": fresh.get("rdkit_version") if fresh else None,
-                       "fragment_count": fresh.get("summary", {}).get("fragment_count") if fresh and status == "available" else None,
+                       "fragment_count": fragments,
                        **values})
     frame = pd.DataFrame(output)
     for metric, config in METRICS.items():
         if config[3]:
             frame[metric] = pd.array(frame[metric], dtype="Int64")
-    frame.attrs["method"] = "RDKit MolWt, MolLogP, TPSA and Lipinski graph descriptors; all fragments/charges/isotopes retained by strict-smiles.v1."
+    frame.attrs["method"] = "RDKit MolWt, TPSA and Lipinski graph descriptors on all preserved fragments; MolLogP only for a single connected graph. All charges/isotopes retained by strict-smiles.v1."
     frame.attrs["scope"] = "Calculated reference/candidate/hypothesis graph descriptors only; not measured properties, identity, formation, detection or toxicity findings."
     return frame
 
@@ -164,7 +175,7 @@ def build_property_chart(frame: pd.DataFrame, metric: str, selected_ids=None, *,
     """One raw-value axis per descriptor; parent always retained, eight references maximum."""
     if metric not in METRICS:
         raise ValueError("unknown_property_metric")
-    if frame.empty or not ((frame["series"] == "parent") & (frame["status"] == "available")).any():
+    if frame.empty or not ((frame["series"] == "parent") & (frame["status"] == "available") & frame[metric].notna()).any():
         return None
     eligible = frame[(frame["series"] == "reference") & (frame["status"] == "available")]
     chosen = eligible["comparison_id"].tolist()[:MAX_REFERENCES] if selected_ids is None else [item for item in eligible["comparison_id"] if item in selected_ids][:MAX_REFERENCES]
@@ -201,6 +212,10 @@ def render_property_comparison(parent_smiles, parent_label, impurity_records, *,
     frame = build_property_comparison(parent_smiles, parent_label, impurity_records, locale=locale)
     st.caption(_l("RDKit 구조 기반 계산값 비교 · 실측 물성·표준품 동일성·실제 불순물 검출을 뜻하지 않습니다.",
                   "RDKit graph-derived comparison; not measured properties, reference-standard identity or detected impurities.", locale))
+    disconnected = frame[(frame["status"] == "available") & (frame["fragment_count"] > 1)]
+    if not disconnected.empty:
+        st.info(_l("다단편 구조의 cLogP는 보류합니다. 혼합물·염의 분배계수 모델은 없으며, 나머지 물성은 보존된 전체 입력 그래프의 계산값입니다. 개별 성분·혼합비·활성 모체를 자동 선택하지 않습니다.",
+                   "cLogP is withheld for disconnected graphs. No mixture/salt partition model is established; other descriptors describe the whole preserved input graph. Individual components, composition and an active parent are not selected automatically.", locale))
     eligible = frame[(frame["series"] == "reference") & (frame["status"] == "available")]
     options = eligible["comparison_id"].tolist()
     names = dict(zip(eligible["comparison_id"], eligible["chart_label"]))
@@ -220,22 +235,26 @@ def render_property_comparison(parent_smiles, parent_label, impurity_records, *,
         alt_text = _l("구조 기반 계산 물성 비교", "Graph-derived property comparison", locale) + " · " + metric + _l(" · 현재 구조와 참고·후보·가설 구조의 원값; 실측·독성 순위 아님", " · raw descriptor values for current and reference/candidate/hypothesis graphs; not measurements or toxicity rankings", locale)
         st.altair_chart(chart, width="stretch", key=key_prefix + ":chart", alt=alt_text)
     else:
-        st.info(_l("현재 화합물 구조의 계산값을 확보하지 못해 비교 차트를 표시하지 않습니다.", "The current graph's descriptors are unavailable, so no comparison chart is displayed.", locale))
-    unavailable = frame[frame["status"] != "available"]
+        parent_disconnected = metric == "logp" and ((frame["series"] == "parent") & (frame["logp_status"] == "disconnected_graph")).any()
+        st.info(_l("현재 입력은 다단편 구조이므로 cLogP 비교 차트를 보류합니다.", "The current input is a disconnected graph, so its cLogP comparison chart is withheld.", locale) if parent_disconnected else
+                _l("현재 화합물 구조의 계산값을 확보하지 못해 비교 차트를 표시하지 않습니다.", "The current graph's descriptors are unavailable, so no comparison chart is displayed.", locale))
+    unavailable = frame[(frame["status"] != "available") | frame[metric].isna()].copy()
     if not unavailable.empty:
-        st.info(_l(f"구조 미확인·연결 보류 등으로 {len(unavailable)}개 항목은 계산하지 않았습니다. 0으로 대체하지 않습니다.", f"{len(unavailable)} entries were not calculated because their graphs or bindings are unavailable. They are not replaced with zero.", locale))
-        st.dataframe(unavailable[["name", "status_label", "source_titles"]].rename(columns={"name": _l("항목", "Entry", locale), "status_label": _l("계산하지 않은 이유", "Reason not calculated", locale), "source_titles": _l("출처", "Sources", locale)}), hide_index=True, width="stretch")
+        st.info(_l(f"구조·연결·물성 적용범위 미확인으로 {len(unavailable)}개 항목의 선택 물성을 보류했습니다. 0으로 대체하지 않습니다.", f"The selected descriptor is withheld for {len(unavailable)} entries because graph, binding or descriptor applicability is not established. Values are not replaced with zero.", locale))
+        unavailable["metric_reason"] = unavailable["logp_reason"] if metric == "logp" else unavailable["status_label"]
+        st.dataframe(unavailable[["name", "metric_reason", "source_titles"]].rename(columns={"name": _l("항목", "Entry", locale), "metric_reason": _l("계산하지 않은 이유", "Reason not calculated", locale), "source_titles": _l("출처", "Sources", locale)}), hide_index=True, width="stretch")
     label_note = _l("막대 라벨은 정수 개수입니다.", "Bar labels are integer counts.", locale) if METRICS[metric][3] else _l("막대 라벨은 소수 둘째 자리입니다.", "Bar labels use two decimal places.", locale)
-    st.caption(_l(f"유효 참고 구조 {len(options)}개 중 {len(chosen)}개 표시 · 값의 크기는 위험·적합성·실제 노출의 순위가 아닙니다. ",
-                  f"Showing {len(chosen)} of {len(options)} eligible reference graphs. Magnitudes do not rank risk, suitability or exposure. ", locale) + label_note +
+    plotted_references = len(frame[(frame["series"] == "reference") & frame["comparison_id"].isin(chosen) & frame[metric].notna()]) if chart is not None else 0
+    st.caption(_l(f"유효 참고 구조 {len(options)}개 중 선택 물성 {plotted_references}개 표시 · 값의 크기는 위험·적합성·실제 노출의 순위가 아닙니다. ",
+                  f"Showing the selected descriptor for {plotted_references} of {len(options)} eligible reference graphs. Magnitudes do not rank risk, suitability or exposure. ", locale) + label_note +
                _l(" 원값은 아래 표에 보존합니다.", " Raw values remain in the table below.", locale))
     with st.expander(_l("원값·구조 범위·출처", "Raw values, graph scope and sources", locale)):
         shown = frame[(frame["series"] == "parent") | frame["comparison_id"].isin(chosen) | (frame["status"] != "available")]
-        columns = ["name", *METRICS, "status_label", "structure_scope", "canonical_smiles", "source_titles", "source_urls"]
+        columns = ["name", *METRICS, "logp_reason", "status_label", "structure_scope", "canonical_smiles", "source_titles", "source_urls"]
         labels = {"name": _l("화합물·참고 명칭", "Compound/reference name", locale), "status_label": _l("계산 상태", "Calculation status", locale),
-                  "structure_scope": _l("구조의 범위", "Graph scope", locale), "canonical_smiles": "SMILES", "source_titles": _l("출처 제목", "Source titles", locale), "source_urls": _l("출처 URL", "Source URLs", locale)}
+                  "logp_reason": _l("cLogP 상태·사유", "cLogP status and reason", locale), "structure_scope": _l("구조의 범위", "Graph scope", locale), "canonical_smiles": "SMILES", "source_titles": _l("출처 제목", "Source titles", locale), "source_urls": _l("출처 URL", "Source URLs", locale)}
         labels.update({metric: metric_label(metric, locale) for metric in METRICS})
         st.dataframe(shown[columns].rename(columns=labels), hide_index=True, width="stretch")
         versions = " / ".join(dict.fromkeys(str(value) for value in shown["rdkit_version"].dropna()))
-        st.caption(_l("계산 방법: RDKit MolWt / MolLogP / TPSA / Lipinski. 염·전하·동위원소·분리 조각을 제거하지 않습니다. RDKit ",
-                      "Methods: RDKit MolWt / MolLogP / TPSA / Lipinski. Salts, charges, isotopes and disconnected fragments are retained. RDKit ", locale) + versions)
+        st.caption(_l("계산 방법: RDKit MolWt / TPSA / Lipinski. MolLogP는 단일 연결 그래프에서만 계산합니다. 염·전하·동위원소·분리 조각을 제거하지 않습니다. RDKit ",
+                      "Methods: RDKit MolWt / TPSA / Lipinski. MolLogP is calculated only for a single connected graph. Salts, charges, isotopes and disconnected fragments are retained. RDKit ", locale) + versions)

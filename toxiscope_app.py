@@ -20,7 +20,10 @@ from presentation.screening_visuals import (
     render_screening_banner, render_structure_features, render_rule_coverage,
     render_record_inventory, render_review_next_step, render_reference_calculation,
 )
-from core.qsar import TTC_CALCULATION_VERSION
+from core.qsar import REFERENCE_REVIEW_VERSION, TTC_CALCULATION_VERSION
+from core.degradation import DEGRADATION_REVIEW_VERSION
+from core.identity import LOOKUP_REVIEW_VERSION
+from core.reporting import degradation_quality_narrative
 from core.structure import PARSER_POLICY_VERSION, canonical_molecule_from_smiles, audit_rule_atoms
 from presentation.structure_visuals import render_structure_audit
 from core.functional_groups import describe_functional_groups
@@ -44,6 +47,7 @@ from presentation.sidebar_support import render_sidebar_support
 from presentation.nora_digest import render_nora_digest, invalidate_nora_digest
 from presentation.app_translations import text as tx, option_text, option_formatter
 from presentation.structure_translations import display_text as structure_text
+from presentation.validation_scope import render_analysis_scope, render_source_quality_issues, render_degradation_quality
 
 # Add the current directory to sys.path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -120,6 +124,8 @@ if st.session_state.get("be_result") is not None and (
 def _current_screening_output(result):
     if not isinstance(result, dict) or "screening_method" not in result:
         return False
+    if result.get("reference_review_version") != REFERENCE_REVIEW_VERSION:
+        return False
     structure = result.get("structure_audit")
     if not isinstance(structure, dict) or structure.get("parser_policy_version") != PARSER_POLICY_VERSION:
         return False
@@ -137,7 +143,9 @@ legacy_screening_reset = bool(
     or (
         st.session_state.evidence_package
         and (not _current_screening_output(st.session_state.evidence_package.get("assessment"))
-             or st.session_state.evidence_package.get("source_review_version") != PHARMACOPOEIAL_REVIEW_SCHEMA)
+             or st.session_state.evidence_package.get("source_review_version") != PHARMACOPOEIAL_REVIEW_SCHEMA
+             or st.session_state.evidence_package.get("degradation_review_version") != DEGRADATION_REVIEW_VERSION
+             or st.session_state.evidence_package.get("lookup_review_version") != LOOKUP_REVIEW_VERSION)
     )
 )
 if legacy_screening_reset:
@@ -240,6 +248,10 @@ def _origin_matches(origin, compound_name, structure):
 def _candidate_matches_structure(candidate, structure):
     if not isinstance(candidate, dict) or structure.get("status") != "passed":
         return False
+    provenance = candidate.get("provenance")
+    if (candidate.get("lookup_review_version") != LOOKUP_REVIEW_VERSION
+            or not isinstance(provenance, dict) or provenance.get("lookup_review_version") != LOOKUP_REVIEW_VERSION):
+        return False
     recorded = candidate.get("structure_audit")
     if not isinstance(recorded, dict):
         return False
@@ -307,12 +319,14 @@ def build_structure_profile(smiles_value):
     if mol is None:
         return None
     canonical_smiles = structure_audit["canonical_smiles"]
+    fragment_count = structure_audit["summary"]["fragment_count"]
+    logp_available = fragment_count == 1
     return {
         "mol": mol,
         "canonical_smiles": canonical_smiles,
         "formula": structure_audit["summary"]["formula"],
         "molecular_weight": round(Descriptors.MolWt(mol), 2),
-        "logp": round(Descriptors.MolLogP(mol), 2),
+        "logp": round(Descriptors.MolLogP(mol), 2) if logp_available else None,
         "tpsa": round(Descriptors.TPSA(mol), 2),
         "hbd": Lipinski.NumHDonors(mol),
         "hba": Lipinski.NumHAcceptors(mol),
@@ -320,6 +334,13 @@ def build_structure_profile(smiles_value):
         "ring_count": Lipinski.RingCount(mol),
         "heavy_atoms": mol.GetNumHeavyAtoms(),
         "structure_audit": structure_audit,
+        "property_scope": {
+            "basis": "whole_preserved_input_graph", "fragment_count": fragment_count,
+            "individual_component_or_active_parent_selected": False,
+            "composition_established": False,
+            "logp_status": "available" if logp_available else "withheld_disconnected_graph",
+            "logp_reason": None if logp_available else "No mixture/salt partition model is established for the disconnected input graph.",
+        },
     }
 
 def render_molecule_svg(mol, highlight_atoms=None, width=620, height=420, *, show_atom_indices=False, highlight_role=None):
@@ -669,7 +690,7 @@ def render_sar_results(res):
     review["functional_groups"] = copy.deepcopy(groups)
     alerts = toxic_alerts(res)
     digest_profile_fields = ("canonical_smiles", "formula", "molecular_weight", "logp", "tpsa", "hbd", "hba",
-                             "rotatable_bonds", "ring_count", "heavy_atoms", "structure_audit")
+                             "rotatable_bonds", "ring_count", "heavy_atoms", "structure_audit", "property_scope")
     digest_profile = {key: profile[key] for key in digest_profile_fields if key in profile} if profile else None
     digest_audit = res.get("structure_audit") or {}
     digest_name = st.session_state.get("assessment_compound_name", "")
@@ -740,6 +761,7 @@ def render_sar_results(res):
             features = render_structure_features(profile["canonical_smiles"] if profile else None)
     with signal_col:
         coverage = render_screening_banner(res, rule_atom_audit=review["rule_atom_audit"])
+        render_source_quality_issues(source_package if "source_quality_issues" in source_package else res)
         with st.container(border=True):
             render_rule_coverage(coverage, features)
             if res.get("historical_evidence"):
@@ -777,6 +799,9 @@ def render_sar_results(res):
             t("분자 구성, 분배·극성, 결합 특징을 같은 입력 구조에서 계산한 값입니다.",
               "Molecular composition, partition/polarity and bond features are calculated from the same input structure."))
         if profile:
+            if profile["property_scope"]["fragment_count"] > 1:
+                st.warning(t("다단편 입력의 cLogP는 보류합니다. 혼합물·염의 분배계수 모델은 없으며 나머지 물성은 보존된 전체 입력 그래프의 계산값입니다. 개별 성분·혼합비·활성 모체를 자동 선택하지 않습니다.",
+                             "cLogP is withheld for this disconnected input. No mixture/salt partition model is established; other descriptors describe the whole preserved input graph. Individual components, composition and an active parent are not selected automatically."))
             identity, polarity = st.columns(2, gap="medium")
             with identity:
                 with st.container(border=True, key="sar-property-identity"):
@@ -789,7 +814,9 @@ def render_sar_results(res):
                 with st.container(border=True, key="sar-property-polarity"):
                     st.markdown(t("#### 분배·극성", "#### Partition and polarity"))
                     a, b = st.columns(2)
-                    a.metric("cLogP", profile["logp"], border=True)
+                    a.metric("cLogP", profile["logp"] if profile["logp"] is not None else "—", border=True)
+                    if profile["logp"] is None:
+                        a.caption(t("다단편 구조 · 적용범위 미확인으로 보류", "Disconnected graph; applicability not established"))
                     b.metric("TPSA", profile["tpsa"], border=True)
                     st.caption(t("cLogP: 무차원 · TPSA: Å²", "cLogP: dimensionless · TPSA: Å²"))
             with st.container(border=True, key="sar-property-bonds"):
@@ -812,6 +839,7 @@ def render_sar_results(res):
         render_result_heading("impurities", tx("분해·불순물"),
             t("참고 구조, 시험 기록, 반응 가설을 각각의 출처와 조건에 연결해 살펴봅니다.",
               "Explore reference structures, study records and reaction hypotheses with their sources and conditions."))
+        render_degradation_quality(source_package.get("degradation_rule_audit"))
         render_impurity_inventory(impurity_inventory)
         with st.expander(tx("약전별 공개 자료·원문 확인"), icon=":material/menu_book:"):
             render_pharmacopoeial_review(pharmacopoeial_review)
@@ -884,7 +912,13 @@ def render_sar_results(res):
             t("근거 패키지, 서술형 초안, 구조 점검 기록을 각각 저장합니다.",
               "Save the evidence package, narrative draft and structure audit separately."))
         package = st.session_state.evidence_package or {}
-        narrative = generate_regulatory_narrative(res, st.session_state.get("assessment_compound_name") or "the submitted compound") + "\n\n" + pharmacopoeial_review_text(pharmacopoeial_review) + "\n\n" + impurity_inventory_text(impurity_inventory)
+        export_assessment = {**res, "source_quality_issues": package.get("source_quality_issues", res.get("source_quality_issues", []))}
+        narrative = "\n\n".join((
+            generate_regulatory_narrative(export_assessment, st.session_state.get("assessment_compound_name") or "the submitted compound"),
+            degradation_quality_narrative(package.get("degradation_rule_audit")),
+            pharmacopoeial_review_text(pharmacopoeial_review),
+            impurity_inventory_text(impurity_inventory),
+        ))
         export_package = {**package, "narrative": narrative, "structure_review": copy.deepcopy(review),
                           "pharmacopoeial_review": copy.deepcopy(pharmacopoeial_review), "impurity_inventory": copy.deepcopy(impurity_inventory)}
         if package.get("pharmacopoeial_review") != pharmacopoeial_review:
@@ -1012,6 +1046,7 @@ def render_structure_inputs(name):
 
 has_screening = bool(st.session_state.results and st.session_state.results.get("status") != "error")
 brand_header(compact=True)
+render_analysis_scope()
 if legacy_screening_reset:
     st.info(tx("계산·출처·표시 기준이 갱신되어 이전 구조 결과를 현재 화면에서 제외했습니다. 다시 분석해 주세요."))
 with st.container(key="analysis-navigation"):

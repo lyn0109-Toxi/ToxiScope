@@ -2,7 +2,11 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
+from importlib.metadata import PackageNotFoundError, version
+import platform
 from typing import Any
+
+from .qsar import REFERENCE_REVIEW_VERSION
 
 
 HARNESS_VERSION = "v4.7.0"
@@ -35,6 +39,12 @@ class HarnessGate:
 
 
 def get_harness_manifest(project_id: str = "TXS-2026-001", analyst: str = "Lee Young-nam") -> dict[str, Any]:
+    runtime_versions = {"python": platform.python_version()}
+    for package in ("rdkit", "streamlit", "numpy", "pandas"):
+        try:
+            runtime_versions[package] = version(package)
+        except PackageNotFoundError:
+            runtime_versions[package] = None
     return {
         "status": "Harness Active",
         "version": HARNESS_VERSION,
@@ -43,6 +53,7 @@ def get_harness_manifest(project_id: str = "TXS-2026-001", analyst: str = "Lee Y
         "project_id": project_id,
         "analyst": analyst,
         "timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "runtime_versions": runtime_versions,
         "rules": POLICY_RULES,
         "scope": "Software workflow and output completeness checks only; not scientific validation or regulatory acceptance.",
     }
@@ -66,6 +77,12 @@ def validate_assessment(result: dict[str, Any]) -> list[dict[str, Any]]:
     gates = [
         rdkit_status(),
         HarnessGate(
+            "Structure Input",
+            "fail" if result.get("status") == "error" else "pass" if (result.get("structure_audit") or {}).get("status") == "passed" else "review",
+            "Supplied-graph processing only; chemical identity is not verified. "
+            + str((result.get("structure_audit") or {}).get("status", "Not recorded")),
+        ),
+        HarnessGate(
             "Evidence Object",
             "pass" if evidence else "review",
             f"{len(evidence)} structured evidence item(s) attached.",
@@ -86,6 +103,13 @@ def validate_assessment(result: dict[str, Any]) -> list[dict[str, Any]]:
             "No final ICH M7 class is established by this rule-based screen. Qualified evidence review is required.",
         ),
         HarnessGate(
+            "Reference Integrity",
+            "pass" if result.get("reference_review_version") == REFERENCE_REVIEW_VERSION and not result.get("source_quality_issues") else "review",
+            f"Reference exclusion policy={result.get('reference_review_version', 'Not recorded')}; "
+            f"{len(result.get('source_quality_issues') or [])} known quarantined record(s) excluded. "
+            "This checks current exclusion metadata, not independent study validation or complete coverage.",
+        ),
+        HarnessGate(
             "Alert Traceability",
             "pass" if not alerts or all(a.get("alert") and a.get("method") for a in alerts) else "review",
             f"{len(alerts)} alert(s) with method labels.",
@@ -104,6 +128,8 @@ def validate_package(package: dict[str, Any]) -> list[dict[str, Any]]:
     known = package.get("known_impurity_matches", [])
     degradants = package.get("degradation_products", [])
     narrative = package.get("narrative", "")
+    rule_audit = package.get("degradation_rule_audit") or {}
+    quarantine_count = rule_audit.get("quarantined_rule_count", "Not recorded") if isinstance(rule_audit, dict) else "Not recorded"
     gates.extend(
         [
             asdict(
@@ -117,7 +143,7 @@ def validate_package(package: dict[str, Any]) -> list[dict[str, Any]]:
                 HarnessGate(
                     "Degradation Assessment",
                     "review",
-                    f"{len(degradants)} local reference candidate(s) or reaction-rule hypothesis row(s) recorded. Count traces software output only; formation, mechanism and impurity relevance are not validated and require qualified review. An empty result does not establish stability or absence of degradants.",
+                    f"{len(degradants)} local reference candidate(s) or reaction-rule hypothesis row(s) recorded; quarantined rule count={quarantine_count}. Count traces software output only; formation, mechanism and impurity relevance are not validated and require qualified review. An empty result does not establish stability or absence of degradants.",
                 )
             ),
             asdict(

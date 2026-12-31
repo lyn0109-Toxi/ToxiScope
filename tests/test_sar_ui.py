@@ -48,12 +48,14 @@ def test_rule_match_ui_has_atom_mapping_and_no_probability():
     assert "No statistical fragment alert identified" not in text
 
 
-def test_local_historical_dossier_is_visibly_unverified():
+def test_quarantined_historical_dossier_is_excluded_and_visibly_explained():
     app = _assess("Nc1ccccc1")
-    assert app.session_state["results"]["status"] == "review"
+    assert app.session_state["results"]["status"] == "alert"
     text = _visible_text(app)
-    assert "미검증 로컬 독성 기록" in text
-    assert "독립적으로 확인되지 않았습니다" in text
+    assert not app.session_state["results"]["historical_evidence"]
+    assert app.session_state["results"]["source_quality_issues"]
+    assert "물질·출처 연결 오류가 확인된 로컬 기록" in text
+    assert "제외는 음성 결과나 안전 판정이 아닙니다" in text
     assert "Confirmed in historical toxicology studies" not in text
     assert "Class 2" not in text
 

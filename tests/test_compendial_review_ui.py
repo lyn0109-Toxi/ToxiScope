@@ -252,7 +252,11 @@ def test_unverified_local_leads_and_actual_reaction_rule_hypotheses_remain_separ
         assert "실제 생성·검출·약전 적합성 미확정" in _text(app)
     assert app.session_state["degradants"] == products
     local = next(item for item in products if item["origin_kind"] == "legacy_local_reference")
-    assert local["known_match"]["parent_binding"]["graph_status"] == "mismatch"
+    binding = local["known_match"]["parent_binding"]
+    assert binding["graph_status"] == "quarantined"
+    assert binding["reference_canonical_smiles"] is None
+    assert binding["reference_graph_fingerprint"] is None
+    assert binding["source_quality_issues"]
     assert all(item["source_tier"] != "compendial" for item in local["evidence_objects"])
 
 

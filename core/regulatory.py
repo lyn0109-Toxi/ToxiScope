@@ -5,8 +5,8 @@ from .compendial import (
     get_regulatory_profile,
     match_known_impurities,
 )
-from .degradation import DEGRADATION_RULES, predict_degradation_products
-from .identity import get_smiles_from_name
+from .degradation import DEGRADATION_REVIEW_VERSION, DEGRADATION_RULES, build_degradation_review, predict_degradation_products
+from .identity import LOOKUP_REVIEW_VERSION, get_smiles_from_name
 from .harness import build_worker_report, get_harness_manifest, validate_assessment, validate_package
 from .qsar import (
     ASHBY_ALERTS,
@@ -18,7 +18,7 @@ from .qsar import (
     get_expert_rule_assessment,
     get_statistical_assessment,
 )
-from .reporting import generate_regulatory_narrative
+from .reporting import degradation_quality_narrative, generate_regulatory_narrative
 from .pharmacopoeia import SCHEMA as PHARMACOPOEIAL_REVIEW_SCHEMA, build_pharmacopoeial_review, pharmacopoeial_review_text
 from .impurities import build_impurity_inventory, impurity_inventory_text
 
@@ -52,21 +52,27 @@ def assess_genotoxicity(smiles, drug_substance_smiles=None, daily_dose_mg=10, co
 def build_evidence_package(compound_name, smiles, daily_dose_mg=10, *, dosage_form=None):
     assessment = assess_genotoxicity(smiles, daily_dose_mg=daily_dose_mg, compound_name=compound_name or "Submitted compound")
     known_matches = match_known_impurities(compound_name, smiles)
-    degradants = predict_degradation_products(smiles, parent_name=compound_name)
+    degradation_review = build_degradation_review(smiles, parent_name=compound_name)
+    degradants = degradation_review["products"]
     regulatory_profile = get_regulatory_profile(compound_name, smiles)
+    source_quality_issues = list(assessment.get("source_quality_issues") or []) + list(regulatory_profile.get("source_quality_issues") or [])
     compendial_review = build_pharmacopoeial_review(compound_name, smiles, dosage_form=dosage_form)
     impurity_inventory = build_impurity_inventory(compendial_review, degradants)
     return {
         "assessment": assessment,
+        "lookup_review_version": LOOKUP_REVIEW_VERSION,
+        "source_quality_issues": source_quality_issues,
         "known_impurity_matches": known_matches,
         "degradation_products": degradants,
+        "degradation_review_version": DEGRADATION_REVIEW_VERSION,
+        "degradation_rule_audit": degradation_review["rule_audit"],
         "regulatory_profile": regulatory_profile,
         "regulatory_source_map": regulatory_profile.get("regulatory_sources", []),
         "guideline_sources": GUIDELINE_SOURCES,
         "source_review_version": PHARMACOPOEIAL_REVIEW_SCHEMA,
         "pharmacopoeial_review": compendial_review,
         "impurity_inventory": impurity_inventory,
-        "narrative": generate_regulatory_narrative(assessment, compound_name or "the submitted compound") + "\n\n" + pharmacopoeial_review_text(compendial_review) + "\n\n" + impurity_inventory_text(impurity_inventory),
+        "narrative": generate_regulatory_narrative({**assessment, "source_quality_issues": source_quality_issues}, compound_name or "the submitted compound") + "\n\n" + degradation_quality_narrative(degradation_review["rule_audit"]) + "\n\n" + pharmacopoeial_review_text(compendial_review) + "\n\n" + impurity_inventory_text(impurity_inventory),
         "harness_manifest": get_harness_manifest(),
     }
 

@@ -1,0 +1,514 @@
+{
+  "schema": "structure-based-validation-summary.v1",
+  "review_date": "2026-12-31",
+  "created_utc": "2026-12-31T03:07:20.155031+00:00",
+  "status": "software_functional_verification_completed_pending_deployment",
+  "app": "ToxiScope",
+  "url": "https://toxiguard-ai-toxiscope.streamlit.app/",
+  "purpose": "약물 성분·유연물질·유전독성 관련 화학구조 기반 기능, 자료 무결성 및 해석 경계 재점검",
+  "disposition": {
+    "evidence_review": "conditional_use_for_structure_and_source_review",
+    "physical_sample_identification": "not_implemented",
+    "assay_and_related_substance_quantitation": "not_implemented",
+    "analytical_method_validation": "not_performed",
+    "genotoxicity_predictive_performance": "not_established",
+    "degradation_predictive_performance": "not_established",
+    "regulatory_product_acceptance": "not_established",
+    "final_software_validation": "completed_with_initial_failures_and_successful_serial_rerun",
+    "deployed_remediation": "pending"
+  },
+  "material_limitations": [
+    "독립적인 원시험 보고서 검토 자료집 없음. 공개 시험 요약은 원시험 검증이나 독립 연구 수가 아님.",
+    "외부 검증셋 성능·민감도·특이도·견고성·보정 확률·검증된 적용영역(AD) 없음.",
+    "독립 통계 기반 QSAR 모델 없음. 수동 SMARTS 5개는 ICH M7 전체 평가를 대신하지 않음.",
+    "실제 HPLC/LC-MS/NMR 원자료, 표준품 대조, 검량선·RRF·회수율·정밀성·LOD/LOQ 검증 dataset/정량 엔진 없음.",
+    "반응 원자·전하 보존 gate 통과는 실제 분해 경로·생성물·속도·수율 검증이 아님."
+  ],
+  "environments": {
+    "independent_and_prior_focused": {
+      "python": "3.14",
+      "rdkit": "2026.03.1",
+      "pytest": "9.2",
+      "scope": "각 audit에 기록된 기존 실행"
+    },
+    "final_integration": {
+      "python": "3.14.4",
+      "rdkit": "2026.9.3",
+      "streamlit": "1.69.0",
+      "status": "software_regression_completed",
+      "numpy": "2.4.4",
+      "pandas": "3.0.2"
+    },
+    "deployment_target": {
+      "python": "3.11",
+      "status": "pending_runtime_confirmation"
+    },
+    "remaining_difference": "로컬 Python3.14와 배포목표 Python3.11은 일치하지 않으며 최종 배포 동작 확인을 별도로 수행해야 함."
+  },
+  "versions": {
+    "reference_review_version": "legacy-dossier-quarantine.2026-12-31.v1",
+    "lookup_review_version": "local-library-quarantine.2026-12-31.v1",
+    "degradation_review_version": "degradation-rule-quarantine.v1"
+  },
+  "deployed_baseline": {
+    "status": "reproduced_before_remediation",
+    "evidence": "outputs/validation/structure-based-review/deployed-aniline-baseline.json",
+    "input": "Aniline",
+    "historical_evidence_count": 1,
+    "evidence_objects_count": 5,
+    "reference_review_version": null,
+    "degradation_review_version": null,
+    "lookup_review_version": null,
+    "note": "수정 전 실제 UI 내보내기. 수정본 배포 성공을 뜻하지 않음."
+  },
+  "requirements": [
+    {
+      "id": "R01",
+      "requirement": "화학구조 입력",
+      "implementation": "엄격 SMILES·원자가·입체·동위원소·fragment·canonical roundtrip. 잘못된 입력/이름/CX metadata 거부",
+      "verification": "독립80 probe 통과",
+      "use_disposition": "입력 그래프 검토용 조건부 사용",
+      "code_or_evidence": "core/structure.py"
+    },
+    {
+      "id": "R02",
+      "requirement": "성분 후보·출처",
+      "implementation": "명시적 이름/CAS/CID 후보 선택·원 제공 graph/ID 바인딩·잘못된 Atorvastatin 로컬 후보 제외·별도 외부동의",
+      "verification": "후보 바인딩·격리 회귀 수행",
+      "use_disposition": "참고 후보 탐색 가능; 시료/표준품 동일성 확증 아님",
+      "code_or_evidence": "core/identity.py"
+    },
+    {
+      "id": "R03",
+      "requirement": "구조·물성",
+      "implementation": "분자식/MW/TPSA는 whole-graph 계산값. 다단편 cLogP null 및 이유·차트 보류; 0으로 대체 안함",
+      "verification": "물성 보완 focused 회귀 통과",
+      "use_disposition": "계산 기술값 비교 가능; 혼합비·실측 물성 아님",
+      "code_or_evidence": "presentation/property_charts.py"
+    },
+    {
+      "id": "R04",
+      "requirement": "실제 시료 성분 확증",
+      "implementation": "크로마토그램/스펙트럼 기반 성분 동정·표준품 대조 엔진 없음",
+      "verification": "구현 없음",
+      "use_disposition": "미지원",
+      "code_or_evidence": "presentation/validation_scope.py"
+    },
+    {
+      "id": "R05",
+      "requirement": "유연물질 자료 목록",
+      "implementation": "부모 graph/name·원료/제형·각조·출처 바인딩. reference/candidate/unresolved 구분 및 염·다른 문자 자동 승계 금지",
+      "verification": "바인딩·무자료·출처 보존 점검 통과",
+      "use_disposition": "적재 참고 목록 검토 가능; 실제 검출/전체 DB 아님",
+      "code_or_evidence": "core/impurities.py"
+    },
+    {
+      "id": "R06",
+      "requirement": "분해 가설",
+      "implementation": "탈탄산/nitro 격리·고리 가수분해 보류. 활성 비고리 outcome 전체에 +H2O 원자/동위원소·전하 gate와 audit",
+      "verification": "재현 결함 차단·회귀 통과",
+      "use_disposition": "제한된 미검증 가설; 실제 생성/경로/예측 정확도 미확립",
+      "code_or_evidence": "core/degradation.py"
+    },
+    {
+      "id": "R07",
+      "requirement": "개별 유전독성 근거",
+      "implementation": "4-아미노페놀5행·살리실산5행·테오필린6행. 종말점/조건/평가한계/출처 분리",
+      "verification": "exact-graph 연결·조건 보존 점검 통과",
+      "use_disposition": "공개 요약 검토 가능; 원시험 독립 검토 미확립",
+      "code_or_evidence": "core/genotoxicity.py"
+    },
+    {
+      "id": "R08",
+      "requirement": "제한 구조 경고",
+      "implementation": "SMARTS5개. 무매치·미적재·입력오류·부분실행 구분. NDMA/hydrazine 0매치 예시는 커버리지 한계",
+      "verification": "규칙 실행·원자 연결·상태 점검 수행",
+      "use_disposition": "선별/검토 준비만 가능; 음성·안전·전체유전독성 판정 아님",
+      "code_or_evidence": "core/qsar.py"
+    },
+    {
+      "id": "R09",
+      "requirement": "검증된 ICH M7 예측/분류",
+      "implementation": "독립 통계모델·검증 AD·외부 성능 데이터 없음. 최종 class/전체결론/물질별 AI 미확정",
+      "verification": "필요 증거 미확립",
+      "use_disposition": "검증된 최종 분류 도구로 사용 불가",
+      "code_or_evidence": "core/qsar.py"
+    },
+    {
+      "id": "R10",
+      "requirement": "TTC 참고 환산",
+      "implementation": "µg/day×1000÷mg/day. 10µg/day/500mg/day=20ppm; 무효/구버전 보류. 부모 용량을 자식 노출로 복사 안함",
+      "verification": "단위·입력·버전 회귀 통과",
+      "use_disposition": "일반 참고 계산; 제품 규격·실측 노출·물질별 AI 아님",
+      "code_or_evidence": "core/reporting.py"
+    },
+    {
+      "id": "R11",
+      "requirement": "함량·유연물질 정량/분석법 검증",
+      "implementation": "피크 면적·검량선·RRF·회수율·정밀성·LOD/LOQ 분석 입력/엔진 없음",
+      "verification": "구현 없음",
+      "use_disposition": "미지원",
+      "code_or_evidence": "presentation/validation_scope.py"
+    },
+    {
+      "id": "R12",
+      "requirement": "잘못된 자료 제외",
+      "implementation": "Aniline 출처/시험 주장·Benzo[a]pyrene 이름/구조·Atorvastatin 부모 graph 격리. source_quality_issues 경고/URL/사유 보존",
+      "verification": "개별 회귀 및 보고 통합 보완",
+      "use_disposition": "제외는 음성 또는 안전 판정 아님",
+      "code_or_evidence": "core/regulatory.py"
+    },
+    {
+      "id": "R13",
+      "requirement": "오류·구버전 재사용 차단",
+      "implementation": "잘못된 SMILES는 검증 체계에서 실패. 조회/근거/분해 및 구조 해석/TTC/출처 버전으로 캐시·후보·결과 재사용 차단",
+      "verification": "전체 범위 점검 및 최초 실패 직렬 재시험 완료; 배포 확인 대기",
+      "use_disposition": "현재 기준 재평가 전제. 이전 저장 결과는 감사용",
+      "code_or_evidence": "toxiscope_app.py"
+    },
+    {
+      "id": "R14",
+      "requirement": "UI·TXT·JSON 일관성",
+      "implementation": "기능 범위·격리 사유·검토 버전·원자/출처/TTC 저장 결과·전문가 검토 필요 보존. 실제 다운로드 설명문에 통합 출처 결함·분해 감사 내역 포함",
+      "verification": "다운로드 7개 시험 및 전체 범위 점검 완료; 배포 확인 대기",
+      "use_disposition": "근거 검토용 내보내기; 규제 승인 보고서 아님",
+      "code_or_evidence": "presentation/validation_scope.py"
+    },
+    {
+      "id": "R15",
+      "requirement": "실제 배포 동일본",
+      "implementation": "배포 전 Aniline 기준 자료 확보. harness_manifest.runtime_versions에 Python/RDKit/Streamlit/numpy/pandas 기록; 수정 배포·버전·한국어/영문·JSON 재확인 필요",
+      "verification": "대기",
+      "use_disposition": "최종 배포 사용 확인 전 완료 선언 보류",
+      "code_or_evidence": "outputs/validation/structure-based-review/deployed-aniline-baseline.json"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-G01",
+      "severity": "높음",
+      "observed_problem": "Aniline TA98/TA100 양성 주장에 다른 물질 C.I.AcidOrange10의 NTP TR-211을 인용",
+      "local_remediation": "잘못된 assay/historical 주장과 class hint 격리. 원자료 감사용 보존, 사유·공식URL만 정상출력",
+      "residual_limit": "새 음성 결과/새class로 대체하지 않음",
+      "status": "local_remediation_software_verified_pending_deployment"
+    },
+    {
+      "id": "F-G02",
+      "severity": "높음",
+      "observed_problem": "Benzo[a]pyrene 이름의 로컬 graph C22H14와 이름연결 C20H12 불일치",
+      "local_remediation": "잘못된 class hint 격리. 자동 구조 교체하지 않음",
+      "residual_limit": "실물 동일성 미확인",
+      "status": "local_remediation_software_verified_pending_deployment"
+    },
+    {
+      "id": "F-G03",
+      "severity": "높음",
+      "observed_problem": "Atorvastatin local graph C25H26FNO5S와 이름연결 C33H35FN2O5 불일치",
+      "local_remediation": "정상 로컬 후보 제외·profile SMILES None·parent binding quarantined·lookup version",
+      "residual_limit": "출처 후보를 다시 확인/선택해야 함",
+      "status": "local_remediation_software_verified_pending_deployment"
+    },
+    {
+      "id": "F-D01",
+      "severity": "높음",
+      "observed_problem": "탈탄산 C2 입력에서 ethane C2+CO2 C1 생성; H 표현 의존",
+      "local_remediation": "규칙 실행 전 전체 격리·사유/raw SMARTS 보존",
+      "residual_limit": "새반응모델 또는 과학적 생성물 검증 아님",
+      "status": "local_remediation_software_verified_pending_deployment"
+    },
+    {
+      "id": "F-D02",
+      "severity": "높음",
+      "observed_problem": "고리 ester/amide C4에서 두 C3 산물 생성",
+      "local_remediation": "고리 scissile bond 입력 실행보류. 활성 outcome +H2O 원자·동위원소·전하 gate",
+      "residual_limit": "보존 통과가 실제 경로/제품 검증은 아님",
+      "status": "local_remediation_software_verified_pending_deployment"
+    },
+    {
+      "id": "F-D03",
+      "severity": "높음",
+      "observed_problem": "Nitro reduction 제품의 양전하 유지 및 비방향족 입력 적용",
+      "local_remediation": "규칙 전체 격리·하위 산물 선별 전달 차단",
+      "residual_limit": "화학적 변환·적용범위 검증 필요",
+      "status": "local_remediation_software_verified_pending_deployment"
+    },
+    {
+      "id": "F-P01",
+      "severity": "중간",
+      "observed_problem": "다단편 계산 cLogP가 실제 혼합물/물질 분배계수처럼 보일 가능성",
+      "local_remediation": "cLogP null·이유와 차트 보류. 나머지 whole-graph값/fragment 보존",
+      "residual_limit": "혼합비·활성parent·실측logP/logD 추론 안함",
+      "status": "local_remediation_software_verified_pending_deployment"
+    },
+    {
+      "id": "F-I01",
+      "severity": "중간",
+      "observed_problem": "이전 자료·규칙·lookup snapshot 재사용 및 invalid SMILES의 harness 해석 경계",
+      "local_remediation": "새review version으로재사용차단·재평가. invalid구조fail. 격리 경고/TXT/JSON 보존",
+      "residual_limit": "최종 소프트웨어 회귀 확인. 공개 앱 배포·브라우저 확인 대기",
+      "status": "local_remediation_software_verified_pending_deployment"
+    },
+    {
+      "id": "F-I02",
+      "severity": "중간 (P2)",
+      "observed_problem": "내보내기 설명문 재생성에서 통합 source_quality_issues와 분해 규칙 감사 내역이 누락되어 Atorvastatin 화면 경고와 TXT가 불일치",
+      "local_remediation": "실제 다운로드 경로에 통합 출처 결함과 분해 감사 내역을 전달. TXT·JSON·미리보기 일치, 격리·보류 규칙 보존을 다운로드 버튼 캡처 시험으로 확인",
+      "residual_limit": "다운로드 집중 7개 시험 및 최종 소프트웨어 회귀 확인. 배포·브라우저 확인 대기",
+      "status": "local_remediation_software_verified_pending_deployment",
+      "evidence": "outputs/validation/structure-based-review/export-integrity.xml"
+    }
+  ],
+  "test_evidence_not_additive": [
+    {
+      "id": "structure-probes",
+      "passed": 80,
+      "failed": 0,
+      "artifact": "outputs/validation/structure-based-review/structure-independent-probes.json",
+      "scope": "독립 입력/그래프/후보 provenance probe"
+    },
+    {
+      "id": "genotox-focused",
+      "passed": 318,
+      "subtests_passed": 31,
+      "artifact": "outputs/validation/structure-based-review/genotox-regression-results.xml",
+      "scope": "최종10개 파일; 앞선221개 실행과 중복. 합산 금지"
+    },
+    {
+      "id": "impurity-focused",
+      "passed": 103,
+      "subtests_passed": 2,
+      "artifact": "outputs/validation/structure-based-review/impurity-audit.md",
+      "scope": "관련6개 파일; 후속 isotope case 추가 전. 최종16개 격리 회귀와 중복"
+    },
+    {
+      "id": "impurity-quarantine-final",
+      "passed": 16,
+      "artifact": "tests/test_degradation_quarantine.py",
+      "scope": "최종 격리 집중 회귀"
+    },
+    {
+      "id": "impurity-independent",
+      "input_cases": 11,
+      "passed_checks": 7,
+      "artifact": "outputs/validation/structure-based-review/impurity-audit.json",
+      "scope": "이전규칙/수정본 before-after. 예측 성능 benchmark 아님"
+    },
+    {
+      "id": "disconnected-property-focused",
+      "passed": 39,
+      "artifact": "outputs/validation/structure-based-review/disconnected-property-remediation.json",
+      "scope": "다단편 cLogP 및 한국어/영문 UI focused 회귀"
+    },
+    {
+      "id": "export-integrity",
+      "passed": 7,
+      "duration_seconds": 34.91,
+      "artifact": "outputs/validation/structure-based-review/export-integrity.xml",
+      "scope": "실제 st.download_button 출력 캡처로 TXT·JSON·미리보기의 출처 결함·격리·보류 규칙 일치 확인. 전체 회귀와 합산 금지"
+    }
+  ],
+  "test_totals_policy": "범위가 겹치는 focused 실행을 합산하지 않음. 전체 회귀는 root의 최종 단일 실행 결과만 기록.",
+  "final_verification": {
+    "status": "software_completed_pending_deployment",
+    "commit": null,
+    "branch": null,
+    "full_regression": {
+      "status": "completed_with_initial_failures_and_successful_serial_rerun",
+      "command": null,
+      "initial_primary_tests": 2100,
+      "initial_primary_passed": 2092,
+      "initial_primary_failed": 8,
+      "initial_failure_breakdown": {
+        "apptest_timeouts": 6,
+        "prequarantine_fixture_expectations": 2
+      },
+      "initial_subtests_passed": 31,
+      "serial_rerun_primary_tests": 9,
+      "serial_rerun_passed": 9,
+      "serial_rerun_failed": 0,
+      "serial_rerun_errors": 0,
+      "final_unique_primary_covered": 2101,
+      "final_subtests_passed": 31,
+      "unresolved_functional_failures": 0,
+      "skipped": 0,
+      "counting_policy": "최초 2100개 primary 중 8개 재시험 및 새 차단 시험 1개. 2101개가 한 번의 실행에서 모두 통과했다는 의미가 아님. XML 합계 2131에는 부분시험 31개가 포함됨.",
+      "artifacts": [
+        "outputs/validation/structure-based-review/final-shard-0.xml",
+        "outputs/validation/structure-based-review/final-shard-1.xml",
+        "outputs/validation/structure-based-review/final-shard-2.xml",
+        "outputs/validation/structure-based-review/final-serial-rerun.xml",
+        "outputs/validation/structure-based-review/final-serial-rerun-nodes.json"
+      ],
+      "source_manifest": "outputs/validation/structure-based-review/final-source-manifest.json",
+      "shard_manifest": "outputs/validation/structure-based-review/final-test-shards.json",
+      "functional_disposition": "conditional_functional_confirmation_with_initial_UI_timeouts_and_reruns_disclosed",
+      "consolidated_artifact": "outputs/validation/structure-based-review/final-functional-validation.json",
+      "source_manifest_mismatches": 0,
+      "serial_timeout_limits_changed": false
+    },
+    "static_checks": {
+      "status": "grammar_and_direct_whitespace_checks_passed_git_diff_check_incomplete",
+      "python311_grammar": {
+        "status": "passed",
+        "files": 160,
+        "errors": 0,
+        "artifact": "outputs/validation/structure-based-review/python311-syntax-check.json",
+        "scope": "문법 호환성만 확인. 실제 Python 3.11 실행 검증 아님"
+      },
+      "source_trailing_whitespace": {
+        "status": "passed",
+        "files": 32,
+        "violations": 0,
+        "method": "배포 대상 Python 소스 원문에서 후행 공백을 도구로 문자 검사",
+        "scope": "git diff --check 실행 완료를 뜻하지 않음"
+      },
+      "git_diff_check": {
+        "status": "not_completed_due_to_io_stall",
+        "scope": "이전 대용량 tracked outputs 읽기 정체로 미완료. 32개 배포 대상 소스 직접 문자검사로 보완"
+      }
+    },
+    "deployment": {
+      "status": "pending",
+      "commit": null,
+      "versions_verified": false
+    },
+    "browser": {
+      "status": "pending",
+      "evidence": []
+    },
+    "final_signoff": "pending",
+    "known_remaining_limits": [
+      "병렬 UI 실행의 지연 원인 및 견고성 미확립",
+      "로컬 Python 3.14.4와 배포 대상 Python 3.11 차이; 3.11 문법 160개 통과만 확인",
+      "최종 배포·브라우저 확인 대기",
+      "모델·분해 과학적 검증 및 분석법 밸리데이션 미확립"
+    ]
+  },
+  "official_sources": [
+    {
+      "id": "ich-m7-r2",
+      "title": "ICH M7(R2), FDA July2023",
+      "url": "https://www.fda.gov/media/170461/download",
+      "relevance": "상보적 전문가 규칙 기반/통계 기반 방법 및 모델 검증·전문가 해석"
+    },
+    {
+      "id": "oecd-qaf2",
+      "title": "OECD (Q)SAR Assessment Framework, second edition,2024-11-15",
+      "url": "https://www.oecd.org/en/publications/q-sar-assessment-framework-guidance-for-the-regulatory-assessment-of-quantitative-structure-activity-relationship-models-and-predictions-second-edition_bbdac345-en.html",
+      "relevance": "모델/예측/다중예측 결과의 규제 목적 평가, AD·성능 증거"
+    },
+    {
+      "id": "ich-q2-r2",
+      "title": "ICH Q2(R2), FDA Final March2024",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q2r2-validation-analytical-procedures",
+      "relevance": "목적·범위에 맞는 분석법 성능 및 측정 자료"
+    },
+    {
+      "id": "ich-q14",
+      "title": "ICH Q14, FDA Final March2024",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q14-analytical-procedure-development",
+      "relevance": "분석법 개발 목적·성능기준·과학적 근거"
+    },
+    {
+      "id": "oecd-tg471",
+      "title": "OECD TG471 Bacterial Reverse Mutation Test",
+      "url": "https://www.oecd.org/en/publications/test-no-471-bacterial-reverse-mutation-test_9789264071247-en.html",
+      "relevance": "세균 돌연변이 종말점과 시험 조건. 전체 유전독성 결론과 구분"
+    },
+    {
+      "id": "ich-q3a-r2",
+      "title": "ICH Q3A(R2)",
+      "url": "https://ich.org/guidelines/q3a/",
+      "relevance": "원료의약품 불순물 맥락"
+    },
+    {
+      "id": "ich-q3b-r2",
+      "title": "ICH Q3B(R2)",
+      "url": "https://ich.org/guidelines/q3b/",
+      "relevance": "완제 분해산물 맥락"
+    }
+  ],
+  "sources_retrieved_on": "2026-12-31",
+  "scope": "소프트웨어·자료 무결성·근거 검토 경계. 과학적 독성/분해 모델, 분석법 또는 제품 규제 적합성 인증이 아님.",
+  "environment_incidents": [
+    {
+      "stage": "initial_full_regression_collection",
+      "status": "interrupted_due_to_environment_io_not_test_failure",
+      "elapsed_seconds": 141.97,
+      "observation": "iCloud 내 presentation/__pycache__/ntr_visuals.cpython-314.pyc 읽기에서 collection 정체. 시험 실패로 집계하지 않음.",
+      "reproduction_action": "캐시·출력·비밀 파일을 제외한 동일 소스 197개를 /private/tmp/toxiscope-validation-checkout 에 복사하여 같은 venv로 전체 회귀 재실행.",
+      "source_file_count": 197,
+      "source_manifest": "outputs/validation/structure-based-review/full-regression-source-manifest.json",
+      "rerun_status": "superseded_by_final_sharded_source_snapshot"
+    },
+    {
+      "stage": "intermediate_full_regression_snapshots",
+      "status": "superseded_by_final_sharded_source_snapshot",
+      "observation": "초기 스냅샷 부분 실행에서 격리 후 graph_status 기대값이 남은 기존 시험 1건을 발견해 갱신 후 통과. 내보내기 추가 수정으로 두 번째 부분 실행을 중단. 최종 회귀 실패/합계로 집계하지 않음.",
+      "final_source_directory": "/private/tmp/toxiscope-validation-final",
+      "final_source_file_count": 197,
+      "final_source_manifest": "outputs/validation/structure-based-review/final-source-manifest.json",
+      "final_test_shards_manifest": "outputs/validation/structure-based-review/final-test-shards.json",
+      "test_file_count": 79,
+      "shard_test_file_counts": [
+        25,
+        27,
+        27
+      ],
+      "final_rerun_status": "completed_with_initial_failures_and_successful_serial_rerun"
+    },
+    {
+      "stage": "final_three_shards_and_serial_rerun",
+      "status": "completed_with_initial_failures_and_successful_serial_rerun",
+      "first_execution": {
+        "primary_tests": 2100,
+        "primary_passed": 2092,
+        "primary_failed": 8,
+        "subtests_passed": 31,
+        "skipped": 0,
+        "xml_cases_including_subtests": 2131
+      },
+      "failure_classification": {
+        "apptest_timeouts": 6,
+        "timeout_limits_seconds": [
+          30,
+          45
+        ],
+        "quarantine_prechange_fixture_expectations": 2
+      },
+      "fixture_changes_only": [
+        "tests/test_workbench_ui.py: Caffeine 로컬 예시의 명시적 적용으로 변경하고 Atorvastatin 로컬 차단 시험 1개 추가",
+        "tests/test_screening_data.py: Aniline 정상 근거 4개 기대를 규칙 1개·제외 결함 2개로 갱신"
+      ],
+      "application_runtime_changes_after_final_source_snapshot": false,
+      "serial_rerun": {
+        "tests": 9,
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xml_duration_seconds": 38.345,
+        "artifact": "outputs/validation/structure-based-review/final-serial-rerun.xml"
+      },
+      "final_coverage": {
+        "unique_primary_cases": 2101,
+        "subtests_passed": 31,
+        "unresolved_functional_failures": 0,
+        "skipped": 0
+      },
+      "remaining_limit": "병렬 UI 실행의 지연 원인과 견고성은 확정하지 못함. 직렬 재시험 통과가 병렬 환경 성능 보장을 뜻하지 않음."
+    }
+  ],
+  "runtime_traceability": {
+    "export_field": "harness_manifest.runtime_versions",
+    "components": [
+      "Python",
+      "RDKit",
+      "Streamlit",
+      "numpy",
+      "pandas"
+    ],
+    "local_implementation": "added",
+    "deployed_runtime_verification": "pending"
+  }
+}

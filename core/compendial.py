@@ -7,6 +7,9 @@ from typing import Any
 from .structure import canonical_molecule_from_smiles
 
 
+LOCAL_REFERENCE_REVIEW_VERSION = "local-library-quarantine.2026-12-31.v1"
+
+
 GUIDELINE_SOURCES = [
     {
         "name": "FDA ICH M7(R2) Guidance / Q&A",
@@ -34,6 +37,14 @@ GUIDELINE_SOURCES = [
 PHARMACOPEIA_DB: dict[str, dict[str, Any]] = {
     "Atorvastatin": {
         "smiles": "CC(C)c1c(C(=O)Nc2ccccc2)c(c(s1)c3ccc(F)cc3)C(O)CC(O)CC(=O)O",
+        "structure_verification_status": "quarantined",
+        "structure_quarantine": {
+            "record_id": "library:Atorvastatin", "recorded_name": "Atorvastatin",
+            "status": "quarantined", "reviewed_on": "2026-12-31",
+            "reason": "The legacy parent graph has formula C25H26FNO5S and contains sulfur; the named atorvastatin reference (PubChem CID 60823) has formula C33H35FN2O5 and a different graph. This structure is excluded from candidate lookup and reference graph matching. No replacement identity is inferred.",
+            "review_source_urls": ["https://pubchem.ncbi.nlm.nih.gov/compound/60823"],
+            "identity_established": False,
+        },
         "monograph_ref": "USP / EP related substances framework; verify against current licensed monograph.",
         "dmf_summary": "Control strategy should connect oxidative degradation, lactonization, esterification-related impurities, and validated stability-indicating methods.",
         "impurities": [
@@ -228,8 +239,11 @@ def _parent_binding(name: str | None, smiles: str | None, reference=None) -> dic
     reference = reference if reference is not None else _parent_reference(name)
     parent, data, name_match = reference if reference else (None, {}, "none")
     _, submitted = canonical_molecule_from_smiles(smiles)
-    _, stored = canonical_molecule_from_smiles(data.get("smiles"))
-    if smiles is None:
+    quarantined = data.get("structure_verification_status") == "quarantined"
+    _, stored = canonical_molecule_from_smiles(None if quarantined else data.get("smiles"))
+    if quarantined:
+        graph_status = "quarantined"
+    elif smiles is None:
         graph_status = "not_checked"
     elif submitted["status"] != "passed" or stored["status"] != "passed":
         graph_status = "unavailable"
@@ -246,7 +260,9 @@ def _parent_binding(name: str | None, smiles: str | None, reference=None) -> dic
         "reference_graph_fingerprint": stored["graph_fingerprint"],
         "graph_status": graph_status,
         "submitted_processing_status": submitted["status"],
-        "reference_processing_status": stored["status"],
+        "reference_processing_status": "quarantined" if quarantined else stored["status"],
+        "reference_review_version": LOCAL_REFERENCE_REVIEW_VERSION,
+        "source_quality_issues": [deepcopy(data["structure_quarantine"])] if quarantined else [],
         "identity_verified": False,
         "source_verified": False,
         "scope": "Technical graph comparison to an unverified local reference only; a name or graph match does not verify chemical identity, pharmacopoeial coverage or source content. Salts, isotopes and stereochemistry are not normalized away.",
@@ -266,6 +282,13 @@ def get_pharmacopeia_info(name: str | None) -> dict[str, Any] | None:
         reference_status="Name-linked local reference candidate; pharmacopoeial inclusion and chemical identity are not confirmed.",
     )
     profile["impurities"] = [_label_local_class(item) for item in profile.get("impurities", [])]
+    profile["reference_review_version"] = LOCAL_REFERENCE_REVIEW_VERSION
+    profile["source_quality_issues"] = []
+    if data.get("structure_verification_status") == "quarantined":
+        # Preserve the raw graph in PHARMACOPEIA_DB for audit, never as a
+        # selectable/usable parent structure in a normal returned profile.
+        profile["smiles"] = None
+        profile["source_quality_issues"] = [deepcopy(data["structure_quarantine"])]
     return profile
 
 

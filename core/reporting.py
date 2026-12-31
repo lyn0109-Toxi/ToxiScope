@@ -2,7 +2,7 @@ import math
 from collections.abc import Mapping
 from numbers import Integral, Real
 
-from .qsar import TTC_CALCULATION_VERSION
+from .qsar import REFERENCE_REVIEW_VERSION, TTC_CALCULATION_VERSION
 from .structure import audit_rule_atoms
 
 
@@ -25,6 +25,50 @@ def _finite_real(value):
 
 def _finite_positive(value):
     return _finite_real(value) and value > 0
+
+
+def source_quality_narrative(result):
+    """Keep excluded reference records visible without repeating invalid claims."""
+    current = result.get("reference_review_version") == REFERENCE_REVIEW_VERSION
+    issues = result.get("source_quality_issues", [])
+    issues = issues if isinstance(issues, list) else []
+    lines = [
+        "Reference integrity review:",
+        "- Reference review version: " + _metadata_text(result.get("reference_review_version")),
+        "- Review state: " + ("Current exclusion policy applied." if current else "Missing or older exclusion policy; reassessment required."),
+    ]
+    for issue in issues:
+        if not isinstance(issue, Mapping):
+            continue
+        lines.append("- Quarantined reference: " + _metadata_text(issue.get("recorded_name"))
+                     + " | " + _metadata_text(issue.get("reason")))
+        urls = issue.get("review_source_urls", [])
+        if isinstance(urls, list):
+            lines.extend("  Review source: " + url for url in urls if isinstance(url, str) and url.startswith("https://"))
+    if issues:
+        lines.append("Excluded legacy records are not assay evidence or an ICH M7 class. Their exclusion does not establish a negative result or safety.")
+    else:
+        lines.append("No known quarantined record is linked by this lookup; this does not establish complete source coverage or independently verified studies.")
+    return "\n".join(lines)
+
+
+def degradation_quality_narrative(audit):
+    """Report withheld rules separately from accepted, unvalidated hypotheses."""
+    if not isinstance(audit, Mapping):
+        return "Degradation rule review: not recorded; rule coverage and product formation are not established."
+    lines = ["Degradation rule integrity review:",
+             "- Review version: " + _metadata_text(audit.get("version")),
+             "- Chemical prediction validated: No. Formation established: No."]
+    rules = audit.get("rules", [])
+    for rule in rules if isinstance(rules, list) else []:
+        if not isinstance(rule, Mapping):
+            continue
+        lines.append("- " + _metadata_text(rule.get("rule_name")) + ": "
+                     + _metadata_text(rule.get("execution_status")))
+        if rule.get("quarantine_reason"):
+            lines.append("  Withheld: " + _metadata_text(rule.get("quarantine_reason")))
+    lines.append("Atom/charge conservation is a necessary technical check, not chemical or experimental validation. Withheld rules and empty product lists do not establish stability or absence of impurities.")
+    return "\n".join(lines)
 
 
 def _ttc_narrative_context(ttc):
@@ -82,6 +126,7 @@ def generate_regulatory_narrative(result: dict, compound_name: str = "the submit
 
     return f"""
 A limited rule-based structural alert screen was requested for {compound_name}. This output supports evidence review; it does not establish an ICH M7 classification.
+The application processes supplied molecular graphs and source records. It does not identify constituents in a physical sample, quantify assay/purity or related substances, or validate an HPLC/LC-MS/NMR analytical procedure.
 
 Assessment result:
 - Classification: {result.get('class', 'Not determined')}
@@ -98,6 +143,8 @@ Technical audit (same-method processing; not identity or biological validation):
 - Raw input SHA-256 (snapshot): {raw_hash}
 - Fresh stored-rule atom consistency: {audit_status}
 - Review use: {'Technical consistency only; biological interpretation remains undetermined.' if current_rule_finding else 'Stored findings are not a fresh verified rule claim; reassessment is required.'}
+
+{source_quality_narrative(result)}
 
 Exposure calculation context (not a compound-specific acceptable intake or control decision):
 - Generic TTC calculation: {exposure['intake']}

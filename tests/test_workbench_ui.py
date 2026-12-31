@@ -303,13 +303,13 @@ def test_project_switch_excludes_old_structural_context_and_retains_labeled_snap
 def test_local_name_lookup_requires_explicit_application_without_external_requests():
     import hashlib
     from unittest.mock import patch
-    from core.compendial import get_local_smiles
+    from core.structure_catalogue import LOCAL_STRUCTURE_EXAMPLES
     from core.qsar import canonicalize_smiles
 
     app = _start_workbench()
-    app.text_input(key="compound_name_input").set_value("Atorvastatin")
-    app.text_input(key="structure_search_query").set_value("Atorvastatin").run(timeout=30)
-    consent_key = "structure_external_consent:" + hashlib.sha256(b"name\0Atorvastatin").hexdigest()
+    app.text_input(key="compound_name_input").set_value("Caffeine")
+    app.text_input(key="structure_search_query").set_value("Caffeine").run(timeout=30)
+    consent_key = "structure_external_consent:" + hashlib.sha256(b"name\0Caffeine").hexdigest()
     assert not app.checkbox(key=consent_key).value
     with patch("requests.get", side_effect=AssertionError("Local lookup must not call external services")) as network:
         app.button(key="sar_name_lookup").click().run(timeout=30)
@@ -318,17 +318,31 @@ def test_local_name_lookup_requires_explicit_application_without_external_reques
     assert app.session_state["results"] is None
     assert app.text_area(key="smiles").value == ""
     candidate = app.session_state["structure_search_report"]["candidates"][0]
-    local_reference = get_local_smiles("Atorvastatin")
-    assert local_reference is not None
-    assert candidate["raw_provider_smiles"] == local_reference["smiles"]
+    local_reference = next(smiles for _, name, smiles, _ in LOCAL_STRUCTURE_EXAMPLES if name.casefold() == "caffeine")
+    assert candidate["raw_provider_smiles"] == local_reference
     app.button(key="structure_candidate_apply").click().run(timeout=30)
     assert not app.exception
     expected = candidate["smiles"]
     assert app.text_area(key="smiles").value == expected
     assert app.session_state["workbench_smiles"] == expected
-    assert app.session_state["assessment_compound_name"] == "Atorvastatin"
+    assert app.session_state["assessment_compound_name"] == "Caffeine"
     assert app.session_state["results"]["canonical_smiles"] == canonicalize_smiles(expected)
     assert app.session_state["results"]["class"] == "Not assigned (expert review required)"
+
+
+def test_quarantined_local_name_lookup_cannot_apply_the_rejected_structure_or_query_a_provider():
+    from unittest.mock import patch
+
+    app = _start_workbench()
+    app.text_input(key="structure_search_query").set_value("Atorvastatin").run(timeout=30)
+    with patch("requests.get", side_effect=AssertionError("Consent is required")) as network:
+        app.button(key="sar_name_lookup").click().run(timeout=30)
+    assert not app.exception and network.call_count == 0
+    report = app.session_state["structure_search_report"]
+    assert report["candidates"] == []
+    assert any(issue["record_id"] == "library:Atorvastatin" for issue in report["source_quality_issues"])
+    assert not any(button.key == "structure_candidate_apply" for button in app.button)
+    assert app.text_area(key="smiles").value == "" and app.session_state["results"] is None
 
 
 def _indexed_molecule(mol):

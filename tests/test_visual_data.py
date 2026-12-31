@@ -139,13 +139,14 @@ def test_missing_or_malformed_match_data_remains_unavailable_not_zero():
     assert rows.loc["Explicit empty matches", "일치 수"] == 0
 
 
-def test_current_screening_result_keeps_local_dossier_out_of_rule_chart():
+def test_current_screening_result_keeps_quarantined_dossiers_out_of_rule_chart():
     assessment = assess_mutagenicity("Nc1ccccc1")
     result = screening_rule_table(assessment)
     assert result["규칙"].tolist() == ["Aromatic Amine"]
     assert result["일치 수"].tolist() == [1]
     assert result["일치 원자 수"].tolist() == [7]
-    assert assessment["historical_evidence"]
+    assert assessment["historical_evidence"] == []
+    assert len(assessment["source_quality_issues"]) == 2
 
 
 def profile():

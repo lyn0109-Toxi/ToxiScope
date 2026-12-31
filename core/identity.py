@@ -17,12 +17,13 @@ try:
 except ImportError:  # local/SMILES search can still report the missing dependency
     requests = None
 
-from .compendial import PHARMACOPEIA_DB
+from .compendial import LOCAL_REFERENCE_REVIEW_VERSION, PHARMACOPEIA_DB
 from .evidence import make_evidence
 from .structure import canonical_molecule_from_smiles
 from .structure_catalogue import LOCAL_STRUCTURE_EXAMPLES
 
 SEARCH_SCHEMA = "compound-structure-search.v1"
+LOOKUP_REVIEW_VERSION = LOCAL_REFERENCE_REVIEW_VERSION
 PUBCHEM_DOCS_URL = "https://pubchem.ncbi.nlm.nih.gov/pcfe/docs/markdown/pug-rest.md"
 PUBCHEM_BASE = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound"
 MAX_RESULTS = 20
@@ -62,7 +63,7 @@ def _local_records():
                "aliases": list(aliases), "source": "Local illustrative structure catalogue (unverified)",
                "source_url": None, "source_kind": "local_illustrative"}
     for name, data in PHARMACOPEIA_DB.items():
-        if data.get("smiles"):
+        if data.get("smiles") and data.get("structure_verification_status") != "quarantined":
             yield {"record_id": "library:" + name, "name": name, "smiles": data["smiles"],
                    "aliases": [], "source": "Local legacy compound library (unverified)",
                    "source_url": None, "source_kind": "local_library"}
@@ -80,6 +81,21 @@ def _match_record(query: str, record: dict[str, Any]) -> tuple[int, str] | None:
     if any(target in alias for alias in aliases):
         return 3, "partial_alias"
     return None
+
+
+def _quarantined_local_issues(query: str) -> list[dict[str, Any]]:
+    """Explain excluded names without offering their rejected graphs."""
+    issues = []
+    for name, data in PHARMACOPEIA_DB.items():
+        if data.get("structure_verification_status") != "quarantined":
+            continue
+        aliases = data.get("aliases", [])
+        record = {"name": name, "aliases": aliases if isinstance(aliases, (list, tuple)) else []}
+        if _match_record(query, record):
+            issue = data.get("structure_quarantine", {})
+            issues.append({key: list(value) if isinstance(value, list) else value
+                           for key, value in issue.items()})
+    return issues
 
 
 def _candidate(raw_smiles: Any, *, name: str, source: str, source_url: str | None,
@@ -103,6 +119,7 @@ def _candidate(raw_smiles: Any, *, name: str, source: str, source_url: str | Non
     properties = properties or {}
     value = {
         "candidate_id": "structure-" + identifier, "name": name, "label": name,
+        "lookup_review_version": LOOKUP_REVIEW_VERSION,
         "smiles": canonical, "canonical_smiles": canonical,
         "raw_provider_smiles": raw_smiles, "provider_smiles_field": provider_field,
         "structure_scope": "connectivity_only" if provider_field == "ConnectivitySMILES" else "as_supplied",
@@ -118,6 +135,7 @@ def _candidate(raw_smiles: Any, *, name: str, source: str, source_url: str | Non
     }
     value["provenance"] = {
         "provider": source, "source_url": source_url, "record_id": record_id, "cid": cid,
+        "lookup_review_version": LOOKUP_REVIEW_VERSION,
         "query": query, "query_type": query_type, "method": match_type,
         "fetched_at_utc": fetched_at, "lookup_at_utc": value["lookup_at_utc"],
         "raw_provider_smiles": raw_smiles, "provider_smiles_field": provider_field,
@@ -249,7 +267,8 @@ def search_compounds(query, *, query_type="name", allow_external=False, limit=8)
     CAS-like aliases are not sent externally without it. SMILES input is processed
     locally even if external access was permitted.
     """
-    report: dict[str, Any] = {"schema": SEARCH_SCHEMA, "query": query if isinstance(query, str) else None,
+    report: dict[str, Any] = {"schema": SEARCH_SCHEMA, "lookup_review_version": LOOKUP_REVIEW_VERSION,
+        "source_quality_issues": [], "query": query if isinstance(query, str) else None,
         "query_type": query_type if isinstance(query_type, str) else None, "query_sha256": None,
         "status": "invalid_query", "candidates": [], "lookup_attempts": [], "provenance": [],
         "rejected_candidates": [], "uncertainty": list(_SEARCH_LIMITATIONS),
@@ -295,6 +314,7 @@ def search_compounds(query, *, query_type="name", allow_external=False, limit=8)
             report["status"] = "dependency_unavailable" if issue["error_code"] == "dependency_unavailable" else "invalid_query"
             return report
     else:
+        report["source_quality_issues"] = _quarantined_local_issues(query)
         matches = []
         if query_type != "cid":
             for record in _local_records():

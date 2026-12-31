@@ -9,9 +9,24 @@ independent QSAR method. No alert is an unknown finding within this limited
 screen, not proof of safety, negative mutagenicity, or ICH M7 Class 5. A shared
 drug-substance alert does not establish control or Class 4. The app leaves the
 ICH M7 class unassigned for qualified review. Local historical dossier assertions
-are retained as unverified source records, not independently confirmed evidence.
+are unverified source leads; records with identified identity/source errors are
+quarantined, excluded from normal assay/class evidence, and retained for audit.
 Workflow checks assess software output completeness and traceability, not
 scientific validation or regulatory acceptance.
+
+The application reviews supplied molecular graphs and linked source records.
+It does not identify or quantify constituents or related substances in a physical
+sample from HPLC, LC-MS or NMR raw data. Peak integration, calibration, response
+factors, recovery, precision and LOD/LOQ validation are not implemented. The five
+SMARTS rules have no established external predictive performance or validated
+applicability domain. No match, no source record or no generated product is not
+a negative assay, absence of impurities or evidence of stability. Disconnected
+graphs retain all fragments and withhold cLogP because a salt/mixture partition
+model is not established.
+
+The [structure-based validation review](docs/validation/structure-based-validation-2026-12-31.md)
+records the supported uses, source/identity quarantines, withheld reaction rules,
+software checks and remaining scientific/analytical validation gaps.
 
 ## Interface language
 

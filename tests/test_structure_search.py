@@ -45,8 +45,8 @@ def test_offline_exact_alias_partial_and_ambiguous_discovery_never_uses_network(
 
 def test_local_candidates_and_compatibility_evidence_do_not_claim_checked_compendial_identity():
     with patch("requests.get", side_effect=AssertionError("Unexpected network")):
-        report = search_compounds("Atorvastatin")
-        compatibility = get_smiles_from_name("Atorvastatin", allow_external=True)
+        report = search_compounds("Aspirin")
+        compatibility = get_smiles_from_name("Aspirin", allow_external=True)
     candidate = report["candidates"][0]
     assert candidate["identity_verified"] is False
     assert candidate["source_verified"] is False
@@ -59,6 +59,37 @@ def test_local_candidates_and_compatibility_evidence_do_not_claim_checked_compen
     assert compatibility["evidence"][0]["confidence"] == "Low"
     assert compatibility["evidence"][0]["source_tier"] == "inference"
     assert "identity unverified" in compatibility["evidence"][0]["result"].lower()
+
+
+def test_quarantined_atorvastatin_graph_is_excluded_from_offline_candidate_and_compatibility_lookup():
+    before = copy.deepcopy(identity.PHARMACOPEIA_DB["Atorvastatin"])
+    for query in ("Atorvastatin", "atorva"):
+        with patch("requests.get", side_effect=AssertionError("Unexpected network")) as get:
+            report = search_compounds(query)
+        assert get.call_count == 0
+        assert report["candidates"] == [] and not report["requires_selection"]
+        assert report["lookup_review_version"] == identity.LOOKUP_REVIEW_VERSION
+        issue = report["source_quality_issues"][0]
+        assert issue["record_id"] == "library:Atorvastatin" and issue["status"] == "quarantined"
+        assert issue["review_source_urls"] == ["https://pubchem.ncbi.nlm.nih.gov/compound/60823"]
+        assert before["smiles"] not in json.dumps(report)
+    assert get_smiles_from_name("Atorvastatin") is None
+    assert identity.PHARMACOPEIA_DB["Atorvastatin"] == before
+
+
+def test_quarantine_does_not_block_explicit_external_source_discovery_or_invent_a_replacement():
+    # A provider response is still a candidate; the rejected graph is not repaired.
+    with patch("requests.get", side_effect=[response(cid_payload(60823)), response(property_payload({
+        "CID": 60823, "Title": "Atorvastatin", "SMILES": "CCO",
+    }))]) as get:
+        report = search_compounds("Atorvastatin", allow_external=True)
+    assert get.call_count == 2 and report["status"] == "candidates"
+    assert len(report["candidates"]) == 1
+    candidate = report["candidates"][0]
+    assert candidate["source_kind"] == "pubchem" and candidate["record_id"] == "CID:60823"
+    assert candidate["raw_provider_smiles"] == "CCO" and candidate["identity_verified"] is False
+    assert candidate["lookup_review_version"] == candidate["provenance"]["lookup_review_version"] == identity.LOOKUP_REVIEW_VERSION
+    assert report["source_quality_issues"][0]["status"] == "quarantined"
 
 
 def test_all_local_examples_are_parseable_unverified_leads_without_fabricated_provider_ids():

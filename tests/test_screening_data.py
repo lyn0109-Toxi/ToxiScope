@@ -205,7 +205,9 @@ def test_evidence_composition_counts_actual_local_and_rule_records():
     assert dict(zip(no_alert_table["bucket_id"], no_alert_table["기록 수"])) == {"rule_screen": 1}
     aniline = assess_mutagenicity("Nc1ccccc1")
     table = evidence_record_composition(aniline)
-    assert dict(zip(table["bucket_id"], table["기록 수"])) == {"rule_screen": 1, "unverified_local": 4}
+    assert dict(zip(table["bucket_id"], table["기록 수"])) == {"rule_screen": 1}
+    assert len(aniline["source_quality_issues"]) == 2
+    assert aniline["historical_evidence"] == []
     assert table["기록 수"].sum() == len(aniline["evidence_objects"])
     assert table.attrs["total_records"] == len(aniline["evidence_objects"])
 
