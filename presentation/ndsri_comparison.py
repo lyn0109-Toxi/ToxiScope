@@ -321,8 +321,75 @@ def render_ndsri_comparison(query="", jurisdiction="all", *, current_package=Non
         st.altair_chart(chart, width="stretch", key=key_prefix + "_aligned_charts")
     st.caption(t("① 비교 범위 중 한 구조 이상에 일치한 규칙만 표시합니다. 비일치는 안전 판정이 아닙니다. ② AI는 양수 공식 참고값의 로그축이며 큰 값이 더 안전하다는 뜻이 아닙니다. —는 보류이며 0이 아닙니다.", "① Only rules matched by at least one graph in this scope are shown; no match is not a safety verdict. ② AI uses a log axis of positive official references; larger values do not mean safer. — means withheld, not zero."))
     st.caption(t("③ C1–C5는 분류별 근거 경로입니다. 원·마름모는 각각 FDA·EMA 기록입니다. 현재 연결 검토는 해당 구조·관할의 기술적 연결 상태이며 사람의 근거 검토 완료를 뜻하지 않습니다. 기준 입력은 독립 검증된 시험이나 최종 분류가 아닙니다. 후보·최종은 별도 열이며 CPCA 범주는 ICH M7 Class와 구분합니다.", "③ C1–C5 are evidence paths for each class. Circles and diamonds represent FDA and EMA records. A current linked review is technical graph/authority binding, not completion of human evidence review. Entered criteria are not independently verified studies or a final class. Candidate and final states occupy separate columns; CPCA categories remain distinct from ICH M7 classes."))
+    _render_exports(view, focus, query, jurisdiction, current_package, key_prefix)
     _render_graph_detail(view, focus, key_prefix)
     return None
+
+
+def _export_request_fingerprint(view, focus, query, jurisdiction, current_package):
+    from core.intake_review import VERSION as intake_version
+    from core.ndsri_comparison import VERSION as comparison_version
+    from core.ndsri_chart_export import VERSION as export_version
+    from core.qsar import GENOTOX_REVIEW_VERSION, SCREENING_RULESET_VERSION
+    from core.structure import PARSER_POLICY_VERSION
+
+    payload = ["ndsri-download-ui.v1", view, sorted(focus), query, jurisdiction,
+               current_package, GENOTOX_REVIEW_VERSION, SCREENING_RULESET_VERSION,
+               PARSER_POLICY_VERSION, intake_version, comparison_version, export_version]
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False,
+                                     allow_nan=False, separators=(",", ":")).encode()).hexdigest()
+
+
+def _render_exports(view, focus, query, jurisdiction, current_package, key_prefix):
+    """Prepare both files together; input or displayed-scope changes clear them."""
+    state_key = key_prefix + "_prepared_export"
+    try:
+        request_id = _export_request_fingerprint(view, focus, query, jurisdiction, current_package)
+    except (TypeError, ValueError, OverflowError):
+        st.session_state.pop(state_key, None)
+        st.warning(t("현재 입력의 저장 범위를 확인하지 못해 내보내기를 보류했습니다.",
+                     "Export is withheld because the current input scope could not be confirmed."))
+        return
+    prepared = st.session_state.get(state_key)
+    if not isinstance(prepared, dict) or prepared.get("request_id") != request_id:
+        st.session_state.pop(state_key, None)
+        prepared = None
+    st.markdown("**" + t("현재 비교 결과 저장", "Save this comparison") + "**")
+    st.caption(t("선택한 {count}개 구조를 PNG 차트와 근거 PDF로 저장합니다. 구조·기관·언어·검토 입력이 바뀌면 다시 만들어주세요.",
+                 "Save the selected {count} graphs as a PNG chart and evidence PDF. Prepare new files after changing graphs, authority, language or review inputs.", count=len(focus)))
+    if st.button(t("PNG·PDF 만들기", "Prepare PNG and PDF"), key=key_prefix + "_prepare_export", icon=":material/file_download:"):
+        st.session_state.pop(state_key, None)
+        prepared = _prepare_export_files(view, focus, query, jurisdiction, current_package, request_id)
+        if prepared:
+            st.session_state[state_key] = prepared
+    if prepared:
+        columns = st.columns(2)
+        columns[0].download_button(t("비교 차트 PNG 저장", "Download comparison PNG"), data=prepared["png"],
+            file_name=prepared["png_name"], mime="image/png", key=key_prefix + "_download_png", on_click="ignore", width="stretch")
+        columns[1].download_button(t("검토 근거 PDF 저장", "Download evidence PDF"), data=prepared["pdf"],
+            file_name=prepared["pdf_name"], mime="application/pdf", key=key_prefix + "_download_pdf", on_click="ignore", width="stretch")
+        st.caption(t("PDF 포함 내용: 비교 차트 · 경고 원자와 규칙 · 기관별 AI·단위·출처 · ICH M7 충족·누락 근거와 후보·최종 상태.",
+                     "PDF contents: comparison chart, alert atoms and rules, authority AI values with units and sources, and ICH M7 met/missing evidence with candidate and final states."))
+
+
+def _prepare_export_files(view, focus, query, jurisdiction, current_package, request_id):
+    try:
+        from core.ndsri_chart_export import build_ndsri_export_snapshot, render_ndsri_comparison_png
+        from core.ndsri_pdf_export import render_ndsri_pdf
+
+        with st.spinner(t("차트와 근거 보고서를 만드는 중입니다…", "Preparing the chart and evidence report…")):
+            snapshot = build_ndsri_export_snapshot(query, jurisdiction, current_package=current_package,
+                locale=view["locale"], graph_ids=focus, expected_view=view)
+            png = render_ndsri_comparison_png(snapshot)
+            pdf = render_ndsri_pdf(snapshot, png_bytes=png["data"])
+            if not isinstance(pdf, bytes) or not pdf.startswith(b"%PDF-"):
+                raise ValueError("Invalid PDF output")
+            return {"request_id": request_id, "png": png["data"], "png_name": png["filename"],
+                    "pdf": pdf, "pdf_name": png["filename"].rsplit(".", 1)[0] + ".pdf"}
+    except Exception:
+        st.error(t("파일을 만들지 못했습니다. 현재 구조·출처를 확인한 뒤 다시 시도해주세요.",
+                   "Files could not be prepared. Confirm the current graphs and sources, then try again."))
+        return None
 
 
 def _render_graph_detail(view, focus, key_prefix):
