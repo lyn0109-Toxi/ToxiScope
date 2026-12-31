@@ -53,6 +53,7 @@ from presentation.genotox_dashboard import render_genotox_dashboard
 from presentation.intake_classification_review import render_intake_classification_review
 from presentation.intake_review_form import render_intake_review_form
 from presentation.ndsri_catalogue import render_ndsri_catalogue
+from presentation.ndsri_comparison import render_ndsri_comparison
 from core.ndsri_catalogue import candidate_from_catalogue_record
 from core.intake_review import build_intake_classification_review, replay_intake_review, intake_review_text
 
@@ -823,7 +824,7 @@ def render_sar_results(res):
         render_structure_audit(review["structure_audit"], rule_atom_audit=review["rule_atom_audit"], key_prefix="parent")
         render_structure_origin(review["structure_origin"])
     with st.container(key="sar-genotox-dashboard"):
-        method_tabs = localized_tabs([t("구조 경고·QSAR", "Structural alerts and QSAR"), t("허용섭취량·ICH M7", "Acceptable intake and ICH M7")], key="sar_methods")
+        method_tabs = localized_tabs([t("구조 경고·QSAR", "Structural alerts and QSAR"), t("허용섭취량·ICH M7", "Acceptable intake and ICH M7"), t("NDSRI 비교", "NDSRI comparison")], key="sar_methods")
         with method_tabs[0]:
             render_genotox_dashboard(res, key_prefix="sar-genotox")
         with method_tabs[1]:
@@ -843,6 +844,9 @@ def render_sar_results(res):
                 st.session_state.evidence_package = attach_package_intake_review(st.session_state.evidence_package, intake_request, compound_name=digest_name)
                 st.session_state.evidence_export = None
                 st.rerun()
+        with method_tabs[2]:
+            render_ndsri_comparison(current_package=intake_export_package if _nora_snapshot_is_current(res) else None,
+                                    key_prefix="sar-ndsri-comparison")
     st.session_state.structure_review_export = copy.deepcopy(review)
     render_review_next_step()
     st.button(tx("시험자료·출처 검토 열기"), icon=":material/description:", key="sar_open_evidence_review", on_click=_open_evidence_review)
@@ -1122,7 +1126,9 @@ def render_structure_inputs(name):
             else:
                 st.warning(tx("SMILES 문자열을 입력하세요."))
     with ndsri_tab:
-        record = render_ndsri_catalogue(name, key_prefix="ndsri")
+        comparison_parent = st.session_state.get("results")
+        comparison_package = st.session_state.get("evidence_package") if comparison_parent and _nora_snapshot_is_current(comparison_parent) else None
+        record = render_ndsri_catalogue(name, current_package=comparison_package, key_prefix="ndsri")
         if record is not None:
             candidate = candidate_from_catalogue_record(record)
             if candidate is None:
@@ -1139,7 +1145,7 @@ def render_structure_inputs(name):
                     "scope": "Explicit official-reference selection; no occurrence, material identity or adopted intake established."}
                 st.session_state.evidence_package = updated
                 st.session_state.results = updated["assessment"]
-                st.session_state["_i18n_tab_index:sar_methods"] = 1
+                st.session_state["_i18n_tab_index:sar_methods"] = 2
                 st.rerun()
 
 

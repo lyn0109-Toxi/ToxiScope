@@ -272,7 +272,9 @@ def test_descriptive_amine_selection_does_not_replace_or_merge_the_trusted_sar_a
         app.segmented_control(key="structure_overlay_mode").set_value("규칙 신호").run(timeout=30)
     assert not app.exception
     assert app.session_state["structure_review_export"]["display_layer"]["displayed_atoms"] == trusted
-    assert drawing.call_args_list and drawing.call_args_list[-1].kwargs["highlight_atoms"] == trusted
+    parent_draws = [call for call in drawing.call_args_list
+                    if Chem.MolToSmiles(call.args[0], isomericSmiles=True) == before["canonical_smiles"]]
+    assert parent_draws and parent_draws[-1].kwargs["highlight_atoms"] == trusted
     assert app.session_state["results"] == before and app.session_state["evidence_package"] == package
 
 

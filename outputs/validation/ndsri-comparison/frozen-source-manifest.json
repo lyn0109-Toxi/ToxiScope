@@ -1,0 +1,63 @@
+{
+  "schema": "ndsri-comparison-frozen-sources.v1",
+  "baseline_commit": "45ce16388251307957ffdbfebbf3d0d6f6cdacf6",
+  "catalogue_sha256": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+  "snapshot": "/private/tmp/toxiscope-ndsri-comparison-freeze",
+  "files": [
+    {
+      "path": "core/ndsri_comparison.py",
+      "sha256": "242c01193b58220de47da74db826347a5ec93ea9012acb0f5084d6fc212ded75",
+      "size_bytes": 13972
+    },
+    {
+      "path": "presentation/ndsri_comparison.py",
+      "sha256": "145361729f5652f3e345e350659292354c51e2b6f26fc5d179bb788336c70310",
+      "size_bytes": 27360
+    },
+    {
+      "path": "presentation/ndsri_catalogue.py",
+      "sha256": "26845a09a1aba32f4907a98a091abc84dc76d7c992672ac99ab324db921254a6",
+      "size_bytes": 21883
+    },
+    {
+      "path": "toxiscope_app.py",
+      "sha256": "85f0ffe00c032c46b0162194a9cf7db299ba92823cd13b816151d895dc9ce2d2",
+      "size_bytes": 83591
+    },
+    {
+      "path": "tests/test_ndsri_comparison.py",
+      "sha256": "9e8f4d93f593df940288e4918f7bc06012bf9ca07fde2baf20e0fb968db2c2d3",
+      "size_bytes": 13446
+    },
+    {
+      "path": "tests/test_ndsri_comparison_visuals.py",
+      "sha256": "39e10e921d0ee649f2279725a512086ef0fc0d87cd17036589d2988b23d4c927",
+      "size_bytes": 13513
+    },
+    {
+      "path": "tests/test_ndsri_comparison_safety.py",
+      "sha256": "05f8f4f951084047a27479d7e360306d2f9f39ef4da20815cf809d23a274d596",
+      "size_bytes": 15539
+    },
+    {
+      "path": "tests/test_ndsri_comparison_workflow_ui.py",
+      "sha256": "c47f80cbef61f88cd30b1d86cb1a3434b40feffaa78cee7a05a44758c51d0495",
+      "size_bytes": 4162
+    },
+    {
+      "path": "tests/test_workbench_ui.py",
+      "sha256": "df495995f6c54e8181db2116255529f325bf522fe9a83c6a2cbd7a41d7667654",
+      "size_bytes": 24984
+    },
+    {
+      "path": "tests/test_structure_review_ui.py",
+      "sha256": "4a85483f8edfbc17d169fc33e1e92c35ecd1153831a9d538c71ec6dbdc7f98e2",
+      "size_bytes": 13738
+    },
+    {
+      "path": "tests/test_structure_explorer_ui.py",
+      "sha256": "d0a994764858b496d2279dd00ebc2198d8a6cd4de58c8270505d1ab852dffc59",
+      "size_bytes": 21870
+    }
+  ]
+}

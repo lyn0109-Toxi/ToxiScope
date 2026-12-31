@@ -19,6 +19,7 @@ from .genotox_dashboard import dashboard_asset_uri
 from .i18n import language, selectbox, t
 from .molecule import render_molecule_svg
 from .motion import motion_enabled
+from .ndsri_comparison import render_ndsri_comparison
 
 SCHEMA = "ndsri-catalogue-visuals.v1"
 
@@ -152,14 +153,14 @@ def catalogue_record_html(record, *, locale="ko", enabled=False):
     return '<article class="tg-ndsri-record" data-motion-enabled="' + ('true' if enabled is True else 'false') + '"><span class="tg-ndsri-label">' + escape(l("선택한 공식 참고 행", "Selected official-reference row")) + '</span><h4>' + escape(_text(record.get("name"))) + '</h4><span class="tg-ndsri-tag">' + escape(_text(record.get("jurisdiction"))) + '</span><span class="tg-ndsri-tag">CAS ' + escape(_text(record.get("cas")) or l("미기록", "Not recorded")) + '</span><p><b>' + escape(l("관련 약물/API · 공식표 기재값", "Related drug/API · official-table value")) + '</b><br>' + escape(api) + '</p></article>'
 
 
-def render_ndsri_catalogue(default_query="", *, key_prefix="ndsri"):
+def render_ndsri_catalogue(default_query="", *, current_package=None, key_prefix="ndsri"):
     """Return a freshly resolved record only after the explicit analysis button."""
     st.html(catalogue_hero_html(language(), asset_uri=dashboard_asset_uri()))
     search_col, authority_col = st.columns([2.2, 1])
     with search_col:
         query = st.text_input(t("약물/API · NDSRI 이름 · CAS", "Drug/API · NDSRI name · CAS"),
             value=_text(default_query)[:120], max_chars=120, key=key_prefix + "_catalogue_query",
-            placeholder=t("예: duloxetine · nitroso · CAS", "e.g. duloxetine · nitroso · CAS"),
+            placeholder=t("예: diclofenac · mitapivat · CAS", "e.g. diclofenac · mitapivat · CAS"),
             help=t("약물/API 관계는 공식표의 기재값만 검색합니다. 이름에서 API를 추론하지 않습니다.", "API relationships are searched only as recorded by the official table; they are not inferred from names."))
     with authority_col:
         jurisdiction_labels = {"all": t("모든 관할", "All authorities"), "FDA": "FDA", "EMA": "EMA"}
@@ -171,30 +172,40 @@ def render_ndsri_catalogue(default_query="", *, key_prefix="ndsri"):
     if view["status"] != "current":
         st.warning(t("공식 자료집 또는 검색 조건을 확인하지 못해 구조 선택을 보류했습니다.", "Graph selection is withheld because the official catalogue or search settings could not be confirmed."))
         return None
-    cols = st.columns(3)
-    cols[0].metric(t("공식 참고 행 · 전체", "Official-reference rows · total"), view["total_reference_count"], border=True)
-    cols[1].metric(t("자료집 NDSRI · 고유 구조", "Catalogue NDSRIs · unique graphs"), view["ndsri_compound_count"], border=True)
-    cols[2].metric(t("현재 검색 일치 행", "Rows matching this search"), view["matched_count"], border=True)
-    st.caption(t("관할별 같은 구조를 별도 참고 행으로 셉니다. 행 수·막대 길이는 위험도·발생 빈도·독성 강도가 아닙니다.", "The same graph under different authorities is counted as separate reference rows. Row counts and bar lengths are not risk, occurrence frequency or toxicity severity."))
+    if only:
+        render_ndsri_comparison(query, jurisdiction, current_package=current_package,
+                                key_prefix=key_prefix + "_comparison")
+    else:
+        cols = st.columns(3)
+        cols[0].metric(t("공식 참고 행 · 전체", "Official-reference rows · total"), view["total_reference_count"], border=True)
+        cols[1].metric(t("자료집 NDSRI · 고유 구조", "Catalogue NDSRIs · unique graphs"), view["ndsri_compound_count"], border=True)
+        cols[2].metric(t("현재 검색 일치 행", "Rows matching this search"), view["matched_count"], border=True)
     with st.expander(t("자료집 범위 · 구조·출처 연결 상태", "Catalogue scope · graph and source linkage"), expanded=False):
+        if only:
+            cols = st.columns(3)
+            cols[0].metric(t("공식 참고 행 · 전체", "Official-reference rows · total"), view["total_reference_count"], border=True)
+            cols[1].metric(t("자료집 NDSRI · 고유 구조", "Catalogue NDSRIs · unique graphs"), view["ndsri_compound_count"], border=True)
+            cols[2].metric(t("현재 검색 일치 행", "Rows matching this search"), view["matched_count"], border=True)
+        st.caption(t("관할별 같은 구조를 별도 참고 행으로 셉니다. 행 수·막대 길이는 위험도·발생 빈도·독성 강도가 아닙니다.", "The same graph under different authorities is counted as separate reference rows. Row counts and bar lengths are not risk, occurrence frequency or toxicity severity."))
         chart = catalogue_authority_chart(view)
         if chart is not None:
             st.altair_chart(chart, width="stretch", key=key_prefix + "-authority-counts")
         st.write(t("현재 표에서 선택 보류: {count}행 · 자료집 기준일: {date}", "Selection withheld on this page: {count} row(s) · catalogue as of: {date}", count=view["page_withheld_count"], date=view["snapshot_date"] or t("미기록", "Not recorded")))
         if view["excluded_reference_count"] is None:
-            st.caption(t("자료집에서 제외된 원본 행의 전체 수는 자료에 기록되지 않아 추정하지 않습니다.", "The total number of source rows excluded from the catalogue is not recorded in the available data and is not inferred."))
+            st.caption(t("현재 조회 결과에는 전체 제외 행 수가 포함되지 않아 추정하지 않습니다.", "The current query does not include a total excluded-row count; it is not inferred."))
         else:
             st.caption(t("기록된 제외 행 수: {count}", "Recorded excluded rows: {count}", count=view["excluded_reference_count"]))
         st.caption(t("표시 구조는 선택 시 같은 원본 그래프와 현재 자료집 지문에 다시 연결합니다. 실제 제품 동일성·분석법·유전독성 결론은 검증하지 않습니다.", "Selection rechecks the original graph and current catalogue fingerprint. Actual product identity, analytical methods and genotoxicity conclusions are not validated."))
         st.code(view["catalogue_version"] + "\n" + view["catalogue_fingerprint"], language="text")
-    st.caption(t("검색 일치 {matched}행 중 {shown}행 표시 · 이름순 · 위험도 순위 아님", "Showing {shown} of {matched} matching rows · alphabetical order · not a risk ranking", matched=view["matched_count"], shown=view["displayed_count"]))
-    if view["truncated"]:
-        st.info(t("한 번에 25행을 표시합니다. 약물/API·물질명·CAS 또는 관할로 범위를 좁혀주세요.", "Up to 25 rows are shown at once. Narrow the search by drug/API, substance, CAS or authority."))
     if not view["items"]:
         st.info(t("검색 범위에 일치하는 행이 없습니다. 참고값·NDSRI·위험이 없다는 뜻이 아닙니다.", "No rows match this search. This does not establish absence of a reference, an NDSRI or risk."))
         return None
-    st.dataframe(catalogue_table(view), hide_index=True, width="stretch",
-        alt=t("공식표 이름·기재된 API 관계·관할·AI 참고값·CPCA 범주와 출처 기준일", "Official-table names, recorded API relationships, authorities, AI references, CPCA categories and source dates"))
+    with st.expander(t("공식 참고값 표 · 출처 상세", "Official reference table · source details"), expanded=False):
+        st.caption(t("검색 일치 {matched}행 중 {shown}행 표시 · 이름순 · 위험도 순위 아님", "Showing {shown} of {matched} matching rows · alphabetical order · not a risk ranking", matched=view["matched_count"], shown=view["displayed_count"]))
+        if view["truncated"]:
+            st.caption(t("표와 아래 구조 선택에는 25행을 표시합니다. 약물/API·물질명·CAS 또는 관할로 범위를 좁혀주세요.", "The table and graph selector below show up to 25 rows. Narrow the search by drug/API, substance, CAS or authority."))
+        st.dataframe(catalogue_table(view), hide_index=True, width="stretch",
+            alt=t("공식표 이름·기재된 API 관계·관할·AI 참고값·CPCA 범주와 출처 기준일", "Official-table names, recorded API relationships, authorities, AI references, CPCA categories and source dates"))
     if not view["selectable_ids"]:
         st.warning(t("이 페이지에서 현재 출처·구조에 단일하게 연결되는 선택 항목이 없습니다.", "No row on this page has a unique selectable source/graph binding."))
         return None
