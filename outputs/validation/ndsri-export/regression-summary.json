@@ -1,0 +1,286 @@
+{
+  "schema": "ndsri-export-regression-summary.v1",
+  "status": "passed_after_unchanged_isolated_ntr_rerun_and_final_export_refresh",
+  "baseline_commit": "2a8e657f623604c2e48d17e7b04bb61bee9f4957",
+  "final_source_commit": "11c58109d0d4ffda78ac967f88f769365ebd126c",
+  "pull_request": "https://github.com/lyn0109-Toxi/ToxiScope/pull/6",
+  "final_snapshot": "/private/tmp/toxiscope-ndsri-export-final",
+  "frozen_source_manifest": "outputs/validation/ndsri-export/frozen-source-manifest.json",
+  "frozen_source_manifest_sha256": "c89e4af81e7f70eafc7a04a23dab76c4722ac9c7e02a099099c5bb64b4949fe0",
+  "manifest_files_verified_equal_to_final_snapshot": [
+    "presentation/ndsri_comparison.py",
+    "core/ndsri_chart_export.py",
+    "core/ndsri_pdf_export.py",
+    "requirements.txt",
+    "assets/fonts/NotoSansKR-Regular.ttf",
+    "assets/fonts/OFL-NotoSansKR.txt",
+    "assets/fonts/NotoSansKR-provenance.json",
+    "assets/fonts/README.md",
+    "tests/test_ndsri_chart_export.py",
+    "tests/test_ndsri_pdf_export.py",
+    "tests/test_ndsri_export_safety.py",
+    "tests/test_ndsri_export_ui.py"
+  ],
+  "catalogue_sha256": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+  "baseline_and_final_scientific_files": [
+    {
+      "path": "core/qsar.py",
+      "sha256": "02c113b387c29dfa95c51c272359e0833c6a9f7a6f12b2e35120cbe37553354a",
+      "baseline_and_final_snapshot_equal": true
+    },
+    {
+      "path": "core/intake_review.py",
+      "sha256": "215b815860a1b255f2f675456e577edb4538e44fe88e984908dcb946b7df21db",
+      "baseline_and_final_snapshot_equal": true
+    },
+    {
+      "path": "core/nitrosamine.py",
+      "sha256": "516344c95441f7caecdac894bed10d38d619c5d0242c4fff19150e33b00cb74c",
+      "baseline_and_final_snapshot_equal": true
+    },
+    {
+      "path": "core/structure.py",
+      "sha256": "c1e6453b61fda2f75464728d189e8c7d048c6906be7da05ca48ba949c75a5acc",
+      "baseline_and_final_snapshot_equal": true
+    },
+    {
+      "path": "core/qsar_vega.py",
+      "sha256": "ea3caa698516299c16476e3fd309c6395a86273a7e3d7af4f61d99c015cd6dd7",
+      "baseline_and_final_snapshot_equal": true
+    },
+    {
+      "path": "core/ndsri_comparison.py",
+      "sha256": "242c01193b58220de47da74db826347a5ec93ea9012acb0f5084d6fc212ded75",
+      "baseline_and_final_snapshot_equal": true
+    },
+    {
+      "path": "core/ndsri_catalogue.py",
+      "sha256": "77405f7ec4eaf11e4c9f42f4eb0a7052e612e8d5d287ba87a7310504da16e5b5",
+      "baseline_and_final_snapshot_equal": true
+    },
+    {
+      "path": "core/data/nitrosamine_intake_sources.json",
+      "sha256": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+      "baseline_and_final_snapshot_equal": true
+    }
+  ],
+  "primary_tests": {
+    "initial_full_collected": 2861,
+    "initial_full_passed": 2858,
+    "initial_full_failed": 3,
+    "final_unique_collected": 2961,
+    "final_unique_passed": 2961,
+    "final_failed": 0,
+    "final_errors": 0,
+    "final_skipped": 0,
+    "new_cases_after_initial_collection": 100
+  },
+  "subtests": {
+    "passed": 31,
+    "counted_separately_from_primary": true,
+    "source": "Full shard 1 XML suite-count minus testcase delta; independently confirmed by its 31 subtests passed log."
+  },
+  "final_export_refresh": {
+    "status": "passed",
+    "primary_cases": 131,
+    "module_count": 6,
+    "modules": [
+      "tests/test_ndsri_chart_export.py",
+      "tests/test_ndsri_comparison_visuals.py",
+      "tests/test_ndsri_comparison_workflow_ui.py",
+      "tests/test_ndsri_export_safety.py",
+      "tests/test_ndsri_export_ui.py",
+      "tests/test_ndsri_pdf_export.py"
+    ],
+    "includes_all_100_new_export_tests": true,
+    "prior_comparison_primary_cases_rechecked": 31,
+    "final_pdf_sha256": "28d86a4d4603fa031a718a6ed3f3971db158fce836e62b9aba96a06c97f7bf0f",
+    "final_ui_sha256": "b04515cf59b3c4c4fd7cf9ae83914127a246d74e3f076e4da33c92c37a294fab",
+    "reason": "Final UI policy-fingerprint guards and PDF cover padding were updated after the broad run began; six export/comparison UI modules were refreshed on the frozen final source."
+  },
+  "isolated_ntr_refresh": {
+    "status": "passed",
+    "primary_cases": 3,
+    "time_seconds": 15.115,
+    "test_source_unchanged_from_baseline": true,
+    "same_rerun_timeout_seconds": 3,
+    "initial_run_timeout_seconds": 30,
+    "test_or_production_code_changed": false,
+    "timeout_changed": false,
+    "cause_of_initial_timeouts": "not_established",
+    "execution_load_as_cause_is_inference_not_proven": true
+  },
+  "accounting": {
+    "identity": [
+      "classname",
+      "name"
+    ],
+    "precedence": [
+      "outputs/validation/ndsri-export/regression-shard-0.xml",
+      "outputs/validation/ndsri-export/regression-shard-1.xml",
+      "outputs/validation/ndsri-export/regression-ntr-ui-isolated.xml",
+      "outputs/validation/ndsri-export/regression-final-focused.xml"
+    ],
+    "rule": "Later results replace matching primary identities. The union exactly matches final collect-only identities; subtests remain separate.",
+    "runs": [
+      {
+        "file": "regression-shard-0.xml",
+        "primary_cases": 1412,
+        "matching_primary_keys_superseded": 0,
+        "new_primary_keys": 1412
+      },
+      {
+        "file": "regression-shard-1.xml",
+        "primary_cases": 1449,
+        "matching_primary_keys_superseded": 0,
+        "new_primary_keys": 1449
+      },
+      {
+        "file": "regression-ntr-ui-isolated.xml",
+        "primary_cases": 3,
+        "matching_primary_keys_superseded": 3,
+        "new_primary_keys": 0
+      },
+      {
+        "file": "regression-final-focused.xml",
+        "primary_cases": 131,
+        "matching_primary_keys_superseded": 31,
+        "new_primary_keys": 100
+      }
+    ],
+    "duplicate_runs_added": false,
+    "early_100_case_focus_added": false,
+    "agent_focused_29_repetitions_added": false,
+    "source_graph_sweeps_or_rendered_pages_added": false,
+    "biological_or_regulatory_validation": false
+  },
+  "initial_failures_and_resolution": [
+    {
+      "classname": "tests.test_ntr_ui",
+      "name": "test_ntr_navigation_evaluate_reset_and_return",
+      "status": "failure",
+      "message": "RuntimeError: AppTest script run timed out after 3(s)",
+      "artifact": "outputs/validation/ndsri-export/regression-shard-1.xml",
+      "line": 18,
+      "interaction": "ntr_clear click rerun",
+      "default_rerun_timeout_seconds": 3,
+      "initial_explicit_timeout_seconds": 30,
+      "final_outcome": "passed",
+      "resolved_in": "outputs/validation/ndsri-export/regression-ntr-ui-isolated.xml",
+      "test_or_production_code_changed": false,
+      "timeout_changed": false,
+      "resolution": "All three unchanged tests passed together in isolation at the same AppTest timeout settings. The initial failure was the 3-second rerun limit, not a functional assertion. Execution load is possible; its underlying cause was not established."
+    },
+    {
+      "classname": "tests.test_ntr_ui",
+      "name": "test_invalid_manual_input_and_query_consent_reset",
+      "status": "failure",
+      "message": "RuntimeError: AppTest script run timed out after 3(s)",
+      "artifact": "outputs/validation/ndsri-export/regression-shard-1.xml",
+      "line": 33,
+      "interaction": "switch to Toxicity Evidence Review rerun",
+      "default_rerun_timeout_seconds": 3,
+      "initial_explicit_timeout_seconds": 30,
+      "final_outcome": "passed",
+      "resolved_in": "outputs/validation/ndsri-export/regression-ntr-ui-isolated.xml",
+      "test_or_production_code_changed": false,
+      "timeout_changed": false,
+      "resolution": "All three unchanged tests passed together in isolation at the same AppTest timeout settings. The initial failure was the 3-second rerun limit, not a functional assertion. Execution load is possible; its underlying cause was not established."
+    },
+    {
+      "classname": "tests.test_ntr_ui",
+      "name": "test_existing_qsar_be_and_mismatched_context",
+      "status": "failure",
+      "message": "RuntimeError: AppTest script run timed out after 3(s)",
+      "artifact": "outputs/validation/ndsri-export/regression-shard-1.xml",
+      "line": 43,
+      "interaction": "sar_run_assessment click rerun",
+      "default_rerun_timeout_seconds": 3,
+      "initial_explicit_timeout_seconds": 30,
+      "final_outcome": "passed",
+      "resolved_in": "outputs/validation/ndsri-export/regression-ntr-ui-isolated.xml",
+      "test_or_production_code_changed": false,
+      "timeout_changed": false,
+      "resolution": "All three unchanged tests passed together in isolation at the same AppTest timeout settings. The initial failure was the 3-second rerun limit, not a functional assertion. Execution load is possible; its underlying cause was not established."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "outputs/validation/ndsri-export/regression-shard-0.xml",
+      "sha256": "bbafc41e5d54dbebbdba4a2158f11fe458cec775e1f8cd53771a22ae67e3d8f8",
+      "xml_suite_counts": {
+        "tests": 1412,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "primary_testcases": 1412,
+      "primary_outcomes": {
+        "passed": 1412
+      },
+      "time_seconds": 946.19
+    },
+    {
+      "path": "outputs/validation/ndsri-export/regression-shard-1.xml",
+      "sha256": "08bd43a5eec12acb36a793565430fcd0f7b310209987439c2c62a7a7e8b8ffd2",
+      "xml_suite_counts": {
+        "tests": 1480,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0
+      },
+      "primary_testcases": 1449,
+      "primary_outcomes": {
+        "passed": 1446,
+        "failure": 3
+      },
+      "time_seconds": 1110.081
+    },
+    {
+      "path": "outputs/validation/ndsri-export/regression-ntr-ui-isolated.xml",
+      "sha256": "d7d5533f6082b934e82dd8fac236f6b7013457c6dd206183e6614d74998202d7",
+      "xml_suite_counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "primary_testcases": 3,
+      "primary_outcomes": {
+        "passed": 3
+      },
+      "time_seconds": 15.115
+    },
+    {
+      "path": "outputs/validation/ndsri-export/regression-final-focused.xml",
+      "sha256": "a7a4d1353b494d81bcbbacc4677a2b25b1dc3c91ac39668c4387546802bb5baf",
+      "xml_suite_counts": {
+        "tests": 131,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "primary_testcases": 131,
+      "primary_outcomes": {
+        "passed": 131
+      },
+      "time_seconds": 243.637
+    }
+  ],
+  "final_collection": {
+    "path": "outputs/validation/ndsri-export/final-collection.log",
+    "sha256": "420f95eb8ae2b7b4d77e5a26a1920a37aa8bf3a468fb56f5693afa8971782e2c",
+    "exact_primary_identity_set_verified": true,
+    "collected_primary_cases": 2961,
+    "missing_from_xml_union": [],
+    "unexpected_in_xml_union": [],
+    "normalized_sorted_node_ids_sha256": "108f5bb0ed615b90692ff84713fe0320790dc2077be787eb71ecd8b11c577e00"
+  },
+  "scope": "Software regression, source binding, export integrity and UI workflows. Not biological predictive validation, original-study review, product safety or regulatory acceptance.",
+  "merged_main_commit": "870467a92504d4a967138ca0b4e98faa5e856a22",
+  "production_qa_scope": {
+    "status": "passed",
+    "manifest": "outputs/validation/ndsri-export/production-download-manifest.json",
+    "scope": "Actual public-app selected2graphs4references PNG/PDF downloads; PDF 13pages rendered and visually reviewed; pixel identity and source metadata confirmed."
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "schema": "ndsri-export-validation.v1",
+  "date": "2026-12-31",
+  "status": "passed",
+  "baseline_commit": "2a8e657f623604c2e48d17e7b04bb61bee9f4957",
+  "scope": "Software export integrity and evidence traceability; not biological predictivity or regulatory certification",
+  "source_catalogue": {
+    "fingerprint": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+    "ndsri_graphs": 37,
+    "authority_references": 48,
+    "ema_references": 37,
+    "fda_references": 11
+  },
+  "baseline_regression": {
+    "primary_passed": 2861,
+    "subtests_passed": 31,
+    "counted_as_current_task_result": false
+  },
+  "focused_safety": {
+    "status": "passed",
+    "primary_passed": 29,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 69.08,
+    "junit": "outputs/validation/ndsri-export/safety-focused.xml",
+    "source_manifest": "outputs/validation/ndsri-export/independent-frozen-source-manifest.json",
+    "scope": "Independent source/focus/snapshot/artifact/evidence-integrity checks; synthetic attestations are not original toxicology studies",
+    "not_double_counted": [
+      "initial 17-case subset",
+      "per-row assertions",
+      "rendered pages",
+      "source-graph sweeps"
+    ],
+    "pdf_implementation_sha256": "28d86a4d4603fa031a718a6ed3f3971db158fce836e62b9aba96a06c97f7bf0f",
+    "intermediate_successful_runs_not_added_to_test_count": [
+      {
+        "primary_passed": 29,
+        "seconds": 10.19
+      },
+      {
+        "primary_passed": 29,
+        "seconds": 43.59
+      }
+    ]
+  },
+  "full_regression": {
+    "status": "passed_with_documented_initial_timeouts",
+    "manifest": "outputs/validation/ndsri-export/regression-summary.json",
+    "primary_tests": {
+      "initial_full_collected": 2861,
+      "initial_full_passed": 2858,
+      "initial_full_failed": 3,
+      "final_unique_collected": 2961,
+      "final_unique_passed": 2961,
+      "final_failed": 0,
+      "final_errors": 0,
+      "final_skipped": 0,
+      "new_cases_after_initial_collection": 100
+    },
+    "subtests": {
+      "passed": 31,
+      "counted_separately_from_primary": true,
+      "source": "Full shard 1 XML suite-count minus testcase delta; independently confirmed by its 31 subtests passed log."
+    },
+    "final_export_and_comparison_refresh_passed": 131,
+    "exact_collection_identity_match": true,
+    "initial_timeout_count": 3,
+    "timeout_seconds": 3,
+    "isolated_retry_passed": 3,
+    "code_or_timeout_changed_for_retry": false
+  },
+  "pdf_render_review": {
+    "status": "passed",
+    "renderer": "PyMuPDF",
+    "manifest": "outputs/validation/ndsri-export/independent-render-manifest.json",
+    "reports": [
+      {
+        "graphs": 1,
+        "references": 2,
+        "locale": "ko",
+        "pages": 8,
+        "bytes": 163437,
+        "file": "outputs/validation/ndsri-export/diclofenac-ko.pdf",
+        "sha256": "a4565bc918f7cffcfca0f1e318836a061f5c907b1b56f2a4d63bf7f11890d2a3"
+      },
+      {
+        "graphs": 12,
+        "references": 18,
+        "locale": "ko",
+        "pages": 51,
+        "bytes": 795356,
+        "file": "outputs/validation/ndsri-export/selected12-ko.pdf",
+        "sha256": "b28d312d8d8ffdbba89beb3dc6bae6f7424b0655ab04af394a4895306042cab0"
+      }
+    ],
+    "total_pages_rendered": 59,
+    "outside_page_text_blocks": 0,
+    "contact_sheets_reviewed": 2,
+    "observations": [
+      "Korean text and structure atom labels rendered",
+      "Table headers repeat across page breaks",
+      "PNG selected comparison and authority data remain separate",
+      "No visual clipping or overlap found in reviewed page layouts"
+    ],
+    "not_biological_or_regulatory_certification": true,
+    "final_pdf_implementation_sha256": "28d86a4d4603fa031a718a6ed3f3971db158fce836e62b9aba96a06c97f7bf0f"
+  },
+  "production_download": {
+    "status": "passed",
+    "manifest": "outputs/validation/ndsri-export/production-download-manifest.json",
+    "graphs": 2,
+    "references": 4,
+    "locale": "ko",
+    "png_bytes": 111181,
+    "png_dimensions": [
+      1796,
+      704
+    ],
+    "pdf_bytes": 224766,
+    "pdf_pages": 13,
+    "same_png_pixels": true,
+    "outside_page_text_blocks": 0,
+    "all_selected_reference_ids_present": true,
+    "all_13_pages_visual_review_passed": true,
+    "screenshot": "outputs/validation/ndsri-export/production-download-controls.jpg"
+  },
+  "implementation_commit": "11c58109d0d4ffda78ac967f88f769365ebd126c",
+  "deployed_merge_commit": "870467a92504d4a967138ca0b4e98faa5e856a22",
+  "pull_request": "https://github.com/lyn0109-Toxi/ToxiScope/pull/6",
+  "local_validation_runtime": {
+    "python": "3.14.4",
+    "rdkit": "2026.9.3",
+    "streamlit": "1.69.0",
+    "vl-convert-python": "1.9.0.post1",
+    "reportlab": "4.5.0",
+    "pypdf": "6.14.2",
+    "PyMuPDF": "1.28.2",
+    "Pillow": "12.2.0"
+  }
+}

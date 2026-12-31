@@ -1,0 +1,157 @@
+{
+  "status": "passed",
+  "app_url": "https://toxiguard-ai-toxiscope.streamlit.app/",
+  "implementation_commit": "11c58109d0d4ffda78ac967f88f769365ebd126c",
+  "deployed_merge_commit": "870467a92504d4a967138ca0b4e98faa5e856a22",
+  "png": {
+    "path": "outputs/validation/ndsri-export/production-comparison-ko.png",
+    "bytes": 111181,
+    "dimensions": [
+      1796,
+      704
+    ],
+    "sha256": "e134b6ff3f4c43bb6278bb87c0b58ae12bda59353925371bc087c910d595ca85",
+    "metadata": {
+      "axis_labels_abbreviated": true,
+      "catalogue_fingerprint": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+      "catalogue_version": "ndsri-catalogue.2026-12-31.v1",
+      "chart_spec_fingerprint": "eebcbe86ddc46e76a748533fe8c4586a2a42f90ea6a7974d60622fe526052fc7",
+      "current_package_fingerprint": null,
+      "current_review": {
+        "graph_fingerprint": null,
+        "jurisdiction": null,
+        "reason": "no_saved_review",
+        "status": "not_available"
+      },
+      "displayed_compound_count": 37,
+      "displayed_count": 48,
+      "focus_graph_count": 2,
+      "focus_graph_ids": [
+        "e25cab4c0a5be9cae66df9280420a9d946b328defa2a6393390dbb8bf6241c9e",
+        "683840f5d8258019f709b96715726bc49d222787eb57fe5214bf5bd6dcc19d8b"
+      ],
+      "focus_reference_count": 4,
+      "font_family": "Noto Sans KR",
+      "font_fingerprint": "e0b6157c4b4b4bf9c6ce16e6772ca3051cb90b84aeeb9650eacc4f1cbbece757",
+      "image_schema": "ndsri-comparison-png.v1",
+      "jurisdiction": "all",
+      "limit": 50,
+      "limitations": [
+        "Rule counts and pattern occurrences are not risk, potency, probability or independent chemical-site counts.",
+        "Published lifetime AI references remain separate by authority; a higher AI does not establish a safer product.",
+        "Published CPCA categories are not ICH M7 classes and are not newly calculated by this comparison.",
+        "Default study evidence is not reviewed; a structural alert does not by itself establish Class 3.",
+        "Saved evidence entries are user attestations, not independently reviewed studies or verified sample identity.",
+        "No statistical model, external lookup, CPCA, LTL adjustment, adopted AI, final class or exposure verdict is produced."
+      ],
+      "locale": "ko",
+      "matched_count": 48,
+      "policy_versions": {
+        "comparison": "ndsri-comparison.2026-12-31.v1",
+        "export": "ndsri-export.2026-12-31.v1",
+        "genotox_review": "expanded-genotox-review.v1",
+        "intake_review": "intake-classification-review.2026-12-31.v1",
+        "parser_policy": "strict-smiles.v1",
+        "screening_ruleset": "expanded-mechanistic-alerts.2026-12-31.v1"
+      },
+      "query": "",
+      "renderer": "vl-convert-python",
+      "renderer_version": "1.9.0.post1",
+      "scale": 2,
+      "schema": "ndsri-export-snapshot.v1",
+      "scope": "NDSRI official-reference graphs, current rule matches and conditional evidence review; not risk rankings or safety decisions.",
+      "selected_compounds": [
+        {
+          "api_parent": "Desloratadine",
+          "axis_label": "Desloratadine · N-nitroso-desloratadine [e25cab]",
+          "graph_id": "e25cab4c0a5be9cae66df9280420a9d946b328defa2a6393390dbb8bf6241c9e",
+          "name": "N-nitroso-desloratadine"
+        },
+        {
+          "api_parent": "Diclofenac",
+          "axis_label": "Diclofenac · N-nitroso-diclofenac [683840]",
+          "graph_id": "683840f5d8258019f709b96715726bc49d222787eb57fe5214bf5bd6dcc19d8b",
+          "name": "N-nitroso-diclofenac"
+        }
+      ],
+      "selected_reference_ids": [
+        "ema-ndsri-e25cab4c0a5be9cae66d-lifetime-2026-12-31",
+        "fda-ndsri-e25cab4c0a5be9cae66d-lifetime-2026-12-31",
+        "ema-ndsri-683840f5d8258019f709-lifetime-2026-12-31",
+        "fda-ndsri-683840f5d8258019f709-lifetime-2026-12-31"
+      ],
+      "selected_sources": [
+        {
+          "ai_ng_day": 400.0,
+          "ai_reference_status": "published_reference",
+          "basis": "cpca",
+          "id": "ema-ndsri-e25cab4c0a5be9cae66d-lifetime-2026-12-31",
+          "jurisdiction": "EMA",
+          "name": "N-nitroso-desloratadine",
+          "potency_category": 3,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-10-13",
+          "source_section": "N-nitrosamines worksheet, row 98; B name, D SMILES, E CAS, G source, H CPCA, I AI, J note",
+          "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx"
+        },
+        {
+          "ai_ng_day": 400.0,
+          "ai_reference_status": "published_reference",
+          "basis": "cpca",
+          "id": "fda-ndsri-e25cab4c0a5be9cae66d-lifetime-2026-12-31",
+          "jurisdiction": "FDA",
+          "name": "N-nitroso-desloratadine",
+          "potency_category": 3,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-09-24",
+          "source_section": "FDA Table 1, row 77, N-nitroso-desloratadine",
+          "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits"
+        },
+        {
+          "ai_ng_day": 78000.0,
+          "ai_reference_status": "published_reference",
+          "basis": "published_read_across",
+          "id": "ema-ndsri-683840f5d8258019f709-lifetime-2026-12-31",
+          "jurisdiction": "EMA",
+          "name": "N-nitroso-diclofenac",
+          "potency_category": null,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-10-13",
+          "source_section": "N-nitrosamines worksheet, row 137; B name, D SMILES, E CAS, G source, H CPCA, I AI, J note",
+          "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx"
+        },
+        {
+          "ai_ng_day": 1500.0,
+          "ai_reference_status": "published_reference",
+          "basis": "cpca",
+          "id": "fda-ndsri-683840f5d8258019f709-lifetime-2026-12-31",
+          "jurisdiction": "FDA",
+          "name": "N-nitroso-diclofenac",
+          "potency_category": 5,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-09-24",
+          "source_section": "FDA Table 1, row 82, N-nitroso-diclofenac",
+          "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits"
+        }
+      ],
+      "snapshot_date": "2026-12-31",
+      "snapshot_fingerprint": "87f1f857136fc3a718e71c0fe4f8818f97f567a21a8d157e4e292d1bdce2c5f0",
+      "total_compound_count": 37,
+      "total_reference_count": 48,
+      "truncated": false,
+      "vegalite_version": "6.4",
+      "version": "ndsri-export.2026-12-31.v1"
+    }
+  },
+  "pdf": {
+    "path": "output/pdf/ndsri-comparison-ko.pdf",
+    "bytes": 224766,
+    "pages": 13,
+    "sha256": "67cc6adf4a6dca50d26da1b13501d0b15d7098cdc280f7c576130d925df35f36",
+    "same_png_pixels": true,
+    "outside_page_text_blocks": [],
+    "all_selected_reference_ids_present": true,
+    "glyphs_and_layout_visual_review": "passed_all_13_pages"
+  },
+  "screenshot": "outputs/validation/ndsri-export/production-download-controls.jpg"
+}

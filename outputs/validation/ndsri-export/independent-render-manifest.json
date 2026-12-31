@@ -1,0 +1,814 @@
+[
+  {
+    "stem": "diclofenac-ko",
+    "pdf_bytes": 163437,
+    "pdf_sha256": "a4565bc918f7cffcfca0f1e318836a061f5c907b1b56f2a4d63bf7f11890d2a3",
+    "png_sha256": "e1e693d3fab28c6c5fb37c2c248e25ef6d52b3512a37df21f5805310b06d8a41",
+    "metadata": {
+      "axis_labels_abbreviated": true,
+      "catalogue_fingerprint": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+      "catalogue_version": "ndsri-catalogue.2026-12-31.v1",
+      "current_package_fingerprint": null,
+      "current_review": {
+        "graph_fingerprint": null,
+        "jurisdiction": null,
+        "reason": "no_saved_review",
+        "status": "not_available"
+      },
+      "displayed_compound_count": 1,
+      "displayed_count": 2,
+      "focus_graph_count": 1,
+      "focus_graph_ids": [
+        "683840f5d8258019f709b96715726bc49d222787eb57fe5214bf5bd6dcc19d8b"
+      ],
+      "focus_reference_count": 2,
+      "jurisdiction": "all",
+      "limit": 50,
+      "limitations": [
+        "Rule counts and pattern occurrences are not risk, potency, probability or independent chemical-site counts.",
+        "Published lifetime AI references remain separate by authority; a higher AI does not establish a safer product.",
+        "Published CPCA categories are not ICH M7 classes and are not newly calculated by this comparison.",
+        "Default study evidence is not reviewed; a structural alert does not by itself establish Class 3.",
+        "Saved evidence entries are user attestations, not independently reviewed studies or verified sample identity.",
+        "No statistical model, external lookup, CPCA, LTL adjustment, adopted AI, final class or exposure verdict is produced."
+      ],
+      "locale": "ko",
+      "matched_count": 2,
+      "policy_versions": {
+        "comparison": "ndsri-comparison.2026-12-31.v1",
+        "export": "ndsri-export.2026-12-31.v1",
+        "genotox_review": "expanded-genotox-review.v1",
+        "intake_review": "intake-classification-review.2026-12-31.v1",
+        "parser_policy": "strict-smiles.v1",
+        "screening_ruleset": "expanded-mechanistic-alerts.2026-12-31.v1"
+      },
+      "query": "diclofenac",
+      "schema": "ndsri-export-snapshot.v1",
+      "scope": "NDSRI official-reference graphs, current rule matches and conditional evidence review; not risk rankings or safety decisions.",
+      "selected_compounds": [
+        {
+          "api_parent": "Diclofenac",
+          "axis_label": "Diclofenac · N-nitroso-diclofenac [683840]",
+          "graph_id": "683840f5d8258019f709b96715726bc49d222787eb57fe5214bf5bd6dcc19d8b",
+          "name": "N-nitroso-diclofenac"
+        }
+      ],
+      "selected_reference_ids": [
+        "ema-ndsri-683840f5d8258019f709-lifetime-2026-12-31",
+        "fda-ndsri-683840f5d8258019f709-lifetime-2026-12-31"
+      ],
+      "selected_sources": [
+        {
+          "ai_ng_day": 78000.0,
+          "ai_reference_status": "published_reference",
+          "basis": "published_read_across",
+          "id": "ema-ndsri-683840f5d8258019f709-lifetime-2026-12-31",
+          "jurisdiction": "EMA",
+          "name": "N-nitroso-diclofenac",
+          "potency_category": null,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-10-13",
+          "source_section": "N-nitrosamines worksheet, row 137; B name, D SMILES, E CAS, G source, H CPCA, I AI, J note",
+          "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx"
+        },
+        {
+          "ai_ng_day": 1500.0,
+          "ai_reference_status": "published_reference",
+          "basis": "cpca",
+          "id": "fda-ndsri-683840f5d8258019f709-lifetime-2026-12-31",
+          "jurisdiction": "FDA",
+          "name": "N-nitroso-diclofenac",
+          "potency_category": 5,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-09-24",
+          "source_section": "FDA Table 1, row 82, N-nitroso-diclofenac",
+          "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits"
+        }
+      ],
+      "snapshot_date": "2026-12-31",
+      "snapshot_fingerprint": "e8acf6e59b2e74f3609301952f2766a599034d460759280065ef46d147b5d00c",
+      "total_compound_count": 37,
+      "total_reference_count": 48,
+      "truncated": false,
+      "version": "ndsri-export.2026-12-31.v1",
+      "image_schema": "ndsri-comparison-png.v1",
+      "renderer": "vl-convert-python",
+      "renderer_version": "1.9.0.post1",
+      "vegalite_version": "6.4",
+      "font_family": "Noto Sans KR",
+      "font_fingerprint": "e0b6157c4b4b4bf9c6ce16e6772ca3051cb90b84aeeb9650eacc4f1cbbece757",
+      "scale": 2,
+      "chart_spec_fingerprint": "015a736877d79d103040ced429be4e735fc56af6f0177bdab84d01d568a46a90",
+      "width": 1700,
+      "height": 704,
+      "png_fingerprint": "e1e693d3fab28c6c5fb37c2c248e25ef6d52b3512a37df21f5805310b06d8a41"
+    },
+    "page_count": 8,
+    "pages": [
+      {
+        "page": 1,
+        "text_characters": 1097,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 2,
+        "text_characters": 211,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 3,
+        "text_characters": 628,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 4,
+        "text_characters": 670,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 5,
+        "text_characters": 985,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 6,
+        "text_characters": 596,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 7,
+        "text_characters": 985,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 8,
+        "text_characters": 516,
+        "outside_page_text_blocks": []
+      }
+    ]
+  },
+  {
+    "stem": "selected12-ko",
+    "pdf_bytes": 795356,
+    "pdf_sha256": "b28d312d8d8ffdbba89beb3dc6bae6f7424b0655ab04af394a4895306042cab0",
+    "png_sha256": "e125f90e3346a9217251dc512305b78df7fccc3edecf6defebaf68604af20d59",
+    "metadata": {
+      "axis_labels_abbreviated": true,
+      "catalogue_fingerprint": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+      "catalogue_version": "ndsri-catalogue.2026-12-31.v1",
+      "current_package_fingerprint": null,
+      "current_review": {
+        "graph_fingerprint": null,
+        "jurisdiction": null,
+        "reason": "no_saved_review",
+        "status": "not_available"
+      },
+      "displayed_compound_count": 37,
+      "displayed_count": 48,
+      "focus_graph_count": 12,
+      "focus_graph_ids": [
+        "94ce7389d10f63ba80caca4421cdf8593e7a9b6dd8e419086fb24495808dc698",
+        "16c9c448ddbbe41fdea2e2f1e3d3223ac5b77057128512306d148167e782a186",
+        "0e076ba174397d58a1938972f8a5ca82b379ab0fb32094925ad3d5a6048e1d7b",
+        "13e22fb5eb6b88b06b4f4e8011a3ad4428cdbcb07fd367a98abba94d25b97b28",
+        "2a77fd9c6b485a532e42cb33556196d71f81e04e714ab992f23d46080b02829e",
+        "ce2ec71c80424188c9a2e55fb9ed5d70c6717a3661c471d0b8cd7d526512eba4",
+        "0c159e9a37d669db55ab3dd10ca3356f97959c3e9427e853784d8ae3aaea6f6f",
+        "e25cab4c0a5be9cae66df9280420a9d946b328defa2a6393390dbb8bf6241c9e",
+        "683840f5d8258019f709b96715726bc49d222787eb57fe5214bf5bd6dcc19d8b",
+        "f6e09d3d17fbabb4333346d015f571301ad69a484d3af0690cccfcef059c32f4",
+        "e6eb97d687eee948a0050f3387fb1bf690e58cc3692dca70e0e404b7595e07b7",
+        "7b01c14a6cb1c2521970d3f6dd72271a4d71017806e8c9cc6d0bfa296b25e92b"
+      ],
+      "focus_reference_count": 18,
+      "jurisdiction": "all",
+      "limit": 50,
+      "limitations": [
+        "Rule counts and pattern occurrences are not risk, potency, probability or independent chemical-site counts.",
+        "Published lifetime AI references remain separate by authority; a higher AI does not establish a safer product.",
+        "Published CPCA categories are not ICH M7 classes and are not newly calculated by this comparison.",
+        "Default study evidence is not reviewed; a structural alert does not by itself establish Class 3.",
+        "Saved evidence entries are user attestations, not independently reviewed studies or verified sample identity.",
+        "No statistical model, external lookup, CPCA, LTL adjustment, adopted AI, final class or exposure verdict is produced."
+      ],
+      "locale": "ko",
+      "matched_count": 48,
+      "policy_versions": {
+        "comparison": "ndsri-comparison.2026-12-31.v1",
+        "export": "ndsri-export.2026-12-31.v1",
+        "genotox_review": "expanded-genotox-review.v1",
+        "intake_review": "intake-classification-review.2026-12-31.v1",
+        "parser_policy": "strict-smiles.v1",
+        "screening_ruleset": "expanded-mechanistic-alerts.2026-12-31.v1"
+      },
+      "query": "",
+      "schema": "ndsri-export-snapshot.v1",
+      "scope": "NDSRI official-reference graphs, current rule matches and conditional evidence review; not risk rankings or safety decisions.",
+      "selected_compounds": [
+        {
+          "api_parent": "Adrenaline",
+          "axis_label": "Adrenaline · N-nitroso-adrenaline [94ce73]",
+          "graph_id": "94ce7389d10f63ba80caca4421cdf8593e7a9b6dd8e419086fb24495808dc698",
+          "name": "N-nitroso-adrenaline"
+        },
+        {
+          "api_parent": "Amitriptyline",
+          "axis_label": "Amitriptyline · N-nitroso-desmethyl-amitript… [16c9c4]",
+          "graph_id": "16c9c448ddbbe41fdea2e2f1e3d3223ac5b77057128512306d148167e782a186",
+          "name": "N-nitroso-desmethyl-amitriptyline"
+        },
+        {
+          "api_parent": "Benazepril",
+          "axis_label": "Benazepril · N-nitroso-benazepril [0e076b]",
+          "graph_id": "0e076ba174397d58a1938972f8a5ca82b379ab0fb32094925ad3d5a6048e1d7b",
+          "name": "N-nitroso-benazepril"
+        },
+        {
+          "api_parent": "Benzathine",
+          "axis_label": "Benzathine · N-nitroso-benzathine [13e22f]",
+          "graph_id": "13e22fb5eb6b88b06b4f4e8011a3ad4428cdbcb07fd367a98abba94d25b97b28",
+          "name": "N-nitroso-benzathine"
+        },
+        {
+          "api_parent": "Bumetanide",
+          "axis_label": "Bumetanide · N-nitroso-bumetanide [2a77fd]",
+          "graph_id": "2a77fd9c6b485a532e42cb33556196d71f81e04e714ab992f23d46080b02829e",
+          "name": "N-nitroso-bumetanide"
+        },
+        {
+          "api_parent": "Cabergoline",
+          "axis_label": "Cabergoline · N-nitroso-desmethyl-cabergol… [ce2ec7]",
+          "graph_id": "ce2ec71c80424188c9a2e55fb9ed5d70c6717a3661c471d0b8cd7d526512eba4",
+          "name": "N-nitroso-desmethyl-cabergoline"
+        },
+        {
+          "api_parent": "Cinacalcet",
+          "axis_label": "Cinacalcet · N-nitroso-cinacalcet [0c159e]",
+          "graph_id": "0c159e9a37d669db55ab3dd10ca3356f97959c3e9427e853784d8ae3aaea6f6f",
+          "name": "N-nitroso-cinacalcet"
+        },
+        {
+          "api_parent": "Desloratadine",
+          "axis_label": "Desloratadine · N-nitroso-desloratadine [e25cab]",
+          "graph_id": "e25cab4c0a5be9cae66df9280420a9d946b328defa2a6393390dbb8bf6241c9e",
+          "name": "N-nitroso-desloratadine"
+        },
+        {
+          "api_parent": "Diclofenac",
+          "axis_label": "Diclofenac · N-nitroso-diclofenac [683840]",
+          "graph_id": "683840f5d8258019f709b96715726bc49d222787eb57fe5214bf5bd6dcc19d8b",
+          "name": "N-nitroso-diclofenac"
+        },
+        {
+          "api_parent": "Dimenhydrinate;Diphenhydramine",
+          "axis_label": "Dimenhydrinate;… · N-nitroso-desmethyl-diphenhy… [f6e09d]",
+          "graph_id": "f6e09d3d17fbabb4333346d015f571301ad69a484d3af0690cccfcef059c32f4",
+          "name": "N-nitroso-desmethyl-diphenhydramine"
+        },
+        {
+          "api_parent": "Dorzolamide",
+          "axis_label": "Dorzolamide · N-nitroso-dorzolamide [e6eb97]",
+          "graph_id": "e6eb97d687eee948a0050f3387fb1bf690e58cc3692dca70e0e404b7595e07b7",
+          "name": "N-nitroso-dorzolamide"
+        },
+        {
+          "api_parent": "Doxepin",
+          "axis_label": "Doxepin · N-nitroso-desmethyl-cidoxepin [7b01c1]",
+          "graph_id": "7b01c14a6cb1c2521970d3f6dd72271a4d71017806e8c9cc6d0bfa296b25e92b",
+          "name": "N-nitroso-desmethyl-cidoxepin"
+        }
+      ],
+      "selected_reference_ids": [
+        "ema-ndsri-94ce7389d10f63ba80ca-lifetime-2026-12-31",
+        "ema-ndsri-0e076ba174397d58a193-lifetime-2026-12-31",
+        "ema-ndsri-13e22fb5eb6b88b06b4f-lifetime-2026-12-31",
+        "ema-ndsri-2a77fd9c6b485a532e42-lifetime-2026-12-31",
+        "fda-ndsri-2a77fd9c6b485a532e42-lifetime-2026-12-31",
+        "ema-ndsri-0c159e9a37d669db55ab-lifetime-2026-12-31",
+        "ema-ndsri-e25cab4c0a5be9cae66d-lifetime-2026-12-31",
+        "fda-ndsri-e25cab4c0a5be9cae66d-lifetime-2026-12-31",
+        "fda-ndsri-16c9c448ddbbe41fdea2-lifetime-2026-12-31",
+        "ema-ndsri-ce2ec71c80424188c9a2-lifetime-2026-12-31",
+        "ema-ndsri-7b01c14a6cb1c2521970-lifetime-2026-12-31",
+        "fda-ndsri-f6e09d3d17fbabb43333-lifetime-2026-12-31",
+        "ema-ndsri-683840f5d8258019f709-lifetime-2026-12-31",
+        "fda-ndsri-683840f5d8258019f709-lifetime-2026-12-31",
+        "ema-ndsri-e6eb97d687eee948a005-lifetime-2026-12-31",
+        "fda-ndsri-94ce7389d10f63ba80ca-lifetime-2026-12-31",
+        "ema-ndsri-f6e09d3d17fbabb43333-lifetime-2026-12-31",
+        "ema-ndsri-16c9c448ddbbe41fdea2-lifetime-2026-12-31"
+      ],
+      "selected_sources": [
+        {
+          "ai_ng_day": 100.0,
+          "ai_reference_status": "published_reference",
+          "basis": "cpca",
+          "id": "ema-ndsri-94ce7389d10f63ba80ca-lifetime-2026-12-31",
+          "jurisdiction": "EMA",
+          "name": "N-nitroso-adrenaline",
+          "potency_category": 2,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-10-13",
+          "source_section": "N-nitrosamines worksheet, row 54; B name, D SMILES, E CAS, G source, H CPCA, I AI, J note",
+          "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx"
+        },
+        {
+          "ai_ng_day": 1500.0,
+          "ai_reference_status": "published_reference",
+          "basis": "cpca",
+          "id": "ema-ndsri-0e076ba174397d58a193-lifetime-2026-12-31",
+          "jurisdiction": "EMA",
+          "name": "N-nitroso-benazepril",
+          "potency_category": 5,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-10-13",
+          "source_section": "N-nitrosamines worksheet, row 66; B name, D SMILES, E CAS, G source, H CPCA, I AI, J note",
+          "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx"
+        },
+        {
+          "ai_ng_day": 18.0,
+          "ai_reference_status": "published_reference",
+          "basis": "cpca",
+          "id": "ema-ndsri-13e22fb5eb6b88b06b4f-lifetime-2026-12-31",
+          "jurisdiction": "EMA",
+          "name": "N-nitroso-benzathine",
+          "potency_category": 1,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-10-13",
+          "source_section": "N-nitrosamines worksheet, row 67; B name, D SMILES, E CAS, G source, H CPCA, I AI, J note",
+          "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx"
+        },
+        {
+          "ai_ng_day": 1500.0,
+          "ai_reference_status": "published_reference",
+          "basis": "compound_specific_bacterial_mutation",
+          "id": "ema-ndsri-2a77fd9c6b485a532e42-lifetime-2026-12-31",
+          "jurisdiction": "EMA",
+          "name": "N-nitroso-bumetanide",
+          "potency_category": null,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-10-13",
+          "source_section": "N-nitrosamines worksheet, row 75; B name, D SMILES, E CAS, G source, H CPCA, I AI, J note",
+          "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx"
+        },
+        {
+          "ai_ng_day": 1500.0,
+          "ai_reference_status": "published_reference",
+          "basis": "cpca",
+          "id": "fda-ndsri-2a77fd9c6b485a532e42-lifetime-2026-12-31",
+          "jurisdiction": "FDA",
+          "name": "N-nitroso-bumetanide",
+          "potency_category": 4,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-09-24",
+          "source_section": "FDA Table 1, row 44, N-nitroso-bumetanide",
+          "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits"
+        },
+        {
+          "ai_ng_day": 400.0,
+          "ai_reference_status": "published_reference",
+          "basis": "cpca",
+          "id": "ema-ndsri-0c159e9a37d669db55ab-lifetime-2026-12-31",
+          "jurisdiction": "EMA",
+          "name": "N-nitroso-cinacalcet",
+          "potency_category": 3,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-10-13",
+          "source_section": "N-nitrosamines worksheet, row 83; B name, D SMILES, E CAS, G source, H CPCA, I AI, J note",
+          "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx"
+        },
+        {
+          "ai_ng_day": 400.0,
+          "ai_reference_status": "published_reference",
+          "basis": "cpca",
+          "id": "ema-ndsri-e25cab4c0a5be9cae66d-lifetime-2026-12-31",
+          "jurisdiction": "EMA",
+          "name": "N-nitroso-desloratadine",
+          "potency_category": 3,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-10-13",
+          "source_section": "N-nitrosamines worksheet, row 98; B name, D SMILES, E CAS, G source, H CPCA, I AI, J note",
+          "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx"
+        },
+        {
+          "ai_ng_day": 400.0,
+          "ai_reference_status": "published_reference",
+          "basis": "cpca",
+          "id": "fda-ndsri-e25cab4c0a5be9cae66d-lifetime-2026-12-31",
+          "jurisdiction": "FDA",
+          "name": "N-nitroso-desloratadine",
+          "potency_category": 3,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-09-24",
+          "source_section": "FDA Table 1, row 77, N-nitroso-desloratadine",
+          "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits"
+        },
+        {
+          "ai_ng_day": 26.5,
+          "ai_reference_status": "published_reference",
+          "basis": "cpca",
+          "id": "fda-ndsri-16c9c448ddbbe41fdea2-lifetime-2026-12-31",
+          "jurisdiction": "FDA",
+          "name": "N-nitroso-desmethyl-amitriptyline",
+          "potency_category": 1,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-09-24",
+          "source_section": "FDA Table 1, row 23, N-nitroso-desmethyl-amitriptyline",
+          "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits"
+        },
+        {
+          "ai_ng_day": 18.0,
+          "ai_reference_status": "published_reference",
+          "basis": "cpca",
+          "id": "ema-ndsri-ce2ec71c80424188c9a2-lifetime-2026-12-31",
+          "jurisdiction": "EMA",
+          "name": "N-nitroso-desmethyl-cabergoline",
+          "potency_category": 1,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-10-13",
+          "source_section": "N-nitrosamines worksheet, row 101; B name, D SMILES, E CAS, G source, H CPCA, I AI, J note",
+          "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx"
+        },
+        {
+          "ai_ng_day": 18.0,
+          "ai_reference_status": "published_reference",
+          "basis": "cpca",
+          "id": "ema-ndsri-7b01c14a6cb1c2521970-lifetime-2026-12-31",
+          "jurisdiction": "EMA",
+          "name": "N-nitroso-desmethyl-cidoxepin",
+          "potency_category": 1,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-10-13",
+          "source_section": "N-nitrosamines worksheet, row 104; B name, D SMILES, E CAS, G source, H CPCA, I AI, J note",
+          "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx"
+        },
+        {
+          "ai_ng_day": 26.5,
+          "ai_reference_status": "published_reference",
+          "basis": "cpca",
+          "id": "fda-ndsri-f6e09d3d17fbabb43333-lifetime-2026-12-31",
+          "jurisdiction": "FDA",
+          "name": "N-nitroso-desmethyl-diphenhydramine",
+          "potency_category": 1,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-09-24",
+          "source_section": "FDA Table 1, row 83, N-nitroso-desmethyl-diphenhydramine",
+          "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits"
+        },
+        {
+          "ai_ng_day": 78000.0,
+          "ai_reference_status": "published_reference",
+          "basis": "published_read_across",
+          "id": "ema-ndsri-683840f5d8258019f709-lifetime-2026-12-31",
+          "jurisdiction": "EMA",
+          "name": "N-nitroso-diclofenac",
+          "potency_category": null,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-10-13",
+          "source_section": "N-nitrosamines worksheet, row 137; B name, D SMILES, E CAS, G source, H CPCA, I AI, J note",
+          "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx"
+        },
+        {
+          "ai_ng_day": 1500.0,
+          "ai_reference_status": "published_reference",
+          "basis": "cpca",
+          "id": "fda-ndsri-683840f5d8258019f709-lifetime-2026-12-31",
+          "jurisdiction": "FDA",
+          "name": "N-nitroso-diclofenac",
+          "potency_category": 5,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-09-24",
+          "source_section": "FDA Table 1, row 82, N-nitroso-diclofenac",
+          "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits"
+        },
+        {
+          "ai_ng_day": 1500.0,
+          "ai_reference_status": "published_reference",
+          "basis": "compound_specific_bacterial_mutation",
+          "id": "ema-ndsri-e6eb97d687eee948a005-lifetime-2026-12-31",
+          "jurisdiction": "EMA",
+          "name": "N-nitroso-dorzolamide",
+          "potency_category": null,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-10-13",
+          "source_section": "N-nitrosamines worksheet, row 148; B name, D SMILES, E CAS, G source, H CPCA, I AI, J note",
+          "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx"
+        },
+        {
+          "ai_ng_day": 100.0,
+          "ai_reference_status": "published_reference",
+          "basis": "cpca",
+          "id": "fda-ndsri-94ce7389d10f63ba80ca-lifetime-2026-12-31",
+          "jurisdiction": "FDA",
+          "name": "N-nitroso-epinephrine",
+          "potency_category": 2,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-09-24",
+          "source_section": "FDA Table 1, row 96, N-nitroso-epinephrine",
+          "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits"
+        },
+        {
+          "ai_ng_day": 100.0,
+          "ai_reference_status": "published_reference",
+          "basis": "published_read_across",
+          "id": "ema-ndsri-f6e09d3d17fbabb43333-lifetime-2026-12-31",
+          "jurisdiction": "EMA",
+          "name": "N-nitroso-N-desmethyl-diphenhydramine",
+          "potency_category": null,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-10-13",
+          "source_section": "N-nitrosamines worksheet, row 195; B name, D SMILES, E CAS, G source, H CPCA, I AI, J note",
+          "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx"
+        },
+        {
+          "ai_ng_day": 18.0,
+          "ai_reference_status": "published_reference",
+          "basis": "cpca",
+          "id": "ema-ndsri-16c9c448ddbbe41fdea2-lifetime-2026-12-31",
+          "jurisdiction": "EMA",
+          "name": "N-nitroso-nortriptyline",
+          "potency_category": 1,
+          "retrieved_on": "2026-12-31",
+          "source_date": "2026-10-13",
+          "source_section": "N-nitrosamines worksheet, row 211; B name, D SMILES, E CAS, G source, H CPCA, I AI, J note",
+          "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx"
+        }
+      ],
+      "snapshot_date": "2026-12-31",
+      "snapshot_fingerprint": "d152c94b3f4341e3443b6d42e00181a4ede108be960aa0e651c838ce5115a4cc",
+      "total_compound_count": 37,
+      "total_reference_count": 48,
+      "truncated": false,
+      "version": "ndsri-export.2026-12-31.v1",
+      "image_schema": "ndsri-comparison-png.v1",
+      "renderer": "vl-convert-python",
+      "renderer_version": "1.9.0.post1",
+      "vegalite_version": "6.4",
+      "font_family": "Noto Sans KR",
+      "font_fingerprint": "e0b6157c4b4b4bf9c6ce16e6772ca3051cb90b84aeeb9650eacc4f1cbbece757",
+      "scale": 2,
+      "chart_spec_fingerprint": "b2033322647a24755d7e978388986e4c4bba9755f67e5a40c7f2a41ec45ee73c",
+      "width": 1796,
+      "height": 1604,
+      "png_fingerprint": "e125f90e3346a9217251dc512305b78df7fccc3edecf6defebaf68604af20d59"
+    },
+    "page_count": 51,
+    "pages": [
+      {
+        "page": 1,
+        "text_characters": 1096,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 2,
+        "text_characters": 211,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 3,
+        "text_characters": 623,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 4,
+        "text_characters": 665,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 5,
+        "text_characters": 985,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 6,
+        "text_characters": 596,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 7,
+        "text_characters": 985,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 8,
+        "text_characters": 639,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 9,
+        "text_characters": 678,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 10,
+        "text_characters": 999,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 11,
+        "text_characters": 623,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 12,
+        "text_characters": 999,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 13,
+        "text_characters": 667,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 14,
+        "text_characters": 667,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 15,
+        "text_characters": 986,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 16,
+        "text_characters": 629,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 17,
+        "text_characters": 665,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 18,
+        "text_characters": 986,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 19,
+        "text_characters": 641,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 20,
+        "text_characters": 676,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 21,
+        "text_characters": 986,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 22,
+        "text_characters": 597,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 23,
+        "text_characters": 986,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 24,
+        "text_characters": 700,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 25,
+        "text_characters": 677,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 26,
+        "text_characters": 997,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 27,
+        "text_characters": 656,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 28,
+        "text_characters": 666,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 29,
+        "text_characters": 986,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 30,
+        "text_characters": 639,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 31,
+        "text_characters": 669,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 32,
+        "text_characters": 989,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 33,
+        "text_characters": 602,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 34,
+        "text_characters": 989,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 35,
+        "text_characters": 629,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 36,
+        "text_characters": 671,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 37,
+        "text_characters": 986,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 38,
+        "text_characters": 597,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 39,
+        "text_characters": 986,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 40,
+        "text_characters": 657,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 41,
+        "text_characters": 684,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 42,
+        "text_characters": 1001,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 43,
+        "text_characters": 627,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 44,
+        "text_characters": 1001,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 45,
+        "text_characters": 659,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 46,
+        "text_characters": 678,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 47,
+        "text_characters": 987,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 48,
+        "text_characters": 645,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 49,
+        "text_characters": 675,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 50,
+        "text_characters": 995,
+        "outside_page_text_blocks": []
+      },
+      {
+        "page": 51,
+        "text_characters": 517,
+        "outside_page_text_blocks": []
+      }
+    ]
+  }
+]

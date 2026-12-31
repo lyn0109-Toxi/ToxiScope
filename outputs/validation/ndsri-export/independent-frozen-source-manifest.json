@@ -1,0 +1,64 @@
+{
+  "schema": "ndsri-export-safety-source-manifest.v1",
+  "baseline_commit": "2a8e657f623604c2e48d17e7b04bb61bee9f4957",
+  "cache_free_source": "/private/tmp/toxiscope-ndsri-export-safety",
+  "files": [
+    {
+      "path": "core/ndsri_chart_export.py",
+      "sha256": "1904c004b027d557cb3eac5b2035e3d703bc9e4da804c281a54d076f327790cd",
+      "bytes": 17033
+    },
+    {
+      "path": "core/ndsri_pdf_export.py",
+      "sha256": "28d86a4d4603fa031a718a6ed3f3971db158fce836e62b9aba96a06c97f7bf0f",
+      "bytes": 33181
+    },
+    {
+      "path": "core/ndsri_comparison.py",
+      "sha256": "242c01193b58220de47da74db826347a5ec93ea9012acb0f5084d6fc212ded75",
+      "bytes": 13972
+    },
+    {
+      "path": "core/ndsri_catalogue.py",
+      "sha256": "77405f7ec4eaf11e4c9f42f4eb0a7052e612e8d5d287ba87a7310504da16e5b5",
+      "bytes": 5766
+    },
+    {
+      "path": "core/intake_review.py",
+      "sha256": "215b815860a1b255f2f675456e577edb4538e44fe88e984908dcb946b7df21db",
+      "bytes": 17745
+    },
+    {
+      "path": "core/qsar.py",
+      "sha256": "02c113b387c29dfa95c51c272359e0833c6a9f7a6f12b2e35120cbe37553354a",
+      "bytes": 33283
+    },
+    {
+      "path": "core/structure.py",
+      "sha256": "c1e6453b61fda2f75464728d189e8c7d048c6906be7da05ca48ba949c75a5acc",
+      "bytes": 22353
+    },
+    {
+      "path": "presentation/ndsri_comparison.py",
+      "sha256": "362f376007488bb6eae28b2612f3207c74f73020225e97443ad72a4ae8e3d1f3",
+      "bytes": 28337
+    },
+    {
+      "path": "core/data/nitrosamine_intake_sources.json",
+      "sha256": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+      "bytes": 498394
+    },
+    {
+      "path": "tests/test_ndsri_export_safety.py",
+      "sha256": "c8ea7efbc0d9a04afa607b5a37ec99bd3c3fac6d23ef76327c16b4900f45d7a5",
+      "bytes": 13184
+    },
+    {
+      "path": "assets/fonts/NotoSansKR-Regular.ttf",
+      "sha256": "e0b6157c4b4b4bf9c6ce16e6772ca3051cb90b84aeeb9650eacc4f1cbbece757",
+      "bytes": 6224868
+    }
+  ],
+  "pdf_implementation_sha256": "28d86a4d4603fa031a718a6ed3f3971db158fce836e62b9aba96a06c97f7bf0f",
+  "final_safety_primary_passed": 29
+}
