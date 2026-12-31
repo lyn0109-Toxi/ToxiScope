@@ -1,0 +1,444 @@
+{
+  "scope": "Source-current catalogue counts, original graph depiction, recorded API/authority/AI and explicit-selection graphics only; not chemical-identity, toxicology, adopted-intake or regulatory validation",
+  "catalogue_sha256": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+  "reference_count": 133,
+  "unique_graph_count": 116,
+  "ndsri_reference_count": 48,
+  "ndsri_graph_count": 37,
+  "case_count": 48,
+  "original_snapshot_and_file_unchanged": true,
+  "cases": [
+    {
+      "id": "ema-ndsri-94f59f7ad9daba7f3685-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Mitapivat",
+      "ai_ng_day": 400.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "fda-ndsri-94f59f7ad9daba7f3685-lifetime-2026-12-31",
+      "jurisdiction": "FDA",
+      "api_parent": "mitapivat",
+      "ai_ng_day": 400.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-ba4b53263c1457046e3e-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Rifampicin",
+      "ai_ng_day": 400.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "fda-ndsri-ba4b53263c1457046e3e-lifetime-2026-12-31",
+      "jurisdiction": "FDA",
+      "api_parent": "Rifampin",
+      "ai_ng_day": 400.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "fda-ndsri-4484bb46f33d53bc5f2c-lifetime-2026-12-31",
+      "jurisdiction": "FDA",
+      "api_parent": "Sitagliptin",
+      "ai_ng_day": 100.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-3d3d8937b33260612740-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Ritonavir/ Cobicistat",
+      "ai_ng_day": 18.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-94ce7389d10f63ba80ca-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Adrenaline",
+      "ai_ng_day": 100.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-0e076ba174397d58a193-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Benazepril",
+      "ai_ng_day": 1500.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-13e22fb5eb6b88b06b4f-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Benzathine",
+      "ai_ng_day": 18.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-2a77fd9c6b485a532e42-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Bumetanide",
+      "ai_ng_day": 1500.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "fda-ndsri-2a77fd9c6b485a532e42-lifetime-2026-12-31",
+      "jurisdiction": "FDA",
+      "api_parent": "Bumetanide",
+      "ai_ng_day": 1500.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-0c159e9a37d669db55ab-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Cinacalcet",
+      "ai_ng_day": 400.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-e25cab4c0a5be9cae66d-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Desloratadine",
+      "ai_ng_day": 400.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "fda-ndsri-e25cab4c0a5be9cae66d-lifetime-2026-12-31",
+      "jurisdiction": "FDA",
+      "api_parent": "Desloratadine",
+      "ai_ng_day": 400.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "fda-ndsri-16c9c448ddbbe41fdea2-lifetime-2026-12-31",
+      "jurisdiction": "FDA",
+      "api_parent": "Amitriptyline",
+      "ai_ng_day": 26.5,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-ce2ec71c80424188c9a2-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Cabergoline",
+      "ai_ng_day": 18.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-7b01c14a6cb1c2521970-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Doxepin",
+      "ai_ng_day": 18.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "fda-ndsri-f6e09d3d17fbabb43333-lifetime-2026-12-31",
+      "jurisdiction": "FDA",
+      "api_parent": "Dimenhydrinate;Diphenhydramine",
+      "ai_ng_day": 26.5,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-59fd71d47ac445da17d7-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Rizatriptan",
+      "ai_ng_day": 18.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-ec3955d6b79813a457fc-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Sumatriptan",
+      "ai_ng_day": 18.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-c3ac01201d66f740f7a4-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Tamoxifen",
+      "ai_ng_day": 18.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-cf941ff075e1faeeb5eb-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Tramadol",
+      "ai_ng_day": 18.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-62188ca92cc7b51a9f7f-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Zolmitriptan",
+      "ai_ng_day": 18.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-683840f5d8258019f709-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Diclofenac",
+      "ai_ng_day": 78000.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "fda-ndsri-683840f5d8258019f709-lifetime-2026-12-31",
+      "jurisdiction": "FDA",
+      "api_parent": "Diclofenac",
+      "ai_ng_day": 1500.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-e6eb97d687eee948a005-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Dorzolamide",
+      "ai_ng_day": 1500.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-d40e5dc872814df8c03b-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Enalapril",
+      "ai_ng_day": 1500.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "fda-ndsri-94ce7389d10f63ba80ca-lifetime-2026-12-31",
+      "jurisdiction": "FDA",
+      "api_parent": "Epinephrine",
+      "ai_ng_day": 100.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-6ce640a3b7a9889d323c-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Frovatriptan",
+      "ai_ng_day": 400.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-398dc512664cbd319b68-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Furosemide",
+      "ai_ng_day": 1500.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-1348ab2111ba2dae62ba-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Imatinib",
+      "ai_ng_day": 1500.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-4bbf7988a0f15ff714ea-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Leniolisib",
+      "ai_ng_day": 1500.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-1a25c64e063c691b7d61-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Mirabegron",
+      "ai_ng_day": 400.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-a177ee3c7ecbb8ffb071-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Moxifloxacin",
+      "ai_ng_day": 1500.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-f6e09d3d17fbabb43333-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Dimenhydrinate/ Diphenhydramine",
+      "ai_ng_day": 100.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-16c9c448ddbbe41fdea2-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Amitriptyline, Nortryptyline",
+      "ai_ng_day": 18.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-94b438e6f3a9278d7c9a-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Pramipexole",
+      "ai_ng_day": 400.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-f711f3b059920ee82154-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Ribociclib",
+      "ai_ng_day": 400.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-29a58fc392e5f575e0ba-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Safinamide",
+      "ai_ng_day": 400.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "fda-ndsri-29a58fc392e5f575e0ba-lifetime-2026-12-31",
+      "jurisdiction": "FDA",
+      "api_parent": "Safinamide",
+      "ai_ng_day": 400.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-5750897a7495ffa5716d-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Tetracaine",
+      "ai_ng_day": 400.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-ddc82c162485c2d1978e-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Ticagrelor",
+      "ai_ng_day": 1500.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "fda-ndsri-ddc82c162485c2d1978e-lifetime-2026-12-31",
+      "jurisdiction": "FDA",
+      "api_parent": "Ticagrelor",
+      "ai_ng_day": 1500.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-3115427e95f06a427019-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Torasemide",
+      "ai_ng_day": 1500.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-4c2dc4fddf30b56a5c25-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Trandolapril",
+      "ai_ng_day": 1500.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-187cf76e468e3d642981-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Trientine",
+      "ai_ng_day": 18.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-238248653f6565f860cd-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Vortioxetine",
+      "ai_ng_day": 400.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    },
+    {
+      "id": "ema-ndsri-4484bb46f33d53bc5f2c-lifetime-2026-12-31",
+      "jurisdiction": "EMA",
+      "api_parent": "Sitagliptin",
+      "ai_ng_day": 100.0,
+      "graph_binding_passed": true,
+      "standard_svg_available": true,
+      "no_http_or_model_execution": true
+    }
+  ]
+}

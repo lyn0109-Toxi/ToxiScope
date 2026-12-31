@@ -1,0 +1,70 @@
+{
+  "schema": "ndsri-frozen-source-manifest.v1",
+  "baseline_commit": "ba3e5e7cdbad1718719c4f75746dd5c6630a50fe",
+  "snapshot": "/private/tmp/toxiscope-ndsri-freeze",
+  "overlay_files": [
+    {
+      "path": "core/intake_review.py",
+      "sha256": "215b815860a1b255f2f675456e577edb4538e44fe88e984908dcb946b7df21db",
+      "size_bytes": 17745
+    },
+    {
+      "path": "core/ndsri_catalogue.py",
+      "sha256": "77405f7ec4eaf11e4c9f42f4eb0a7052e612e8d5d287ba87a7310504da16e5b5",
+      "size_bytes": 5766
+    },
+    {
+      "path": "core/data/nitrosamine_intake_sources.json",
+      "sha256": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+      "size_bytes": 498394
+    },
+    {
+      "path": "presentation/ndsri_catalogue.py",
+      "sha256": "d3ded7a3bcc40e5ae0aea0691d889a24adca9f9e9d7eab1a7a89e312e2f3cd61",
+      "size_bytes": 20995
+    },
+    {
+      "path": "toxiscope_app.py",
+      "sha256": "0beb60856eca567ce11be42a6ad3a6ecbe24221402d450c6eab61ce457de30ba",
+      "size_bytes": 83021
+    },
+    {
+      "path": "tests/test_intake_review.py",
+      "sha256": "579ca37e1048651ec40d61410398ab14ebdf179aaee68e3f11bb476c886ad6f8",
+      "size_bytes": 19351
+    },
+    {
+      "path": "tests/test_nitrosamine_intake_sources.py",
+      "sha256": "897a51fe58a2a6a0df00a377463fb9caed118e7c24fc87aa401a6726949e4b64",
+      "size_bytes": 7652
+    },
+    {
+      "path": "tests/test_ndsri_catalogue.py",
+      "sha256": "e9f9c237b76bb7fcbaa4c7984ac881079b15b485e912646c0e24796e6caba0bb",
+      "size_bytes": 20265
+    },
+    {
+      "path": "tests/test_ndsri_catalogue_visuals.py",
+      "sha256": "a4774717520bd287cd5e9a2a6a59e15a87fec92cbe9626bacf6613a0ad3908fb",
+      "size_bytes": 12041
+    },
+    {
+      "path": "tests/test_ndsri_workflow_ui.py",
+      "sha256": "f8d7c1393f181016d6abe7471c12cf22957b1a8ef0ff5fa8610659f9c5903239",
+      "size_bytes": 3240
+    },
+    {
+      "path": "scripts/build_ndsri_catalogue.py",
+      "sha256": "65655f4b252257f6b3effa733f136c8af1833dc1890d14ee6ed34a3797403a47",
+      "size_bytes": 23009
+    },
+    {
+      "path": "tests/test_workbench_ui.py",
+      "sha256": "42123cc3ba977c129f7321c65cbd35598f9e93f924b1652cd5803d69e7f333ed",
+      "size_bytes": 24661
+    }
+  ],
+  "scope": "Source equality and Python syntax; not biological validation.",
+  "implementation_commit": "f141f09697bfc79c9a95a5e850df4950b8cc03f3",
+  "test_refresh_note": "Full regression plus final focused files; the workbench SVG target locator was corrected without implementation changes."
+}

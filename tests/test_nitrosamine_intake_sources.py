@@ -25,6 +25,11 @@ EXPECTED = {
     "nipea": ("16339-04-1", "CCN(C(C)C)N=O", 400, 3, "C5H12N2O", 116.16, 27824),
     "ndipa": ("601-77-4", "CC(C)N(C(C)C)N=O", 1500, 5, "C6H14N2O", 130.19, 11758),
 }
+LEGACY_IDS = {
+    f"{authority}-{compound}-lifetime-2026-12-31"
+    for compound in EXPECTED for authority in ("fda", "ema")
+}
+LEGACY_RECORDS = [record for record in RECORDS if record.get("id") in LEGACY_IDS]
 
 
 def canonical(smiles):
@@ -33,18 +38,20 @@ def canonical(smiles):
     return Chem.MolToSmiles(mol, isomericSmiles=True)
 
 
-def test_dataset_has_six_exact_compounds_and_separate_authority_records():
+def test_expanded_dataset_preserves_six_golden_compounds_and_twelve_authority_records():
     assert DATA["schema"] == "nitrosamine-intake-sources.v1"
     assert DATA["snapshot_date"] == "2026-12-31"
-    assert DATA["record_count"] == len(RECORDS) == 12
-    assert DATA["unique_compound_count"] == len(EXPECTED) == 6
+    assert DATA["record_count"] == len(RECORDS) >= 12
+    assert DATA["unique_compound_count"] >= len(EXPECTED) == 6
     assert len({r["id"] for r in RECORDS}) == len(RECORDS)
-    assert {(r["compound_id"], r["jurisdiction"]) for r in RECORDS} == {
+    assert {record["id"] for record in LEGACY_RECORDS} == LEGACY_IDS
+    assert len(LEGACY_RECORDS) == 12
+    assert {(r["compound_id"], r["jurisdiction"]) for r in LEGACY_RECORDS} == {
         (compound, authority) for compound in EXPECTED for authority in ("FDA", "EMA")
     }
 
 
-@pytest.mark.parametrize("record", RECORDS, ids=lambda r: r["id"])
+@pytest.mark.parametrize("record", LEGACY_RECORDS, ids=lambda r: r["id"])
 def test_current_published_value_and_basis_are_transcribed_without_rederivation(record):
     cas, _, value, category, _, _, _ = EXPECTED[record["compound_id"]]
     assert record["cas"] == cas
@@ -61,7 +68,7 @@ def test_current_published_value_and_basis_are_transcribed_without_rederivation(
     assert record["original_toxicology_studies_independently_reviewed"] is False
 
 
-@pytest.mark.parametrize("record", RECORDS, ids=lambda r: r["id"])
+@pytest.mark.parametrize("record", LEGACY_RECORDS, ids=lambda r: r["id"])
 def test_cas_structure_formula_and_pubchem_property_identity_agree(record):
     cas, smiles, _, _, formula, mw, cid = EXPECTED[record["compound_id"]]
     assert canonical(record["smiles"]) == canonical(smiles)
@@ -81,7 +88,7 @@ def test_cas_structure_formula_and_pubchem_property_identity_agree(record):
     assert set(record["identity_response_sha256"]) <= set("0123456789abcdef")
 
 
-@pytest.mark.parametrize("record", RECORDS, ids=lambda r: r["id"])
+@pytest.mark.parametrize("record", LEGACY_RECORDS, ids=lambda r: r["id"])
 def test_each_limit_retains_current_authority_section_date_and_use_boundaries(record):
     snapshot = date.fromisoformat(DATA["snapshot_date"])
     assert date.fromisoformat(record["source_date"]) <= date.fromisoformat(record["retrieved_on"]) == snapshot
@@ -104,7 +111,7 @@ def test_each_limit_retains_current_authority_section_date_and_use_boundaries(re
 
 
 def test_cpca_potency_category_is_not_recorded_as_ich_m7_class():
-    for record in RECORDS:
+    for record in LEGACY_RECORDS:
         assert "ich_m7_class" not in record
         assert "final_ich_m7_class" not in record
         if record["basis"] == "cpca":
@@ -113,7 +120,7 @@ def test_cpca_potency_category_is_not_recorded_as_ich_m7_class():
 
 def test_authorities_are_not_merged_even_when_current_limits_happen_to_agree():
     for compound in EXPECTED:
-        fda, ema = [next(r for r in RECORDS if r["compound_id"] == compound and r["jurisdiction"] == authority)
+        fda, ema = [next(r for r in LEGACY_RECORDS if r["compound_id"] == compound and r["jurisdiction"] == authority)
                     for authority in ("FDA", "EMA")]
         assert fda["id"] != ema["id"] and fda["source_url"] != ema["source_url"]
         assert fda["ai_ng_day"] == ema["ai_ng_day"]
@@ -129,7 +136,7 @@ def test_ema_header_and_landing_metadata_difference_is_preserved():
 
 
 def test_old_common_six_compound_limits_are_not_silently_reused():
-    fda = {r["compound_id"]: r for r in RECORDS if r["jurisdiction"] == "FDA"}
+    fda = {r["compound_id"]: r for r in LEGACY_RECORDS if r["jurisdiction"] == "FDA"}
     assert fda["nmba"]["ai_ng_day"] != 96
     assert fda["nipea"]["ai_ng_day"] != 26.5
     assert fda["ndipa"]["ai_ng_day"] != 26.5

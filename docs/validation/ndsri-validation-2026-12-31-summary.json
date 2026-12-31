@@ -1,0 +1,134 @@
+{
+  "schema": "ndsri-reference-validation-summary.v1",
+  "date_utc": "2026-12-31",
+  "status": "software_validation_passed_deployment_pending",
+  "source_control": {
+    "base_commit": "ba3e5e7cdbad1718719c4f75746dd5c6630a50fe",
+    "branch": "codex/ndsri-reference-expansion",
+    "final_source_commit": "f141f09697bfc79c9a95a5e850df4950b8cc03f3",
+    "frozen_source_manifest": "outputs/validation/ndsri-review/frozen-source-manifest.json"
+  },
+  "catalogue": {
+    "path": "core/data/nitrosamine_intake_sources.json",
+    "version": "ndsri-catalogue.2026-12-31.v1",
+    "snapshot_date": "2026-12-31",
+    "focused_test_source_sha256": "ea5de931ccb96ffb9ee9f8dd6b18e066c400600c6e1e9080e7547118c136a61d",
+    "total_authority_reference_records": 133,
+    "total_unique_canonical_graphs": 116,
+    "authority_counts": {
+      "FDA": 17,
+      "EMA": 116
+    },
+    "original_small_molecule_records_preserved": 12,
+    "original_small_molecule_graphs": 6,
+    "new_reference_records": 121,
+    "ndsri_role_verified_reference_records": 48,
+    "ndsri_role_verified_unique_graphs": 37,
+    "new_source_role_unclassified_records": 73,
+    "ndsri_role_rule": "explicit_source_relationship_not_inferred_from_name",
+    "counts_are_not_risk_or_coverage_scores": true,
+    "all_133_records_are_133_ndsris": false,
+    "source_audit": "outputs/validation/ndsri-review/catalogue-source-audit.json",
+    "builder": "scripts/build_ndsri_catalogue.py",
+    "ema_source_sha256": "f9ce9fdf32e67d34b5805e326aa3d81fe74f315e65a32b746af1280407cf0c5e",
+    "fda_source_sha256": "1ec04c98f4740d99039c0d28b1353858f115e0846700f0ba3bfb78f88cf780c2"
+  },
+  "selection_guards": {
+    "local_search_only": true,
+    "default_display_limit": 25,
+    "maximum_display_limit": 50,
+    "selection_replays_source_hash_and_same_query": true,
+    "off_page_or_off_filter_ids_withheld": true,
+    "copied_display_ai_smiles_name_flags_not_trusted": true,
+    "same_authority_ambiguous_graph_withheld": true,
+    "implicit_minimum_ai_or_first_row_selection": false,
+    "authorities_merged": false,
+    "parent_inferred_when_source_missing": false,
+    "isotope_salt_or_stereochemistry_alias_borrowing": false,
+    "catalogue_cache_returns_detached_values": true,
+    "changed_source_bytes_invalidate_old_selection": true,
+    "identity_verified_by_selection": false
+  },
+  "focused_validation": {
+    "status": "passed",
+    "junit": "outputs/validation/ndsri-review/catalogue-guards.xml",
+    "cases": 91,
+    "passed": 91,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time_seconds": 3.567,
+    "test_file_counts": {
+      "tests/test_ndsri_catalogue.py": 49,
+      "tests/test_nitrosamine_intake_sources.py": 42
+    },
+    "junit_inspected": true,
+    "superseded_predata_or_duplicate_runs_counted": false,
+    "add_again_to_full_regression_count": false,
+    "biological_or_regulatory_validation": false
+  },
+  "exhaustive_technical_guard_sweep": {
+    "included_in_catalogue_tests_not_additional_pytest_cases": true,
+    "reference_records_checked": 133,
+    "unique_graphs_assessed_with_reuse": 116,
+    "ndsri_reference_records_included": 48,
+    "ndsri_unique_graphs_included": 37,
+    "n_nitroso_recognized_for_all_loaded_records": true,
+    "generic_ttc_intake_and_concentration_withheld_for_all": true,
+    "synthetic_negative_attestation_could_open_class5": false,
+    "final_class": null,
+    "adopted_ai_ng_day": null,
+    "model_or_network_executed_by_sweep": false,
+    "scope": "source_graph_pattern_and_guard_consistency_not_toxicological_predictivity"
+  },
+  "resolved_source_finding": {
+    "finding": "simple_rdkit_parse_can_drop_source_stereo_that_the_app_strict_parser_requires",
+    "resolution": "unsupported_source_rows_excluded_with_originals_and_reasons_in_source_audit",
+    "stereo_removed_to_force_input_support": false,
+    "all_final_loaded_graphs_pass_app_strict_parser": true
+  },
+  "ui_validation": {
+    "expanded_corpus_ui_status": "passed",
+    "cases": 28,
+    "catalogue_visual_cases": 24,
+    "explicit_analysis_workflow_cases": 4,
+    "junit": "outputs/validation/ndsri-review/catalogue-workflow-ui.xml",
+    "actual_graphics_smoke": "outputs/validation/ndsri-catalogue/actual-graphics-smoke.json",
+    "ndsri_reference_graphs_checked": 48,
+    "no_http_or_java_in_preview": true
+  },
+  "full_regression": {
+    "status": "passed_after_targeted_test_locator_correction",
+    "unique_collected": 2778,
+    "unique_passed": 2778,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "subtests_passed_separately": 31,
+    "summary": "outputs/validation/ndsri-review/regression-summary.json",
+    "junit_paths": [
+      "outputs/validation/ndsri-review/full-regression-shard-0.xml",
+      "outputs/validation/ndsri-review/full-regression-shard-1-initial.xml",
+      "outputs/validation/ndsri-review/catalogue-guards.xml",
+      "outputs/validation/ndsri-review/catalogue-workflow-ui.xml",
+      "outputs/validation/ndsri-review/workbench-final.xml"
+    ],
+    "duplicate_focused_runs_added_to_total": false
+  },
+  "deployment": {
+    "status": "pending_live_smoke",
+    "app_url": "https://toxiguard-ai-toxiscope.streamlit.app/",
+    "deployed_commit": null,
+    "live_smoke_results": null
+  },
+  "limits": {
+    "source_snapshot_not_comprehensive": true,
+    "cpca_potency_category_is_not_ich_class": true,
+    "no_automatic_cpca_ltl_or_multiple_impurity_aggregation": true,
+    "nmi_non_numeric_source_not_converted_to_1500": true,
+    "official_row_does_not_confirm_product_occurrence": true,
+    "original_studies_independently_validated": false,
+    "patient_risk_or_regulatory_acceptance_established": false,
+    "published_ai_independently_rederived": false
+  }
+}
