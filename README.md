@@ -33,6 +33,29 @@ The [structure-based validation review](docs/validation/structure-based-validati
 records the supported uses, source/identity quarantines, withheld reaction rules,
 software checks and remaining scientific/analytical validation gaps.
 
+## Nitrosamine intake and ICH M7 evidence review
+
+The **Acceptable intake and ICH M7** tab matches six curated nitrosamines to
+12 separate FDA/EMA lifetime references by exact molecular graph. It shows the
+published ng/day value, basis, source location and snapshot date; a match does
+not verify a customer sample or adopt a product specification. Confirmed
+single-impurity scenarios compare entered ppm × recorded mg/day with the
+reference in ng/day. No CPCA, less-than-lifetime adjustment or combined-impurity
+allocation is calculated.
+
+Reviewers can record source URLs, study/search findings and adequacy assertions.
+A five-class evidence matrix shows conditional review paths and missing data.
+These assertions are not independently verified studies. Class 4 requires a
+reviewed reference compound and alert environment; local QSAR cannot establish
+Class 5. Specialist nitrosamine/cohort Class 4/5 and certain negative
+carcinogenicity/external-QSAR paths are not automated. Final ICH M7 class and
+project-adopted intake remain unassigned. Saved reviews are rebound to the
+structure, dose and source snapshot before charts and JSON/TXT/worker reports.
+
+See the [source review](docs/validation/nitrosamine-ai-source-review.md),
+[ICH evidence framework](docs/validation/ich-m7-evidence-framework.md) and
+[validation record](docs/validation/nitrosamine-ai-m7-validation-2026-12-31.md).
+
 ## Optional local Ames statistical model
 
 After assessing a current structure, explicitly request **VEGA Ames kNN** from

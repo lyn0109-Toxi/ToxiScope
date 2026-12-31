@@ -1,0 +1,18 @@
+{
+  "scope": "Presentation source grammar, evidence criteria localization and static file traceability only",
+  "criteria_localized": 9,
+  "files": [
+    {
+      "path": "presentation/intake_classification_review.py",
+      "python_3_11_grammar": true,
+      "no_trailing_whitespace": true,
+      "sha256": "1a94e902011fbbf5abbe8c3490e2c0f4f9a7079782f69ae976c2f5c962fb9219"
+    },
+    {
+      "path": "tests/test_intake_classification_visuals.py",
+      "python_3_11_grammar": true,
+      "no_trailing_whitespace": true,
+      "sha256": "a18a40fd81e3e4108f60bf6d718a4b3dd1b26198001b91a53be2db47f894b7dd"
+    }
+  ]
+}

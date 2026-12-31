@@ -1,0 +1,41 @@
+{
+  "scope": "Initial full frozen regression followed by affected-file and selected-case reruns; latest applicable result for each unchanged test identity. Overlapping runs not summed; not a single all-pass full invocation.",
+  "unique_primary": 2701,
+  "outcomes": {
+    "passed": 2701
+  },
+  "subtests_passed": 31,
+  "runs": [
+    {
+      "artifact": "outputs/validation/intake-review/full-1.xml",
+      "primary_cases": 1071,
+      "failed": 9
+    },
+    {
+      "artifact": "outputs/validation/intake-review/full-2.xml",
+      "primary_cases": 1626,
+      "failed": 5
+    },
+    {
+      "artifact": "outputs/validation/intake-review/locale-rerun.xml",
+      "primary_cases": 25,
+      "failed": 0
+    },
+    {
+      "artifact": "outputs/validation/intake-review/final-core.xml",
+      "primary_cases": 168,
+      "failed": 0
+    },
+    {
+      "artifact": "outputs/validation/intake-review/affected-rerun.xml",
+      "primary_cases": 73,
+      "failed": 6
+    },
+    {
+      "artifact": "outputs/validation/intake-review/final-integrity.xml",
+      "primary_cases": 61,
+      "failed": 0
+    }
+  ],
+  "biological_or_regulatory_validation": false
+}

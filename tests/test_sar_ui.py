@@ -33,7 +33,10 @@ def test_no_alert_ui_requires_review_without_safe_or_negative_calls():
     assert "로컬 VEGA Ames kNN 모델은 별도 요청 시 실행합니다" in text
     assert "학습된 통계 모델은 구현되어 있지 않습니다" not in text
     assert "Validated through Harness" not in text
-    assert "Class 5" not in text
+    assert app.session_state["results"]["class"] == "Not assigned (expert review required)"
+    review = app.session_state["evidence_export"]["intake_classification_review"]
+    assert review["classification"]["candidate_class"] is None
+    assert review["classification"]["final_class"] is None
     assert "Concordant negative" not in text
     assert not any("No " in item.value and "alert" in item.value for item in app.success)
     assert any(m.label == "로컬 QSAR 모델" and m.value == "미수행" for m in app.metric)

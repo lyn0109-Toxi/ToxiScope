@@ -50,6 +50,9 @@ from presentation.app_translations import text as tx, option_text, option_format
 from presentation.structure_translations import display_text as structure_text
 from presentation.validation_scope import render_analysis_scope, render_source_quality_issues, render_degradation_quality
 from presentation.genotox_dashboard import render_genotox_dashboard
+from presentation.intake_classification_review import render_intake_classification_review
+from presentation.intake_review_form import render_intake_review_form
+from core.intake_review import build_intake_classification_review, replay_intake_review, intake_review_text
 
 # Add the current directory to sys.path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -58,6 +61,8 @@ try:
     from core.regulatory import (
         build_harnessed_evidence_package,
         attach_package_model_result,
+        attach_package_intake_review,
+        refresh_package_intake_review,
         generate_regulatory_narrative,
         get_smiles_from_name,
         get_experimental_detail,
@@ -816,7 +821,26 @@ def render_sar_results(res):
         render_structure_audit(review["structure_audit"], rule_atom_audit=review["rule_atom_audit"], key_prefix="parent")
         render_structure_origin(review["structure_origin"])
     with st.container(key="sar-genotox-dashboard"):
-        render_genotox_dashboard(res, key_prefix="sar-genotox")
+        method_tabs = localized_tabs([t("구조 경고·QSAR", "Structural alerts and QSAR"), t("허용섭취량·ICH M7", "Acceptable intake and ICH M7")], key="sar_methods")
+        with method_tabs[0]:
+            render_genotox_dashboard(res, key_prefix="sar-genotox")
+        with method_tabs[1]:
+            package = copy.deepcopy(st.session_state.evidence_package or {})
+            saved_intake_review = package.get("intake_classification_review")
+            intake_review = replay_intake_review(res, saved_intake_review) if saved_intake_review is not None else build_intake_classification_review(res)
+            if saved_intake_review is None or intake_review != saved_intake_review:
+                original_package = copy.deepcopy(package)
+                package = refresh_package_intake_review(package, compound_name=digest_name)
+                package["stored_package_before_intake_replay"] = original_package
+                intake_review = package["intake_classification_review"]
+            package["intake_classification_review"] = intake_review
+            intake_export_package = package
+            render_intake_classification_review(res, intake_review, key_prefix="sar-intake")
+            intake_request = render_intake_review_form(intake_review, is_current=_nora_snapshot_is_current(res))
+            if intake_request is not None:
+                st.session_state.evidence_package = attach_package_intake_review(st.session_state.evidence_package, intake_request, compound_name=digest_name)
+                st.session_state.evidence_export = None
+                st.rerun()
     st.session_state.structure_review_export = copy.deepcopy(review)
     render_review_next_step()
     st.button(tx("시험자료·출처 검토 열기"), icon=":material/description:", key="sar_open_evidence_review", on_click=_open_evidence_review)
@@ -960,13 +984,14 @@ def render_sar_results(res):
         render_result_heading("export", tx("검토 자료와 내보내기"),
             t("근거 패키지, 서술형 초안, 구조 점검 기록을 각각 저장합니다.",
               "Save the evidence package, narrative draft and structure audit separately."))
-        package = st.session_state.evidence_package or {}
+        package = intake_export_package
         export_assessment = {**res, "source_quality_issues": package.get("source_quality_issues", res.get("source_quality_issues", []))}
         narrative = "\n\n".join((
             generate_regulatory_narrative(export_assessment, st.session_state.get("assessment_compound_name") or "the submitted compound"),
             degradation_quality_narrative(package.get("degradation_rule_audit")),
             pharmacopoeial_review_text(pharmacopoeial_review),
             impurity_inventory_text(impurity_inventory),
+            intake_review_text(res, package.get("intake_classification_review")),
         ))
         export_package = {**package, "assessment": copy.deepcopy(res), "narrative": narrative, "structure_review": copy.deepcopy(review),
                           "pharmacopoeial_review": copy.deepcopy(pharmacopoeial_review), "impurity_inventory": copy.deepcopy(impurity_inventory)}

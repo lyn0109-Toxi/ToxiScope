@@ -1,0 +1,560 @@
+{
+  "schema": "nitrosamine-intake-sources.v1",
+  "snapshot_date": "2026-12-31",
+  "scope": "Curated published lifetime AI references for six exact small-molecule nitrosamines, kept separately by FDA and EMA; not a comprehensive or automatically applicable regulatory specification.",
+  "record_count": 12,
+  "unique_compound_count": 6,
+  "sources": [
+    {
+      "id": "fda-ai-web",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits",
+      "tables": [
+        "Table 1",
+        "Table 2"
+      ],
+      "source_updated_on": "2026-09-24",
+      "retrieved_on": "2026-12-31"
+    },
+    {
+      "id": "ema-appendix-1-rev14",
+      "url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx",
+      "landing_page_url": "https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/referral-procedures-human-medicines/nitrosamine-impurities/nitrosamine-impurities-guidance-marketing-authorisation-holders",
+      "landing_page_updated_on": "2026-10-13",
+      "document_header_date": "2026-10-01",
+      "document_header_reference": "EMA/CHMP/219920/2026/Rev. 14",
+      "landing_page_reference": "EMA/42261/2025 Rev.14",
+      "retrieved_on": "2026-12-31",
+      "sha256": "f9ce9fdf32e67d34b5805e326aa3d81fe74f315e65a32b746af1280407cf0c5e",
+      "date_reference_note": "Landing metadata and workbook header differ; both are recorded rather than silently harmonised."
+    }
+  ],
+  "policy_notes": [
+    "Exact identified molecule and jurisdiction must be checked before considering a published reference. Similarity, precursor status, a name substring or CAS alone does not establish graph identity.",
+    "Only the six explicitly verified compounds are curated. Absence is not an absence-of-risk finding or permission to use a generic TTC.",
+    "Values are lifetime references. Current 2026 FDA and EMA less-than-lifetime policies require separate eligibility review; this dataset does not apply adjustment factors.",
+    "A model-negative output is not a GLP enhanced Ames study. FDA may request safety data beyond an enhanced Ames assay for an alternative limit.",
+    "No temporary/interim drug-shortage limit, multiple-impurity allocation or product-specific approved specification is included."
+  ],
+  "records": [
+    {
+      "id": "fda-ndma-lifetime-2026-12-31",
+      "compound_id": "ndma",
+      "name": "N-nitrosodimethylamine",
+      "synonyms": [
+        "NDMA"
+      ],
+      "cas": "62-75-9",
+      "smiles": "CN(C)N=O",
+      "jurisdiction": "FDA",
+      "ai_ng_day": 96,
+      "basis": "compound_specific",
+      "potency_category": null,
+      "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits",
+      "source_section": "Table 2: compound-specific data; N-nitroso-dimethylamine (NDMA)",
+      "source_date": "2026-09-24",
+      "retrieved_on": "2026-12-31",
+      "identity_source_urls": [
+        "https://pubchem.ncbi.nlm.nih.gov/compound/6124",
+        "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/62-75-9/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,IUPACName/JSON"
+      ],
+      "identity_verification": "CAS-indexed PubChem PUG REST response checked against the corresponding EMA name, CAS and SMILES row.",
+      "pubchem_cid": 6124,
+      "identity_response_sha256": "9db433f91965115454b47b8e4824df15e095dae4a5a1eb7942410972d4b61767",
+      "molecular_formula": "C2H6N2O",
+      "molecular_weight_g_mol": 74.08,
+      "molecular_weight_provenance": "PubChem property; not a measurement on a customer sample",
+      "intake_context": "lifetime_reference",
+      "limit_is_published_not_app_derived": true,
+      "cpca_performed_by_app": false,
+      "original_toxicology_studies_independently_reviewed": false,
+      "automatic_product_applicability_established": false,
+      "limitations": [
+        "Published lifetime reference intake for the identified impurity; applicability to a particular product is not automatically established.",
+        "No impurity concentration, patient exposure, analytical result, final ICH M7 class or product release decision is inferred from this entry.",
+        "Use the current authority-specific framework for multiple impurities, treatment duration, route and product scope; no interim or less-than-lifetime adjustment is included here.",
+        "A structural alert or negative general QSAR prediction does not derive or override this published limit."
+      ],
+      "source_date_precision": "table_last_updated_day"
+    },
+    {
+      "id": "ema-ndma-lifetime-2026-12-31",
+      "compound_id": "ndma",
+      "name": "N-nitrosodimethylamine",
+      "synonyms": [
+        "NDMA"
+      ],
+      "cas": "62-75-9",
+      "smiles": "CN(C)N=O",
+      "jurisdiction": "EMA",
+      "ai_ng_day": 96,
+      "basis": "compound_specific",
+      "potency_category": null,
+      "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx",
+      "source_section": "N-nitrosamines worksheet, row 142; name B142, SMILES D142, CAS E142, CPCA H142, AI I142, note J142",
+      "source_date": "2026-10-13",
+      "retrieved_on": "2026-12-31",
+      "identity_source_urls": [
+        "https://pubchem.ncbi.nlm.nih.gov/compound/6124",
+        "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/62-75-9/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,IUPACName/JSON"
+      ],
+      "identity_verification": "CAS-indexed PubChem PUG REST response checked against the corresponding EMA name, CAS and SMILES row.",
+      "pubchem_cid": 6124,
+      "identity_response_sha256": "9db433f91965115454b47b8e4824df15e095dae4a5a1eb7942410972d4b61767",
+      "molecular_formula": "C2H6N2O",
+      "molecular_weight_g_mol": 74.08,
+      "molecular_weight_provenance": "PubChem property; not a measurement on a customer sample",
+      "intake_context": "lifetime_reference",
+      "limit_is_published_not_app_derived": true,
+      "cpca_performed_by_app": false,
+      "original_toxicology_studies_independently_reviewed": false,
+      "automatic_product_applicability_established": false,
+      "limitations": [
+        "Published lifetime reference intake for the identified impurity; applicability to a particular product is not automatically established.",
+        "No impurity concentration, patient exposure, analytical result, final ICH M7 class or product release decision is inferred from this entry.",
+        "Use the current authority-specific framework for multiple impurities, treatment duration, route and product scope; no interim or less-than-lifetime adjustment is included here.",
+        "A structural alert or negative general QSAR prediction does not derive or override this published limit."
+      ],
+      "source_landing_page_url": "https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/referral-procedures-human-medicines/nitrosamine-impurities/nitrosamine-impurities-guidance-marketing-authorisation-holders",
+      "source_document_reference": "EMA/CHMP/219920/2026/Rev. 14",
+      "source_document_date": "2026-10-01",
+      "source_date_precision": "landing_page_last_updated_day",
+      "source_workbook_sha256": "f9ce9fdf32e67d34b5805e326aa3d81fe74f315e65a32b746af1280407cf0c5e",
+      "basis_note": "EMA row note attributes this limit to the CPDB harmonic-mean TD50 database; underlying studies were not independently reassessed here."
+    },
+    {
+      "id": "fda-ndea-lifetime-2026-12-31",
+      "compound_id": "ndea",
+      "name": "N-nitrosodiethylamine",
+      "synonyms": [
+        "NDEA"
+      ],
+      "cas": "55-18-5",
+      "smiles": "CCN(CC)N=O",
+      "jurisdiction": "FDA",
+      "ai_ng_day": 26.5,
+      "basis": "compound_specific",
+      "potency_category": null,
+      "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits",
+      "source_section": "Table 2: compound-specific data; N-nitroso-diethylamine (NDEA)",
+      "source_date": "2026-09-24",
+      "retrieved_on": "2026-12-31",
+      "identity_source_urls": [
+        "https://pubchem.ncbi.nlm.nih.gov/compound/5921",
+        "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/55-18-5/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,IUPACName/JSON"
+      ],
+      "identity_verification": "CAS-indexed PubChem PUG REST response checked against the corresponding EMA name, CAS and SMILES row.",
+      "pubchem_cid": 5921,
+      "identity_response_sha256": "3c20663bf8c4cc99df0b2f47f008ec827101823e3c5ff4d33a7244e8c751b9b3",
+      "molecular_formula": "C4H10N2O",
+      "molecular_weight_g_mol": 102.14,
+      "molecular_weight_provenance": "PubChem property; not a measurement on a customer sample",
+      "intake_context": "lifetime_reference",
+      "limit_is_published_not_app_derived": true,
+      "cpca_performed_by_app": false,
+      "original_toxicology_studies_independently_reviewed": false,
+      "automatic_product_applicability_established": false,
+      "limitations": [
+        "Published lifetime reference intake for the identified impurity; applicability to a particular product is not automatically established.",
+        "No impurity concentration, patient exposure, analytical result, final ICH M7 class or product release decision is inferred from this entry.",
+        "Use the current authority-specific framework for multiple impurities, treatment duration, route and product scope; no interim or less-than-lifetime adjustment is included here.",
+        "A structural alert or negative general QSAR prediction does not derive or override this published limit."
+      ],
+      "source_date_precision": "table_last_updated_day"
+    },
+    {
+      "id": "ema-ndea-lifetime-2026-12-31",
+      "compound_id": "ndea",
+      "name": "N-nitrosodiethylamine",
+      "synonyms": [
+        "NDEA"
+      ],
+      "cas": "55-18-5",
+      "smiles": "CCN(CC)N=O",
+      "jurisdiction": "EMA",
+      "ai_ng_day": 26.5,
+      "basis": "compound_specific",
+      "potency_category": null,
+      "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx",
+      "source_section": "N-nitrosamines worksheet, row 139; name B139, SMILES D139, CAS E139, CPCA H139, AI I139, note J139",
+      "source_date": "2026-10-13",
+      "retrieved_on": "2026-12-31",
+      "identity_source_urls": [
+        "https://pubchem.ncbi.nlm.nih.gov/compound/5921",
+        "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/55-18-5/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,IUPACName/JSON"
+      ],
+      "identity_verification": "CAS-indexed PubChem PUG REST response checked against the corresponding EMA name, CAS and SMILES row.",
+      "pubchem_cid": 5921,
+      "identity_response_sha256": "3c20663bf8c4cc99df0b2f47f008ec827101823e3c5ff4d33a7244e8c751b9b3",
+      "molecular_formula": "C4H10N2O",
+      "molecular_weight_g_mol": 102.14,
+      "molecular_weight_provenance": "PubChem property; not a measurement on a customer sample",
+      "intake_context": "lifetime_reference",
+      "limit_is_published_not_app_derived": true,
+      "cpca_performed_by_app": false,
+      "original_toxicology_studies_independently_reviewed": false,
+      "automatic_product_applicability_established": false,
+      "limitations": [
+        "Published lifetime reference intake for the identified impurity; applicability to a particular product is not automatically established.",
+        "No impurity concentration, patient exposure, analytical result, final ICH M7 class or product release decision is inferred from this entry.",
+        "Use the current authority-specific framework for multiple impurities, treatment duration, route and product scope; no interim or less-than-lifetime adjustment is included here.",
+        "A structural alert or negative general QSAR prediction does not derive or override this published limit."
+      ],
+      "source_landing_page_url": "https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/referral-procedures-human-medicines/nitrosamine-impurities/nitrosamine-impurities-guidance-marketing-authorisation-holders",
+      "source_document_reference": "EMA/CHMP/219920/2026/Rev. 14",
+      "source_document_date": "2026-10-01",
+      "source_date_precision": "landing_page_last_updated_day",
+      "source_workbook_sha256": "f9ce9fdf32e67d34b5805e326aa3d81fe74f315e65a32b746af1280407cf0c5e",
+      "basis_note": "EMA row note attributes this limit to the CPDB harmonic-mean TD50 database; underlying studies were not independently reassessed here."
+    },
+    {
+      "id": "fda-nmba-lifetime-2026-12-31",
+      "compound_id": "nmba",
+      "name": "N-nitroso-N-methyl-4-aminobutyric acid",
+      "synonyms": [
+        "NMBA"
+      ],
+      "cas": "61445-55-4",
+      "smiles": "CN(CCCC(=O)O)N=O",
+      "jurisdiction": "FDA",
+      "ai_ng_day": 1500,
+      "basis": "cpca",
+      "potency_category": 4,
+      "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits",
+      "source_section": "Table 1: CPCA; N-nitroso-N-methyl-4-aminobutyric acid",
+      "source_date": "2026-09-24",
+      "retrieved_on": "2026-12-31",
+      "identity_source_urls": [
+        "https://pubchem.ncbi.nlm.nih.gov/compound/43659",
+        "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/61445-55-4/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,IUPACName/JSON"
+      ],
+      "identity_verification": "CAS-indexed PubChem PUG REST response checked against the corresponding EMA name, CAS and SMILES row.",
+      "pubchem_cid": 43659,
+      "identity_response_sha256": "fd52145e90387b5a9f23f7f9e6e6469c0a92362d539f8394b15c5caaa6eb05db",
+      "molecular_formula": "C5H10N2O3",
+      "molecular_weight_g_mol": 146.14,
+      "molecular_weight_provenance": "PubChem property; not a measurement on a customer sample",
+      "intake_context": "lifetime_reference",
+      "limit_is_published_not_app_derived": true,
+      "cpca_performed_by_app": false,
+      "original_toxicology_studies_independently_reviewed": false,
+      "automatic_product_applicability_established": false,
+      "limitations": [
+        "Published lifetime reference intake for the identified impurity; applicability to a particular product is not automatically established.",
+        "No impurity concentration, patient exposure, analytical result, final ICH M7 class or product release decision is inferred from this entry.",
+        "Use the current authority-specific framework for multiple impurities, treatment duration, route and product scope; no interim or less-than-lifetime adjustment is included here.",
+        "A structural alert or negative general QSAR prediction does not derive or override this published limit.",
+        "The potency category was transcribed from the regulator table; it is not a category calculated by this app or an ICH M7 impurity class."
+      ],
+      "source_date_precision": "table_last_updated_day"
+    },
+    {
+      "id": "ema-nmba-lifetime-2026-12-31",
+      "compound_id": "nmba",
+      "name": "N-nitroso-N-methyl-4-aminobutyric acid",
+      "synonyms": [
+        "NMBA"
+      ],
+      "cas": "61445-55-4",
+      "smiles": "CN(CCCC(=O)O)N=O",
+      "jurisdiction": "EMA",
+      "ai_ng_day": 1500,
+      "basis": "cpca",
+      "potency_category": 4,
+      "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx",
+      "source_section": "N-nitrosamines worksheet, row 205; name B205, SMILES D205, CAS E205, CPCA H205, AI I205, note J205",
+      "source_date": "2026-10-13",
+      "retrieved_on": "2026-12-31",
+      "identity_source_urls": [
+        "https://pubchem.ncbi.nlm.nih.gov/compound/43659",
+        "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/61445-55-4/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,IUPACName/JSON"
+      ],
+      "identity_verification": "CAS-indexed PubChem PUG REST response checked against the corresponding EMA name, CAS and SMILES row.",
+      "pubchem_cid": 43659,
+      "identity_response_sha256": "fd52145e90387b5a9f23f7f9e6e6469c0a92362d539f8394b15c5caaa6eb05db",
+      "molecular_formula": "C5H10N2O3",
+      "molecular_weight_g_mol": 146.14,
+      "molecular_weight_provenance": "PubChem property; not a measurement on a customer sample",
+      "intake_context": "lifetime_reference",
+      "limit_is_published_not_app_derived": true,
+      "cpca_performed_by_app": false,
+      "original_toxicology_studies_independently_reviewed": false,
+      "automatic_product_applicability_established": false,
+      "limitations": [
+        "Published lifetime reference intake for the identified impurity; applicability to a particular product is not automatically established.",
+        "No impurity concentration, patient exposure, analytical result, final ICH M7 class or product release decision is inferred from this entry.",
+        "Use the current authority-specific framework for multiple impurities, treatment duration, route and product scope; no interim or less-than-lifetime adjustment is included here.",
+        "A structural alert or negative general QSAR prediction does not derive or override this published limit.",
+        "The potency category was transcribed from the regulator table; it is not a category calculated by this app or an ICH M7 impurity class."
+      ],
+      "source_landing_page_url": "https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/referral-procedures-human-medicines/nitrosamine-impurities/nitrosamine-impurities-guidance-marketing-authorisation-holders",
+      "source_document_reference": "EMA/CHMP/219920/2026/Rev. 14",
+      "source_document_date": "2026-10-01",
+      "source_date_precision": "landing_page_last_updated_day",
+      "source_workbook_sha256": "f9ce9fdf32e67d34b5805e326aa3d81fe74f315e65a32b746af1280407cf0c5e"
+    },
+    {
+      "id": "fda-nmpa-lifetime-2026-12-31",
+      "compound_id": "nmpa",
+      "name": "N-nitroso-N-methylaniline",
+      "synonyms": [
+        "NMPA",
+        "N-nitroso-methylphenylamine"
+      ],
+      "cas": "614-00-6",
+      "smiles": "CN(C1=CC=CC=C1)N=O",
+      "jurisdiction": "FDA",
+      "ai_ng_day": 100,
+      "basis": "cpca",
+      "potency_category": 2,
+      "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits",
+      "source_section": "Table 1: CPCA; N-nitroso-N-methylaniline",
+      "source_date": "2026-09-24",
+      "retrieved_on": "2026-12-31",
+      "identity_source_urls": [
+        "https://pubchem.ncbi.nlm.nih.gov/compound/11957",
+        "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/614-00-6/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,IUPACName/JSON"
+      ],
+      "identity_verification": "CAS-indexed PubChem PUG REST response checked against the corresponding EMA name, CAS and SMILES row.",
+      "pubchem_cid": 11957,
+      "identity_response_sha256": "ab6e973dd5f03f711fc4e758f85b67bbe4210d6c2606c4f52aa6fe452e6c3f0a",
+      "molecular_formula": "C7H8N2O",
+      "molecular_weight_g_mol": 136.15,
+      "molecular_weight_provenance": "PubChem property; not a measurement on a customer sample",
+      "intake_context": "lifetime_reference",
+      "limit_is_published_not_app_derived": true,
+      "cpca_performed_by_app": false,
+      "original_toxicology_studies_independently_reviewed": false,
+      "automatic_product_applicability_established": false,
+      "limitations": [
+        "Published lifetime reference intake for the identified impurity; applicability to a particular product is not automatically established.",
+        "No impurity concentration, patient exposure, analytical result, final ICH M7 class or product release decision is inferred from this entry.",
+        "Use the current authority-specific framework for multiple impurities, treatment duration, route and product scope; no interim or less-than-lifetime adjustment is included here.",
+        "A structural alert or negative general QSAR prediction does not derive or override this published limit.",
+        "The potency category was transcribed from the regulator table; it is not a category calculated by this app or an ICH M7 impurity class."
+      ],
+      "source_date_precision": "table_last_updated_day"
+    },
+    {
+      "id": "ema-nmpa-lifetime-2026-12-31",
+      "compound_id": "nmpa",
+      "name": "N-nitroso-N-methylaniline",
+      "synonyms": [
+        "NMPA",
+        "N-nitroso-methylphenylamine"
+      ],
+      "cas": "614-00-6",
+      "smiles": "CN(C1=CC=CC=C1)N=O",
+      "jurisdiction": "EMA",
+      "ai_ng_day": 100,
+      "basis": "cpca",
+      "potency_category": 2,
+      "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx",
+      "source_section": "N-nitrosamines worksheet, row 206; name B206, SMILES D206, CAS E206, CPCA H206, AI I206, note J206",
+      "source_date": "2026-10-13",
+      "retrieved_on": "2026-12-31",
+      "identity_source_urls": [
+        "https://pubchem.ncbi.nlm.nih.gov/compound/11957",
+        "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/614-00-6/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,IUPACName/JSON"
+      ],
+      "identity_verification": "CAS-indexed PubChem PUG REST response checked against the corresponding EMA name, CAS and SMILES row.",
+      "pubchem_cid": 11957,
+      "identity_response_sha256": "ab6e973dd5f03f711fc4e758f85b67bbe4210d6c2606c4f52aa6fe452e6c3f0a",
+      "molecular_formula": "C7H8N2O",
+      "molecular_weight_g_mol": 136.15,
+      "molecular_weight_provenance": "PubChem property; not a measurement on a customer sample",
+      "intake_context": "lifetime_reference",
+      "limit_is_published_not_app_derived": true,
+      "cpca_performed_by_app": false,
+      "original_toxicology_studies_independently_reviewed": false,
+      "automatic_product_applicability_established": false,
+      "limitations": [
+        "Published lifetime reference intake for the identified impurity; applicability to a particular product is not automatically established.",
+        "No impurity concentration, patient exposure, analytical result, final ICH M7 class or product release decision is inferred from this entry.",
+        "Use the current authority-specific framework for multiple impurities, treatment duration, route and product scope; no interim or less-than-lifetime adjustment is included here.",
+        "A structural alert or negative general QSAR prediction does not derive or override this published limit.",
+        "The potency category was transcribed from the regulator table; it is not a category calculated by this app or an ICH M7 impurity class."
+      ],
+      "source_landing_page_url": "https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/referral-procedures-human-medicines/nitrosamine-impurities/nitrosamine-impurities-guidance-marketing-authorisation-holders",
+      "source_document_reference": "EMA/CHMP/219920/2026/Rev. 14",
+      "source_document_date": "2026-10-01",
+      "source_date_precision": "landing_page_last_updated_day",
+      "source_workbook_sha256": "f9ce9fdf32e67d34b5805e326aa3d81fe74f315e65a32b746af1280407cf0c5e"
+    },
+    {
+      "id": "fda-nipea-lifetime-2026-12-31",
+      "compound_id": "nipea",
+      "name": "N-nitroso-ethylisopropylamine",
+      "synonyms": [
+        "NIPEA",
+        "NEIPA",
+        "N-nitroso-isopropylethylamine"
+      ],
+      "cas": "16339-04-1",
+      "smiles": "CCN(C(C)C)N=O",
+      "jurisdiction": "FDA",
+      "ai_ng_day": 400,
+      "basis": "cpca",
+      "potency_category": 3,
+      "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits",
+      "source_section": "Table 1: CPCA; N-nitroso-ethylisopropylamine",
+      "source_date": "2026-09-24",
+      "retrieved_on": "2026-12-31",
+      "identity_source_urls": [
+        "https://pubchem.ncbi.nlm.nih.gov/compound/27824",
+        "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/16339-04-1/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,IUPACName/JSON"
+      ],
+      "identity_verification": "CAS-indexed PubChem PUG REST response checked against the corresponding EMA name, CAS and SMILES row.",
+      "pubchem_cid": 27824,
+      "identity_response_sha256": "3bee05ac87d654e1fa917aa7901da615b79f56d0f8378daf3e388dc66cadb450",
+      "molecular_formula": "C5H12N2O",
+      "molecular_weight_g_mol": 116.16,
+      "molecular_weight_provenance": "PubChem property; not a measurement on a customer sample",
+      "intake_context": "lifetime_reference",
+      "limit_is_published_not_app_derived": true,
+      "cpca_performed_by_app": false,
+      "original_toxicology_studies_independently_reviewed": false,
+      "automatic_product_applicability_established": false,
+      "limitations": [
+        "Published lifetime reference intake for the identified impurity; applicability to a particular product is not automatically established.",
+        "No impurity concentration, patient exposure, analytical result, final ICH M7 class or product release decision is inferred from this entry.",
+        "Use the current authority-specific framework for multiple impurities, treatment duration, route and product scope; no interim or less-than-lifetime adjustment is included here.",
+        "A structural alert or negative general QSAR prediction does not derive or override this published limit.",
+        "The potency category was transcribed from the regulator table; it is not a category calculated by this app or an ICH M7 impurity class."
+      ],
+      "source_date_precision": "table_last_updated_day"
+    },
+    {
+      "id": "ema-nipea-lifetime-2026-12-31",
+      "compound_id": "nipea",
+      "name": "N-nitroso-ethylisopropylamine",
+      "synonyms": [
+        "NIPEA",
+        "NEIPA",
+        "N-nitroso-isopropylethylamine"
+      ],
+      "cas": "16339-04-1",
+      "smiles": "CCN(C(C)C)N=O",
+      "jurisdiction": "EMA",
+      "ai_ng_day": 400,
+      "basis": "cpca",
+      "potency_category": 3,
+      "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx",
+      "source_section": "N-nitrosamines worksheet, row 153; name B153, SMILES D153, CAS E153, CPCA H153, AI I153, note J153",
+      "source_date": "2026-10-13",
+      "retrieved_on": "2026-12-31",
+      "identity_source_urls": [
+        "https://pubchem.ncbi.nlm.nih.gov/compound/27824",
+        "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/16339-04-1/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,IUPACName/JSON"
+      ],
+      "identity_verification": "CAS-indexed PubChem PUG REST response checked against the corresponding EMA name, CAS and SMILES row.",
+      "pubchem_cid": 27824,
+      "identity_response_sha256": "3bee05ac87d654e1fa917aa7901da615b79f56d0f8378daf3e388dc66cadb450",
+      "molecular_formula": "C5H12N2O",
+      "molecular_weight_g_mol": 116.16,
+      "molecular_weight_provenance": "PubChem property; not a measurement on a customer sample",
+      "intake_context": "lifetime_reference",
+      "limit_is_published_not_app_derived": true,
+      "cpca_performed_by_app": false,
+      "original_toxicology_studies_independently_reviewed": false,
+      "automatic_product_applicability_established": false,
+      "limitations": [
+        "Published lifetime reference intake for the identified impurity; applicability to a particular product is not automatically established.",
+        "No impurity concentration, patient exposure, analytical result, final ICH M7 class or product release decision is inferred from this entry.",
+        "Use the current authority-specific framework for multiple impurities, treatment duration, route and product scope; no interim or less-than-lifetime adjustment is included here.",
+        "A structural alert or negative general QSAR prediction does not derive or override this published limit.",
+        "The potency category was transcribed from the regulator table; it is not a category calculated by this app or an ICH M7 impurity class."
+      ],
+      "source_landing_page_url": "https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/referral-procedures-human-medicines/nitrosamine-impurities/nitrosamine-impurities-guidance-marketing-authorisation-holders",
+      "source_document_reference": "EMA/CHMP/219920/2026/Rev. 14",
+      "source_document_date": "2026-10-01",
+      "source_date_precision": "landing_page_last_updated_day",
+      "source_workbook_sha256": "f9ce9fdf32e67d34b5805e326aa3d81fe74f315e65a32b746af1280407cf0c5e"
+    },
+    {
+      "id": "fda-ndipa-lifetime-2026-12-31",
+      "compound_id": "ndipa",
+      "name": "N-nitrosodiisopropylamine",
+      "synonyms": [
+        "NDIPA"
+      ],
+      "cas": "601-77-4",
+      "smiles": "CC(C)N(C(C)C)N=O",
+      "jurisdiction": "FDA",
+      "ai_ng_day": 1500,
+      "basis": "cpca",
+      "potency_category": 5,
+      "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cder-nitrosamine-impurity-acceptable-intake-limits",
+      "source_section": "Table 1: CPCA; N-nitrosodiisopropylamine",
+      "source_date": "2026-09-24",
+      "retrieved_on": "2026-12-31",
+      "identity_source_urls": [
+        "https://pubchem.ncbi.nlm.nih.gov/compound/11758",
+        "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/601-77-4/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,IUPACName/JSON"
+      ],
+      "identity_verification": "CAS-indexed PubChem PUG REST response checked against the corresponding EMA name, CAS and SMILES row.",
+      "pubchem_cid": 11758,
+      "identity_response_sha256": "c2d29a9266bd47509440e7d2af10a4dc27056f3e6fe1cddd21b52036dbde0546",
+      "molecular_formula": "C6H14N2O",
+      "molecular_weight_g_mol": 130.19,
+      "molecular_weight_provenance": "PubChem property; not a measurement on a customer sample",
+      "intake_context": "lifetime_reference",
+      "limit_is_published_not_app_derived": true,
+      "cpca_performed_by_app": false,
+      "original_toxicology_studies_independently_reviewed": false,
+      "automatic_product_applicability_established": false,
+      "limitations": [
+        "Published lifetime reference intake for the identified impurity; applicability to a particular product is not automatically established.",
+        "No impurity concentration, patient exposure, analytical result, final ICH M7 class or product release decision is inferred from this entry.",
+        "Use the current authority-specific framework for multiple impurities, treatment duration, route and product scope; no interim or less-than-lifetime adjustment is included here.",
+        "A structural alert or negative general QSAR prediction does not derive or override this published limit.",
+        "The potency category was transcribed from the regulator table; it is not a category calculated by this app or an ICH M7 impurity class."
+      ],
+      "source_date_precision": "table_last_updated_day"
+    },
+    {
+      "id": "ema-ndipa-lifetime-2026-12-31",
+      "compound_id": "ndipa",
+      "name": "N-nitrosodiisopropylamine",
+      "synonyms": [
+        "NDIPA"
+      ],
+      "cas": "601-77-4",
+      "smiles": "CC(C)N(C(C)C)N=O",
+      "jurisdiction": "EMA",
+      "ai_ng_day": 1500,
+      "basis": "cpca",
+      "potency_category": 5,
+      "source_url": "https://www.ema.europa.eu/en/documents/other/appendix-1-acceptable-intakes-established-n-nitrosamines_en.xlsx",
+      "source_section": "N-nitrosamines worksheet, row 141; name B141, SMILES D141, CAS E141, CPCA H141, AI I141, note J141",
+      "source_date": "2026-10-13",
+      "retrieved_on": "2026-12-31",
+      "identity_source_urls": [
+        "https://pubchem.ncbi.nlm.nih.gov/compound/11758",
+        "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/601-77-4/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,IUPACName/JSON"
+      ],
+      "identity_verification": "CAS-indexed PubChem PUG REST response checked against the corresponding EMA name, CAS and SMILES row.",
+      "pubchem_cid": 11758,
+      "identity_response_sha256": "c2d29a9266bd47509440e7d2af10a4dc27056f3e6fe1cddd21b52036dbde0546",
+      "molecular_formula": "C6H14N2O",
+      "molecular_weight_g_mol": 130.19,
+      "molecular_weight_provenance": "PubChem property; not a measurement on a customer sample",
+      "intake_context": "lifetime_reference",
+      "limit_is_published_not_app_derived": true,
+      "cpca_performed_by_app": false,
+      "original_toxicology_studies_independently_reviewed": false,
+      "automatic_product_applicability_established": false,
+      "limitations": [
+        "Published lifetime reference intake for the identified impurity; applicability to a particular product is not automatically established.",
+        "No impurity concentration, patient exposure, analytical result, final ICH M7 class or product release decision is inferred from this entry.",
+        "Use the current authority-specific framework for multiple impurities, treatment duration, route and product scope; no interim or less-than-lifetime adjustment is included here.",
+        "A structural alert or negative general QSAR prediction does not derive or override this published limit.",
+        "The potency category was transcribed from the regulator table; it is not a category calculated by this app or an ICH M7 impurity class."
+      ],
+      "source_landing_page_url": "https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/referral-procedures-human-medicines/nitrosamine-impurities/nitrosamine-impurities-guidance-marketing-authorisation-holders",
+      "source_document_reference": "EMA/CHMP/219920/2026/Rev. 14",
+      "source_document_date": "2026-10-01",
+      "source_date_precision": "landing_page_last_updated_day",
+      "source_workbook_sha256": "f9ce9fdf32e67d34b5805e326aa3d81fe74f315e65a32b746af1280407cf0c5e"
+    }
+  ]
+}
