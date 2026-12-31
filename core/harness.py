@@ -201,6 +201,11 @@ def validate_package(package: dict[str, Any]) -> list[dict[str, Any]]:
             ),
         ]
     )
+    if "intake_classification_review" in package:
+        from .intake_review import replay_intake_review
+        reviewed = replay_intake_review(package.get("assessment", {}), package["intake_classification_review"])
+        gates.append(asdict(HarnessGate("Intake / ICH M7 Evidence Review", "pass" if reviewed["status"] == "current" else "review",
+            "Input/source snapshot checked; reference AI and reviewer-recorded conditional class are not an adopted specification, independently verified studies or final ICH classification.")))
     return gates
 
 
@@ -216,7 +221,7 @@ def build_worker_report(
     review = len([g for g in gates if g["status"] == "review"])
     failed = len([g for g in gates if g["status"] == "fail"])
 
-    return {
+    report = {
         "schema": "worker-report.v1",
         "harness": get_harness_manifest(project_id=project_id, analyst=analyst),
         "summary": {
@@ -245,3 +250,8 @@ def build_worker_report(
             "limitation": "Expert structural alerts and optional local VEGA Ames statistical read-across kNN output support evidence review. App-specific external predictive validation, independently validated method complementarity, calibrated mutagenicity probabilities and final ICH M7 classification are not established. Model applicability is endpoint-specific and is not a safety probability. No-alert, shared-alert and negative model findings require review. Local historical dossier assertions require source verification. Workflow checks do not establish scientific validity or regulatory acceptance.",
         },
     }
+    if "intake_classification_review" in package:
+        from .intake_review import replay_intake_review
+        reviewed = replay_intake_review(raw_assessment, package["intake_classification_review"])
+        report["intake_classification_review"] = reviewed
+    return report

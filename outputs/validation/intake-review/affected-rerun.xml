@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="73" time="150.171" timestamp="2026-12-30T23:49:05.243781-06:00" hostname="Lee-New-Mac.local"><testcase classname="tests.test_intake_review_ui" name="test_default_app_identifies_reference_without_class_adoption_or_generic_ttc" time="1.842" /><testcase classname="tests.test_intake_review_ui" name="test_apply_scenario_updates_graphics_worker_json_and_txt_consistently" time="1.542" /><testcase classname="tests.test_intake_review_ui" name="test_synthetic_reviewed_positive_records_create_a_conditional_candidate_only" time="1.578" /><testcase classname="tests.test_intake_review_ui" name="test_saved_review_is_replayed_before_display_worker_and_export[False]" time="1.706" /><testcase classname="tests.test_intake_review_ui" name="test_saved_review_is_replayed_before_display_worker_and_export[True]" time="1.645" /><testcase classname="tests.test_intake_review_ui" name="test_changed_inputs_disable_review_application_and_keep_existing_snapshot" time="1.232" /><testcase classname="tests.test_intake_review_ui" name="test_english_form_options_survive_reruns_and_language_switch[False]" time="1.611" /><testcase classname="tests.test_intake_review_ui" name="test_english_form_options_survive_reruns_and_language_switch[True]" time="2.300" /><testcase classname="tests.test_structure_review_ui" name="test_standard_graph_details_survive_assessment_and_actual_svg_rendering[ \nClCC\t -1-0-0-0]" time="0.872" /><testcase classname="tests.test_structure_review_ui" name="test_standard_graph_details_survive_assessment_and_actual_svg_rendering[c1ccccc1-1-0-0-0]" time="1.029" /><testcase classname="tests.test_structure_review_ui" name="test_standard_graph_details_survive_assessment_and_actual_svg_rendering[[13CH3]CO-1-1-0-0]" time="1.264" /><testcase classname="tests.test_structure_review_ui" name="test_standard_graph_details_survive_assessment_and_actual_svg_rendering[C[C@H](F)Cl-1-0-1-0]" time="1.245" /><testcase classname="tests.test_structure_review_ui" name="test_standard_graph_details_survive_assessment_and_actual_svg_rendering[F/C=C/F-1-0-1-0]" time="1.155" /><testcase classname="tests.test_structure_review_ui" name="test_standard_graph_details_survive_assessment_and_actual_svg_rendering[[Na+].[Cl-]-2-0-0-0]" time="1.104" /><testcase classname="tests.test_structure_review_ui" name="test_standard_graph_details_survive_assessment_and_actual_svg_rendering[[H:3][C@](F)(Cl)Br-1-0-1-0]" time="1.070" /><testcase classname="tests.test_structure_review_ui" name="test_standard_graph_details_survive_assessment_and_actual_svg_rendering[CC(F)Cl-1-0-0-1]" time="1.085" /><testcase classname="tests.test_structure_review_ui" name="test_unsupported_structure_is_an_error_without_completed_zero_match_or_negative_finding[CCO ethanol]" time="0.913" /><testcase classname="tests.test_structure_review_ui" name="test_unsupported_structure_is_an_error_without_completed_zero_match_or_negative_finding[CCO |$C;C;O$|]" time="0.869" /><testcase classname="tests.test_structure_review_ui" name="test_unsupported_structure_is_an_error_without_completed_zero_match_or_negative_finding[C[*:1]]" time="0.886" /><testcase classname="tests.test_structure_review_ui" name="test_unsupported_structure_is_an_error_without_completed_zero_match_or_negative_finding[N-&gt;[Cu+2]]" time="0.991" /><testcase classname="tests.test_structure_review_ui" name="test_structure_downloads_contain_actual_versions_hashes_and_unmodified_audit_records" time="2.061" /><testcase classname="tests.test_structure_review_ui" name="test_corrupt_stored_rule_maps_withhold_highlights_warn_and_export_fresh_failure[out_of_range]" time="1.543"><failure message="KeyError: 'stored_narrative'">mutation = 'out_of_range'
+
+    @pytest.mark.parametrize("mutation", ["out_of_range", "wrong_in_range", "count_mismatch"])
+    def test_corrupt_stored_rule_maps_withhold_highlights_warn_and_export_fresh_failure(mutation):
+        from presentation import molecule
+    
+        app = _assess("ClCC")
+        corrupt = copy.deepcopy(app.session_state["results"])
+        row = next(item for item in corrupt["screening_inventory"]["rules"] if item["rule_name"] == "Alkyl Halide / Acyl Halide")
+        if mutation == "count_mismatch":
+            row["match_count"] = 7
+        else:
+            indices = [99, 100] if mutation == "out_of_range" else [0, 1]
+            row["matched_atoms"] = [indices]
+            corrupt["expert_alerts"][0]["matched_atoms"] = [indices]
+        # Retain the old cached 'passed' audit: the UI must recheck actual records.
+        assert corrupt["rule_atom_audit"]["status"] == "passed"
+        package = copy.deepcopy(app.session_state["evidence_package"])
+        package["assessment"] = copy.deepcopy(corrupt)
+        stored_narrative = package["narrative"]
+        assert "Fresh stored-rule atom consistency: passed" in stored_narrative
+        original_package = copy.deepcopy(package)
+        app.session_state["results"] = corrupt
+        app.session_state["evidence_package"] = package
+        before = copy.deepcopy(corrupt)
+        with patch.object(molecule, "render_molecule_svg", wraps=molecule.render_molecule_svg) as drawing:
+            app.run(timeout=30)
+        assert not app.exception
+        assert drawing.call_args_list
+        assert all(not call.kwargs["highlight_atoms"] for call in drawing.call_args_list)
+        review = app.session_state["structure_review_export"]
+        assert review["highlighting_status"] == "withheld"
+        assert review["trusted_highlight_atoms"] is None
+        assert review["rule_atom_audit"]["status"] == "failed"
+        assert any("강조를 보류" in item.value for item in app.warning)
+        assert app.session_state["results"] == before
+        assert app.session_state["evidence_package"] == original_package
+        exported = app.session_state["evidence_export"]
+        assert exported["assessment"] == before
+        assert exported["structure_review"] == review
+&gt;       assert exported["stored_narrative"] == stored_narrative
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'stored_narrative'
+
+tests/test_structure_review_ui.py:197: KeyError</failure></testcase><testcase classname="tests.test_structure_review_ui" name="test_corrupt_stored_rule_maps_withhold_highlights_warn_and_export_fresh_failure[wrong_in_range]" time="1.546"><failure message="KeyError: 'stored_narrative'">mutation = 'wrong_in_range'
+
+    @pytest.mark.parametrize("mutation", ["out_of_range", "wrong_in_range", "count_mismatch"])
+    def test_corrupt_stored_rule_maps_withhold_highlights_warn_and_export_fresh_failure(mutation):
+        from presentation import molecule
+    
+        app = _assess("ClCC")
+        corrupt = copy.deepcopy(app.session_state["results"])
+        row = next(item for item in corrupt["screening_inventory"]["rules"] if item["rule_name"] == "Alkyl Halide / Acyl Halide")
+        if mutation == "count_mismatch":
+            row["match_count"] = 7
+        else:
+            indices = [99, 100] if mutation == "out_of_range" else [0, 1]
+            row["matched_atoms"] = [indices]
+            corrupt["expert_alerts"][0]["matched_atoms"] = [indices]
+        # Retain the old cached 'passed' audit: the UI must recheck actual records.
+        assert corrupt["rule_atom_audit"]["status"] == "passed"
+        package = copy.deepcopy(app.session_state["evidence_package"])
+        package["assessment"] = copy.deepcopy(corrupt)
+        stored_narrative = package["narrative"]
+        assert "Fresh stored-rule atom consistency: passed" in stored_narrative
+        original_package = copy.deepcopy(package)
+        app.session_state["results"] = corrupt
+        app.session_state["evidence_package"] = package
+        before = copy.deepcopy(corrupt)
+        with patch.object(molecule, "render_molecule_svg", wraps=molecule.render_molecule_svg) as drawing:
+            app.run(timeout=30)
+        assert not app.exception
+        assert drawing.call_args_list
+        assert all(not call.kwargs["highlight_atoms"] for call in drawing.call_args_list)
+        review = app.session_state["structure_review_export"]
+        assert review["highlighting_status"] == "withheld"
+        assert review["trusted_highlight_atoms"] is None
+        assert review["rule_atom_audit"]["status"] == "failed"
+        assert any("강조를 보류" in item.value for item in app.warning)
+        assert app.session_state["results"] == before
+        assert app.session_state["evidence_package"] == original_package
+        exported = app.session_state["evidence_export"]
+        assert exported["assessment"] == before
+        assert exported["structure_review"] == review
+&gt;       assert exported["stored_narrative"] == stored_narrative
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'stored_narrative'
+
+tests/test_structure_review_ui.py:197: KeyError</failure></testcase><testcase classname="tests.test_structure_review_ui" name="test_corrupt_stored_rule_maps_withhold_highlights_warn_and_export_fresh_failure[count_mismatch]" time="1.588"><failure message="KeyError: 'stored_narrative'">mutation = 'count_mismatch'
+
+    @pytest.mark.parametrize("mutation", ["out_of_range", "wrong_in_range", "count_mismatch"])
+    def test_corrupt_stored_rule_maps_withhold_highlights_warn_and_export_fresh_failure(mutation):
+        from presentation import molecule
+    
+        app = _assess("ClCC")
+        corrupt = copy.deepcopy(app.session_state["results"])
+        row = next(item for item in corrupt["screening_inventory"]["rules"] if item["rule_name"] == "Alkyl Halide / Acyl Halide")
+        if mutation == "count_mismatch":
+            row["match_count"] = 7
+        else:
+            indices = [99, 100] if mutation == "out_of_range" else [0, 1]
+            row["matched_atoms"] = [indices]
+            corrupt["expert_alerts"][0]["matched_atoms"] = [indices]
+        # Retain the old cached 'passed' audit: the UI must recheck actual records.
+        assert corrupt["rule_atom_audit"]["status"] == "passed"
+        package = copy.deepcopy(app.session_state["evidence_package"])
+        package["assessment"] = copy.deepcopy(corrupt)
+        stored_narrative = package["narrative"]
+        assert "Fresh stored-rule atom consistency: passed" in stored_narrative
+        original_package = copy.deepcopy(package)
+        app.session_state["results"] = corrupt
+        app.session_state["evidence_package"] = package
+        before = copy.deepcopy(corrupt)
+        with patch.object(molecule, "render_molecule_svg", wraps=molecule.render_molecule_svg) as drawing:
+            app.run(timeout=30)
+        assert not app.exception
+        assert drawing.call_args_list
+        assert all(not call.kwargs["highlight_atoms"] for call in drawing.call_args_list)
+        review = app.session_state["structure_review_export"]
+        assert review["highlighting_status"] == "withheld"
+        assert review["trusted_highlight_atoms"] is None
+        assert review["rule_atom_audit"]["status"] == "failed"
+        assert any("강조를 보류" in item.value for item in app.warning)
+        assert app.session_state["results"] == before
+        assert app.session_state["evidence_package"] == original_package
+        exported = app.session_state["evidence_export"]
+        assert exported["assessment"] == before
+        assert exported["structure_review"] == review
+&gt;       assert exported["stored_narrative"] == stored_narrative
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'stored_narrative'
+
+tests/test_structure_review_ui.py:197: KeyError</failure></testcase><testcase classname="tests.test_structure_review_ui" name="test_conflicting_raw_audit_graph_is_not_overlaid_with_another_assessed_graphs_indices" time="1.430"><failure message="RuntimeError: AppTest script run timed out after 30(s)">def test_conflicting_raw_audit_graph_is_not_overlaid_with_another_assessed_graphs_indices():
+        from presentation import molecule
+    
+        app = _assess("ClCC")
+        corrupt = copy.deepcopy(app.session_state["results"])
+        corrupt["structure_audit"]["input_smiles"] = "N#CC"
+        package = copy.deepcopy(app.session_state["evidence_package"])
+        package["assessment"] = copy.deepcopy(corrupt)
+        app.session_state["results"] = corrupt
+        app.session_state["evidence_package"] = package
+        with patch.object(molecule, "render_molecule_svg", wraps=molecule.render_molecule_svg) as drawing:
+&gt;           app.run(timeout=30)
+
+tests/test_structure_review_ui.py:219: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../toxiscope-structure-validation-venv/lib/python3.14/site-packages/streamlit/testing/v1/app_test.py:846: in run
+    return self._tree.run(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../toxiscope-structure-validation-venv/lib/python3.14/site-packages/streamlit/testing/v1/element_tree.py:4507: in run
+    result = self._runner._run(
+../toxiscope-structure-validation-venv/lib/python3.14/site-packages/streamlit/testing/v1/app_test.py:726: in _run
+    self._tree = script_runner.run(
+../toxiscope-structure-validation-venv/lib/python3.14/site-packages/streamlit/testing/v1/local_script_runner.py:236: in run
+    require_widgets_deltas(self, timeout)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runner = LocalScriptRunner(forward_msg_queue=&lt;streamlit.runtime.forward_msg_queue.ForwardMsgQueue object at 0x107dd6c90&gt;, scrip...a-4972-8e68-eb5a08271fc0', fragment_ids=())}, {'client_state': page_script_hash: "3d32629a8199e489e79257580fdcdc2e"
+}])
+timeout = 30
+
+    def require_widgets_deltas(runner: LocalScriptRunner, timeout: float = 3) -&gt; None:
+        """Wait for the given ScriptRunner to emit a completion event. If the timeout
+        is reached, the runner will be shutdown and an error will be thrown.
+        """
+    
+        t0 = time.time()
+        while time.time() - t0 &lt; timeout:
+            time.sleep(0.001)
+            if runner.script_stopped():
+                return
+    
+        # If we get here, the runner hasn't yet completed before our
+        # timeout. Create an error string for debugging.
+        err_string = f"AppTest script run timed out after {timeout}(s)"
+    
+        # Shutdown the runner before throwing an error, so that the script
+        # doesn't hang forever.
+        runner.request_stop()
+        runner.join()
+    
+&gt;       raise RuntimeError(err_string)
+E       RuntimeError: AppTest script run timed out after 30(s)
+
+../toxiscope-structure-validation-venv/lib/python3.14/site-packages/streamlit/testing/v1/local_script_runner.py:315: RuntimeError</failure></testcase><testcase classname="tests.test_structure_review_ui" name="test_unsupported_same_prefix_edit_keeps_old_snapshot_and_is_excluded_from_ntr[ClCC changed-name]" time="2.472" /><testcase classname="tests.test_structure_review_ui" name="test_unsupported_same_prefix_edit_keeps_old_snapshot_and_is_excluded_from_ntr[ClCC |$Cl;C;C$|]" time="2.203" /><testcase classname="tests.test_structure_review_ui" name="test_explicit_rejected_assessment_replaces_old_audit_without_exposing_old_package_export" time="1.766" /><testcase classname="tests.test_sar_ui" name="test_no_alert_ui_requires_review_without_safe_or_negative_calls" time="1.413" /><testcase classname="tests.test_sar_ui" name="test_rule_match_ui_has_atom_mapping_and_no_probability" time="1.284" /><testcase classname="tests.test_sar_ui" name="test_quarantined_historical_dossier_is_excluded_and_visibly_explained" time="1.264" /><testcase classname="tests.test_sar_ui" name="test_invalid_smiles_ui_reports_error_without_crashing" time="1.060" /><testcase classname="tests.test_sar_ui" name="test_legacy_cached_screen_is_cleared_without_clearing_other_workspaces" time="2.030" /><testcase classname="tests.test_sar_ui" name="test_orphaned_legacy_package_is_cleared_before_ntr_context_export" time="0.395" /><testcase classname="tests.test_motion_ui" name="test_bundled_hero_is_actual_local_png_and_unavailable_or_non_png_assets_have_no_external_fallback" time="0.026" /><testcase classname="tests.test_motion_ui" name="test_nora_portrait_preserves_the_blue_shield_public_web_copy_and_transparency" time="0.003" /><testcase classname="tests.test_motion_ui" name="test_missing_nora_png_keeps_a_local_noninteractive_fallback_and_bilingual_guide_caption[False-ko]" time="0.109" /><testcase classname="tests.test_motion_ui" name="test_missing_nora_png_keeps_a_local_noninteractive_fallback_and_bilingual_guide_caption[True-en]" time="0.101" /><testcase classname="tests.test_motion_ui" name="test_decorative_header_has_accessible_motion_control_and_reduced_motion_override[True-ko]" time="0.117" /><testcase classname="tests.test_motion_ui" name="test_decorative_header_has_accessible_motion_control_and_reduced_motion_override[False-ko]" time="0.120" /><testcase classname="tests.test_motion_ui" name="test_decorative_header_has_accessible_motion_control_and_reduced_motion_override[True-en]" time="0.109" /><testcase classname="tests.test_motion_ui" name="test_decorative_header_has_accessible_motion_control_and_reduced_motion_override[False-en]" time="0.112" /><testcase classname="tests.test_motion_ui" name="test_animation_targets_only_decorative_layer_and_card_containers_without_animating_scientific_paths_or_outcomes" time="0.109" /><testcase classname="tests.test_motion_ui" name="test_connected_reading_guide_keeps_icons_numbers_and_copy_static_and_decorations_noninteractive[ko-True]" time="0.103" /><testcase classname="tests.test_motion_ui" name="test_connected_reading_guide_keeps_icons_numbers_and_copy_static_and_decorations_noninteractive[en-False]" time="0.101" /><testcase classname="tests.test_motion_ui" name="test_new_ornaments_stop_for_global_and_reduced_motion_and_only_guide_empty_edges_follow_reading_order[True]" time="0.100" /><testcase classname="tests.test_motion_ui" name="test_new_ornaments_stop_for_global_and_reduced_motion_and_only_guide_empty_edges_follow_reading_order[False]" time="0.096" /><testcase classname="tests.test_motion_ui" name="test_source_cards_and_navigation_are_readable_immediately_and_only_finite_decoration_moves" time="0.225" /><testcase classname="tests.test_motion_ui" name="test_motion_and_locale_cycles_preserve_graph_selection_sources_cached_models_and_fresh_export_bytes" time="21.811" /><testcase classname="tests.test_result_design_ui" name="test_four_result_assets_are_actual_static_local_pngs_without_external_fallback" time="0.010" /><testcase classname="tests.test_result_design_ui" name="test_result_headings_preserve_localized_text_escape_markup_and_keep_images_decorative[ko-True]" time="0.181" /><testcase classname="tests.test_result_design_ui" name="test_result_headings_preserve_localized_text_escape_markup_and_keep_images_decorative[en-False]" time="0.152" /><testcase classname="tests.test_result_design_ui" name="test_missing_result_images_keep_all_readable_headings_and_local_fallback" time="0.097" /><testcase classname="tests.test_result_design_ui" name="test_evidence_bar_uses_actual_three_three_seven_record_slots_and_keeps_widths_static" time="0.114" /><testcase classname="tests.test_result_design_ui" name="test_confirmed_empty_record_list_and_unavailable_inventory_do_not_share_a_zero_bar" time="0.103" /><testcase classname="tests.test_result_design_ui" name="test_result_cards_keep_native_four_tab_selection_metrics_and_exact_exports_across_locales" time="6.405" /><testcase classname="tests.test_result_design_ui" name="test_result_effects_only_decorate_selected_tab_art_and_empty_card_edges_and_respect_opt_out[True]" time="0.173" /><testcase classname="tests.test_result_design_ui" name="test_result_effects_only_decorate_selected_tab_art_and_empty_card_edges_and_respect_opt_out[False]" time="0.170" /><testcase classname="tests.test_nora_digest_integration" name="test_stale_project_name_graph_dose_or_form_excludes_active_digest_without_relabeling_the_saved_assessment" time="2.284"><failure message="RuntimeError: AppTest script run timed out after 45(s)">def test_stale_project_name_graph_dose_or_form_excludes_active_digest_without_relabeling_the_saved_assessment():
+        with patch("requests.sessions.Session.request", side_effect=AssertionError("A local digest must not query a provider")) as network:
+            app = _assess()
+&gt;           initial = copy.deepcopy(_open_digest(app))
+                                    ^^^^^^^^^^^^^^^^^
+
+tests/test_nora_digest_integration.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_nora_digest_integration.py:126: in _open_digest
+    button.click().run(timeout=45)
+../toxiscope-structure-validation-venv/lib/python3.14/site-packages/streamlit/testing/v1/element_tree.py:511: in run
+    return self.root.run(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../toxiscope-structure-validation-venv/lib/python3.14/site-packages/streamlit/testing/v1/element_tree.py:4507: in run
+    result = self._runner._run(
+../toxiscope-structure-validation-venv/lib/python3.14/site-packages/streamlit/testing/v1/app_test.py:726: in _run
+    self._tree = script_runner.run(
+../toxiscope-structure-validation-venv/lib/python3.14/site-packages/streamlit/testing/v1/local_script_runner.py:236: in run
+    require_widgets_deltas(self, timeout)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runner = LocalScriptRunner(forward_msg_queue=&lt;streamlit.runtime.forward_msg_queue.ForwardMsgQueue object at 0x11d4ab6b0&gt;, scrip...9-466a-9a1e-44c2a9afb0e0', fragment_ids=())}, {'client_state': page_script_hash: "3d32629a8199e489e79257580fdcdc2e"
+}])
+timeout = 45
+
+    def require_widgets_deltas(runner: LocalScriptRunner, timeout: float = 3) -&gt; None:
+        """Wait for the given ScriptRunner to emit a completion event. If the timeout
+        is reached, the runner will be shutdown and an error will be thrown.
+        """
+    
+        t0 = time.time()
+        while time.time() - t0 &lt; timeout:
+            time.sleep(0.001)
+            if runner.script_stopped():
+                return
+    
+        # If we get here, the runner hasn't yet completed before our
+        # timeout. Create an error string for debugging.
+        err_string = f"AppTest script run timed out after {timeout}(s)"
+    
+        # Shutdown the runner before throwing an error, so that the script
+        # doesn't hang forever.
+        runner.request_stop()
+        runner.join()
+    
+&gt;       raise RuntimeError(err_string)
+E       RuntimeError: AppTest script run timed out after 45(s)
+
+../toxiscope-structure-validation-venv/lib/python3.14/site-packages/streamlit/testing/v1/local_script_runner.py:315: RuntimeError</failure></testcase><testcase classname="tests.test_nora_digest_integration" name="test_related_target_selection_and_locale_require_scoped_consent_and_preserve_parent_graph_and_cached_side_work" time="14.962" /><testcase classname="tests.test_nora_digest_integration" name="test_explicit_source_action_retrieves_only_selected_graphs_and_exports_exact_quotes_snapshots_and_source_pointers" time="8.076" /><testcase classname="tests.test_nora_digest_integration" name="test_foreign_or_relabelled_cached_source_review_is_withheld_even_under_the_current_parent_cache_key" time="6.663" /><testcase classname="tests.test_screening_polish_ui" name="test_acetaminophen_zero_matches_show_recorded_executed_rules_neutral_features_and_one_derived_record" time="1.627" /><testcase classname="tests.test_screening_polish_ui" name="test_dose_change_warns_and_reanalysis_exports_correct_bound_units_and_execution_inventory" time="5.444" /><testcase classname="tests.test_screening_polish_ui" name="test_legacy_ttc_conversion_is_reset_without_losing_valid_be_or_ntr_work" time="5.387" /><testcase classname="tests.test_screening_polish_ui" name="test_next_review_action_opens_matching_context_without_reloading_or_reapproving_sources" time="3.637" /><testcase classname="tests.test_screening_polish_ui" name="test_next_review_action_captures_same_event_dirty_input_and_excludes_old_snapshot[smiles-ClCC]" time="1.114"><failure message="RuntimeError: AppTest script run timed out after 30(s)">field = 'smiles', value = 'ClCC'
+
+    @pytest.mark.parametrize("field,value", [("smiles", "ClCC"), ("smiles", "invalid-smiles"), ("compound_name_input", "Pending candidate edit")])
+    def test_next_review_action_captures_same_event_dirty_input_and_excludes_old_snapshot(field, value):
+&gt;       app = _assess()
+              ^^^^^^^^^
+
+tests/test_screening_polish_ui.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_screening_polish_ui.py:97: in _assess
+    app.button(key='sar_run_assessment').click().run(timeout=30)
+../toxiscope-structure-validation-venv/lib/python3.14/site-packages/streamlit/testing/v1/element_tree.py:511: in run
+    return self.root.run(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../toxiscope-structure-validation-venv/lib/python3.14/site-packages/streamlit/testing/v1/element_tree.py:4507: in run
+    result = self._runner._run(
+../toxiscope-structure-validation-venv/lib/python3.14/site-packages/streamlit/testing/v1/app_test.py:726: in _run
+    self._tree = script_runner.run(
+../toxiscope-structure-validation-venv/lib/python3.14/site-packages/streamlit/testing/v1/local_script_runner.py:236: in run
+    require_widgets_deltas(self, timeout)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runner = LocalScriptRunner(forward_msg_queue=&lt;streamlit.runtime.forward_msg_queue.ForwardMsgQueue object at 0x11df42150&gt;, scrip...6-4658-9831-4527adba44db', fragment_ids=())}, {'client_state': page_script_hash: "3d32629a8199e489e79257580fdcdc2e"
+}])
+timeout = 30
+
+    def require_widgets_deltas(runner: LocalScriptRunner, timeout: float = 3) -&gt; None:
+        """Wait for the given ScriptRunner to emit a completion event. If the timeout
+        is reached, the runner will be shutdown and an error will be thrown.
+        """
+    
+        t0 = time.time()
+        while time.time() - t0 &lt; timeout:
+            time.sleep(0.001)
+            if runner.script_stopped():
+                return
+    
+        # If we get here, the runner hasn't yet completed before our
+        # timeout. Create an error string for debugging.
+        err_string = f"AppTest script run timed out after {timeout}(s)"
+    
+        # Shutdown the runner before throwing an error, so that the script
+        # doesn't hang forever.
+        runner.request_stop()
+        runner.join()
+    
+&gt;       raise RuntimeError(err_string)
+E       RuntimeError: AppTest script run timed out after 30(s)
+
+../toxiscope-structure-validation-venv/lib/python3.14/site-packages/streamlit/testing/v1/local_script_runner.py:315: RuntimeError</failure></testcase><testcase classname="tests.test_screening_polish_ui" name="test_next_review_action_captures_same_event_dirty_input_and_excludes_old_snapshot[smiles-invalid-smiles]" time="4.175" /><testcase classname="tests.test_screening_polish_ui" name="test_next_review_action_captures_same_event_dirty_input_and_excludes_old_snapshot[compound_name_input-Pending candidate edit]" time="3.318" /><testcase classname="tests.test_screening_polish_ui" name="test_missing_execution_inventory_archives_snapshot_without_inferred_rules_or_losing_independent_work" time="7.987" /><testcase classname="tests.test_screening_polish_ui" name="test_failed_rule_is_displayed_as_incomplete_not_an_unmatched_completed_rule" time="2.139" /><testcase classname="tests.test_screening_polish_ui" name="test_malicious_compound_name_is_preserved_as_data_and_not_injected_into_svg_or_html" time="2.451" /><testcase classname="tests.test_screening_polish_ui" name="test_dynamic_icon_headings_escape_labels_without_creating_svg_event_handlers" time="0.154" /></testsuite></testsuites>

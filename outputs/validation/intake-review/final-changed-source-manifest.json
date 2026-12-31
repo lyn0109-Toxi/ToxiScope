@@ -1,0 +1,18 @@
+{
+  "README.md": "b6e4bbe8b7329801d9d3a9d8e8291e654a9f48997677d7d4e9f827dd2a88ddd2",
+  "core/harness.py": "58162535ba4729ecaeff829fc62db77b9e3fe8b0f4f8f7a1f2670a38918c75bb",
+  "core/regulatory.py": "1d97e81c83b45d8e3d3ba228afb90fc22b897f4d453539c6885ce5788316fe3a",
+  "core/intake_review.py": "799e821089e6f21438bb6e6734158b43469c98176e02560ee1369c76769f3583",
+  "core/data/nitrosamine_intake_sources.json": "89003b5a796d07fdeeb68e22931b71bf10287c9efe45329c7fab9b35e581260b",
+  "toxiscope_app.py": "8c0f46f93ae2ad85143edd3dfd201d6c37a6308b6bbb6551713565199d28b0c0",
+  "presentation/intake_classification_review.py": "86c3069ec37098162192235274558f220a07a51b1f779fa79206d7e5543f7ed6",
+  "presentation/intake_review_form.py": "0279605876c0e11965cf53a1b74ad7ca9638bab2d950d860086ce02fd6a9d3ab",
+  "tests/test_nitrosamine_intake_sources.py": "3028e815233e96f619146d435bcdf4977900274948b5e7eff39f8098a884cf2d",
+  "tests/test_intake_review.py": "528693edfd1dda8615eabf67fc7580a2a6f51b3f32e2658c7baa0b8a346d5bbe",
+  "tests/test_intake_classification_visuals.py": "a18a40fd81e3e4108f60bf6d718a4b3dd1b26198001b91a53be2db47f894b7dd",
+  "tests/test_intake_package_review.py": "5bfd2795b349478a1c01c339b0549e20c9d54cc7c19108abd81e4bc7f9c06576",
+  "tests/test_intake_review_ui.py": "3a21174c836e3e5c64cc8745f6f8530126101a2834fab568cfff24c79bfad9c0",
+  "docs/validation/nitrosamine-ai-source-review.md": "81f33890f5903d5e33f0b32b60d74830ac0eb4a2dca58d9c6aec691a59594302",
+  "docs/validation/ich-m7-evidence-framework.md": "344049e54ffc182854ad631ddb89a80f1dbb582bab1396a7c97b9aca3a4474ff",
+  "tests/test_sar_ui.py": "3d0e8c5b56f577166441970389a4d14e9f99320dbce31f95d4ed48a1ad4482f3"
+}
