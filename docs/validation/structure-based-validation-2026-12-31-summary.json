@@ -2,7 +2,7 @@
   "schema": "structure-based-validation-summary.v1",
   "review_date": "2026-12-31",
   "created_utc": "2026-12-31T03:07:20.155031+00:00",
-  "status": "software_functional_verification_completed_pending_deployment",
+  "status": "completed_conditional_software_and_selected_deployed_workflows_verified",
   "app": "ToxiScope",
   "url": "https://toxiguard-ai-toxiscope.streamlit.app/",
   "purpose": "약물 성분·유연물질·유전독성 관련 화학구조 기반 기능, 자료 무결성 및 해석 경계 재점검",
@@ -15,7 +15,8 @@
     "degradation_predictive_performance": "not_established",
     "regulatory_product_acceptance": "not_established",
     "final_software_validation": "completed_with_initial_failures_and_successful_serial_rerun",
-    "deployed_remediation": "pending"
+    "deployed_remediation": "verified_selected_live_ui_and_export_workflows",
+    "overall": "conditional_use_with_stated_functional_and_scientific_limitations"
   },
   "material_limitations": [
     "독립적인 원시험 보고서 검토 자료집 없음. 공개 시험 요약은 원시험 검증이나 독립 연구 수가 아님.",
@@ -40,10 +41,19 @@
       "pandas": "3.0.2"
     },
     "deployment_target": {
-      "python": "3.11",
-      "status": "pending_runtime_confirmation"
+      "runtime_txt_declared_python": "3.11",
+      "status": "declared_target_only_not_actual_deployed_runtime"
     },
-    "remaining_difference": "로컬 Python3.14와 배포목표 Python3.11은 일치하지 않으며 최종 배포 동작 확인을 별도로 수행해야 함."
+    "remaining_difference": "실제 배포 Python3.14.11·numpy2.6.0·pandas3.1.2와 로컬3.14.4·2.4.4·3.0.2가 다름. runtime.txt3.11은 선언 목표이며 실제 배포가 아님. 전체 회귀는 로컬, 배포는 선정 UI/내보내기 사례 확인.",
+    "actual_deployment": {
+      "python": "3.14.11",
+      "rdkit": "2026.9.3",
+      "streamlit": "1.69.0",
+      "numpy": "2.6.0",
+      "pandas": "3.1.2",
+      "status": "observed_in_public_app_exports_selected_ui_cases_verified",
+      "artifact": "outputs/validation/structure-based-review/deployed-aniline-remediated.json"
+    }
   },
   "versions": {
     "reference_review_version": "legacy-dossier-quarantine.2026-12-31.v1",
@@ -82,7 +92,7 @@
       "id": "R03",
       "requirement": "구조·물성",
       "implementation": "분자식/MW/TPSA는 whole-graph 계산값. 다단편 cLogP null 및 이유·차트 보류; 0으로 대체 안함",
-      "verification": "물성 보완 focused 회귀 통과",
+      "verification": "로컬 다단편 물성 회귀와 공개 한국어/영문 cLogP 보류 화면 확인. 공개 JSON은 그래프 단편2·언어 전후 평가 동일성만 확인",
       "use_disposition": "계산 기술값 비교 가능; 혼합비·실측 물성 아님",
       "code_or_evidence": "presentation/property_charts.py"
     },
@@ -162,7 +172,7 @@
       "id": "R13",
       "requirement": "오류·구버전 재사용 차단",
       "implementation": "잘못된 SMILES는 검증 체계에서 실패. 조회/근거/분해 및 구조 해석/TTC/출처 버전으로 캐시·후보·결과 재사용 차단",
-      "verification": "전체 범위 점검 및 최초 실패 직렬 재시험 완료; 배포 확인 대기",
+      "verification": "로컬 버전 재사용 차단 회귀, 공개 오류 입력의 구 출력 제거 및 입력 편집 중 구 결과/NORA 차단 확인. 실제 서버 갱신 직전 구 세션 초기화 원격 입증은 아님",
       "use_disposition": "현재 기준 재평가 전제. 이전 저장 결과는 감사용",
       "code_or_evidence": "toxiscope_app.py"
     },
@@ -170,16 +180,16 @@
       "id": "R14",
       "requirement": "UI·TXT·JSON 일관성",
       "implementation": "기능 범위·격리 사유·검토 버전·원자/출처/TTC 저장 결과·전문가 검토 필요 보존. 실제 다운로드 설명문에 통합 출처 결함·분해 감사 내역 포함",
-      "verification": "다운로드 7개 시험 및 전체 범위 점검 완료; 배포 확인 대기",
+      "verification": "로컬 다운로드 7개 시험, 공개 Aniline/Atorvastatin TXT=JSON, 염의 한국어/영문 평가 원본 동일성 확인",
       "use_disposition": "근거 검토용 내보내기; 규제 승인 보고서 아님",
       "code_or_evidence": "presentation/validation_scope.py"
     },
     {
       "id": "R15",
       "requirement": "실제 배포 동일본",
-      "implementation": "배포 전 Aniline 기준 자료 확보. harness_manifest.runtime_versions에 Python/RDKit/Streamlit/numpy/pandas 기록; 수정 배포·버전·한국어/영문·JSON 재확인 필요",
-      "verification": "대기",
-      "use_disposition": "최종 배포 사용 확인 전 완료 선언 보류",
+      "implementation": "PR1 병합 후 공개 앱의 Aniline·Atorvastatin·염/다단편·오류 입력·영문·Acetaminophen 복구 및 내보내기 확인",
+      "verification": "명시한 실제 화면·내보내기 사례 확인 완료",
+      "use_disposition": "명시한 범위 내 조건부 사용. 전체 예측 성능/병렬 견고성/규제 검증 미확립",
       "code_or_evidence": "outputs/validation/structure-based-review/deployed-aniline-baseline.json"
     }
   ],
@@ -190,7 +200,7 @@
       "observed_problem": "Aniline TA98/TA100 양성 주장에 다른 물질 C.I.AcidOrange10의 NTP TR-211을 인용",
       "local_remediation": "잘못된 assay/historical 주장과 class hint 격리. 원자료 감사용 보존, 사유·공식URL만 정상출력",
       "residual_limit": "새 음성 결과/새class로 대체하지 않음",
-      "status": "local_remediation_software_verified_pending_deployment"
+      "status": "remediated_and_verified_within_stated_local_and_deployed_scope"
     },
     {
       "id": "F-G02",
@@ -198,7 +208,7 @@
       "observed_problem": "Benzo[a]pyrene 이름의 로컬 graph C22H14와 이름연결 C20H12 불일치",
       "local_remediation": "잘못된 class hint 격리. 자동 구조 교체하지 않음",
       "residual_limit": "실물 동일성 미확인",
-      "status": "local_remediation_software_verified_pending_deployment"
+      "status": "remediated_and_verified_within_stated_local_and_deployed_scope"
     },
     {
       "id": "F-G03",
@@ -206,7 +216,7 @@
       "observed_problem": "Atorvastatin local graph C25H26FNO5S와 이름연결 C33H35FN2O5 불일치",
       "local_remediation": "정상 로컬 후보 제외·profile SMILES None·parent binding quarantined·lookup version",
       "residual_limit": "출처 후보를 다시 확인/선택해야 함",
-      "status": "local_remediation_software_verified_pending_deployment"
+      "status": "remediated_and_verified_within_stated_local_and_deployed_scope"
     },
     {
       "id": "F-D01",
@@ -214,7 +224,7 @@
       "observed_problem": "탈탄산 C2 입력에서 ethane C2+CO2 C1 생성; H 표현 의존",
       "local_remediation": "규칙 실행 전 전체 격리·사유/raw SMARTS 보존",
       "residual_limit": "새반응모델 또는 과학적 생성물 검증 아님",
-      "status": "local_remediation_software_verified_pending_deployment"
+      "status": "remediated_and_verified_within_stated_local_and_deployed_scope"
     },
     {
       "id": "F-D02",
@@ -222,7 +232,7 @@
       "observed_problem": "고리 ester/amide C4에서 두 C3 산물 생성",
       "local_remediation": "고리 scissile bond 입력 실행보류. 활성 outcome +H2O 원자·동위원소·전하 gate",
       "residual_limit": "보존 통과가 실제 경로/제품 검증은 아님",
-      "status": "local_remediation_software_verified_pending_deployment"
+      "status": "remediated_and_verified_within_stated_local_and_deployed_scope"
     },
     {
       "id": "F-D03",
@@ -230,7 +240,7 @@
       "observed_problem": "Nitro reduction 제품의 양전하 유지 및 비방향족 입력 적용",
       "local_remediation": "규칙 전체 격리·하위 산물 선별 전달 차단",
       "residual_limit": "화학적 변환·적용범위 검증 필요",
-      "status": "local_remediation_software_verified_pending_deployment"
+      "status": "remediated_and_verified_within_stated_local_and_deployed_scope"
     },
     {
       "id": "F-P01",
@@ -238,23 +248,23 @@
       "observed_problem": "다단편 계산 cLogP가 실제 혼합물/물질 분배계수처럼 보일 가능성",
       "local_remediation": "cLogP null·이유와 차트 보류. 나머지 whole-graph값/fragment 보존",
       "residual_limit": "혼합비·활성parent·실측logP/logD 추론 안함",
-      "status": "local_remediation_software_verified_pending_deployment"
+      "status": "remediated_and_verified_within_stated_local_and_deployed_scope"
     },
     {
       "id": "F-I01",
       "severity": "중간",
       "observed_problem": "이전 자료·규칙·lookup snapshot 재사용 및 invalid SMILES의 harness 해석 경계",
       "local_remediation": "새review version으로재사용차단·재평가. invalid구조fail. 격리 경고/TXT/JSON 보존",
-      "residual_limit": "최종 소프트웨어 회귀 확인. 공개 앱 배포·브라우저 확인 대기",
-      "status": "local_remediation_software_verified_pending_deployment"
+      "residual_limit": "구 검토 버전 재사용 차단은 로컬 회귀 확인. 실제 서버 갱신 직전의 구 세션 자동 초기화는 새로고침 후 새 세션을 사용하여 원격 입증하지 않음",
+      "status": "remediated_and_verified_within_stated_local_and_deployed_scope"
     },
     {
       "id": "F-I02",
       "severity": "중간 (P2)",
       "observed_problem": "내보내기 설명문 재생성에서 통합 source_quality_issues와 분해 규칙 감사 내역이 누락되어 Atorvastatin 화면 경고와 TXT가 불일치",
       "local_remediation": "실제 다운로드 경로에 통합 출처 결함과 분해 감사 내역을 전달. TXT·JSON·미리보기 일치, 격리·보류 규칙 보존을 다운로드 버튼 캡처 시험으로 확인",
-      "residual_limit": "다운로드 집중 7개 시험 및 최종 소프트웨어 회귀 확인. 배포·브라우저 확인 대기",
-      "status": "local_remediation_software_verified_pending_deployment",
+      "residual_limit": "로컬 다운로드 시험 및 공개 Aniline/Atorvastatin TXT=JSON 확인. 과학적·분석법 검증을 뜻하지 않음",
+      "status": "remediated_and_verified_within_stated_local_and_deployed_scope",
       "evidence": "outputs/validation/structure-based-review/export-integrity.xml"
     }
   ],
@@ -305,13 +315,20 @@
       "duration_seconds": 34.91,
       "artifact": "outputs/validation/structure-based-review/export-integrity.xml",
       "scope": "실제 st.download_button 출력 캡처로 TXT·JSON·미리보기의 출처 결함·격리·보류 규칙 일치 확인. 전체 회귀와 합산 금지"
+    },
+    {
+      "id": "deployed-download-integrity",
+      "passed_checks": 10,
+      "failed_checks": 0,
+      "artifact": "outputs/validation/structure-based-review/deployed-smoke-validation.json",
+      "scope": "실제 공개 앱 다운로드 파일 대조. UI 관찰은 별도 기록. pytest 본시험/부분시험과 합산하지 않음"
     }
   ],
   "test_totals_policy": "범위가 겹치는 focused 실행을 합산하지 않음. 전체 회귀는 root의 최종 단일 실행 결과만 기록.",
   "final_verification": {
-    "status": "software_completed_pending_deployment",
-    "commit": null,
-    "branch": null,
+    "status": "completed_for_stated_software_scope_with_material_limitations",
+    "commit": "2da81ea514ecc6170a08152c361f96fec64bd02d",
+    "branch": "main",
     "full_regression": {
       "status": "completed_with_initial_failures_and_successful_serial_rerun",
       "command": null,
@@ -347,7 +364,7 @@
       "serial_timeout_limits_changed": false
     },
     "static_checks": {
-      "status": "grammar_and_direct_whitespace_checks_passed_git_diff_check_incomplete",
+      "status": "grammar_direct_whitespace_and_git_diff_checks_passed",
       "python311_grammar": {
         "status": "passed",
         "files": 160,
@@ -363,26 +380,86 @@
         "scope": "git diff --check 실행 완료를 뜻하지 않음"
       },
       "git_diff_check": {
-        "status": "not_completed_due_to_io_stall",
-        "scope": "이전 대용량 tracked outputs 읽기 정체로 미완료. 32개 배포 대상 소스 직접 문자검사로 보완"
+        "status": "passed",
+        "completed_commands": 3,
+        "exit_codes": [
+          0,
+          0,
+          0
+        ],
+        "note": "초기 읽기 지연 후 세 명령 모두 최종 exit0 확인"
       }
     },
     "deployment": {
-      "status": "pending",
-      "commit": null,
-      "versions_verified": false
+      "status": "deployed_selected_live_workflows_verified",
+      "code_commit": "2da81ea514ecc6170a08152c361f96fec64bd02d",
+      "merge_commit": "8c338fe5ddc202f0108e2ac548df20e17db622c1",
+      "pull_request": "https://github.com/lyn0109-Toxi/ToxiScope/pull/1",
+      "versions_verified": true,
+      "app_url": "https://toxiguard-ai-toxiscope.streamlit.app/",
+      "actual_runtime": {
+        "python": "3.14.11",
+        "rdkit": "2026.9.3",
+        "streamlit": "1.69.0",
+        "numpy": "2.6.0",
+        "pandas": "3.1.2"
+      },
+      "evidence": [
+        "outputs/validation/structure-based-review/deployed-aniline-remediated.json",
+        "outputs/validation/structure-based-review/deployed-aniline-review.txt",
+        "outputs/validation/structure-based-review/deployed-aniline-nora.json",
+        "outputs/validation/structure-based-review/deployed-atorvastatin-parent.json",
+        "outputs/validation/structure-based-review/deployed-atorvastatin-review.txt",
+        "outputs/validation/structure-based-review/deployed-salt-ko.json",
+        "outputs/validation/structure-based-review/deployed-salt-en.json",
+        "outputs/validation/structure-based-review/deployed-acetaminophen-control.json",
+        "outputs/validation/structure-based-review/deployed-smoke-validation.json"
+      ]
     },
     "browser": {
-      "status": "pending",
-      "evidence": []
+      "status": "completed_selected_live_cases",
+      "completed_utc": "2026-12-31T03:52:54.108795+00:00",
+      "completed_checks": [
+        "공개 앱 기능 범위·현재 검토 버전·Aniline 격리·내보내기 확인",
+        "외부 동의 OFF의 Atorvastatin 로컬 조회에서 정상 후보/적용 버튼 없음·출처 결함1 제외·기존 Aniline 평가 유지",
+        "Atorvastatin 이름+시험 그래프 CCO에서 출처 결함1·profile SMILES 미확정·TXT=JSON 및 격리 사유 보존",
+        "한국어/영문 NaCl 화면 cLogP 대시·적용범위 보류·차트 제외와 전체 구조 ClNa/58.44/단편2 표시",
+        "공개 NaCl 한국어/영문 JSON의 assessment 완전 동일·구조 감사의 단편2 확인",
+        "영문 잘못된 입력 오류 및 구 내보내기/구 구조 지도 제거",
+        "Acetaminophen 복구 후 C8H9NO2/화면151.16·공개 각조 참고자료6·목록8·4-아미노페놀 공개 요약5·내보내기 가능",
+        "입력 수정 중 구 저장 결과 표시·NORA 비활성화 실제 관찰"
+      ],
+      "pending_checks": [],
+      "evidence": [
+        "outputs/validation/structure-based-review/deployed-aniline-remediated.json",
+        "outputs/validation/structure-based-review/deployed-aniline-review.txt",
+        "outputs/validation/structure-based-review/deployed-aniline-nora.json",
+        "outputs/validation/structure-based-review/deployed-atorvastatin-parent.json",
+        "outputs/validation/structure-based-review/deployed-atorvastatin-review.txt",
+        "outputs/validation/structure-based-review/deployed-salt-ko.json",
+        "outputs/validation/structure-based-review/deployed-salt-en.json",
+        "outputs/validation/structure-based-review/deployed-acetaminophen-control.json",
+        "outputs/validation/structure-based-review/deployed-smoke-validation.json"
+      ],
+      "not_claimed": [
+        "공개 JSON에서 property profile cLogP=null 확인: 해당 내보내기 필드가 없어 확인하지 않음",
+        "실제 서버 갱신 직전의 기존 세션 자동 초기화: 새로고침한 새 세션으로 검증하여 원격 입증하지 않음"
+      ],
+      "limitations": [
+        "선정 사례의 실제 화면·내보내기 확인. 전체 입력 공간·모든 동시 사용 상황·독성 모델·분석법 검증을 뜻하지 않음"
+      ],
+      "consolidated_artifact": "outputs/validation/structure-based-review/deployed-smoke-validation.json"
     },
-    "final_signoff": "pending",
+    "final_signoff": "completed_for_stated_software_scope_conditional_use_only",
     "known_remaining_limits": [
       "병렬 UI 실행의 지연 원인 및 견고성 미확립",
-      "로컬 Python 3.14.4와 배포 대상 Python 3.11 차이; 3.11 문법 160개 통과만 확인",
-      "최종 배포·브라우저 확인 대기",
-      "모델·분해 과학적 검증 및 분석법 밸리데이션 미확립"
-    ]
+      "실제 배포 Python3.14.11/numpy2.6.0/pandas3.1.2와 로컬3.14.4/2.4.4/3.0.2 차이. 배포 전체 회귀는 수행하지 않음",
+      "구 검토 버전 초기화는 로컬 회귀만 확인; 실제 서버 갱신 직전 구 세션 초기화 원격 입증 없음",
+      "공개 JSON에는 property profile cLogP 필드가 없어 null 확인을 주장하지 않음",
+      "모델·분해 예측 성능/적용영역 및 분석법·전체 규제 검증 미확립"
+    ],
+    "merge_commit": "8c338fe5ddc202f0108e2ac548df20e17db622c1",
+    "pull_request": "https://github.com/lyn0109-Toxi/ToxiScope/pull/1"
   },
   "official_sources": [
     {
@@ -509,6 +586,128 @@
       "pandas"
     ],
     "local_implementation": "added",
-    "deployed_runtime_verification": "pending"
+    "deployed_runtime_verification": "confirmed_in_public_app_export",
+    "deployed_runtime_artifact": "outputs/validation/structure-based-review/deployed-aniline-remediated.json"
+  },
+  "deployed_remediated_aniline": {
+    "status": "confirmed_from_actual_public_app_downloads",
+    "evidence_objects": 1,
+    "historical_evidence": 0,
+    "excluded_source_issues": 2,
+    "degradation_products": 0,
+    "quarantined_rules": 2,
+    "review_versions": {
+      "reference_review_version": "legacy-dossier-quarantine.2026-12-31.v1",
+      "lookup_review_version": "local-library-quarantine.2026-12-31.v1",
+      "degradation_review_version": "degradation-rule-quarantine.v1"
+    },
+    "txt_equals_json_narrative": true,
+    "nora_excluded_review_metadata": 2,
+    "actual_runtime": {
+      "python": "3.14.11",
+      "rdkit": "2026.9.3",
+      "streamlit": "1.69.0",
+      "numpy": "2.6.0",
+      "pandas": "3.1.2"
+    },
+    "artifacts": [
+      "outputs/validation/structure-based-review/deployed-aniline-remediated.json",
+      "outputs/validation/structure-based-review/deployed-aniline-review.txt",
+      "outputs/validation/structure-based-review/deployed-aniline-nora.json"
+    ]
+  },
+  "completed_utc": "2026-12-31T03:52:54.108795+00:00",
+  "deployed_cases": {
+    "atorvastatin_lookup": {
+      "external_consent": false,
+      "normal_candidates": 0,
+      "excluded_source_issues": 1,
+      "apply_button_present": false,
+      "previous_aniline_assessment_preserved": true,
+      "evidence_type": "실제 공개 UI 관찰"
+    },
+    "atorvastatin_label_test_graph": {
+      "label": "Atorvastatin",
+      "test_smiles": "CCO",
+      "actual_atorvastatin_identity_verified": false,
+      "purpose": "의도적인 시험 그래프에서 출처 오류와 보고 일치 검증",
+      "excluded_source_issues": 1,
+      "regulatory_profile_smiles": null,
+      "txt_equals_json_narrative": true,
+      "quarantine_and_decarboxylation_reason_preserved": true,
+      "artifacts": [
+        "outputs/validation/structure-based-review/deployed-atorvastatin-parent.json",
+        "outputs/validation/structure-based-review/deployed-atorvastatin-review.txt"
+      ]
+    },
+    "sodium_chloride": {
+      "input_smiles": "[Na+].[Cl-]",
+      "ui_languages": [
+        "ko",
+        "en"
+      ],
+      "ui_clogp": "—",
+      "ui_clogp_scope_withheld": true,
+      "ui_clogp_chart_present": false,
+      "ui_formula": "ClNa",
+      "ui_molecular_weight": 58.44,
+      "export_fragment_count": 2,
+      "export_ko_en_assessment_equal": true,
+      "export_property_profile_clogp_null_verified": false,
+      "export_boundary": "property profile가 structure_review에 포함되지 않아 JSON의 cLogP=null을 확인한 것이 아님. null 내부 처리의 근거는 로컬 코드/회귀.",
+      "artifacts": [
+        "outputs/validation/structure-based-review/deployed-salt-ko.json",
+        "outputs/validation/structure-based-review/deployed-salt-en.json"
+      ]
+    },
+    "invalid_smiles": {
+      "language": "en",
+      "input": "not-a-smiles",
+      "ui_error": "Invalid or unsupported SMILES: SMILES parsing failed; no molecular graph was accepted.",
+      "old_export_buttons": 0,
+      "old_structure_maps": 0,
+      "evidence_type": "실제 공개 UI 관찰"
+    },
+    "acetaminophen_recovery": {
+      "smiles": "CC(=O)Nc1ccc(O)cc1",
+      "formula": "C8H9NO2",
+      "ui_molecular_weight": 151.16,
+      "public_compendial_reference_records": 6,
+      "inventory_rows": 8,
+      "four_aminophenol_public_summary_rows": 5,
+      "ui_errors": 0,
+      "export_available": true,
+      "actual_sample_impurity_detection_established": false,
+      "artifact": "outputs/validation/structure-based-review/deployed-acetaminophen-control.json"
+    },
+    "session_boundary": {
+      "input_edit_old_snapshot_observed": true,
+      "input_edit_nora_disabled": true,
+      "version_invalidation_local_regression_verified": true,
+      "pre_hot_update_live_session_reset_remotely_proven": false,
+      "reason": "실제 배포 갱신 후 새로고침한 새 세션에서 확인함"
+    }
+  },
+  "deployed_smoke_validation": {
+    "status": "passed_selected_download_and_ui_checks",
+    "observed_utc": "2026-12-31T03:52:54.108795+00:00",
+    "actual_download_checks": 10,
+    "actual_download_checks_passed": 10,
+    "actual_download_checks_failed": 0,
+    "checks": {
+      "aniline_exclusions_not_assay_evidence": true,
+      "aniline_txt_matches_json": true,
+      "ator_parent_graph_withheld": true,
+      "ator_txt_matches_json_and_keeps_exclusion": true,
+      "withheld_rules_preserved_in_text_and_json": true,
+      "salt_keeps_two_fragments": true,
+      "language_preserves_assessment": true,
+      "acetaminophen_public_references_bound": true,
+      "aminophenol_summary_rows_preserved": true,
+      "nora_keeps_two_exclusion_metadata_records_without_assay_use": true
+    },
+    "artifact": "outputs/validation/structure-based-review/deployed-smoke-validation.json",
+    "counting_scope": "실제 다운로드 파일 대조 10개. pytest 본시험/부분시험과 별도이며 합산하지 않음",
+    "scope": "선정 실제 UI 및 다운로드 일관성 확인. 배포 환경 전체 회귀·과학적 예측 성능·분석법·규제 검증 아님"
   }
 }
